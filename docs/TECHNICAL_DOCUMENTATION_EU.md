@@ -28,3 +28,7 @@ Statistische Warnungen hängen von der lokalen Historie ab. Wiederholte Werte, g
 ## 6–9 · Änderungen, Normenbezug und Beobachtung
 
 Git-Änderung, SBOM, Testergebnis und verwendeten Browser je Release zuordnen. Der Testplan in [TEST_STRATEGY.md](TEST_STRATEGY.md) unterscheidet Ziel und Ausführungsbeleg. Änderungen an Parsern, Datenmodell oder Regeln verlangen Wiederholung der betroffenen und übergreifenden Tests. Keine behauptete harmonisierte Norm oder EU-Konformitätserklärung. Ohne Telemetrie erfolgen Beobachtung über freiwillige Fehlermeldungen, Abhängigkeitsprüfung und verantwortlichen Betreiber. Sicherheitsvorfälle nach [SECURITY.md](../SECURITY.md) behandeln.
+
+## 10 · Ausführung
+
+Der [Prüfbericht](VALIDATION.md) ordnet die tatsächlich ausgeführten Unit-, Property-, Integrations- und Browserprüfungen den acht Invarianten zu. Er nennt Umgebung, Grenzen und den Veröffentlichungsstatus. Über den Workflow sind SBOM und statischer Build dem jeweiligen Commit zugeordnet.

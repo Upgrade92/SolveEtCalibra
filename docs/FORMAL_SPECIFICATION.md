@@ -69,7 +69,7 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 ## INV-06 · Prüfung
 
-**Vorbedingung** Physikalischer Wert x = f(raw) ist endlich. Stichprobe sind bis zu 32 kompatible Vorgängerwerte desselben Parameters, jüngster zuerst. Keine Mischung fremder Einheiten. Ein Schemawechsel beendet die Stichprobe.
+**Vorbedingung** Physikalischer Wert x = f(raw) ist endlich. Stichprobe sind bis zu 32 frühere, explizit geschriebene und kompatible Vorgängerwerte desselben Parameters, jüngster zuerst. Keine Mischung fremder Einheiten. Ein Schemawechsel beendet die Stichprobe. Reine Metadatenereignisse wiederholen keinen Messwert.
 
 **Nachbedingung** LIMIT bei x < min oder x > max. Ab vier historischen Werten zusätzlich Z bei σ > 0 und |x−μ| > 3σ mit Populationsstreuung. IQR bei x außerhalb [Q₁−1,5·IQR, Q₃+1,5·IQR], IQR = Q₃−Q₁. Für sortierte Werte gilt Qₚ = lineare Interpolation an (n−1)p. Bei IQR = 0 werden Abweichungen markiert. Fehlende Werte liefern MISSING. Vor jedem Release wird neu gerechnet. Nur eine leere Befundmenge darf passieren.
 

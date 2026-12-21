@@ -39,7 +39,7 @@ Die normative DDL steht unten. Jeder Snapshot bildet ein Projekt ab. Ein nummeri
 
 ```mermaid
 erDiagram
-  actor ||--o{ journal : signs_locally
+  actor ||--o{ journal : initiates
   journal ||--o| revision : creates
   variant ||--o{ revision : owns
   revision o|--o{ revision : parent
@@ -76,7 +76,9 @@ Ein lokaler Client serialisiert Anfragen mit eindeutiger numerischer ID. Jede Na
 | Operation | Eingabe | Ergebnis |
 | --- | --- | --- |
 | open | keine | geprüfter Stand und Speicherart |
-| apply | Akteur, Begründung, typisiertes Kommando | aktualisierte Projektion und Journal |
+| select | Varianten-ID | ausgewertete Variante |
+| apply | Akteur, Begründung, typisiertes Kommando und erwarteter Endhash | aktualisierte Projektion und Journal |
+| reset | Administration, A2L und Projektkennung | neues lokales Projekt nach Bestätigung |
 | import | Ziel, Text und Dateityp | geprüftes Schema oder Änderungsvorschlag |
 | merge | zwei Revisionszweige | sortierte Werte und Konflikte |
 | export | Ziel und Format | Bytes und SHA-256 |

@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.1 e2e/workbench.spec.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.6 .github/workflows/ci.yml`
 
 ## Protokoll
 
@@ -27,3 +27,13 @@
 - **P2.4** 27 Tests und Typprüfung grün. Worker, relationales Abbild, Mehrkern-Vorschau, Ausgaben und Beispieldaten vorbereitet. Browserprüfung noch offen.
 
 - **P3.1** Statischer Produktionsbuild, 27 Fachtests und 4 Chromium-Fälle grün. OPFS, lokale Speicherung, Offline-Reload, Export, Rollen, Importfehler, Delta und Mobilbreite geprüft.
+
+- **P4.1** 9 lokale Browserfälle bestanden. Erster GitHub-Build mit Audit und SBOM grün. Pages-Deployment meldet HTTP 404. Aktivierung noch offen.
+
+- **P4.2** 36 Unit-, Property- und Integrationstests grün. COMPU_TAB, sichere Zahlen, Startadressen, In-Memory-Immutabilität und Trennung der historischen Stichprobe geprüft.
+
+- **P4.3** 11 Playwright-Fälle lokal bestanden. Simuliert fehlendes OPFS mit realem IndexedDB, verifiziert gültigen HEX-Import und 1.024 Werte in der Worker-Vorschau.
+
+- **P4.4** CycloneDX enthält zusätzlich SQLite 3.54.1 und den WASM-Hash. Lizenztexte der ausgelieferten Bibliotheken und Schriften im Build gebündelt.
+
+- **P4.5** Sauberer Build, 39 Fachtests und 11 Chromium-Tests bestanden. SBOM mit 135 Komponenten und npm audit ohne gemeldeten Befund. Nächster Schritt ist die Kontrolle der Pages-Quelle und des Deployments. Offene Qualifikation siehe docs/VALIDATION.md.
