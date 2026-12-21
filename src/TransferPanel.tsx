@@ -44,8 +44,12 @@ export function TransferPanel({
     [name, setName] = useState('Mein Projekt'),
     [ok, setOk] = useState(false),
     [loading, setLoading] = useState(false)
+  const [modules, setModules] = useState<string[]>([]),
+    [selected, setSelected] = useState('')
   const seq = useRef(0)
-  const parse = async (f?: File) => {
+  const parse = async (f?: File, module = '') => {
+    setSelected(module)
+    if (!module) setModules([])
     const cur = ++seq.current
     clear()
     setErr('')
@@ -55,8 +59,12 @@ export function TransferPanel({
     if (!f) return
     setLoading(true)
     try {
-      const parsed = await request<ImportResult>({ op: 'import', file: f, v })
-      if (cur === seq.current) setData(parsed)
+      const parsed = await request<ImportResult>({ op: 'import', file: f, v, module })
+      if (cur === seq.current) {
+        if (parsed.modules) setModules(parsed.modules)
+        else setData(parsed)
+        if (module) setXcu(module)
+      }
     } catch (e) {
       if (cur === seq.current) setErr(describe(e))
     } finally {
@@ -162,6 +170,20 @@ export function TransferPanel({
               onChange={(e) => parse(e.target.files?.[0])}
             />
           </label>
+          {modules.length > 1 && (
+            <>
+              <label>
+                A2L-Modul
+                <select value={selected} onChange={(e) => parse(file, e.target.value)}>
+                  <option value="">Modul auswählen</option>
+                  {modules.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+              <small>Nur das gewählte Modul und der Projektrahmen werden übernommen.</small>
+            </>
+          )}
           {loading && <p>Datei wird geprüft …</p>}
           {data && (
             <>

@@ -37,18 +37,27 @@ export interface Schema {
   params: Record<string, Param>
   name: string
   version: string
+  info: ReturnType<typeof moduleInfo>
 }
 export function safe(s: string) {
   return /^[a-zA-Z_][\w.[\]_-]{0,127}$/.test(s) && s !== 'prototype' && !(s in Object.prototype)
 }
-type Block = { tag: string; words: string[]; children: Block[] }
+type Block = {
+  start: number
+  end: number
+  offsets: number[]
+  tag: string
+  words: string[]
+  children: Block[]
+}
 function tree(src: string) {
   check(src.length <= 8_000_000 && !src.includes('\0'), 'SIZE')
-  const root: Block = { tag: '', children: [], words: [] },
+  const root: Block = { start: 0, end: src.length, offsets: [], tag: '', children: [], words: [] },
     stack = [root]
   // Token boundaries survive quoted comment delimiters and doubled ASAP2 quotes.
   const re = /\s+|\/\*[\s\S]*?\*\/|\/\/[^\n\r]*|"(?:[^"\\]|\\.|"")*"|\/begin\b|\/end\b|[^"\s/]+/gy
-  let pending = '',
+  let blockStart = 0,
+    pending = '',
     i = 0,
     n = 0
   while (i < src.length) {
@@ -61,16 +70,29 @@ function tree(src: string) {
     if (pending) {
       check(/^[A-Za-z_]\w*$/.test(token), 'SCHEMA')
       if (pending === '/begin') {
-        const child: Block = { tag: token, words: [], children: [] }
+        const child: Block = {
+          start: blockStart,
+          end: 0,
+          offsets: [],
+          tag: token,
+          words: [],
+          children: [],
+        }
         b.children.push(child)
         stack.push(child)
       } else {
         check(stack.length > 1 && b.tag === token, 'SCHEMA')
+        b.end = i
         stack.pop()
       }
       pending = ''
-    } else if (token === '/begin' || token === '/end') pending = token
-    else b.words.push(token)
+    } else if (token === '/begin' || token === '/end') {
+      blockStart = i - token.length
+      pending = token
+    } else {
+      b.offsets.push(i - token.length)
+      b.words.push(token)
+    }
   }
   check(!pending && stack.length === 1, 'SCHEMA')
   return root
@@ -147,6 +169,67 @@ function conversion(w: string[] | undefined, tables: Map<string, string[]>): Sca
   }
   throw Error('SCHEMA: COMPU_METHOD')
 }
+function modules(source: string) {
+  const root = tree(source),
+    project = single(root, 'PROJECT')
+  check(project && root.children.length === 1, 'SCHEMA')
+  const list = blocks(project, 'MODULE'),
+    names = new Set<string>()
+  check(list.length, 'SCHEMA')
+  for (const m of list) {
+    const id = m.words[0]
+    check(id && safe(id) && !names.has(id), 'SCHEMA')
+    names.add(id)
+  }
+  return list
+}
+export function moduleNames(source: string) {
+  return modules(source).map((m) => m.words[0]!)
+}
+// A module defines its own address space. Keep the project header and all global comments.
+export function selectModule(source: string, name: string) {
+  const list = modules(source)
+  check(
+    list.some((m) => m.words[0] === name),
+    'SCHEMA',
+  )
+  let start = 0
+  const pieces: string[] = []
+  for (const m of list) {
+    if (m.words[0] === name) continue
+    pieces.push(source.slice(start, m.start))
+    start = m.end
+  }
+  return pieces.join('') + source.slice(start)
+}
+function moduleInfo(block?: Block) {
+  const w = block?.words ?? [],
+    epk = after(w, 'EPK')
+  const addresses: number[] = [],
+    constants: [string, string][] = []
+  if (block) unquote(w[0])
+  for (let i = 1; i < w.length; i++) {
+    if (w[i] === 'ADDR_EPK') addresses.push(num(w[++i]))
+    else if (w[i] === 'SYSTEM_CONSTANT') constants.push([unquote(w[++i]), unquote(w[++i])])
+  }
+  const segments = (block ? blocks(block, 'MEMORY_SEGMENT') : []).map(({ words }) => {
+    const name = words[0],
+      start = num(words[5]),
+      length = num(words[6])
+    check(
+      name &&
+        safe(name) &&
+        Number.isSafeInteger(start) &&
+        start >= 0 &&
+        Number.isSafeInteger(length) &&
+        length > 0,
+      'SCHEMA',
+    )
+    return { name, title: unquote(words[1]), start, length }
+  })
+  return { epk: epk ? unquote(epk) : '', addresses, constants, segments }
+}
+
 export function parseA2L(source: string): Schema {
   const root = tree(source),
     project = single(root, 'PROJECT')
@@ -285,9 +368,60 @@ export function parseA2L(source: string): Schema {
     check(p.addr >= end, 'ADDRESS')
     end = p.addr + p.size
   }
-  return { source, params, name: m.words[0], version: version ? unquote(version) : '' }
+  return {
+    source,
+    params,
+    name: m.words[0],
+    info: moduleInfo(single(m, 'MOD_PAR')),
+    version: version ? unquote(version) : '',
+  }
 }
-export const serializeA2L = (s: Schema) => s.source
+export type A2LEdit = {
+  tag: 'CHARACTERISTIC' | 'AXIS_PTS' | 'COMPU_METHOD' | 'RECORD_LAYOUT' | 'MOD_PAR'
+  name?: string
+  /** Zero-based direct field position. Nested blocks have their own scope. */
+  index: number
+  value: string | number
+}
+export function serializeA2L(s: Schema, edits: readonly A2LEdit[] = []) {
+  if (!edits.length) return s.source
+  const module = modules(s.source)[0]!
+  const replacements = edits
+    .map((edit) => {
+      const matches = blocks(module, edit.tag).filter(
+        (b) => edit.tag === 'MOD_PAR' || b.words[0] === edit.name,
+      )
+      check(matches.length === 1 && Number.isInteger(edit.index), 'SCHEMA')
+      const b = matches[0]!,
+        old = b.words[edit.index],
+        start = b.offsets[edit.index]
+      check(old !== undefined && start !== undefined, 'SCHEMA')
+      let token: string
+      if (old.startsWith('"')) {
+        check(typeof edit.value === 'string' && !/[\x00-\x1f\\]/.test(edit.value), 'SCHEMA')
+        token = '"' + edit.value.replaceAll('"', '""') + '"'
+      } else if (typeof edit.value === 'number') {
+        check(Number.isFinite(edit.value), 'SCHEMA')
+        token = String(edit.value)
+      } else {
+        check(safe(edit.value), 'SCHEMA')
+        token = edit.value
+      }
+      return { start, end: start + old.length, token }
+    })
+    .sort((a, b) => a.start - b.start)
+  const output: string[] = []
+  let pos = 0
+  for (const { start, end, token } of replacements) {
+    check(start >= pos, 'SCHEMA')
+    output.push(s.source.slice(pos, start), token)
+    pos = end
+  }
+  const result = output.join('') + s.source.slice(pos)
+  parseA2L(result)
+  return result
+}
+
 export function physical(p: Param, raw: number) {
   let x = p.factor * raw + p.offset
   if (p.table) {

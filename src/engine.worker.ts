@@ -15,7 +15,16 @@ import {
   type Project,
 } from './core'
 import { fromDB, fromJSON, toDB, toJSON, MAX_BYTES } from './database'
-import { decode, encode, parseA2L, readImage, serializeA2L, type Raw } from './formats'
+import {
+  decode,
+  encode,
+  moduleNames,
+  selectModule,
+  parseA2L,
+  readImage,
+  serializeA2L,
+  type Raw,
+} from './formats'
 import { check } from './image'
 import { audit, demo } from './reports'
 import { connect } from './storage'
@@ -126,8 +135,11 @@ async function initialize() {
         check(f.size <= 16000000, 'SIZE')
         const text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer())
         if (ext === 'a2l') {
-          const next = parseA2L(text)
-          return { source: text, count: Object.keys(next.params).length, changes: diff(s, next) }
+          const names = moduleNames(text)
+          if (names.length > 1 && !r.module) return { modules: names, count: 0 }
+          const source = r.module ? selectModule(text, r.module) : text
+          const next = parseA2L(source)
+          return { source, count: Object.keys(next.params).length, changes: diff(s, next) }
         }
         check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
         const patch = readImage(s, decode(text, ext === 'hex' ? 'hex' : 's19'))

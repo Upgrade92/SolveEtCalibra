@@ -613,10 +613,9 @@ main {
   display: grid;
   align-items: center;
   gap: 10px;
-  grid-template-columns: minmax(140px, 2fr) minmax(78px, 1fr) minmax(55px, 0.64fr) minmax(
-      44px,
-      0.63fr
-    ) 44px;
+  grid-template-columns:
+    minmax(140px, 2fr) minmax(78px, 1fr) minmax(55px, 0.64fr) minmax(44px, 0.63fr)
+    44px;
   padding: 0 20px;
   width: 100%;
 }

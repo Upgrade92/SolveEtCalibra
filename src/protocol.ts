@@ -5,7 +5,7 @@ export type Request =
   | { op: 'open' }
   | { op: 'select'; v: string }
   | { op: 'apply'; cmd: Command; user: User; note: string; expected: string }
-  | { op: 'import'; v: string; file: File }
+  | { op: 'import'; v: string; file: File; module?: string }
   | { op: 'merge'; v: string; other: string }
   | { op: 'export'; v: string; format: Output }
   | { op: 'restore'; file: File; expected: string }
@@ -22,6 +22,7 @@ export type Request =
 export type View = { p: Project; v: string; storage: string; analysis: ReturnType<typeof inspect> }
 export type Transfer = { name: string; bytes: Uint8Array; hash: string }
 export type ImportResult = {
+  modules?: string[]
   source?: string
   patch?: Raw
   snapshot?: string

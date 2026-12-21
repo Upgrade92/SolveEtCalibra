@@ -40,13 +40,11 @@ test('E01 local edit, persistence, no third parties, export and offline reload',
 test('E02 E03 E06 wrong checksum and restricted role', async ({ page }) => {
   await ready(page)
   await button(page, 'Import').click()
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'bad.hex',
-      mimeType: 'text/plain',
-      buffer: Buffer.from(':0100100001EF\n:00000001FF'),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'bad.hex',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(':0100100001EF\n:00000001FF'),
+  })
   await expect(page.getByText(/CHECKSUM/)).toBeVisible()
   await page.keyboard.press('Escape')
   await page.getByLabel('Rolle').selectOption('authority')
@@ -138,13 +136,11 @@ test('E01 exported SQLite restores only after confirmation', async ({ page }) =>
   await button(page, 'Änderung speichern').click()
   await expect(page.getByText('Temporär')).toBeVisible()
   await button(page, 'Import').click()
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'saved.sqlite',
-      mimeType: 'application/octet-stream',
-      buffer: (await import('node:fs')).readFileSync(path),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'saved.sqlite',
+    mimeType: 'application/octet-stream',
+    buffer: (await import('node:fs')).readFileSync(path),
+  })
   await expect(button(page, 'Import übernehmen')).toBeDisabled()
   await page.getByRole('checkbox').check()
   await button(page, 'Import übernehmen').click()
@@ -226,4 +222,37 @@ test('E04 large merge partitions work across workers and E02 imports valid HEX',
   await expect(page.getByText('Large', { exact: true }).first()).toBeVisible()
   await button(page, 'Vergleichen').click()
   await expect(page.getByText(/1024 eindeutige Werte/)).toBeVisible()
+})
+test('A2L module selection isolates overlapping address spaces', async ({ page }) => {
+  await ready(page)
+  await button(page, 'Import').click()
+  const module = (name: string) => `/begin MODULE ${name} ""
+ /begin RECORD_LAYOUT L FNC_VALUES 1 UBYTE ROW_DIR DIRECT /end RECORD_LAYOUT
+ /begin CHARACTERISTIC Point "${name} Wert" VALUE 0 L 0 NO_COMPU_METHOD 0 255 /end CHARACTERISTIC
+ /end MODULE`
+  const doc = '/begin PROJECT Sample "" ' + module('Motor') + ' ' + module('Box') + ' /end PROJECT'
+  const dialog = page.getByRole('dialog')
+  await dialog
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'multi.a2l', mimeType: 'text/plain', buffer: Buffer.from(doc) })
+  await dialog.getByLabel('A2L-Modul').selectOption('Box')
+  await dialog.getByLabel('Kommentar').fill('Getriebe')
+  await button(page, 'Import übernehmen').click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Box Wert' })).toBeVisible()
+})
+test('search resolves a case-insensitive ID and an address outside the first page', async ({
+  page,
+}) => {
+  await ready(page)
+  const search = page.getByLabel('Parameter suchen')
+  await search.fill('eGrLiMiT')
+  await expect(page.getByRole('heading', { name: 'Abgasrückführung' })).toBeVisible()
+  await expect(page.getByLabel('Rohwert', { exact: true })).toHaveValue('28')
+  await search.fill('0x00001000')
+  await expect(page.getByLabel('Rohwert', { exact: true })).toHaveValue('800')
+  await search.fill('NoSuchParameter')
+  await expect(page.getByText('Keine passenden Parameter.', { exact: false })).toBeVisible()
+  await button(page, 'Alle zeigen').click()
+  await expect(page.getByRole('heading', { name: 'Leerlaufdrehzahl' })).toBeVisible()
 })

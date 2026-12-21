@@ -1,5 +1,7 @@
 # SolveEtCalibra
 
+[Anwendung öffnen](https://upgrade92.github.io/SolveEtCalibra/) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
+
 Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt A2L-Struktur und Rohwerte, verwaltet Delta-Varianten und hält Änderungen bis zum Fahrzeugstand in einem SHA-256-Journal fest.
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
@@ -44,10 +46,10 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 
 | Bereich | Geprüftes Verhalten und Grenzen |
 | --- | --- |
-| A2L | UTF-8, ein PROJECT und MODULE, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR-Version, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einer Position. Export gibt die eingelesene Definition wieder. |
+| A2L | UTF-8, ein PROJECT, explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einer Position. Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
 | Werte | Skalare und feste Blöcke, flach indizierte Tabellen und Achsen bei bekannter Länge. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
 | Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP. Bei fehlender Byteordnung gilt MSB_LAST. |
-| Grenzen | Kein vollständiger ASAM-Validator. Mehrere Module, Includes, indirekte oder dynamische Layouts, eingebettete STD_AXIS, Bitmasken, verbale Tabellen und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
+| Grenzen | Kein vollständiger ASAM-Validator. Includes, indirekte oder dynamische Layouts, eingebettete STD_AXIS, Bitmasken, verbale Tabellen und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
 | Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Export erzeugt ein neues Parameterabbild ohne fremde Firmwarebytes oder ursprüngliche Startmetadaten. |
 | Portabilität | Kanonisches JSON und SQLite-Datenbankabbild mit validiertem Replay. Für Wechsel der SQLite-Engine JSON verwenden. Abweichende DB-Abbilder werden abgelehnt. |
 | Audit | JSON mit Journal, CSV und Markdown als Zusammenfassungen. PDF über Browserdruck. Der lokale SHA-256-Vergleich erkennt keine vollständige Neuschreibung ohne vertrauenswürdige Referenz. |

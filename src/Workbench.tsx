@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useDeferredValue } from 'react'
 import {
   ArrowDownUp,
   Check,
@@ -24,9 +24,9 @@ import { address, format, Note, short, stamp, useWorkspace } from './workspace'
 function Metrics() {
   const { p, v, analysis, go } = useWorkspace(),
     r = head(p, v)
-  const total = Object.keys(schema(p, r).params).length
-  const bad = Object.keys(analysis.findings).length
-  const count = Object.values(p.revs).filter((row) => row.v === v).length
+  const total = useMemo(() => Object.keys(schema(p, r).params).length, [p, r])
+  const bad = useMemo(() => Object.keys(analysis.findings).length, [analysis])
+  const count = useMemo(() => Object.values(p.revs).filter((row) => row.v === v).length, [p, v])
   return (
     <section className="metrics card">
       <div>
@@ -365,25 +365,34 @@ export function Workbench() {
     params = schema(p, r).params
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState(''),
-    [selected, setSelected] = useState(Object.keys(params)[0]!)
+    [selected, setSelected] = useState(() => Object.keys(params)[0]!)
   const [offset, setOffset] = useState(0),
     [sorted, setSorted] = useState(false)
+  const q = useDeferredValue(query.trim().toLowerCase())
+  const rows = useMemo(() => Object.values(params), [params])
+  // Build once per schema and reuse the normalized representation for successive keystrokes.
+  const index = useMemo(
+    () => rows.map((d) => [d.title, d.key, d.group, address(d)].join(' ').toLowerCase()),
+    [rows],
+  )
+  const groups = useMemo(() => [...new Set(rows.map((d) => d.group))], [rows])
   const visible = useMemo(() => {
-    const q = query.toLowerCase().trim()
-    const arr = Object.values(params).filter(
-      (d) =>
-        (!q || [d.title, d.key, d.group, address(d)].join(' ').toLowerCase().includes(q)) &&
-        (!filter ||
-          (filter === '!'
-            ? analysis.findings[d.key]
-            : filter === '*'
-              ? regulated(d, r.meta[d.key])
-              : filter === d.group)),
-    )
-    return sorted ? arr.sort((a, b) => a.key.localeCompare(b.key, 'de')) : arr
-  }, [params, analysis, query, filter, sorted, r])
-  const groups = useMemo(() => [...new Set(Object.values(params).map((d) => d.group))], [params])
-  const current = visible.find((d) => d.key === selected) ?? visible[0]
+    const arr =
+      !q && !filter
+        ? rows
+        : rows.filter(
+            (d, i) =>
+              (!q || index[i]!.includes(q)) &&
+              (!filter ||
+                (filter === '!'
+                  ? analysis.findings[d.key]
+                  : filter === '*'
+                    ? regulated(d, r.meta[d.key])
+                    : filter === d.group)),
+          )
+    return sorted ? [...arr].sort((a, b) => a.key.localeCompare(b.key, 'de')) : arr
+  }, [rows, index, analysis, q, filter, sorted, r])
+  const current = (selected && visible.find((d) => d.key === selected)) || visible[0]
   const start = offset < visible.length ? offset : 0,
     size = 8
   const reset = () => {

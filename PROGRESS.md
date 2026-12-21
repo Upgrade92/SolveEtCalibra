@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.6 .github/workflows/ci.yml`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.9 src/engine.worker.ts`
 
 ## Protokoll
 
@@ -37,3 +37,9 @@
 - **P4.4** CycloneDX enthält zusätzlich SQLite 3.54.1 und den WASM-Hash. Lizenztexte der ausgelieferten Bibliotheken und Schriften im Build gebündelt.
 
 - **P4.5** Sauberer Build, 39 Fachtests und 11 Chromium-Tests bestanden. SBOM mit 135 Komponenten und npm audit ohne gemeldeten Befund. Nächster Schritt ist die Kontrolle der Pages-Quelle und des Deployments. Offene Qualifikation siehe docs/VALIDATION.md.
+
+- **P4.6** GitHub-Lauf 50861482794 bestand einschließlich Pages. Öffentliche Anwendung mit OPFS, drei Varianten und 14 Parametern in Basis geprüft. Nächster Schritt ist die Erweiterung des A2L-Profils und der Konformitätsfälle.
+
+- **P4.7** 42 Fachtests und 12 Browserfälle bestanden. Gleichnamige Parameter in getrennten Modulen, MOD_PAR-Felder und gezielte A2L-Serialisierung geprüft.
+
+- **P4.8** 42 Fachtests und 13 Browserfälle nach Neuinstallation grün. Lastmessung über scripts/measure.mjs wiederholbar. 60 FPS nicht durchgehend erreicht. Nächster Schritt ist die Begrenzung des Datentransfers zwischen Worker und UI mit Messung auf Referenzhardware.
