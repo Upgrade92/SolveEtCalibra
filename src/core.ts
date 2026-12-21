@@ -41,7 +41,7 @@ const command = z.discriminatedUnion('kind', [
 ])
 export type Command = z.infer<typeof command>
 type Metadata = Extract<Command, { kind: 'metadata' }>
-type Delta = { ADDED: string[]; REMOVED: string[]; TYPE_CHANGED: string[] }
+export type SchemaDelta = { ADDED: string[]; REMOVED: string[]; TYPE_CHANGED: string[] }
 export type Event = {
   hash: string
   prev: string
@@ -51,7 +51,7 @@ export type Event = {
   at: string
   cmd: Command
   warning: boolean
-  changes: Delta | null
+  changes: SchemaDelta | null
 }
 type Revision = {
   hash: string
@@ -146,7 +146,7 @@ export function compatible(a?: Param, b?: Param) {
     canonical(a.table ?? null) === canonical(b.table ?? null)
   )
 }
-export function diff(a: Schema, b: Schema): Delta {
+export function diff(a: Schema, b: Schema): SchemaDelta {
   const x = Object.keys(a.params).sort(),
     y = Object.keys(b.params).sort()
   return {
@@ -286,12 +286,44 @@ function immutable<T>(x: T): T {
   }
   return x
 }
-export async function apply(
+type SchemaTarget = { kind: 'create'; v: string; xcu: string } | { kind: 'migrate'; v: string }
+type ParsedImport = { data: Schema; changes: (previous: Schema) => SchemaDelta }
+
+// The only route for a pre-parsed schema is this closure. Neither a message nor
+// a journal entry may supply its own parameter dictionary or classification.
+export function prepareSchema(source: string) {
+  const data = parseA2L(source)
+  let cached: { previous: Schema; delta: SchemaDelta } | undefined
+  function changes(previous: Schema) {
+    if (cached?.previous === previous) return cached.delta
+    const delta = immutable(diff(previous, data))
+    if (Object.isFrozen(previous)) cached = { previous, delta }
+    return delta
+  }
+  return {
+    count: Object.keys(data.params).length,
+    changes,
+    commit: (p: Project, target: SchemaTarget, user: User, note: string, at: string) =>
+      execute(p, { ...target, source }, user, note, at, { data, changes }),
+  }
+}
+
+export function apply(
   p: Project,
   input: Command,
   user: User,
   note: string,
   at: string,
+): Promise<Project> {
+  return execute(p, input, user, note, at)
+}
+async function execute(
+  p: Project,
+  input: Command,
+  user: User,
+  note: string,
+  at: string,
+  prepared?: ParsedImport,
 ): Promise<Project> {
   check(typeof note === 'string' && note.trim() && note.length <= 2000, 'COMMENT')
   check(
@@ -303,6 +335,11 @@ export async function apply(
   check(parsed.success, 'VALIDATION')
   const cmd = parsed.data,
     supervisor = user === 'admin' || user === 'pilot'
+  if (prepared)
+    check(
+      (cmd.kind === 'create' || cmd.kind === 'migrate') && cmd.source === prepared.data.source,
+      'SCHEMA',
+    )
   const q = {
     ...p,
     variants: { ...p.variants },
@@ -312,7 +349,7 @@ export async function apply(
     components: { ...p.components },
   }
   let warning = false,
-    changes: Delta | null = null,
+    changes: SchemaDelta | null = null,
     patch: Raw = {},
     newSchema: Schema | undefined
   const current = 'v' in cmd && cmd.kind !== 'create' ? head(p, cmd.v) : undefined
@@ -332,7 +369,7 @@ export async function apply(
     case 'create':
       check(supervisor, 'FORBIDDEN')
       check(!p.variants[cmd.v], 'DUPLICATE')
-      newSchema = parseA2L(cmd.source)
+      newSchema = prepared?.data ?? parseA2L(cmd.source)
       makeRevision = true
       break
     case 'branch':
@@ -391,8 +428,8 @@ export async function apply(
       check(supervisor, 'FORBIDDEN')
       const s = schema(p, current!)
       check(s.source !== cmd.source, 'NO_CHANGE')
-      newSchema = parseA2L(cmd.source)
-      changes = diff(s, newSchema)
+      newSchema = prepared?.data ?? parseA2L(cmd.source)
+      changes = prepared ? prepared.changes(s) : diff(s, newSchema)
       for (const k of new Set([...Object.keys(s.params), ...Object.keys(newSchema.params)])) {
         if (regulated(s.params[k], meta[k]) || regulated(newSchema.params[k], meta[k]))
           warning = true

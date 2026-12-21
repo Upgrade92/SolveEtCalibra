@@ -19,6 +19,8 @@ Jede Zeile benennt genau eine Invariante. Für jede gibt es eine ausführbare Un
 
 [e2e/transfer.spec.ts](../e2e/transfer.spec.ts) misst die Antworten im Browser für einen synthetischen Block mit 10.000 Parametern. Jede beobachtete Antwort beim Öffnen, Importieren, Ändern und Zurückwechseln muss als UTF-8-JSON kleiner als 32 KiB bleiben. Der Test sucht zusätzlich nach dem Quelltextmarker, Journal, Revisions- und Schemasammlungen und dem letzten, unsichtbaren Schlüssel. Diese Grenze gilt für genau diesen Testfall. Bewusst ausgelöste Exporte und Druckansichten haben eigene Tests. Eine gezielt zurückgehaltene Suchanfrage prüft die Reihenfolge der Antworten ohne feste Wartezeit.
 
+Für Hinzufügen, Migration und Projektneuanlage zählt der Test die Aufrufe von `parseA2L` bis zur Übernahme. Erwartet wird je ein Aufruf. Der unabhängige Wiederaufbau aus dem Journal muss den Parser erneut ausführen und dasselbe Projekt ergeben. Abgewiesene Rollen, eine verworfene Vorschau, ein erneuter Versuch nach Speicherfehler und ein Seitenwechsel zwischen Änderungsklassen sind separat abgedeckt.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

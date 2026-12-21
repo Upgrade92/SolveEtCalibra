@@ -1,11 +1,12 @@
 import {
   apply,
-  diff,
+  prepareSchema,
   empty,
   inputs,
   merge,
   sha,
   tip,
+  type SchemaDelta,
   type Project,
   type User,
   type Command,
@@ -17,7 +18,6 @@ import {
   encode,
   moduleNames,
   selectModule,
-  parseA2L,
   readImage,
   serializeA2L,
   type Raw,
@@ -44,8 +44,22 @@ interface Services {
 type Staged =
   | { kind: 'snapshot'; project: Project; ticket: number }
   | { kind: 'values'; patch: Raw; ticket: number }
-  | { kind: 'schema'; source: string; changes: Replies['changes']['items']; ticket: number }
+  | { kind: 'schema'; prepared: ReturnType<typeof prepareSchema>; ticket: number }
 type Compare = (parts: [Raw, Raw, Raw]) => Promise<MergeResult>
+
+// Page the three ordered categories without allocating tuples for every key.
+function changePage(delta: SchemaDelta, offset: number): Replies['changes'] {
+  check(Number.isSafeInteger(offset) && offset >= 0, 'VALIDATION')
+  let total = 0
+  const items: Replies['changes']['items'] = []
+  for (const kind of ['ADDED', 'REMOVED', 'TYPE_CHANGED'] as const) {
+    const keys = delta[kind],
+      start = Math.max(0, offset - total)
+    for (const key of keys.slice(start, start + 50 - items.length)) items.push([kind, key])
+    total += keys.length
+  }
+  return { items, total }
+}
 
 // The worker serializes all requests. Only a successful save may replace the active projection.
 export function createSession(
@@ -109,14 +123,9 @@ export function createSession(
       const names = moduleNames(text)
       if (names.length > 1 && !module) return { kind: 'modules', ticket, modules: names }
       const source = module ? selectModule(text, module) : text
-      const next = parseA2L(source)
-      const delta = diff(active.s, next)
-      const changes: Replies['changes']['items'] = []
-      for (const kind of ['ADDED', 'REMOVED', 'TYPE_CHANGED'] as const) {
-        for (const key of delta[kind]) changes.push([kind, key])
-      }
-      staged = { kind: 'schema', ticket, source, changes }
-      return { kind: 'schema', ticket, count: Object.keys(next.params).length }
+      const prepared = prepareSchema(source)
+      staged = { kind: 'schema', ticket, prepared }
+      return { kind: 'schema', ticket, count: prepared.count }
     }
     check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
     const patch = readImage(active.s, decode(text, ext === 'hex' ? 'hex' : 's19'))
@@ -135,16 +144,18 @@ export function createSession(
       check(action === 'write', 'VALIDATION')
       return commit({ kind: 'write', v, patch: staged.patch }, user, note)
     }
-    const { source } = staged
-    if (action === 'migrate') return commit({ kind: 'migrate', v, source }, user, note)
-    const cmd = { kind: 'create', v: id, xcu, source } as const
-    if (action === 'add') return commit(cmd, user, note)
-    check(action === 'new', 'VALIDATION')
-    check(user === 'admin', 'FORBIDDEN')
-    check(r.replace === true, 'CONFIRM')
-    const at = new Date().toISOString()
-    const renamed = await apply(empty(), { kind: 'rename', name }, user, note, at)
-    return save(await apply(renamed, cmd, user, note, at), id)
+    const { prepared } = staged,
+      at = new Date().toISOString()
+    if (action === 'migrate')
+      return save(await prepared.commit(p, { kind: 'migrate', v }, user, note, at), v)
+    check(action === 'new' || action === 'add', 'VALIDATION')
+    let target = p
+    if (action === 'new') {
+      check(user === 'admin', 'FORBIDDEN')
+      check(r.replace === true, 'CONFIRM')
+      target = await apply(empty(), { kind: 'rename', name }, user, note, at)
+    }
+    return save(await prepared.commit(target, { kind: 'create', v: id, xcu }, user, note, at), id)
   }
   async function download(f: Output): Promise<Transfer> {
     const { s, analysis } = active
@@ -196,7 +207,7 @@ export function createSession(
         return true
       case 'changes':
         check(staged?.kind === 'schema' && staged.ticket === r.ticket, 'STALE')
-        return page(staged.changes, r.offset, 50)
+        return changePage(staged.prepared.changes(active.s), r.offset)
       case 'export':
         return download(r.format)
       case 'catalogue':

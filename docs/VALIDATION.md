@@ -1,13 +1,13 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Datum 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
 ## Durchführung
 
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, lokale Offline-Installation mit deaktivierten Lifecycle-Skripten |
-| Vitest | 55 von 55 Tests in sechs Dateien bestanden |
+| Vitest | 59 von 59 Tests in sechs Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
@@ -16,7 +16,7 @@ Datum 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, np
 | Playwright | 20 von 20 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 55 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 59 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -97,6 +97,23 @@ Die fünf Antwortzeiten beim Rückwechsel mit 100.000 Parametern lagen vorher zw
 Die Rohdaten für [P4.9](measurements/p410-before.ndjson) und [P4.10](measurements/p410-after.ndjson) enthalten ausschließlich Operationsnamen, Laufzeiten und Angaben zur Testumgebung. Die vier `catalogue`-Antworten gehören zu den ersten vier Suchänderungen. Beim Löschen des Suchfelds verwendet die Seite die vorhandene erste Seite. Die letzte `select`-Antwort gehört zum Rückwechsel.
 
 Ein [separater Lauf für Bildabstände und Antwortgrößen](measurements/p410-frames.ndjson) mit je fünf Wiederholungen bestätigte dieselben Größen für die Einzeländerung wie in P4.9. Bei 10.000 Parametern betrug die mediane Gesamtdauer 513,1 ms und der Median der p95-Bildabstände 59,4 ms. Bei 100.000 Parametern waren es 1.665,5 ms und 48,9 ms. Damit wird das Ziel von 60 FPS auch nach der Optimierung noch nicht durchgehend erreicht.
+
+## P4.11 · A2L-Vorschau und Übernahme
+
+Beim Hinzufügen einer Variante, bei der Migration und beim Anlegen eines Projekts ruft der Worker `parseA2L` je Vorschau und anschließender Bestätigung genau einmal auf. Die Ermittlung der Modulnamen und eine etwaige Modulauswahl bleiben eigene Schritte. Bis zur Bestätigung oder zum Verwerfen bleibt das vorbereitete Schema im Worker. Für neue Varianten entfällt der Vergleich mit dem bisherigen Schema. Bei einer Migration stimmen die angezeigten Änderungsklassen und der Journaleintrag überein. Das erneute Einlesen des Journals baut das Projekt unabhängig aus den Quellen auf.
+
+Die folgenden Werte stammen aus einem neuen Vergleich mit [P4.10](https://github.com/Upgrade92/SolveEtCalibra/commit/cc4983d1ee75b8f11155c67796d4119c4d2c8e2a). Je fünf Durchläufe mit `MEASURE_PHASES=1` legten eine Variante an. Die Spalten zeigen die mediane Antwortzeit in Millisekunden. Für die letzte Spalte wurden zunächst die beiden Zeiten je Durchlauf addiert und anschließend der Median dieser Summen berechnet. Die Eingabezeit im Dialog ist darin nicht enthalten.
+
+| Stand | Parameter | Vorschau | Übernahme | Beide Anfragen zusammen |
+| --- | ---: | ---: | ---: | ---: |
+| P4.10 | 10.000 | 22,5 | 54,1 | 73,5 |
+| P4.11 | 10.000 | 16,5 | 52,2 | 68,3 |
+| P4.10 | 100.000 | 187,1 | 357,0 | 539,6 |
+| P4.11 | 100.000 | 174,0 | 243,9 | 417,9 |
+
+Bei 100.000 Parametern fiel die kombinierte Antwortzeit im Median um rund 23 %. Die fünf Einzelwerte sind in den Messreihen [vor](measurements/p411-before.ndjson) und [nach der Änderung](measurements/p411-after.ndjson) nachvollziehbar. Aussagen über andere A2L-Strukturen, lange Journale und reale Steuergeräte benötigen weitere Messungen.
+
+In der [getrennten Messung mit je drei Zeitläufen](measurements/p411-frames.ndjson) blieb die Antwort auf eine Änderung bei 2.383 Byte für 10.000 und 2.388 Byte für 100.000 Parameter. Die Mediane der p95-Bildabstände betrugen 53,1 und 50,5 ms. Bei 100.000 Parametern lagen 27 von 153 Bildabständen über 33,4 ms. Die Messung belegt weiterhin keine durchgehenden 60 FPS.
 
 ## Grenzen und Wiederaufnahme
 

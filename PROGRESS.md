@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.11 src/session.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.12 scripts/measure.mjs`
 
 ## Protokoll
 
@@ -59,3 +59,7 @@
 - **P4.10b** Der Worker hält nur die aktive und die vorherige Auswertung für denselben Projektstand. Jeder erfolgreiche Schreibvorgang verwirft den bisherigen Stand einschließlich Berechtigungen. 55 Fachtests bestanden. Für den Rückwechsel bei 100.000 Parametern fiel die mediane Antwortzeit von 86,1 auf 2,3 ms.
 
 - **P4.10** 55 Fachtests, 20 Browserfälle, strikte Typprüfung, Build und npm audit erfolgreich. Messwerte und Grenzen dokumentiert. Bei 100.000 Parametern dauerte der Rückwechsel im Median 8,7 ms bis zum folgenden Animationscallback. Nächster Schritt ist die Vermeidung doppelter A2L-Verarbeitung bei Vorschau und Übernahme.
+
+- **P4.11a** Der Test erfasste bei Hinzufügen, Migration und neuem Projekt je zwei Aufrufe von parseA2L. Das ausgewählte Schema wird nun einmal erstellt. Replay prüft es erneut. Die Migration klassifiziert bei Bedarf und liefert höchstens 50 Einträge pro Abruf. 59 Fachtests und der Build bestanden.
+
+- **P4.11** P4.10 wurde in GitHub Actions 50921168405 erfolgreich veröffentlicht. P4.11 bestand 59 Fachtests und 20 Browserfälle einschließlich Wiederherstellung. Bei 100.000 Parametern sank die kombinierte Antwortzeit für Vorschau und Übernahme im Median von 539,6 auf 417,9 ms. Nächster Schritt ist die Messung von Speicherbedarf und Wiederanlauf bei langen Journalen.

@@ -1,5 +1,6 @@
 import { it, expect, vi } from 'vitest'
 import * as projection from '../src/projection'
+import * as formats from '../src/formats'
 import { createSession } from '../src/session'
 import { seed, send, source, write } from './fixture'
 import { encode, parseA2L } from '../src/formats'
@@ -196,6 +197,10 @@ it('pages schema changes, checks new project confirmation and stages a large ima
   const batch = await changes(0)
   expect(batch.total).toBe(size + 2)
   expect(batch.items).toHaveLength(50)
+  const boundary = await changes(size - 1)
+  expect(boundary.items.map(([kind]) => kind)).toEqual(['ADDED', 'REMOVED', 'REMOVED'])
+  expect((await changes(size + 2)).items).toEqual([])
+  await expect(changes(-1)).rejects.toThrow('VALIDATION')
   expect((await changes(size)).items).toEqual([
     ['REMOVED', 'X'],
     ['REMOVED', 'Y'],
@@ -339,4 +344,77 @@ it('never revives a cached variant from an earlier project or a failed save', as
   const restored = await run({ op: 'select', v: 'Basis' })
   expect(restored.first.detail?.raw).toBe(835)
   expect(restored.tip).toBe(tip(other))
+})
+it.each(['add', 'new', 'migrate'] as const)(
+  'uses the exact parsed schema once for %s and reparses independent replay',
+  async (action) => {
+    const p = await seed()
+    let stored: Project | undefined
+    const run = harness(p, async (next) => {
+      stored = next
+    })
+    const state = { v, expected: tip(p) }
+    const parse = vi.spyOn(formats, 'parseA2L')
+    try {
+      const text = source('X', 'Next')
+      const { ticket } = await run({ op: 'import', ...state, file: new File([text], 'next.a2l') })
+      expect(parse).toHaveBeenCalledTimes(1)
+      const confirm = {
+        op: 'confirm',
+        action,
+        ...state,
+        ticket,
+        id: 'Target',
+        xcu: 'Unit',
+        name: 'Test',
+        replace: true,
+        note: 'Neue Software',
+      } as const
+      await expect(run({ ...confirm, user: 'engineer' })).rejects.toThrow('FORBIDDEN')
+      expect(stored).toBeUndefined()
+      if (action === 'migrate') {
+        const changes = await run({ op: 'changes', ...state, ticket, offset: 0 })
+        expect(changes.items).toEqual([
+          ['ADDED', 'Next'],
+          ['REMOVED', 'Y'],
+        ])
+      }
+      const done = await run({ ...confirm, user: 'admin' })
+      expect(parse).toHaveBeenCalledTimes(1)
+      expect(done.v).toBe(action === 'migrate' ? v : 'Target')
+      expect(done.first.detail?.raw).toBe(action === 'migrate' ? 1 : undefined)
+      const event = stored!.log.at(-1)!
+      expect(event.cmd).toMatchObject({
+        kind: action === 'migrate' ? 'migrate' : 'create',
+        source: text,
+      })
+      if (action === 'migrate')
+        expect(event.changes).toEqual({ ADDED: ['Next'], REMOVED: ['Y'], TYPE_CHANGED: [] })
+      const restored = await fromJSON(toJSON(stored!))
+      expect(parse.mock.calls.length).toBeGreaterThan(1)
+      expect(restored).toEqual(stored)
+    } finally {
+      parse.mockRestore()
+    }
+  },
+)
+it('a validated schema stays tied to its source and target after a rejected save', async () => {
+  const p = await seed()
+  let fail = true
+  const run = harness(p, async () => {
+    if (fail) throw Error('QUOTA')
+  })
+  const state = { v, expected: tip(p) }
+  const first = await run({ op: 'import', ...state, file: new File([source('Old')], 'old.a2l') })
+  const next = await run({ op: 'import', ...state, file: new File([source('New')], 'new.a2l') })
+  const confirm = { op: 'confirm', ...state, ...auth, action: 'migrate' } as const
+  await expect(run({ ...confirm, ticket: first.ticket })).rejects.toThrow('STALE')
+  await expect(run({ ...confirm, ticket: next.ticket })).rejects.toThrow('QUOTA')
+  expect((await run({ op: 'open' })).tip).toBe(state.expected)
+  fail = false
+  const done = await run({ ...confirm, ticket: next.ticket })
+  expect(done.first.detail?.key).toBe('New')
+  await expect(run({ op: 'changes', ...state, ticket: next.ticket, offset: 0 })).rejects.toThrow(
+    'STALE',
+  )
 })
