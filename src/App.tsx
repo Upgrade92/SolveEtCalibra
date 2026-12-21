@@ -1,0 +1,71 @@
+import {useEffect,useState} from 'react'
+import {Activity,Archive,CarFront,Check,ChevronDown,ChevronRight,CircleAlert,Cpu,Database,Download,FileClock,Folder,GitBranch,LockKeyhole,Menu,PanelLeftClose,ShieldCheck,SlidersHorizontal,Upload,Users,X} from 'lucide-react'
+import {roles,head,tip,schema,type User,type Command} from './core'
+import {Context,Dialog,describe,request,type Page,type Modal} from './workspace'
+import type {View,Request} from './protocol'
+import {Workbench} from './Workbench'
+import {Workflow,Audit} from './Workflow'
+import {TransferPanel} from './TransferPanel'
+import logo from './mark.svg'
+
+const nav={'Kalibrierdaten':SlidersHorizontal,Varianten:GitBranch,Komponenten:Archive,Fahrzeug:CarFront,Prüfung:ShieldCheck,'Audit-Log':FileClock,Zugriffsrechte:Users}
+export default function App(){
+ const [view,setView]=useState<View>(),[page,setPage]=useState<Page>('Kalibrierdaten'),[user,setUser]=useState<User>('pilot')
+ const [modal,setModal]=useState<Modal>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[msg,setMsg]=useState('')
+ const [offlineError,setOfflineError]=useState(false),[open,setOpen]=useState(false)
+ const go=(pg:Page)=>{setOpen(false);setPage(pg);setError('');window.scrollTo(0,0)}
+ const run=async(req:Request)=>{
+ setBusy(true);setError('')
+ try{
+ const next=await request<View>(req)
+ setView(next);setModal(null)
+ if(req.op!=='open'&&req.op!=='select')setMsg('Lokal gespeichert · '+tip(next.p).slice(0,8))
+ return true
+ }catch(e){setError(describe(e));return false}finally{setBusy(false)}
+ }
+ useEffect(()=>{void run({op:'open'});const warn=()=>setOfflineError(true);window.addEventListener('offline-error',warn);return()=>window.removeEventListener('offline-error',warn)},[])
+ useEffect(()=>{if(!msg)return;const t=setTimeout(()=>setMsg(''),3500);return()=>clearTimeout(t)},[msg])
+ if(!view)return <main className="splash"><img src={logo} alt=""/><h2>SolveEtCalibra</h2>{error?<><p role="alert">{error}</p><button onClick={()=>location.reload()}>Erneut öffnen</button></>:<p>Lokales Projekt wird geprüft …</p>}</main>
+ const {p,v,storage,analysis}=view,r=head(p,v),s=schema(p,r),a=p.variants[v]!
+ const pending=r.pending&&!p.approved.includes(r.hash),flags=Object.keys(analysis.findings).length+Number(pending)
+ const commit=(cmd:Command,note:string)=>run({op:'apply',cmd,note,user,expected:tip(p)})
+ const switchTo=(v:string)=>{void run({op:'select',v})}
+ const context={...view,user,busy,commit,switchTo,go,modal:setModal,run}
+ const titles:Record<Page,string>={Kalibrierdaten:'Parameter und Rohwerte des aktiven Steuergeräts',Varianten:'Basisstände verzweigen und Änderungen zusammenführen',Komponenten:'Parametersätze als versionierte Teilmengen verwalten',Fahrzeug:'Freigegebene Steuergeräte zu einem Fahrzeugstand bündeln',Prüfung:'Grenzwerte, Auffälligkeiten und Freigabeentscheidungen','Audit-Log':'Unveränderliche Ereignisfolge im lokalen Projekt',Zugriffsrechte:'Lokale Rollen und Verantwortlichkeiten verwalten'}
+ return <Context.Provider value={context}>
+ <div className={'shell '+(open?'open':'')} aria-busy={busy}>
+ {open&&<button className="scrim" onClick={()=>setOpen(false)} aria-label="Menü schließen"/>}
+ <aside>
+ <div className="brand"><img src={logo} alt=""/>SolveEtCalibra<button aria-label="Menü einklappen" className="icon mobile" onClick={()=>setOpen(false)}><PanelLeftClose/></button></div>
+ <nav>{(Object.keys(nav) as Page[]).map((pg,i)=>{
+ const Icon=nav[pg]
+ return <div key={pg}>{(i===0||i===4)&&<div className="eyebrow">{i===0?'Arbeitsbereich':'Verwaltung'}</div>}
+ <button aria-label={pg} aria-current={page===pg?'page':undefined} onClick={()=>go(pg)}><Icon/>{pg}{pg==='Prüfung'&&flags>0&&<b>{flags}</b>}</button></div>
+ })}</nav>
+ <div className="sidefoot">
+ <div className="storage"><Database/><div><strong>Lokaler Speicher</strong><small>{storage} · SQLite WASM</small></div><i/></div>
+ <button onClick={()=>setModal('Datenschutz')}><LockKeyhole/>Daten & Datenschutz</button>
+ </div>
+ </aside>
+ <div className="body">
+ <header><div className="flex items-center gap-3 min-w-0">
+ <button className="icon mobile" onClick={()=>setOpen(true)} aria-label="Menü"><Menu/></button>
+ <div className="crumb"><Folder/><strong>{p.name}</strong><ChevronRight/></div>
+ <div className="selectbox"><GitBranch/><select aria-label="Aktive Variante" value={v} disabled={busy} onChange={e=>switchTo(e.target.value)}>{Object.entries(p.variants).map(([k,a])=><option key={k} value={k}>{k} · {a.xcu}</option>)}</select><ChevronDown/></div>
+ </div><div className="role selectbox"><span className="avatar">{user==='pilot'?'CP':user==='admin'?'AD':user==='engineer'?'CE':'TA'}</span><select aria-label="Rolle" value={user} onChange={e=>{setError('');setUser(e.target.value as User)}}>{Object.entries(roles).map(([k,name])=><option value={k} key={k}>{name}</option>)}</select><ChevronDown/></div></header>
+ <main>
+ <div className="titlebar"><div><h1>{page}</h1>{page==='Kalibrierdaten'?<div className="subline"><Cpu/>{a.xcu}<span>·</span>{s.name}{s.version&&' v'+s.version}.a2l<span>·</span><strong className={'state '+(pending?'amber':'')}>{pending?'Review offen':p.released.includes(r.hash)?'Freigegeben':p.approved.includes(r.hash)?'Geprüft':'Festgeschrieben'}</strong></div>:<p>{titles[page]}</p>}</div>
+ <div className="flex gap-2"><button onClick={()=>setModal('Import')}><Upload/>Import</button><button className="primary" onClick={()=>setModal('Export')}><Download/>Export</button></div></div>
+ {offlineError&&<div role="alert" className="notice">Offline-Cache nicht verfügbar. Vor dem Schließen sichern.</div>}
+ {error&&!modal&&<div className="notice" role="alert"><CircleAlert/>{error}<button className="icon" onClick={()=>setError('')} aria-label="Meldung schließen"><X/></button></div>}
+ {page==='Kalibrierdaten'?<Workbench key={v}/>:page==='Audit-Log'?<Audit/>:<Workflow key={v+page+user} page={page}/>}
+ </main>
+ </div>
+ {modal==='Datenschutz'&&<Dialog title="Daten & Datenschutz"><div className="info"><Activity/> Lokale Verarbeitung · {storage}</div>
+ <p>Kalibrierdaten bleiben in diesem Browserprofil. Die Anwendung setzt keine Cookies, nutzt keine Tracker und sendet keine Telemetrie. Beim Laden der Programmdateien erhält der Host Verbindungsdaten wie die IP-Adresse.</p><p>Die vier Rollen simulieren die Zuständigkeiten lokal. Der Rollenwechsel prüft keine Identität. Für verbindliche Freigaben sind unabhängige Prüfung und Signaturen erforderlich.</p>
+ <p>Browserdaten können gelöscht werden. Sichere das Projekt als JSON oder SQLite und verwahre den SHA-256-Wert getrennt. Zum Entfernen die Websitedaten dieses Ursprungs und die Exporte löschen. Andere Anwendungen derselben Origin können davon betroffen sein.</p><p>Das Startprojekt Orion GT enthält synthetische Beispieldaten. Ein eigenes Projekt lässt sich als Administrator mit einer A2L-Datei im Import anlegen.</p></Dialog>}
+ {(modal==='Import'||modal==='Export')&&<TransferPanel mode={modal} error={error} clear={()=>setError('')}/>}
+ {msg&&<div role="status" className="toast"><Check/>{msg}</div>}
+ </div>
+ </Context.Provider>
+}

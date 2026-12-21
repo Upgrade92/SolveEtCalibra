@@ -1,5 +1,5 @@
 {
-  "current_phase": "PHASE_2_CORE",
+  "current_phase": "PHASE_4_HARDENING",
   "completed_tasks": [
     "P0.1",
     "P0.2",
@@ -10,9 +10,11 @@
     "P1.2",
     "P2.1",
     "P2.2",
-    "P2.3"
+    "P2.3",
+    "P2.4",
+    "P3.1"
   ],
-  "next_task": "P2.4 src/engine.worker.ts",
+  "next_task": "P4.1 e2e/workbench.spec.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -23,5 +25,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add deterministic relational SQLite and validated JSON replay"
+  "last_commit_message": "feat: ship responsive, offline calibration workbench and Pages CI"
 }

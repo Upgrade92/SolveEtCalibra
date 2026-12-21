@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_2_CORE** · Nächster Schritt `P2.4 src/engine.worker.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.1 e2e/workbench.spec.ts`
 
 ## Protokoll
 
@@ -23,3 +23,7 @@
 - **P2.2** 23 Domänen- und Formatfälle grün. Generativer Gegenfall 251 führt bei gleichzeitiger Prüfpflicht zuerst zum Review und anschließend zur Ausreißersperre.
 
 - **P2.3** Alle 25 Tests und Typprüfung grün. SQLite- und JSON-Rundlauf, unveränderliches Journal und Fahrzeugbindung verifiziert. Statuswerte beziehen sich auf die getestete Implementierung.
+
+- **P2.4** 27 Tests und Typprüfung grün. Worker, relationales Abbild, Mehrkern-Vorschau, Ausgaben und Beispieldaten vorbereitet. Browserprüfung noch offen.
+
+- **P3.1** Statischer Produktionsbuild, 27 Fachtests und 4 Chromium-Fälle grün. OPFS, lokale Speicherung, Offline-Reload, Export, Rollen, Importfehler, Delta und Mobilbreite geprüft.
