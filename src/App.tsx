@@ -22,9 +22,9 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { roles, head, tip, schema, type User, type Command } from './core'
+import { roles, type User, type Command } from './core'
 import { Context, Dialog, describe, request, type Page, type Modal } from './workspace'
-import type { View, Request } from './protocol'
+import type { View, StateRequest } from './protocol'
 import { Workbench } from './Workbench'
 import { Workflow, Audit } from './Workflow'
 import { TransferPanel } from './TransferPanel'
@@ -55,15 +55,15 @@ export default function App() {
     setError('')
     window.scrollTo(0, 0)
   }
-  const run = async (req: Request) => {
+  const run = async (req: StateRequest) => {
     setBusy(true)
     setError('')
     try {
-      const next = await request<View>(req)
+      const next = await request(req)
       setView(next)
       setModal(null)
       if (req.op !== 'open' && req.op !== 'select')
-        setMsg('Lokal gespeichert · ' + tip(next.p).slice(0, 8))
+        setMsg('Lokal gespeichert · ' + next.tip.slice(0, 8))
       return true
     } catch (e) {
       setError(describe(e))
@@ -98,18 +98,26 @@ export default function App() {
         )}
       </main>
     )
-  const { p, v, storage, analysis } = view,
-    r = head(p, v),
-    s = schema(p, r),
-    a = p.variants[v]!
-  const pending = r.pending && !p.approved.includes(r.hash),
-    flags = Object.keys(analysis.findings).length + Number(pending)
+  const { v, storage, variants, software: s } = view,
+    a = variants[v]!
+  const pending = view.pending && !view.approved,
+    flags = view.findingCount + Number(pending)
   const commit = (cmd: Command, note: string) =>
-    run({ op: 'apply', cmd, note, user, expected: tip(p) })
+    run({ op: 'apply', cmd, note, user, expected: view.tip })
   const switchTo = (v: string) => {
     void run({ op: 'select', v })
   }
-  const context = { ...view, user, busy, commit, switchTo, go, modal: setModal, run }
+  const context = {
+    ...view,
+    user,
+    busy,
+    commit,
+    switchTo,
+    go,
+    modal: setModal,
+    run,
+    report: setError,
+  }
   const titles: Record<Page, string> = {
     Kalibrierdaten: 'Parameter und Rohwerte des aktiven Steuergeräts',
     Varianten: 'Basisstände verzweigen und Änderungen zusammenführen',
@@ -181,7 +189,7 @@ export default function App() {
               </button>
               <div className="crumb">
                 <Folder />
-                <strong>{p.name}</strong>
+                <strong>{view.name}</strong>
                 <ChevronRight />
               </div>
               <div className="selectbox">
@@ -192,7 +200,7 @@ export default function App() {
                   disabled={busy}
                   onChange={(e) => switchTo(e.target.value)}
                 >
-                  {Object.entries(p.variants).map(([k, a]) => (
+                  {Object.entries(variants).map(([k, a]) => (
                     <option key={k} value={k}>
                       {k} · {a.xcu}
                     </option>
@@ -242,9 +250,9 @@ export default function App() {
                     <strong className={'state ' + (pending ? 'amber' : '')}>
                       {pending
                         ? 'Review offen'
-                        : p.released.includes(r.hash)
+                        : view.released
                           ? 'Freigegeben'
-                          : p.approved.includes(r.hash)
+                          : view.approved
                             ? 'Geprüft'
                             : 'Festgeschrieben'}
                     </strong>
@@ -283,11 +291,11 @@ export default function App() {
               </div>
             )}
             {page === 'Kalibrierdaten' ? (
-              <Workbench key={v} />
+              <Workbench key={v + a.schema} />
             ) : page === 'Audit-Log' ? (
-              <Audit />
+              <Audit key={view.tip} />
             ) : (
-              <Workflow key={v + page + user} page={page} />
+              <Workflow key={v + page + user + view.tip} page={page} />
             )}
           </main>
         </div>

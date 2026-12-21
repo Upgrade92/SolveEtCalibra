@@ -1,0 +1,13 @@
+{"chromium":"158.0.8127.0","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","workers":9,"sizes":[1024,10000],"runs":5}
+{"size":1024,"run":0,"traffic":[{"op":"open","request":32,"file":0,"reply":2394},{"op":"import","request":146,"file":249,"reply":59},{"op":"confirm","request":261,"file":0,"reply":2244},{"op":"discard","request":46,"file":0,"reply":23},{"op":"catalogue","request":199,"file":0,"reply":339},{"op":"catalogue","request":198,"file":0,"reply":335},{"op":"catalogue","request":199,"file":0,"reply":954},{"op":"catalogue","request":199,"file":0,"reply":339},{"op":"apply","request":202,"file":0,"reply":2379},{"op":"select","request":47,"file":0,"reply":2602},{"op":"select","request":50,"file":0,"reply":2380}]}
+{"size":1024,"run":1,"frames":22,"durationMs":481.6,"p50":16.3,"p95":59.4,"max":74.7,"over33ms":3}
+{"size":1024,"run":2,"frames":25,"durationMs":628,"p50":16.8,"p95":62,"max":108.1,"over33ms":4}
+{"size":1024,"run":3,"frames":20,"durationMs":482.5,"p50":16.7,"p95":57.5,"max":58.5,"over33ms":4}
+{"size":1024,"run":4,"frames":21,"durationMs":488.7,"p50":17,"p95":55.3,"max":60.8,"over33ms":4}
+{"size":1024,"run":5,"frames":22,"durationMs":519.8,"p50":17,"p95":53.3,"max":60.8,"over33ms":5}
+{"size":10000,"run":0,"traffic":[{"op":"open","request":32,"file":0,"reply":2394},{"op":"import","request":146,"file":250,"reply":60},{"op":"confirm","request":262,"file":0,"reply":2249},{"op":"discard","request":46,"file":0,"reply":23},{"op":"catalogue","request":200,"file":0,"reply":339},{"op":"catalogue","request":199,"file":0,"reply":335},{"op":"catalogue","request":200,"file":0,"reply":955},{"op":"catalogue","request":200,"file":0,"reply":339},{"op":"apply","request":203,"file":0,"reply":2383},{"op":"select","request":47,"file":0,"reply":2603},{"op":"select","request":51,"file":0,"reply":2384}]}
+{"size":10000,"run":1,"frames":24,"durationMs":560.6,"p50":17,"p95":69.2,"max":74.1,"over33ms":4}
+{"size":10000,"run":2,"frames":23,"durationMs":508.5,"p50":16.6,"p95":63.8,"max":83.9,"over33ms":3}
+{"size":10000,"run":3,"frames":29,"durationMs":612.2,"p50":16.3,"p95":50.5,"max":54,"over33ms":6}
+{"size":10000,"run":4,"frames":25,"durationMs":555.2,"p50":16.7,"p95":65.2,"max":67.2,"over33ms":4}
+{"size":10000,"run":5,"frames":25,"durationMs":646.5,"p50":16.7,"p95":66.4,"max":134.1,"over33ms":4}

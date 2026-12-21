@@ -1,19 +1,27 @@
-import { createContext, useContext, type ReactNode, useEffect, useRef } from 'react'
+import { createContext, useContext, type ReactNode, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import type { Request, Result, Response, View } from './protocol'
+import type {
+  Request,
+  Result,
+  Response,
+  View,
+  StateRequest,
+  Replies,
+  Read,
+  PageData,
+} from './protocol'
 import type { User, Command } from './core'
-import type { Param } from './formats'
 let seq = 0,
   worker: Worker | undefined
 const pending = new Map<number, { ok: (x: Result) => void; fail: (e: Error) => void }>()
-export function request<T extends Result>(request: Request): Promise<T> {
+export function request<R extends Request>(request: R): Promise<Replies[R['op']]> {
   if (!worker) {
     worker = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })
     worker.onmessage = ({ data }: MessageEvent<Response>) => {
       const job = pending.get(data.id)
       if (!job) return
       pending.delete(data.id)
-      if (data.result) job.ok(data.result)
+      if ('result' in data) job.ok(data.result)
       else job.fail(Error(data.error ?? 'WORKER'))
     }
     worker.onerror = (e) => {
@@ -22,9 +30,14 @@ export function request<T extends Result>(request: Request): Promise<T> {
     }
   }
   const id = ++seq
-  return new Promise<T>((resolve, fail) => {
-    pending.set(id, { ok: (x) => resolve(x as T), fail })
-    worker!.postMessage({ id, request })
+  return new Promise<Replies[R['op']]>((resolve, fail) => {
+    pending.set(id, { ok: (x) => resolve(x as Replies[R['op']]), fail })
+    try {
+      worker!.postMessage({ id, request })
+    } catch (e) {
+      pending.delete(id)
+      fail(e)
+    }
   })
 }
 export type Page =
@@ -43,17 +56,75 @@ type Workspace = View & {
   switchTo: (v: string) => void
   go: (page: Page) => void
   modal: (m: Modal) => void
-  run: (req: Request) => Promise<boolean>
+  report: (error: string) => void
+  run: (req: StateRequest) => Promise<boolean>
 }
 export const Context = createContext<Workspace | null>(null)
 export const useWorkspace = () => useContext(Context)!
+// A late reply must never supply a row, edit preview or permission from another view.
+export function useQuery<R extends Read>(query: R | undefined) {
+  const { tip: expected, v, report } = useWorkspace()
+  const key = query && JSON.stringify({ ...query, v, expected })
+  const [reply, setReply] = useState<{
+    key: string
+    v: string
+    expected: string
+    value: Replies[R['op']]
+  }>()
+  useEffect(() => {
+    if (!key) {
+      setReply(undefined)
+      return
+    }
+    let active = true
+    const message: Request & { op: R['op'] } = JSON.parse(key)
+    request<typeof message>(message).then(
+      (value) => {
+        if (active) setReply({ key, v, expected, value })
+      },
+      (e) => {
+        if (active) report(describe(e))
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [key, v, expected, report])
+  return {
+    value: key && key === reply?.key ? reply.value : undefined,
+    previous: reply?.v === v && reply.expected === expected ? reply.value : undefined,
+  }
+}
+export function useRead<R extends Read>(query: R | undefined) {
+  return useQuery(query).value
+}
+
+type PageQuery =
+  | { op: 'review' | 'warnings' }
+  | { op: 'history'; key: string }
+  | { op: 'audit'; search: string }
+  | { op: 'changes'; ticket: number }
+  | { op: 'keys'; source: 'assigned' | 'all'; search: string }
+export function usePages<Q extends PageQuery>(query: Q, caption: string) {
+  type Item = Replies[Q['op']]['items'][number]
+  const { v, tip } = useWorkspace()
+  const key = JSON.stringify({ v, tip, ...query })
+  const [previous, setPrevious] = useState<{ key: string; items: Item[] }>()
+  const before = previous?.key === key ? previous.items : []
+  const result = useRead({ ...query, offset: before.length }) as PageData<Item> | undefined
+  const items = result ? before.concat(result.items) : before
+  const more = result && items.length < result.total && (
+    <button onClick={() => setPrevious({ key, items })}>{caption}</button>
+  )
+  return { items, total: result?.total, more, loading: !result }
+}
 export const format = (x: number) =>
   x.toLocaleString('de-AT', { maximumSignificantDigits: 9, useGrouping: false })
 export const stamp = (at: string) =>
   new Date(at).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' })
-export const address = (p: Param) => '0x' + p.addr.toString(16).padStart(8, '0').toUpperCase()
 export const short = (hash: string) => hash.slice(0, 8)
 export const messages: Record<string, string> = {
+  CONFIRM: 'Bitte das Ersetzen des Projekts bestätigen.',
   FORBIDDEN: 'Für diese Aktion fehlt die Berechtigung.',
   COMMENT: 'Bitte eine Begründung angeben.',
   CHECKSUM: 'Die Prüfsumme ist falsch.',

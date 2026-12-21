@@ -1,0 +1,259 @@
+import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
+import { physical, type Param, type Schema } from './formats'
+import { check } from './image'
+import { actions } from './reports'
+import {
+  address,
+  pageSize,
+  type AuditRow,
+  type Catalogue,
+  type CatalogueQuery,
+  type PageData,
+  type Row,
+  type View,
+} from './protocol'
+
+export function page<T>(items: readonly T[], offset: number, size = 40): PageData<T> {
+  check(Number.isSafeInteger(offset) && offset >= 0, 'VALIDATION')
+  return { total: items.length, items: items.slice(offset, offset + size) }
+}
+
+// Schemas are immutable. Retain the index across edits, but never pin an old project.
+class Index {
+  readonly rows: Param[]
+  readonly groups: string[]
+  private search?: Map<Param, string>
+  private sorted?: Param[]
+  constructor(s: Schema) {
+    this.rows = Object.values(s.params)
+    this.groups = [...new Set(this.rows.map((d) => d.group))]
+  }
+  query({ sorted, search }: CatalogueQuery) {
+    const rows = sorted
+      ? (this.sorted ??= [...this.rows].sort((a, b) => a.key.localeCompare(b.key, 'de')))
+      : this.rows
+    const q = search?.trim().toLowerCase()
+    if (!q) return rows
+    const index = (this.search ??= new Map(
+      this.rows.map((d) => [d, [d.title, d.key, d.group, address(d)].join(' ').toLowerCase()]),
+    ))
+    return rows.filter((d) => index.get(d)!.includes(q))
+  }
+}
+const indexes = new WeakMap<Schema, Index>()
+function summary(e: Event): AuditRow {
+  const { hash, prev, parent, user, note, at, cmd, warning } = e
+  return {
+    hash,
+    prev,
+    parent,
+    user,
+    note,
+    at,
+    warning,
+    kind: cmd.kind,
+    v: 'v' in cmd ? cmd.v : undefined,
+  }
+}
+export function projectView(p: Project, v: string, storage: string) {
+  const r = head(p, v),
+    s = schema(p, r),
+    analysis = inspect(p, v)
+  const { findings, raw, history } = analysis
+  const index = indexes.get(s) ?? new Index(s)
+  indexes.set(s, index)
+  const flagged = Object.keys(findings)
+  function param(key: string) {
+    check(Object.hasOwn(s.params, key), 'UNKNOWN')
+    return s.params[key]!
+  }
+  function* updates(d: Param) {
+    for (let i = p.log.length - 1; i >= 0; i--) {
+      const { at, note, hash } = p.log[i]!,
+        rev = p.revs[hash]
+      if (rev?.v !== v || rev.schema !== r.schema) continue
+      const x = rev.patch[d.key]
+      if (x !== undefined) yield { at, note, hash, value: physical(d, x) }
+    }
+  }
+  function row(d: Param): Row {
+    const { key, title, unit, addr } = d,
+      x = raw[key],
+      meta = r.meta[key]
+    return {
+      key,
+      title,
+      unit,
+      addr,
+      value: x === undefined ? undefined : physical(d, x),
+      flags: findings[key],
+      label: meta?.label,
+      regulated: regulated(d, meta),
+    }
+  }
+  function catalogue(query: CatalogueQuery): Catalogue {
+    const { filter, offset = 0, selected } = query
+    check(Number.isSafeInteger(offset) && offset >= 0, 'VALIDATION')
+    const hits = index.query(query)
+    const matching = !filter
+      ? hits
+      : hits.filter((d) =>
+          filter === '!'
+            ? !!findings[d.key]
+            : filter === '*'
+              ? regulated(d, r.meta[d.key])
+              : filter === d.group,
+        )
+    const start = offset < matching.length ? offset : 0,
+      visible = matching.slice(start, start + pageSize)
+    const d = visible.find((def) => def.key === selected) ?? visible[0]
+    const data: Catalogue = { offset: start, total: matching.length, rows: visible.map(row) }
+    if (d) {
+      const { key, min, max, type, factor, offset } = d
+      data.detail = {
+        ...row(d),
+        min,
+        max,
+        type,
+        factor,
+        offset,
+        tabular: !!d.table,
+        engineer: canWrite(p, 'engineer', d),
+        raw: raw[key],
+        meta: r.meta[key],
+        history: history[key] ?? [],
+        last: updates(d).next().value ?? undefined,
+      }
+    }
+    return data
+  }
+  function view(): View {
+    const released = new Set(p.released)
+    return {
+      name: p.name,
+      tip: tip(p),
+      v,
+      storage,
+      hash: r.hash,
+      software: { name: s.name, version: s.version },
+      variants: Object.fromEntries(
+        Object.entries(p.variants).map(([k, a]) => [
+          k,
+          {
+            ...a,
+            schema: head(p, k).schema,
+            baseVariant: a.base ? p.revs[a.base]?.v : undefined,
+            released: released.has(a.head),
+          },
+        ]),
+      ),
+      approved: p.approved.includes(r.hash),
+      released: released.has(r.hash),
+      pending: r.pending,
+      total: index.rows.length,
+      groups: index.groups,
+      findingCount: flagged.length,
+      revisionCount: Object.values(p.revs).filter((row) => row.v === v).length,
+      first: catalogue({}),
+    }
+  }
+  function events(search: string) {
+    const q = search.toLowerCase()
+    return p.log
+      .filter(
+        (e) =>
+          !q ||
+          [
+            e.note,
+            e.user,
+            e.hash,
+            actions[e.cmd.kind],
+            e.warning ? 'CB Warning' : '',
+            'v' in e.cmd ? e.cmd.v : '',
+          ]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+      )
+      .reverse()
+  }
+  function evidence(e: Event) {
+    const cmd = e.cmd
+    return JSON.stringify(
+      {
+        ...cmd,
+        ...('source' in cmd ? { source: undefined, software: p.schemas[e.hash]?.name } : {}),
+        ...e.changes,
+      },
+      null,
+      2,
+    )
+  }
+  return {
+    view,
+    catalogue,
+    analysis,
+    s,
+    convert(key: string, x: number) {
+      const d = param(key)
+      try {
+        return physical(d, x)
+      } catch {
+        return null
+      }
+    },
+    history(key: string, offset: number) {
+      return page(Array.from(updates(param(key))), offset)
+    },
+    audit(search: string, offset: number) {
+      const batch = page(events(search), offset)
+      return { ...batch, items: batch.items.map(summary) }
+    },
+    print(search: string) {
+      return events(search).map((e) => ({ ...summary(e), evidence: evidence(e) }))
+    },
+    evidence(hash: string) {
+      const e = p.log.find((e) => e.hash === hash)
+      check(e, 'UNKNOWN')
+      return evidence(e)
+    },
+    review(offset: number) {
+      const batch = page(flagged, offset, 50)
+      return { ...batch, items: batch.items.map((k): [string, string[]] => [k, findings[k]!]) }
+    },
+    warnings(offset: number) {
+      const batch = page(
+        p.log.filter((e) => e.warning && 'v' in e.cmd && e.cmd.v === v).reverse(),
+        offset,
+      )
+      return {
+        ...batch,
+        items: batch.items.map(({ at, note, hash, cmd }) => ({
+          at,
+          note,
+          hash,
+          key: cmd.kind === 'metadata' ? cmd.key : undefined,
+        })),
+      }
+    },
+    keys(source: 'assigned' | 'all', search: string, offset: number) {
+      const keys =
+        source === 'assigned'
+          ? Object.keys(raw)
+          : [...new Set([...p.grants.keys, ...Object.keys(s.params)])]
+      const q = search.toLowerCase()
+      return page(q ? keys.filter((k) => k.toLowerCase().includes(q)) : keys, offset, 100)
+    },
+    components() {
+      return Object.entries(p.components).flatMap(([id, versions]) =>
+        versions.map(({ rev, keys }, i) => ({ id, version: i + 1, v: p.revs[rev]!.v, rev, keys })),
+      )
+    },
+    vehicles() {
+      return Object.entries(p.vehicles).map(([id, units]) => ({
+        id,
+        units: Object.entries(units).map(([xcu, rev]) => ({ xcu, rev, v: p.revs[rev]!.v })),
+      }))
+    },
+  }
+}

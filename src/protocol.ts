@@ -1,33 +1,124 @@
-import type { Command, User, Project, inspect, MergeResult, Event } from './core'
-import type { Raw } from './formats'
+import type { Command, User, MergeResult, Event } from './core'
+import type { Param } from './formats'
+
 export type Output = 'a2l' | 'hex' | 's19' | 'sqlite' | 'json' | 'audit' | 'csv' | 'md'
-export type Request =
+export type Transfer = { name: string; bytes: Uint8Array<ArrayBuffer>; hash: string }
+export const pageSize = 8
+export const address = (p: Pick<Param, 'addr'>) =>
+  '0x' + p.addr.toString(16).padStart(8, '0').toUpperCase()
+type Meta = Extract<Command, { kind: 'metadata' }>
+type Change = Pick<Event, 'at' | 'hash' | 'note'> & { value: number }
+export type Row = Pick<Param, 'key' | 'title' | 'addr' | 'unit'> & {
+  value?: number
+  flags?: string[]
+  regulated: boolean
+  label?: Meta['label']
+}
+export type Detail = Row &
+  Pick<Param, 'type' | 'min' | 'max' | 'factor' | 'offset'> & {
+    raw?: number
+    tabular: boolean
+    meta?: Meta
+    engineer: boolean
+    history: number[]
+    last?: Change
+  }
+export type CatalogueQuery = {
+  search?: string
+  filter?: string
+  selected?: string
+  offset?: number
+  sorted?: boolean
+}
+export type Catalogue = { rows: Row[]; detail?: Detail; offset: number; total: number }
+export type View = {
+  name: string
+  v: string
+  storage: string
+  tip: string
+  hash: string
+  software: { name: string; version: string }
+  variants: Record<
+    string,
+    {
+      xcu: string
+      head: string
+      schema: string
+      base: string | null
+      baseVariant?: string
+      released: boolean
+    }
+  >
+  approved: boolean
+  released: boolean
+  pending: boolean
+  total: number
+  findingCount: number
+  revisionCount: number
+  groups: string[]
+  first: Catalogue
+}
+export type PageData<T> = { items: T[]; total: number }
+export type AuditRow = Omit<Event, 'cmd' | 'changes'> & { kind: Command['kind']; v?: string }
+export type Comparison = PageData<[string, MergeResult['conflicts'][string]]> & {
+  automatic: number
+}
+export type ImportResult =
+  | { kind: 'modules'; ticket: number; modules: string[] }
+  | { kind: 'schema' | 'values'; ticket: number; count: number }
+  | { kind: 'snapshot'; ticket: number; count: number; snapshot: string }
+export type SchemaAction = 'add' | 'new' | 'migrate'
+type Context = { v: string; expected: string }
+type Actor = { user: User; note: string }
+export type StateRequest =
   | { op: 'open' }
   | { op: 'select'; v: string }
-  | { op: 'apply'; cmd: Command; user: User; note: string; expected: string }
-  | { op: 'import'; v: string; file: File; module?: string }
-  | { op: 'merge'; v: string; other: string }
-  | { op: 'export'; v: string; format: Output }
-  | { op: 'restore'; file: File; expected: string }
-  | {
-      op: 'reset'
-      name: string
-      source: string
-      v: string
-      xcu: string
-      expected: string
-      user: User
-      note: string
-    }
-export type View = { p: Project; v: string; storage: string; analysis: ReturnType<typeof inspect> }
-export type Transfer = { name: string; bytes: Uint8Array; hash: string }
-export type ImportResult = {
-  modules?: string[]
-  source?: string
-  patch?: Raw
-  snapshot?: string
-  changes?: Event['changes']
-  count: number
+  | ({ op: 'apply'; cmd: Command; expected: string } & Actor)
+  | ({
+      op: 'confirm'
+      ticket: number
+      action: SchemaAction | 'restore' | 'write'
+      replace?: boolean
+      id?: string
+      xcu?: string
+      name?: string
+    } & Context &
+      Actor)
+export type Read =
+  | ({ op: 'catalogue' } & CatalogueQuery)
+  | { op: 'convert'; key: string; raw: number }
+  | { op: 'history'; key: string; offset: number }
+  | { op: 'audit'; search: string; offset: number }
+  | { op: 'print'; search: string }
+  | { op: 'evidence'; hash: string }
+  | { op: 'review' | 'warnings'; offset: number }
+  | { op: 'merge'; other: string; offset: number }
+  | { op: 'keys'; source: 'assigned' | 'all'; search: string; offset: number }
+  | { op: 'components' | 'vehicles' | 'permissions' }
+  | { op: 'changes'; ticket: number; offset: number }
+export type Request =
+  | StateRequest
+  | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
+      Context)
+  | { op: 'discard'; ticket: number }
+export type Replies = Record<StateRequest['op'], View> & {
+  import: ImportResult
+  discard: boolean
+  export: Transfer
+  catalogue: Catalogue
+  convert: number | null
+  history: PageData<Change>
+  audit: PageData<AuditRow>
+  print: (AuditRow & { evidence: string })[]
+  evidence: string
+  review: PageData<[string, string[]]>
+  warnings: PageData<Pick<Event, 'at' | 'hash' | 'note'> & { key?: string }>
+  merge: Comparison
+  keys: PageData<string>
+  components: { id: string; version: number; rev: string; v: string; keys: string[] }[]
+  vehicles: { id: string; units: { xcu: string; rev: string; v: string }[] }[]
+  permissions: { keys: string[]; groups: string[] }
+  changes: PageData<[keyof NonNullable<Event['changes']>, string]>
 }
-export type Result = View | Transfer | ImportResult | MergeResult
-export type Response = { id: number; result?: Result; error?: string }
+export type Result = Replies[Request['op']]
+export type Response = { id: number; result: Result } | { id: number; error: string }

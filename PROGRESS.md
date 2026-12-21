@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.9 src/engine.worker.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.10 scripts/measure.mjs`
 
 ## Protokoll
 
@@ -43,3 +43,13 @@
 - **P4.7** 42 Fachtests und 12 Browserfälle bestanden. Gleichnamige Parameter in getrennten Modulen, MOD_PAR-Felder und gezielte A2L-Serialisierung geprüft.
 
 - **P4.8** 42 Fachtests und 13 Browserfälle nach Neuinstallation grün. Lastmessung über scripts/measure.mjs wiederholbar. 60 FPS nicht durchgehend erreicht. Nächster Schritt ist die Begrenzung des Datentransfers zwischen Worker und UI mit Messung auf Referenzhardware.
+
+- **P4.9a** Vergleichslauf auf Stand 3a23abb. 2.058.112 UTF-8-JSON-Bytes für die Antwort nach einer Einzeländerung bei 10.000 Parametern. Zwei neue Browserprüfungen deckten Projektkopien und 1.500 gleichzeitig gerenderte Befunde auf.
+
+- **P4.9b** 49 Fachtests bestanden. Der Worker liefert typisierte Ausschnitte, verwirft veraltete Vorschauen und übernimmt einen Stand erst nach erfolgreicher Speicherung. Umstellung der Oberfläche und vollständige Typprüfung folgen in P4.9c.
+
+- **P4.9c** Die Oberfläche nutzt das neue Worker-Protokoll. Typprüfung, Build und 16 Browserfälle bestanden, einschließlich der Prüfung auf unerwünschte Projektkopien. Die Freigabelogik und der bestätigte Snapshot-Import blieben erhalten.
+
+- **P4.9d** 53 Fachtests und sieben gezielte Browserfälle bestanden. Eine absichtlich verzögerte Antwort hatte die Tabelle geleert. Die letzte Seite bleibt jetzt sichtbar und während der Abfrage gesperrt. Tests decken zusätzlich 4.096 Tabellenpunkte, 2.048 HEX-Werte, 61 Konflikte und die vollständige gefilterte Druckansicht ab.
+
+- **P4.9** Nach Neuinstallation und Wiederanlauf bestanden 53 Fachtests und 20 Browserfälle. Die Antwort auf eine Änderung bei 10.000 Parametern schrumpfte als UTF-8-JSON von 2.058.112 auf 2.383 Byte. Bei 100.000 Parametern wurden 2.388 Byte gemessen. 60 FPS bleiben offen. Als Nächstes sollen die Laufzeiten der einzelnen Arbeitsschritte getrennt erfasst werden.

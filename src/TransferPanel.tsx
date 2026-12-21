@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
-import { head, tip } from './core'
-import { Dialog, Note, describe, request, useWorkspace } from './workspace'
-import type { ImportResult, Output, Transfer } from './protocol'
+import { Dialog, Note, describe, request, useWorkspace, usePages } from './workspace'
+import type { ImportResult, Output, Transfer, SchemaAction } from './protocol'
 const types: Record<Output, string> = {
   json: 'Projekt als JSON',
   sqlite: 'Projekt als SQLite',
@@ -13,15 +12,26 @@ const types: Record<Output, string> = {
   csv: 'Audit als CSV',
   md: 'Audit als Markdown',
 }
-function save(name: string, bytes: Uint8Array) {
+function save(name: string, bytes: Uint8Array<ArrayBuffer>) {
   const a = document.createElement('a'),
-    url = URL.createObjectURL(
-      new Blob([Uint8Array.from(bytes)], { type: 'application/octet-stream' }),
-    )
+    url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }))
   a.href = url
   a.download = name
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 5000)
+}
+function Changes({ ticket }: { ticket: number }) {
+  const { items, total, more } = usePages({ op: 'changes', ticket }, 'Weitere Schemaänderungen')
+  return (
+    <>
+      <p>{total ?? '…'} Schemaänderungen</p>
+      <pre>{items.map(([kind, key]) => kind + ' · ' + key).join('\n')}</pre>
+      {more}
+    </>
+  )
+}
+function discard(ticket: number | undefined) {
+  if (ticket !== undefined) void request({ op: 'discard', ticket }).catch(() => {})
 }
 export function TransferPanel({
   mode,
@@ -32,13 +42,13 @@ export function TransferPanel({
   error: string
   clear: () => void
 }) {
-  const { p, v, run, commit, busy, user, go } = useWorkspace()
-  const [data, setData] = useState<ImportResult>(),
+  const { tip: expected, released, v, run, busy, user, go } = useWorkspace()
+  const [data, setData] = useState<Exclude<ImportResult, { kind: 'modules' }>>(),
     [file, setFile] = useState<File>(),
     [err, setErr] = useState(''),
     [note, setNote] = useState(''),
-    [exported, setExport] = useState<Transfer>()
-  const [action, setAction] = useState('add'),
+    [exported, setExport] = useState<Omit<Transfer, 'bytes'>>()
+  const [action, setAction] = useState<SchemaAction>('add'),
     [xcu, setXcu] = useState('ECU_02'),
     [id, setId] = useState('Neu'),
     [name, setName] = useState('Mein Projekt'),
@@ -46,25 +56,38 @@ export function TransferPanel({
     [loading, setLoading] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
     [selected, setSelected] = useState('')
-  const seq = useRef(0)
+  const seq = useRef(0),
+    pendingTicket = useRef<number | undefined>(undefined)
+  useEffect(
+    () => () => {
+      seq.current++
+      discard(pendingTicket.current)
+    },
+    [],
+  )
   const parse = async (f?: File, module = '') => {
     setSelected(module)
     if (!module) setModules([])
     const cur = ++seq.current
+    discard(pendingTicket.current)
+    pendingTicket.current = undefined
     clear()
     setErr('')
     setData(undefined)
     setOk(false)
     setFile(f)
+    setLoading(!!f)
     if (!f) return
-    setLoading(true)
     try {
-      const parsed = await request<ImportResult>({ op: 'import', file: f, v, module })
+      const parsed = await request({ op: 'import', file: f, v, module, expected })
       if (cur === seq.current) {
-        if (parsed.modules) setModules(parsed.modules)
-        else setData(parsed)
+        if (parsed.kind === 'modules') setModules(parsed.modules)
+        else {
+          pendingTicket.current = parsed.ticket
+          setData(parsed)
+        }
         if (module) setXcu(module)
-      }
+      } else discard(parsed.ticket)
     } catch (e) {
       if (cur === seq.current) setErr(describe(e))
     } finally {
@@ -76,40 +99,32 @@ export function TransferPanel({
     setErr('')
     clear()
     try {
-      const output = await request<Transfer>({ op: 'export', format, v })
+      const output = await request({ op: 'export', format, v, expected })
       save(output.name, output.bytes)
-      setExport(output)
+      setExport({ name: output.name, hash: output.hash })
     } catch (e) {
       setErr(describe(e))
     } finally {
       setLoading(false)
     }
   }
-  const replace = !!data?.snapshot || (!!data?.source && action === 'new')
+  const snapshot = data?.kind === 'snapshot'
+  const replace = snapshot || (data?.kind === 'schema' && action === 'new')
   async function apply() {
-    if (!file || !data) return
-    let done = false
-    if (data.snapshot) done = await run({ op: 'restore', file, expected: tip(p) })
-    else if (data.source) {
-      if (action === 'new')
-        done = await run({
-          op: 'reset',
-          source: data.source,
-          name,
-          xcu,
-          v: id,
-          user,
-          note,
-          expected: tip(p),
-        })
-      else
-        done = await commit(
-          action === 'add'
-            ? { kind: 'create', source: data.source, xcu, v: id }
-            : { kind: 'migrate', v, source: data.source },
-          note,
-        )
-    } else if (data.patch) done = await commit({ kind: 'write', v, patch: data.patch }, note)
+    if (!data) return
+    const done = await run({
+      op: 'confirm',
+      ticket: data.ticket,
+      v,
+      expected,
+      user,
+      note,
+      xcu,
+      id,
+      name,
+      replace: ok,
+      action: snapshot ? 'restore' : data.kind === 'schema' ? action : 'write',
+    })
     if (done) go('Kalibrierdaten')
   }
   return (
@@ -120,7 +135,7 @@ export function TransferPanel({
             Projektdateien enthalten die gesamte Historie. HEX und S19 exportieren die aktuellen
             Parameterwerte ohne sonstige Firmwarebereiche.
           </p>
-          {!p.released.includes(head(p, v).hash) && (
+          {!released && (
             <div className="notice">Arbeitsstand ohne Freigabe. Kein Einsatz am Fahrzeug.</div>
           )}
           <div className="formats">
@@ -189,18 +204,18 @@ export function TransferPanel({
             <>
               <div className="info">
                 <ShieldCheck />
-                {data.snapshot
+                {data.kind === 'snapshot'
                   ? data.snapshot + ' · ' + data.count + ' Ereignisse'
                   : data.count + ' Parameter eingelesen'}
               </div>
-              {data.source && (
+              {data.kind === 'schema' && (
                 <>
                   <label>
                     Schema verwenden
                     <select
                       value={action}
                       onChange={(e) => {
-                        setAction(e.target.value)
+                        setAction(e.target.value as SchemaAction)
                         setOk(false)
                       }}
                     >
@@ -229,7 +244,7 @@ export function TransferPanel({
                       </label>
                     </div>
                   ) : (
-                    <pre>{JSON.stringify(data.changes, null, 2)}</pre>
+                    <Changes key={data.ticket} ticket={data.ticket} />
                   )}
                 </>
               )}
@@ -240,11 +255,11 @@ export function TransferPanel({
                   gesichert.
                 </label>
               )}
-              {!data.snapshot && <Note value={note} change={setNote} />}
+              {!snapshot && <Note value={note} change={setNote} />}
               <button
                 className="primary"
                 onClick={apply}
-                disabled={busy || (replace && !ok) || (!data.snapshot && !note.trim())}
+                disabled={busy || (replace && !ok) || (!snapshot && !note.trim())}
               >
                 Import übernehmen
               </button>

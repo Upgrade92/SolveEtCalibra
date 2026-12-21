@@ -20,9 +20,14 @@
     "P4.5",
     "P4.6",
     "P4.7",
-    "P4.8"
+    "P4.8",
+    "P4.9a",
+    "P4.9b",
+    "P4.9c",
+    "P4.9d",
+    "P4.9"
   ],
-  "next_task": "P4.9 src/engine.worker.ts",
+  "next_task": "P4.10 scripts/measure.mjs",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -33,5 +38,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "perf: index parameter search and document frame timing limitations"
+  "last_commit_message": "perf: keep calibration data inside the worker and page UI queries"
 }

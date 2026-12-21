@@ -36,6 +36,12 @@ npm audit --audit-level=high
 
 Playwright prüft die gebaute Anwendung unter `/SolveEtCalibra/`. Für eine vorhandene Chromium-Installation kann PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH gesetzt werden. Das Testverfahren und die Ausführungsgrenzen stehen im [Prüfbericht](docs/VALIDATION.md).
 
+## Leistung prüfen
+
+Das Projekt und die Umrechnungstabellen bleiben im Worker. Die Parameterliste zeigt acht Zeilen und die Details einer Auswahl. Die Prüfung lädt je 50 Befunde nach. Für den Audit-Druck werden alle Treffer des aktuellen Filters geladen.
+
+Nach dem Produktionsbuild misst `node scripts/measure.mjs` die Antwortgrößen und in separaten Durchläufen die Bildabstände. Die [Messwerte und Grenzen](docs/VALIDATION.md#messung-des-worker-protokolls) zeigen auch den Test mit 100.000 Parametern.
+
 ## GitHub Pages
 
 [Pages-Einstellungen](https://github.com/Upgrade92/SolveEtCalibra/settings/pages) öffnen und als Veröffentlichungsquelle **GitHub Actions** wählen. Der [Workflow](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) prüft Pushes auf main und Pull Requests. Er veröffentlicht bei erfolgreicher Prüfung von main oder manuellem Start auf main das Verzeichnis dist. Zieladresse nach erfolgreichem Deploy ist [upgrade92.github.io/SolveEtCalibra/](https://upgrade92.github.io/SolveEtCalibra/). Auch ohne Pages steht der gebaute Stand im erfolgreichen Prüfjob als Artefakt zur Verfügung.

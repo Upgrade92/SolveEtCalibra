@@ -1,4 +1,4 @@
-import { useState, useMemo, useDeferredValue } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   ArrowDownUp,
   Check,
@@ -17,16 +17,11 @@ import {
   ShieldAlert,
   TriangleAlert,
 } from 'lucide-react'
-import { canWrite, head, regulated, schema } from './core'
-import { physical, type Param } from './formats'
-import { address, format, Note, short, stamp, useWorkspace } from './workspace'
+import { address, pageSize, type Detail } from './protocol'
+import { format, Note, short, stamp, useWorkspace, useQuery, useRead, usePages } from './workspace'
 
 function Metrics() {
-  const { p, v, analysis, go } = useWorkspace(),
-    r = head(p, v)
-  const total = useMemo(() => Object.keys(schema(p, r).params).length, [p, r])
-  const bad = useMemo(() => Object.keys(analysis.findings).length, [analysis])
-  const count = useMemo(() => Object.values(p.revs).filter((row) => row.v === v).length, [p, v])
+  const { total, findingCount: bad, revisionCount: count, go } = useWorkspace()
   return (
     <section className="metrics card">
       <div>
@@ -110,9 +105,9 @@ function Trend({ points }: { points: number[] }) {
     </svg>
   )
 }
-function Metadata({ def }: { def: Param }) {
-  const { p, v, commit, user, busy } = useWorkspace(),
-    meta = head(p, v).meta[def.key]
+function Metadata({ def }: { def: Detail }) {
+  const { v, commit, user, busy } = useWorkspace(),
+    meta = def.meta
   const [attrs, setAttrs] = useState(
     Object.entries({ RXSWIN: '', 'Regulation Number': '', ...meta?.attributes }),
   )
@@ -187,41 +182,56 @@ function Metadata({ def }: { def: Param }) {
     </div>
   )
 }
-function Inspector({ def }: { def: Param }) {
-  const { p, v, user, analysis, commit, busy } = useWorkspace(),
-    { raw, history, findings } = analysis
-  const key = def.key,
-    x = raw[key],
-    value = x === undefined ? undefined : physical(def, x)
+function History({ def }: { def: Detail }) {
+  const { items, more, total } = usePages({ op: 'history', key: def.key }, 'Weitere Änderungen')
+  return (
+    <div className="stack">
+      {total === 0 && <p>Noch keine Änderung in dieser Variante.</p>}
+      {items.map((e) => (
+        <div className="history" key={e.hash}>
+          <strong>
+            {format(e.value)} {def.unit}
+          </strong>
+          <small>
+            {stamp(e.at)} · {short(e.hash)}
+          </small>
+          <p>{e.note}</p>
+        </div>
+      ))}
+      {more}
+    </div>
+  )
+}
+function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
+  const { v, user, commit, busy } = useWorkspace()
+  const { key, raw: x, value, flags, last } = def
   const [edit, setEdit] = useState(x?.toString() ?? ''),
     [note, setNote] = useState(''),
     [tab, setTab] = useState('Wert')
-  const can = canWrite(p, user, def),
-    series = [...(history[key] ?? [])].reverse()
+  const can = user === 'pilot' || user === 'admin' || (user === 'engineer' && def.engineer)
+  const series = [...def.history].reverse()
   if (value !== undefined) series.push(value)
   const edited = edit.trim() === '' ? undefined : Number(edit)
-  let candidate: number | undefined
-  if (edited !== undefined) {
-    try {
-      candidate = physical(def, edited)
-    } catch {
-      candidate = NaN
-    }
-  }
+  const converted = useRead(
+    def.tabular && edited !== undefined && edited !== x && Number.isFinite(edited)
+      ? { op: 'convert', key, raw: edited }
+      : undefined,
+  )
+  const candidate =
+    edited === undefined
+      ? undefined
+      : edited === x
+        ? value
+        : def.tabular
+          ? converted === null
+            ? NaN
+            : converted
+          : def.factor * edited + def.offset
   const invalid =
     candidate !== undefined &&
     (!Number.isFinite(candidate) || candidate > def.max || candidate < def.min)
-  const entries = p.log
-    .filter(
-      (e) =>
-        p.revs[e.hash]?.patch[key] !== undefined &&
-        p.revs[e.hash]?.schema === head(p, v).schema &&
-        p.revs[e.hash]?.v === v,
-    )
-    .reverse()
-  const protectedKey = regulated(def, head(p, v).meta[key])
   return (
-    <section className="card detail">
+    <section className="card detail" inert={waiting}>
       <div className="intro">
         <div className="flex items-center justify-between gap-2">
           <code className="code">{def.key}</code>
@@ -240,20 +250,7 @@ function Inspector({ def }: { def: Param }) {
         {tab === 'Attribute' ? (
           <Metadata def={def} />
         ) : tab === 'Verlauf' ? (
-          <div className="stack">
-            {!entries.length && <p>Noch keine Änderung in dieser Variante.</p>}
-            {entries.map((e) => (
-              <div className="history" key={e.hash}>
-                <strong>
-                  {format(physical(def, p.revs[e.hash]!.patch[key]!))} {def.unit}
-                </strong>
-                <small>
-                  {stamp(e.at)} · {short(e.hash)}
-                </small>
-                <p>{e.note}</p>
-              </div>
-            ))}
-          </div>
+          <History def={def} />
         ) : (
           <div className="stack">
             <div>
@@ -275,8 +272,8 @@ function Inspector({ def }: { def: Param }) {
                 </span>
               </div>
             </div>
-            {findings[key] && <div className="notice">{findings[key].join(' · ')}</div>}
-            {protectedKey && (
+            {flags && <div className="notice">{flags.join(' · ')}</div>}
+            {def.regulated && (
               <div className="notice">
                 <ShieldAlert />
                 Änderungen erfordern ein Review.
@@ -344,12 +341,12 @@ function Inspector({ def }: { def: Param }) {
                 Nur Leserechte
               </div>
             )}
-            {entries[0] && (
+            {last && (
               <div className="last">
                 <FileClock />
                 <div>
-                  <small>Letzte Änderung · {stamp(entries[0].at)}</small>
-                  <p>{entries[0].note}</p>
+                  <small>Letzte Änderung · {stamp(last.at)}</small>
+                  <p>{last.note}</p>
                 </div>
               </div>
             )}
@@ -360,41 +357,29 @@ function Inspector({ def }: { def: Param }) {
   )
 }
 export function Workbench() {
-  const { v, p, analysis } = useWorkspace(),
-    r = head(p, v),
-    params = schema(p, r).params
+  const { hash, first, groups } = useWorkspace()
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState(''),
-    [selected, setSelected] = useState(() => Object.keys(params)[0]!)
+    [selected, setSelected] = useState('')
   const [offset, setOffset] = useState(0),
     [sorted, setSorted] = useState(false)
-  const q = useDeferredValue(query.trim().toLowerCase())
-  const rows = useMemo(() => Object.values(params), [params])
-  // Build once per schema and reuse the normalized representation for successive keystrokes.
-  const index = useMemo(
-    () => rows.map((d) => [d.title, d.key, d.group, address(d)].join(' ').toLowerCase()),
-    [rows],
+  const search = query.trim().toLowerCase()
+  const initial = !search && !filter && !sorted && !offset && !selected
+  const { value: loaded, previous } = useQuery(
+    initial ? undefined : { op: 'catalogue', search, filter, selected, offset, sorted },
   )
-  const groups = useMemo(() => [...new Set(rows.map((d) => d.group))], [rows])
-  const visible = useMemo(() => {
-    const arr =
-      !q && !filter
-        ? rows
-        : rows.filter(
-            (d, i) =>
-              (!q || index[i]!.includes(q)) &&
-              (!filter ||
-                (filter === '!'
-                  ? analysis.findings[d.key]
-                  : filter === '*'
-                    ? regulated(d, r.meta[d.key])
-                    : filter === d.group)),
-          )
-    return sorted ? [...arr].sort((a, b) => a.key.localeCompare(b.key, 'de')) : arr
-  }, [rows, index, analysis, q, filter, sorted, r])
-  const current = (selected && visible.find((d) => d.key === selected)) || visible[0]
-  const start = offset < visible.length ? offset : 0,
-    size = 8
+  // Keep the last page in place while waiting, but never edit a row from an old query.
+  const waiting = !initial && !loaded
+  const data = initial ? first : (loaded ?? previous ?? first)
+  const { rows: visible, detail: current, total, offset: start } = data
+  const size = pageSize
+  const scroll = useRef(false)
+  useEffect(() => {
+    if (!waiting && current && scroll.current && current.key === selected) {
+      scroll.current = false
+      document.querySelector('.detail')?.scrollIntoView({ block: 'start' })
+    }
+  }, [current, selected, waiting])
   const reset = () => {
     setOffset(0)
     setSelected('')
@@ -403,10 +388,10 @@ export function Workbench() {
     <>
       <Metrics />
       <div className="workgrid">
-        <section className="card catalogue">
+        <section className="card catalogue" aria-busy={waiting}>
           <div className="tools">
             <h2>
-              Parameter <span className="pill">{visible.length}</span>
+              Parameter <span className="pill">{waiting ? '…' : total}</span>
             </h2>
             <div className="search">
               <Search />
@@ -440,7 +425,13 @@ export function Workbench() {
             </div>
           </div>
           {filter && (
-            <button className="reset" onClick={() => setFilter('')}>
+            <button
+              className="reset"
+              onClick={() => {
+                setFilter('')
+                reset()
+              }}
+            >
               Filter entfernen ·{' '}
               {filter === '!' ? 'Befunde' : filter === '*' ? 'Homologation' : filter} ×
             </button>
@@ -460,36 +451,32 @@ export function Workbench() {
             <span>Einheit</span>
             <span>Status</span>
           </div>
-          {visible.slice(start, start + size).map((d) => {
-            const x = analysis.raw[d.key],
-              flags = analysis.findings[d.key],
-              m = r.meta[d.key]
+          {visible.map((d) => {
+            const { value, flags } = d
             return (
               <button
-                className={'paramrow item ' + (d === current ? 'selected' : '')}
+                className={'paramrow item ' + (d.key === current?.key ? 'selected' : '')}
                 key={d.key}
+                inert={waiting}
                 onClick={() => {
                   setSelected(d.key)
-                  if (matchMedia('(max-width: 780px)').matches)
-                    requestAnimationFrame(() =>
-                      document.querySelector('.detail')?.scrollIntoView({ block: 'start' }),
-                    )
+                  scroll.current = matchMedia('(max-width: 780px)').matches
                 }}
-                aria-pressed={d === current}
+                aria-pressed={d.key === current?.key}
               >
                 <div>
                   <strong>
                     {d.title || d.key}
-                    {regulated(d, m) && <ShieldAlert className="warn" />}
-                    {m?.label && <i className={'tag ' + m.label} />}
+                    {d.regulated && <ShieldAlert className="warn" />}
+                    {d.label && <i className={'tag ' + d.label} />}
                   </strong>
                   <code>{d.key}</code>
                 </div>
                 <code>{address(d)}</code>
-                <strong>{x === undefined ? '–' : format(physical(d, x))}</strong>
+                <strong>{value === undefined ? '–' : format(value)}</strong>
                 <span>{d.unit || '–'}</span>
                 <span title={flags?.join(', ') ?? 'Im Bereich'}>
-                  {x === undefined ? (
+                  {value === undefined ? (
                     <CircleDashed aria-label="Fehlt" />
                   ) : flags ? (
                     <TriangleAlert className="warn" aria-label="Auffällig" />
@@ -500,7 +487,7 @@ export function Workbench() {
               </button>
             )
           })}
-          {!visible.length && (
+          {!waiting && !total && (
             <div className="empty">
               Keine passenden Parameter.{' '}
               <button
@@ -516,26 +503,25 @@ export function Workbench() {
           )}
           <div className="pager">
             <small>
-              {visible.length ? start + 1 : 0}–{Math.min(start + size, visible.length)} von{' '}
-              {visible.length}
+              {total ? start + 1 : 0}–{Math.min(start + size, total)} von {total}
             </small>
             <div className="flex gap-2">
               <button
                 aria-label="Zurück"
-                disabled={!start}
+                disabled={waiting || !start}
                 onClick={() => {
                   setOffset(start - size)
-                  setSelected(visible[start - size]!.key)
+                  setSelected('')
                 }}
               >
                 <ChevronLeft />
               </button>
               <button
                 aria-label="Weiter"
-                disabled={start + size >= visible.length}
+                disabled={waiting || start + size >= total}
                 onClick={() => {
                   setOffset(start + size)
-                  setSelected(visible[start + size]!.key)
+                  setSelected('')
                 }}
               >
                 <ChevronRight />
@@ -543,7 +529,7 @@ export function Workbench() {
             </div>
           </div>
         </section>
-        {current && <Inspector key={r.hash + current.key} def={current} />}
+        {current && <Inspector key={hash + current.key} def={current} waiting={waiting} />}
       </div>
     </>
   )

@@ -13,6 +13,12 @@ Jede Zeile benennt genau eine Invariante. Für jede gibt es eine ausführbare Un
 | INV-07 | U07 Warnung, Sperre und Freigabe | P07 geänderte geschützte Werte | I07 Prüfpflicht über Nachfolger und Fahrzeug | E07 Rolle für Review wechseln |
 | INV-08 | U08 feste Basis, sparsamer Patch | P08 beliebige Änderungsfolgen | I08 verzweigte Historie erneut öffnen | E08 Variante anlegen |
 
+## Arbeitsabläufe zwischen Browser und Worker
+
+[tests/worker.test.ts](../tests/worker.test.ts) prüft Seitenwechsel, unveränderte Reihenfolge, leere Treffer, Vorschauwechsel, Rollenprüfung bei Bestätigung, fehlgeschlagenes Speichern und ungültige Abfragen. Weitere Fälle decken Tabellenumrechnung, HEX-Rundlauf, Klassifikation, mehrseitige Konflikte und vollständigen Audit-Druck ab.
+
+[e2e/transfer.spec.ts](../e2e/transfer.spec.ts) misst die Antworten im Browser für einen synthetischen Block mit 10.000 Parametern. Jede beobachtete Antwort beim Öffnen, Importieren, Ändern und Zurückwechseln muss als UTF-8-JSON kleiner als 32 KiB bleiben. Der Test sucht zusätzlich nach dem Quelltextmarker, Journal, Revisions- und Schemasammlungen und dem letzten, unsichtbaren Schlüssel. Diese Grenze gilt für genau diesen Testfall. Bewusst ausgelöste Exporte und Druckansichten haben eigene Tests. Eine gezielt zurückgehaltene Suchanfrage prüft die Reihenfolge der Antworten ohne feste Wartezeit.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

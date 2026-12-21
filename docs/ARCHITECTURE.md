@@ -71,18 +71,26 @@ OPFS nutzt vollständige SQLite-Abbilder über austauschbare Dateischreiber. Fal
 
 ## Worker-Protokoll
 
-Ein lokaler Client serialisiert Anfragen mit eindeutiger numerischer ID. Jede Nachricht enthält eine Operation und deren Nutzdaten. Antworten enthalten dieselbe ID und entweder Ergebnis oder Fehler. Veraltete Antworten verwerfen. Ein Worker-Abbruch erfordert Neuöffnung des letzten persistenten Stands. Projektänderungen verwenden eine private Kandidatenstruktur. Die UI bestätigt erst nach erfolgreichem Speichern.
+Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nacheinander und antwortet pro ID mit einem Ergebnis oder einem Fehler. Die Nachrichtentypen stehen in [protocol.ts](../src/protocol.ts). [engine.worker.ts](../src/engine.worker.ts) bindet SQLite, Speicher und Merge-Worker an. [session.ts](../src/session.ts) verwaltet die aktive Variante, [projection.ts](../src/projection.ts) liefert die angeforderten Ausschnitte.
 
-| Operation | Eingabe | Ergebnis |
+| Operation | Eingabe | Ergebnis für die Oberfläche |
 | --- | --- | --- |
-| open | keine | geprüfter Stand und Speicherart |
-| select | Varianten-ID | ausgewertete Variante |
-| apply | Akteur, Begründung, typisiertes Kommando und erwarteter Endhash | aktualisierte Projektion und Journal |
-| reset | Administration, A2L und Projektkennung | neues lokales Projekt nach Bestätigung |
-| import | Ziel, Text und Dateityp | geprüftes Schema oder Änderungsvorschlag |
-| merge | zwei Revisionszweige | sortierte Werte und Konflikte |
-| export | Ziel und Format | Bytes und SHA-256 |
-| restore | Snapshot und erwarteter Stand | validierter Ersatz nach Bestätigung |
+| `open`, `select` | Start oder Varianten-ID | Speicherart, Projektname, Variantenübersicht, Softwarestand, Hashes, Freigabestatus, Zähler, Gruppen und erste Seite |
+| `apply` | Akteur, Begründung, typisiertes Kommando und erwarteter Endhash | Aktualisierte Übersicht nach erfolgreichem Speichern |
+| `catalogue`, `convert` | Suche, Filter, Sortierung, Position und Auswahl oder ein Rohwert zu einer Kennung | Bis zu acht Zeilen und die Details einer Auswahl oder ein Umrechnungswert. Fehlende Tabellenzuordnung ergibt `null` |
+| `history`, `audit`, `warnings` | Position und ggf. Kennung oder Suchtext | Bis zu 40 Einträge pro Abruf |
+| `evidence`, `print` | Ereignishash oder Suchtext | Einzelbeleg oder alle gefilterten Belege für den Druck, jeweils ohne A2L-Quelltext |
+| `review`, `changes` | Position, bei Migration zusätzlich die Vorschau-ID | Bis zu 50 Befunde oder klassifizierte Schemaänderungen |
+| `keys` | Auswahlbereich, Suche und Position | Bis zu 100 Kennungen |
+| `components`, `vehicles`, `permissions` | Zugehörige Ansicht | Komponenten mit Kennungen, Fahrzeugzuordnungen oder aktuelle Rechte |
+| `import` | Lokale Datei und ggf. Modul | Modulauswahl oder Vorschau-ID, Art, Anzahl und ggf. Projektname |
+| `confirm`, `discard` | Vorschau-ID und für die Übernahme Aktion und Ziel | Gespeicherte Übersicht oder Bestätigung des Verwerfens |
+| `merge` | Quellvariante und Position | Anzahl eindeutiger Werte, Konfliktzahl und bis zu 40 Konflikte. Das Kommando prüft die Entscheidungen erneut |
+| `export` | Format | Dateiname, SHA-256 und übertragener ArrayBuffer |
+
+Der Worker prüft bei Leseabfragen den Journal-Endhash und die aktive Variante. Die Oberfläche ordnet jede Antwort der zugehörigen Suche und Auswahl zu. Solange eine neue Seite aussteht, bleibt die vorige Seite sichtbar und für Eingaben gesperrt. Die Analyse gehört zum aktuellen Stand. Suchindex und Sortierung lassen sich pro unveränderlichem Schema wiederverwenden.
+
+Eine Sitzung hält höchstens eine offene Importvorschau. Ein neuer Importversuch, ein Variantenwechsel oder das erfolgreiche Speichern verwerfen sie. Eine verspätete Abbruchnachricht kann nur die passende Vorschau entfernen. Ein Projektwechsel über eine neue A2L oder einen Snapshot erfordert die explizite Ersetzungsbestätigung. Bei einem Speicherfehler bleibt der vorherige Stand aktiv. Nach einem Worker-Abbruch lädt ein Neustart den letzten persistenten Stand.
 
 Der Domänen-Worker führt auch die Statistik aus. Für große Merges gehen disjunkte lexikografisch sortierte Schlüsselbereiche an bis zu vier Worker. Die Zusammensetzung folgt der Bereichsfolge. Keine Zeit- oder Zufallsdaten als implizite Eingaben der Domäne. Eine Grenze für Bytes, Blocktiefe und Anzahl Parameter schützt den Speicher. 16,7 ms pro Frame sind ein Messziel auf definierter Referenzhardware.
 

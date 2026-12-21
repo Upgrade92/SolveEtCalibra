@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   Check,
   CircleCheck,
@@ -8,29 +8,34 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from 'lucide-react'
-import { head, roles, schema, type Command, type MergeResult } from './core'
+import { roles, type Command } from './core'
 import { actions } from './reports'
-import { describe, Note, request, short, stamp, useWorkspace, type Page } from './workspace'
+import type { AuditRow, Replies } from './protocol'
+import { Note, short, stamp, useWorkspace, useRead, usePages, type Page } from './workspace'
 
-function Multi({
+type Selection = { selected: string[]; set: (v: string[]) => void; title: string }
+function Options({
   options,
   selected,
   set,
   title,
-}: {
+  query,
+  change,
+  search,
+  more,
+}: Selection & {
   options: string[]
-  selected: string[]
-  set: (v: string[]) => void
-  title: string
+  query: string
+  change: (q: string) => void
+  search: boolean
+  more?: ReactNode
 }) {
-  const [query, change] = useState('')
-  const show = options.filter((k) => k.toLowerCase().includes(query.toLowerCase()))
   return (
     <div className="multi">
       <h3>
         {title} · {selected.length}
       </h3>
-      {options.length > 12 && (
+      {search && (
         <input
           type="search"
           placeholder="Filtern …"
@@ -40,7 +45,7 @@ function Multi({
         />
       )}
       <div>
-        {show.slice(0, 200).map((k) => (
+        {options.map((k) => (
           <label key={k}>
             <input
               type="checkbox"
@@ -52,44 +57,78 @@ function Multi({
             {k}
           </label>
         ))}
-        {show.length > 200 && (
-          <small>Die ersten 200 Treffer sind sichtbar. Suche eingrenzen.</small>
-        )}
+        {more}
       </div>
     </div>
   )
 }
+function Multi({ options, ...props }: Selection & { options: string[] }) {
+  const [query, change] = useState('')
+  const show = options.filter((k) => k.toLowerCase().includes(query.toLowerCase()))
+  return (
+    <Options {...props} options={show} query={query} change={change} search={options.length > 12} />
+  )
+}
+function Keys({ source, ...props }: Selection & { source: 'assigned' | 'all' }) {
+  const [query, change] = useState('')
+  const { items, more } = usePages({ op: 'keys', source, search: query }, 'Weitere Parameter')
+  return <Options {...props} options={items} query={query} change={change} search more={more} />
+}
+function EventRow({ row: e, printed }: { row: AuditRow; printed?: string }) {
+  const [open, setOpen] = useState(false)
+  const evidence = useRead(
+    open && printed === undefined ? { op: 'evidence', hash: e.hash } : undefined,
+  )
+  return (
+    <details
+      open={printed !== undefined || open}
+      onToggle={(event) => {
+        if (printed === undefined) setOpen(event.currentTarget.open)
+      }}
+    >
+      <summary>
+        <div>
+          <small>
+            {stamp(e.at)} · {roles[e.user]}
+          </small>
+          <h3>
+            {actions[e.kind]}
+            {e.v ? ' · ' + e.v : ''} {e.warning && <span className="state amber">CB Warning</span>}
+          </h3>
+          <p>{e.note}</p>
+        </div>
+        <code>{short(e.hash)}</code>
+      </summary>
+      <div className="evidence">
+        <small>SHA-256 · {e.hash}</small>
+        <small>Vorgänger · {e.prev}</small>
+        <small>Datenbasis · {e.parent ?? '–'}</small>
+        <pre>{printed ?? evidence}</pre>
+      </div>
+    </details>
+  )
+}
 export function Audit() {
-  const { p } = useWorkspace()
-  const [q, setQ] = useState(''),
-    [limit, setLimit] = useState(40)
-  const rows = p.log
-    .filter((e) =>
-      [
-        e.note,
-        e.user,
-        e.hash,
-        actions[e.cmd.kind],
-        e.warning ? 'CB Warning' : '',
-        'v' in e.cmd ? e.cmd.v : '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(q.toLowerCase()),
-    )
-    .reverse()
+  const { name } = useWorkspace()
+  const [search, setSearch] = useState(''),
+    [printing, setPrinting] = useState(false)
+  const { items, total, more } = usePages({ op: 'audit', search }, 'Weitere Ereignisse')
+  const all = useRead(printing ? { op: 'print', search } : undefined)
+  useEffect(() => {
+    if (!all) return
+    const frame = requestAnimationFrame(() => {
+      window.print()
+      setPrinting(false)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [all])
   return (
     <div className="card audit">
       <div className="cardhead">
         <h2>
-          {p.name} · {rows.length} Ereignisse
+          {name} · {all?.length ?? total ?? '…'} Ereignisse
         </h2>
-        <button
-          onClick={() => {
-            setLimit(rows.length)
-            setTimeout(() => window.print(), 120)
-          }}
-        >
+        <button onClick={() => setPrinting(true)} disabled={printing}>
           <Printer />
           Druck / PDF
         </button>
@@ -99,72 +138,31 @@ export function Audit() {
           type="search"
           placeholder="Historie durchsuchen …"
           aria-label="Historie durchsuchen"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
+          value={search}
+          disabled={printing}
+          onChange={(e) => setSearch(e.target.value)}
         />
       </div>
-      {rows.slice(0, limit).map((e) => {
-        const cmd = e.cmd
-        return (
-          <details key={e.hash}>
-            <summary>
-              <div>
-                <small>
-                  {stamp(e.at)} · {roles[e.user]}
-                </small>
-                <h3>
-                  {actions[cmd.kind]}
-                  {'v' in cmd ? ' · ' + cmd.v : ''}{' '}
-                  {e.warning && <span className="state amber">CB Warning</span>}
-                </h3>
-                <p>{e.note}</p>
-              </div>
-              <code>{short(e.hash)}</code>
-            </summary>
-            <div className="evidence">
-              <small>SHA-256 · {e.hash}</small>
-              <small>Vorgänger · {e.prev}</small>
-              <small>Datenbasis · {e.parent ?? '–'}</small>
-              <pre>
-                {JSON.stringify(
-                  {
-                    ...cmd,
-                    ...('source' in cmd
-                      ? { source: undefined, software: p.schemas[e.hash]?.name }
-                      : {}),
-                    ...(e.changes ?? {}),
-                  },
-                  null,
-                  2,
-                )}
-              </pre>
-            </div>
-          </details>
-        )
-      })}
-      {limit < rows.length && (
-        <button onClick={() => setLimit(limit + 40)}>Weitere Ereignisse</button>
-      )}
+      {all
+        ? all.map((e) => <EventRow key={'print' + e.hash} row={e} printed={e.evidence} />)
+        : items.map((e) => <EventRow key={e.hash} row={e} />)}
+      {!printing && more}
     </div>
   )
 }
 function Merger() {
-  const { p, v, commit, user, busy } = useWorkspace(),
-    r = head(p, v)
-  const options = Object.keys(p.variants).filter((k) => k !== v && head(p, k).schema === r.schema)
+  const { variants, v, commit, user, busy } = useWorkspace()
+  const options = Object.keys(variants).filter(
+    (k) => k !== v && variants[k]!.schema === variants[v]!.schema,
+  )
   const [other, select] = useState(options[0] ?? ''),
-    [result, setResult] = useState<MergeResult>(),
-    [info, setInfo] = useState('')
+    [offset, setOffset] = useState<number>()
   const [note, setNote] = useState(''),
     [choices, setChoices] = useState<Record<string, 'A' | 'B'>>({})
-  const load = async () => {
-    setInfo('')
+  const result = useRead(offset === undefined ? undefined : { op: 'merge', other, offset })
+  const load = () => {
     setChoices({})
-    try {
-      setResult(await request<MergeResult>({ op: 'merge', v, other }))
-    } catch (e) {
-      setInfo(describe(e))
-    }
+    setOffset(0)
   }
   return (
     <div className="card pad stack">
@@ -181,7 +179,8 @@ function Merger() {
               value={other}
               onChange={(e) => {
                 select(e.target.value)
-                setResult(undefined)
+                setOffset(undefined)
+                setChoices({})
               }}
             >
               {options.map((k) => (
@@ -190,42 +189,52 @@ function Merger() {
             </select>
           </label>
           <button onClick={load}>Vergleichen</button>
-          {info && <p role="alert">{info}</p>}
-          {result && (
+          {result && offset !== undefined && (
             <>
               <p>
-                {Object.keys(result.conflicts).length}{' '}
-                {Object.keys(result.conflicts).length === 1 ? 'Konflikt' : 'Konflikte'} ·{' '}
-                {Object.keys(result.patch).length} eindeutige Werte
+                {result.total} {result.total === 1 ? 'Konflikt' : 'Konflikte'} · {result.automatic}{' '}
+                eindeutige Werte
               </p>
-              {Object.entries(result.conflicts).map(([k, [base, a, b]]) => (
+              {result.items.map(([k, [base, a, b]]) => (
                 <label key={k}>
                   {k} · Basis {base ?? '–'}
                   <select
                     value={choices[k] ?? ''}
-                    onChange={(e) => setChoices({ ...choices, [k]: e.target.value as 'A' | 'B' })}
+                    onChange={(e) => {
+                      const next = { ...choices }
+                      if (e.target.value) next[k] = e.target.value as 'A' | 'B'
+                      else delete next[k]
+                      setChoices(next)
+                    }}
                   >
                     <option value="">Entscheidung wählen</option>
                     <option value="A">
-                      {v} · {a}
+                      {v} · {a ?? '–'}
                     </option>
                     <option value="B">
-                      {other} · {b}
+                      {other} · {b ?? '–'}
                     </option>
                   </select>
                 </label>
               ))}
+              {offset > 0 && (
+                <button onClick={() => setOffset(Math.max(0, offset - 40))}>
+                  Vorherige Konflikte
+                </button>
+              )}
+              {offset + result.items.length < result.total && (
+                <button onClick={() => setOffset(offset + result.items.length)}>
+                  Weitere Konflikte
+                </button>
+              )}
               <Note value={note} change={setNote} />
               <button
                 className="primary"
                 disabled={
                   busy ||
                   !note.trim() ||
-                  !(
-                    user === 'pilot' ||
-                    (user === 'admin' && !Object.keys(result.conflicts).length)
-                  ) ||
-                  Object.keys(result.conflicts).some((k) => !choices[k])
+                  !(user === 'pilot' || (user === 'admin' && !result.total)) ||
+                  Object.keys(choices).length !== result.total
                 }
                 onClick={() => commit({ kind: 'merge', v, other, choices }, note)}
               >
@@ -240,18 +249,106 @@ function Merger() {
     </div>
   )
 }
+function Findings() {
+  const { total, findingCount } = useWorkspace()
+  const findings = usePages({ op: 'review' }, 'Weitere Befunde')
+  const warnings = usePages({ op: 'warnings' }, 'Weitere Warnungen')
+  return (
+    <>
+      <div className={findingCount ? 'notice' : 'info'}>
+        {findingCount ? <TriangleAlert /> : <CircleCheck />}
+        {total} Parameter · {findingCount} Befunde
+      </div>
+      <p>
+        Physikalische Grenzen gelten immer. Ab vier früheren Werten prüft die Engine zusätzlich
+        Z-Score und Interquartilsabstand.
+      </p>
+      {findings.items.map(([k, a]) => (
+        <div key={k} className="pair">
+          <code>{k}</code>
+          <strong className="warn">{a.join(' · ')}</strong>
+        </div>
+      ))}
+      {findings.more}
+      {!!findingCount && (
+        <p>
+          MISSING bedeutet fehlender Wert, LIMIT eine Grenzverletzung. Z und IQR kennzeichnen
+          statistische Auffälligkeiten.
+        </p>
+      )}
+      <div className="line" />
+      <h3>CB Warnings</h3>
+      {warnings.items.map((e) => (
+        <div key={e.hash} className="history">
+          <small>
+            {stamp(e.at)} · {short(e.hash)}
+          </small>
+          <p>
+            {e.key ? e.key + ' · ' : ''}
+            {e.note}
+          </p>
+        </div>
+      ))}
+      {warnings.more}
+      {warnings.total === 0 && (
+        <p>Keine direkten Warnungen im Zweig. Geerbte Prüfpflichten gelten ebenfalls.</p>
+      )}
+    </>
+  )
+}
+function Permissions({ grants }: { grants: Replies['permissions'] }) {
+  const { groups: available, user, commit, busy } = useWorkspace()
+  const [keys, setKeys] = useState(grants.keys),
+    [groups, setGroups] = useState(grants.groups),
+    [note, setNote] = useState('')
+  return (
+    <>
+      <p>
+        Schreibrechte gelten projektweit für genau diese Kennungen oder Funktionsgruppen. Nur
+        Administratoren dürfen die Zuweisung ändern.
+      </p>
+      <Multi
+        title="Funktionsgruppen"
+        options={[...new Set([...grants.groups, ...available])]}
+        selected={groups}
+        set={setGroups}
+      />
+      <Keys title="Parameter" source="all" selected={keys} set={setKeys} />
+      <Note value={note} change={setNote} />
+      <button
+        className="primary"
+        disabled={busy || user !== 'admin' || !note.trim()}
+        onClick={() => commit({ kind: 'grant', keys, groups }, note)}
+      >
+        Rechte speichern
+      </button>
+    </>
+  )
+}
 export function Workflow({ page }: { page: Page }) {
-  const { p, v, commit, switchTo, analysis, busy, user } = useWorkspace(),
-    r = head(p, v),
-    s = schema(p, r)
+  const {
+    v,
+    commit,
+    switchTo,
+    busy,
+    user,
+    variants: byName,
+    hash,
+    pending: requiresReview,
+    approved,
+    released,
+    findingCount,
+    name: projectName,
+  } = useWorkspace()
+  const components = useRead(page === 'Komponenten' ? { op: 'components' } : undefined)
+  const vehicles = useRead(page === 'Fahrzeug' ? { op: 'vehicles' } : undefined)
+  const grants = useRead(page === 'Zugriffsrechte' ? { op: 'permissions' } : undefined)
   const [id, setId] = useState(''),
     [note, setNote] = useState(''),
-    [keys, setKeys] = useState<string[]>(page === 'Zugriffsrechte' ? p.grants.keys : []),
-    [groups, setGroups] = useState(p.grants.groups)
-  const [name, setName] = useState(p.name)
+    [keys, setKeys] = useState<string[]>([]),
+    [name, setName] = useState(projectName)
   const sup = user === 'admin' || user === 'pilot',
-    released = p.released.includes(r.hash),
-    pending = r.pending && !p.approved.includes(r.hash)
+    pending = requiresReview && !approved
   const button = (text: string, cmd: Command, allow = true) => (
     <button
       className="primary"
@@ -283,7 +380,7 @@ export function Workflow({ page }: { page: Page }) {
       />
     </label>
   )
-  const variants = Object.keys(p.variants)
+  const variants = Object.keys(byName)
   let left: ReactNode, right: ReactNode
   if (page === 'Varianten') {
     left = (
@@ -292,8 +389,7 @@ export function Workflow({ page }: { page: Page }) {
           'Varianten im Projekt',
           <>
             {variants.map((k) => {
-              const a = p.variants[k]!,
-                b = a.base && p.revs[a.base]
+              const a = byName[k]!
               return (
                 <button
                   key={k}
@@ -304,7 +400,8 @@ export function Workflow({ page }: { page: Page }) {
                   <div>
                     <strong>{k}</strong>
                     <small>
-                      {a.xcu} · {b ? 'Basis ' + b.v + ' / ' + short(b.hash) : 'Wurzel'}
+                      {a.xcu} ·{' '}
+                      {a.base ? 'Basis ' + a.baseVariant + ' / ' + short(a.base) : 'Wurzel'}
                     </small>
                   </div>
                   <code>{short(a.head)}</code>
@@ -327,59 +424,15 @@ export function Workflow({ page }: { page: Page }) {
         )}
       </>
     )
-    right = <Merger key={r.hash} />
+    right = <Merger key={hash} />
   } else if (page === 'Prüfung') {
-    const findings = Object.entries(analysis.findings)
-    left = form(
-      'Grenzwerte',
-      <>
-        <div className={findings.length ? 'notice' : 'info'}>
-          {findings.length ? <TriangleAlert /> : <CircleCheck />}
-          {Object.keys(s.params).length} Parameter · {findings.length} Befunde
-        </div>
-        <p>
-          Physikalische Grenzen gelten immer. Ab vier früheren Werten prüft die Engine zusätzlich
-          Z-Score und Interquartilsabstand.
-        </p>
-        {findings.map(([k, a]) => (
-          <div key={k} className="pair">
-            <code>{k}</code>
-            <strong className="warn">{a.join(' · ')}</strong>
-          </div>
-        ))}
-        {!!findings.length && (
-          <p>
-            MISSING bedeutet fehlender Wert, LIMIT eine Grenzverletzung. Z und IQR kennzeichnen
-            statistische Auffälligkeiten.
-          </p>
-        )}
-        <div className="line" />
-        <h3>CB Warnings</h3>
-        {p.log
-          .filter((e) => e.warning && 'v' in e.cmd && e.cmd.v === v)
-          .reverse()
-          .map((e) => (
-            <div key={e.hash} className="history">
-              <small>
-                {stamp(e.at)} · {short(e.hash)}
-              </small>
-              <p>
-                {e.cmd.kind === 'metadata' ? e.cmd.key + ' · ' : ''}
-                {e.note}
-              </p>
-            </div>
-          ))}
-        {!p.log.some((e) => e.warning && 'v' in e.cmd && e.cmd.v === v) && (
-          <p>Keine direkten Warnungen im Zweig. Geerbte Prüfpflichten gelten ebenfalls.</p>
-        )}
-      </>,
-    )
+    left = form('Grenzwerte', <Findings />)
     right = form(
       'Freigabe',
       <>
         <div className="pair">
           <strong>{v}</strong>
-          <code>{short(r.hash)}</code>
+          <code>{short(hash)}</code>
         </div>
         {released ? (
           <div className="info">
@@ -396,7 +449,7 @@ export function Workflow({ page }: { page: Page }) {
             ) : (
               <div className="info">
                 <CircleCheck />
-                {r.pending ? 'Review bestätigt' : 'Kein offenes Review'}
+                {requiresReview ? 'Review bestätigt' : 'Kein offenes Review'}
               </div>
             )}
             <p>
@@ -408,7 +461,7 @@ export function Workflow({ page }: { page: Page }) {
             {button(
               'Stand freigeben',
               { kind: 'release', v },
-              user === 'pilot' && !pending && !findings.length,
+              user === 'pilot' && !pending && !findingCount,
             )}
           </>
         )}
@@ -418,25 +471,23 @@ export function Workflow({ page }: { page: Page }) {
     left = form(
       'Komponentenbibliothek',
       <>
-        {!Object.keys(p.components).length && <p>Keine gespeicherten Komponenten.</p>}
-        {Object.entries(p.components).map(([id, versions]) =>
-          versions.map(({ rev, keys }, i) => (
-            <div className="history" key={rev + id + i}>
-              <h3>
-                {id} · v{i + 1}
-              </h3>
-              <small>
-                {p.revs[rev]?.v} · {short(rev)}
-              </small>
-              <p>{keys.join(', ')}</p>
-              {button(
-                'Auf ' + v + ' anwenden',
-                { kind: 'use', v, id, version: i + 1 },
-                user !== 'authority',
-              )}
-            </div>
-          )),
-        )}
+        {components?.length === 0 && <p>Keine gespeicherten Komponenten.</p>}
+        {components?.map(({ id, rev, keys, version, v: source }) => (
+          <div className="history" key={rev + id + version}>
+            <h3>
+              {id} · v{version}
+            </h3>
+            <small>
+              {source} · {short(rev)}
+            </small>
+            <p>{keys.join(', ')}</p>
+            {button(
+              'Auf ' + v + ' anwenden',
+              { kind: 'use', v, id, version },
+              user !== 'authority',
+            )}
+          </div>
+        ))}
         <p>Für Übernahme und neue Version gilt der gemeinsame Kommentar.</p>
         {reason}
       </>,
@@ -446,12 +497,7 @@ export function Workflow({ page }: { page: Page }) {
       <>
         {input('Komponentenname')}
         <p>Ein bestehender Name erzeugt eine weitere Version.</p>
-        <Multi
-          title="Parameter"
-          options={Object.keys(analysis.raw)}
-          selected={keys}
-          set={setKeys}
-        />
+        <Keys title="Parameter" source="assigned" selected={keys} set={setKeys} />
         {button(
           'Version speichern',
           { kind: 'capture', v, id, keys },
@@ -463,13 +509,13 @@ export function Workflow({ page }: { page: Page }) {
     left = form(
       'Fahrzeugstände',
       <>
-        {!Object.keys(p.vehicles).length && <p>Noch kein Fahrzeugstand angelegt.</p>}
-        {Object.entries(p.vehicles).map(([id, units]) => (
+        {vehicles?.length === 0 && <p>Noch kein Fahrzeugstand angelegt.</p>}
+        {vehicles?.map(({ id, units }) => (
           <section className="history" key={id}>
             <h3>{id}</h3>
-            {Object.entries(units).map(([x, h]) => (
+            {units.map(({ xcu: x, rev: h, v: source }) => (
               <div key={x} className="pair">
-                {x} · {p.revs[h]?.v}
+                {x} · {source}
                 <code>{short(h)}</code>
               </div>
             ))}
@@ -484,7 +530,7 @@ export function Workflow({ page }: { page: Page }) {
         <p>Mindestens zwei freigegebene Varianten verschiedener xCUs wählen.</p>
         <Multi
           title="Freigegebene Varianten"
-          options={variants.filter((k) => p.released.includes(head(p, k).hash))}
+          options={variants.filter((k) => byName[k]!.released)}
           selected={keys}
           set={setKeys}
         />
@@ -529,33 +575,11 @@ export function Workflow({ page }: { page: Page }) {
         {button(
           'Projekt umbenennen',
           { kind: 'rename', name },
-          user === 'admin' && name !== p.name,
+          user === 'admin' && name !== projectName,
         )}
       </>,
     )
-    right = form(
-      'Calibration Engineer',
-      <>
-        <p>
-          Schreibrechte gelten projektweit für genau diese Kennungen oder Funktionsgruppen. Nur
-          Administratoren dürfen die Zuweisung ändern.
-        </p>
-        <Multi
-          title="Funktionsgruppen"
-          options={[...new Set([...groups, ...Object.values(s.params).map((d) => d.group)])]}
-          selected={groups}
-          set={setGroups}
-        />
-        <Multi
-          title="Parameter"
-          options={[...new Set([...keys, ...Object.keys(s.params)])]}
-          selected={keys}
-          set={setKeys}
-        />
-        {reason}
-        {button('Rechte speichern', { kind: 'grant', keys, groups }, user === 'admin')}
-      </>,
-    )
+    right = form('Calibration Engineer', grants && <Permissions grants={grants} />)
   }
   return (
     <div className="columns">

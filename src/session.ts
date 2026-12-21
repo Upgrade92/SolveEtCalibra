@@ -1,0 +1,222 @@
+import {
+  apply,
+  diff,
+  empty,
+  inputs,
+  merge,
+  sha,
+  tip,
+  type Project,
+  type User,
+  type Command,
+  type MergeResult,
+} from './core'
+import { MAX_BYTES, toJSON } from './database'
+import {
+  decode,
+  encode,
+  moduleNames,
+  selectModule,
+  parseA2L,
+  readImage,
+  serializeA2L,
+  type Raw,
+} from './formats'
+import { check } from './image'
+import { audit } from './reports'
+import { page, projectView } from './projection'
+import type {
+  Request,
+  Replies,
+  Result,
+  Output,
+  Transfer,
+  ImportResult,
+  Comparison,
+} from './protocol'
+
+interface Services {
+  storage: string
+  save: (p: Project) => Promise<void>
+  encode: (p: Project) => Uint8Array
+  load: (file: File) => Promise<Project>
+}
+type Staged =
+  | { kind: 'snapshot'; project: Project; ticket: number }
+  | { kind: 'values'; patch: Raw; ticket: number }
+  | { kind: 'schema'; source: string; changes: Replies['changes']['items']; ticket: number }
+type Compare = (parts: [Raw, Raw, Raw]) => Promise<MergeResult>
+
+// The worker serializes all requests. Only a successful save may replace the active projection.
+export function createSession(
+  p: Project,
+  services: Services,
+  compare: Compare = async (parts) => merge(...parts),
+) {
+  let current = Object.keys(p.variants)[0]!
+  let active = projectView(p, current, services.storage)
+  let serial = 0,
+    staged: Staged | undefined
+  let comparison: (Comparison & { other: string }) | undefined
+  async function activate(next: Project, v: string, persist: boolean) {
+    const projection = projectView(next, v, services.storage)
+    const view = projection.view()
+    if (persist) await services.save(next)
+    p = next
+    current = v
+    active = projection
+    staged = undefined
+    comparison = undefined
+    return view
+  }
+  async function commit(cmd: Command, user: User, note: string) {
+    const next = await apply(p, cmd, user, note, new Date().toISOString())
+    return activate(next, cmd.kind === 'branch' ? cmd.id : 'v' in cmd ? cmd.v : current, true)
+  }
+  async function preview(f: File, module?: string): Promise<ImportResult> {
+    staged = undefined
+    const ticket = ++serial,
+      ext = f.name.split('.').at(-1)?.toLowerCase()
+    check(f.size <= MAX_BYTES, 'SIZE')
+    if (ext === 'json' || ext === 'sqlite') {
+      const project = await services.load(f)
+      check(Object.keys(project.variants).length, 'SCHEMA')
+      staged = { kind: 'snapshot', project, ticket }
+      return { kind: 'snapshot', ticket, snapshot: project.name, count: project.log.length }
+    }
+    check(f.size <= 16000000, 'SIZE')
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer())
+    if (ext === 'a2l') {
+      const names = moduleNames(text)
+      if (names.length > 1 && !module) return { kind: 'modules', ticket, modules: names }
+      const source = module ? selectModule(text, module) : text
+      const next = parseA2L(source)
+      const delta = diff(active.s, next)
+      const changes: Replies['changes']['items'] = []
+      for (const kind of ['ADDED', 'REMOVED', 'TYPE_CHANGED'] as const) {
+        for (const key of delta[kind]) changes.push([kind, key])
+      }
+      staged = { kind: 'schema', ticket, source, changes }
+      return { kind: 'schema', ticket, count: Object.keys(next.params).length }
+    }
+    check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
+    const patch = readImage(active.s, decode(text, ext === 'hex' ? 'hex' : 's19'))
+    staged = { kind: 'values', ticket, patch }
+    return { kind: 'values', ticket, count: Object.keys(patch).length }
+  }
+  async function confirm(r: Extract<Request, { op: 'confirm' }>) {
+    check(staged && staged.ticket === r.ticket, 'STALE')
+    const { user, note, action, v, id = '', xcu = '', name = '' } = r
+    if (staged.kind === 'snapshot') {
+      check(action === 'restore', 'VALIDATION')
+      check(r.replace === true, 'CONFIRM')
+      return activate(staged.project, Object.keys(staged.project.variants)[0]!, true)
+    }
+    if (staged.kind === 'values') {
+      check(action === 'write', 'VALIDATION')
+      return commit({ kind: 'write', v, patch: staged.patch }, user, note)
+    }
+    const { source } = staged
+    if (action === 'migrate') return commit({ kind: 'migrate', v, source }, user, note)
+    const cmd = { kind: 'create', v: id, xcu, source } as const
+    if (action === 'add') return commit(cmd, user, note)
+    check(action === 'new', 'VALIDATION')
+    check(user === 'admin', 'FORBIDDEN')
+    check(r.replace === true, 'CONFIRM')
+    const at = new Date().toISOString()
+    const renamed = await apply(empty(), { kind: 'rename', name }, user, note, at)
+    return activate(await apply(renamed, cmd, user, note, at), id, true)
+  }
+  async function download(f: Output): Promise<Transfer> {
+    const { s, analysis } = active
+    let data: string | Uint8Array
+    if (f === 'hex' || f === 's19') {
+      const { raw, findings } = analysis
+      check(Object.keys(raw).length === Object.keys(s.params).length, 'INCOMPLETE')
+      check(!Object.keys(findings).length, 'OUTLIER')
+      data = encode(s, raw, f)
+    } else if (f === 'a2l') data = serializeA2L(s)
+    else if (f === 'sqlite') data = services.encode(p)
+    else if (f === 'json') data = toJSON(p)
+    else data = audit(p, f)
+    const bytes =
+      typeof data === 'string'
+        ? new TextEncoder().encode(data)
+        : data.buffer instanceof ArrayBuffer && data.byteLength === data.buffer.byteLength
+          ? new Uint8Array(data.buffer)
+          : Uint8Array.from(data)
+    return {
+      name:
+        'SolveEtCalibra-' +
+        current +
+        '-' +
+        tip(p).slice(0, 8) +
+        '.' +
+        (f === 'audit' ? 'audit.json' : f),
+      bytes,
+      hash: await sha(bytes),
+    }
+  }
+  return async (r: Request): Promise<Result> => {
+    if ('expected' in r) check(r.expected === tip(p) && (!('v' in r) || r.v === current), 'STALE')
+    switch (r.op) {
+      case 'open':
+        return active.view()
+      case 'select':
+        return activate(p, r.v, false)
+      case 'apply':
+        if ('v' in r.cmd && r.cmd.kind !== 'create') check(r.cmd.v === current, 'STALE')
+        return commit(r.cmd, r.user, r.note)
+      case 'import':
+        return preview(r.file, r.module)
+      case 'confirm':
+        return confirm(r)
+      case 'discard':
+        if (staged?.ticket !== r.ticket) return false
+        staged = undefined
+        return true
+      case 'changes':
+        check(staged?.kind === 'schema' && staged.ticket === r.ticket, 'STALE')
+        return page(staged.changes, r.offset, 50)
+      case 'export':
+        return download(r.format)
+      case 'catalogue':
+        return active.catalogue(r)
+      case 'convert':
+        return active.convert(r.key, r.raw)
+      case 'history':
+        return active.history(r.key, r.offset)
+      case 'review':
+        return active.review(r.offset)
+      case 'warnings':
+        return active.warnings(r.offset)
+      case 'audit':
+        return active.audit(r.search, r.offset)
+      case 'print':
+        return active.print(r.search)
+      case 'evidence':
+        return active.evidence(r.hash)
+      case 'permissions':
+        return p.grants
+      case 'keys':
+        return active.keys(r.source, r.search, r.offset)
+      case 'components':
+        return active.components()
+      case 'vehicles':
+        return active.vehicles()
+      case 'merge': {
+        if (comparison?.other !== r.other) {
+          const { patch, conflicts } = await compare(inputs(p, current, r.other))
+          const items = Object.entries(conflicts)
+          comparison = {
+            other: r.other,
+            items,
+            automatic: Object.keys(patch).length,
+            total: items.length,
+          }
+        }
+        return { ...page(comparison.items, r.offset), automatic: comparison.automatic }
+      }
+    }
+  }
+}

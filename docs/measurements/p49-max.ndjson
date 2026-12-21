@@ -1,0 +1,5 @@
+{"chromium":"158.0.8127.0","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","workers":9,"sizes":[100000],"runs":3}
+{"size":100000,"run":0,"traffic":[{"op":"open","request":32,"file":0,"reply":2394},{"op":"import","request":146,"file":251,"reply":61},{"op":"confirm","request":263,"file":0,"reply":2254},{"op":"discard","request":46,"file":0,"reply":23},{"op":"catalogue","request":201,"file":0,"reply":339},{"op":"catalogue","request":200,"file":0,"reply":335},{"op":"catalogue","request":201,"file":0,"reply":956},{"op":"catalogue","request":201,"file":0,"reply":339},{"op":"apply","request":204,"file":0,"reply":2388},{"op":"select","request":47,"file":0,"reply":2604},{"op":"select","request":52,"file":0,"reply":2389}]}
+{"size":100000,"run":1,"frames":104,"durationMs":2079.2,"p50":16.7,"p95":51.6,"max":65.8,"over33ms":10}
+{"size":100000,"run":2,"frames":99,"durationMs":1768.1,"p50":16.7,"p95":33.7,"max":65.7,"over33ms":5}
+{"size":100000,"run":3,"frames":96,"durationMs":1975.2,"p50":16.7,"p95":55.1,"max":78.2,"over33ms":10}
