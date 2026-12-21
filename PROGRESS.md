@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.10 scripts/measure.mjs`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.11 src/session.ts`
 
 ## Protokoll
 
@@ -53,3 +53,9 @@
 - **P4.9d** 53 Fachtests und sieben gezielte Browserfälle bestanden. Eine absichtlich verzögerte Antwort hatte die Tabelle geleert. Die letzte Seite bleibt jetzt sichtbar und während der Abfrage gesperrt. Tests decken zusätzlich 4.096 Tabellenpunkte, 2.048 HEX-Werte, 61 Konflikte und die vollständige gefilterte Druckansicht ab.
 
 - **P4.9** Nach Neuinstallation und Wiederanlauf bestanden 53 Fachtests und 20 Browserfälle. Die Antwort auf eine Änderung bei 10.000 Parametern schrumpfte als UTF-8-JSON von 2.058.112 auf 2.383 Byte. Bei 100.000 Parametern wurden 2.388 Byte gemessen. 60 FPS bleiben offen. Als Nächstes sollen die Laufzeiten der einzelnen Arbeitsschritte getrennt erfasst werden.
+
+- **P4.10a** P4.9 mit Commit 4192bd1 in GitHub Actions 50920321606 erfolgreich geprüft und veröffentlicht. Fünf Messläufe mit 100.000 Parametern ergaben beim Wechsel zurück zur unveränderten Variante 86,1 ms bis zur Worker-Antwort und anschließend 3,2 ms bis zur DOM-Aktualisierung, jeweils im Median.
+
+- **P4.10b** Der Worker hält nur die aktive und die vorherige Auswertung für denselben Projektstand. Jeder erfolgreiche Schreibvorgang verwirft den bisherigen Stand einschließlich Berechtigungen. 55 Fachtests bestanden. Für den Rückwechsel bei 100.000 Parametern fiel die mediane Antwortzeit von 86,1 auf 2,3 ms.
+
+- **P4.10** 55 Fachtests, 20 Browserfälle, strikte Typprüfung, Build und npm audit erfolgreich. Messwerte und Grenzen dokumentiert. Bei 100.000 Parametern dauerte der Rückwechsel im Median 8,7 ms bis zum folgenden Animationscallback. Nächster Schritt ist die Vermeidung doppelter A2L-Verarbeitung bei Vorschau und Übernahme.

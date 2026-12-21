@@ -40,7 +40,7 @@ Playwright prüft die gebaute Anwendung unter `/SolveEtCalibra/`. Für eine vorh
 
 Das Projekt und die Umrechnungstabellen bleiben im Worker. Die Parameterliste zeigt acht Zeilen und die Details einer Auswahl. Die Prüfung lädt je 50 Befunde nach. Für den Audit-Druck werden alle Treffer des aktuellen Filters geladen.
 
-Nach dem Produktionsbuild misst `node scripts/measure.mjs` die Antwortgrößen und in separaten Durchläufen die Bildabstände. Die [Messwerte und Grenzen](docs/VALIDATION.md#messung-des-worker-protokolls) zeigen auch den Test mit 100.000 Parametern.
+Nach dem Produktionsbuild misst `node scripts/measure.mjs` die Antwortgrößen und in separaten Durchläufen die Bildabstände. Mit `MEASURE_PHASES=1` erfasst das Skript für jeden Schritt die Zeit bis zur Antwort, zur Aktualisierung der Seite und zum folgenden Animationsframe. Die [Messwerte und Grenzen](docs/VALIDATION.md#messung-des-worker-protokolls) zeigen auch den Test mit 100.000 Parametern.
 
 ## GitHub Pages
 

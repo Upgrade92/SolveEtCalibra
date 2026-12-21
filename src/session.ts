@@ -58,10 +58,29 @@ export function createSession(
   let serial = 0,
     staged: Staged | undefined
   let comparison: (Comparison & { other: string }) | undefined
-  async function activate(next: Project, v: string, persist: boolean) {
+  // Only keep the last pair of views. Grants and review decisions can change
+  // without a new revision, so any persisted project invalidates both.
+  let previous: { v: string; projection: typeof active } | undefined
+  function select(v: string) {
+    const projection =
+      v === current
+        ? active
+        : previous?.v === v
+          ? previous.projection
+          : projectView(p, v, services.storage)
+    const view = projection.view()
+    if (v !== current) previous = { v: current, projection: active }
+    current = v
+    active = projection
+    staged = undefined
+    comparison = undefined
+    return view
+  }
+  async function save(next: Project, v: string) {
     const projection = projectView(next, v, services.storage)
     const view = projection.view()
-    if (persist) await services.save(next)
+    await services.save(next)
+    previous = undefined
     p = next
     current = v
     active = projection
@@ -71,7 +90,7 @@ export function createSession(
   }
   async function commit(cmd: Command, user: User, note: string) {
     const next = await apply(p, cmd, user, note, new Date().toISOString())
-    return activate(next, cmd.kind === 'branch' ? cmd.id : 'v' in cmd ? cmd.v : current, true)
+    return save(next, cmd.kind === 'branch' ? cmd.id : 'v' in cmd ? cmd.v : current)
   }
   async function preview(f: File, module?: string): Promise<ImportResult> {
     staged = undefined
@@ -110,7 +129,7 @@ export function createSession(
     if (staged.kind === 'snapshot') {
       check(action === 'restore', 'VALIDATION')
       check(r.replace === true, 'CONFIRM')
-      return activate(staged.project, Object.keys(staged.project.variants)[0]!, true)
+      return save(staged.project, Object.keys(staged.project.variants)[0]!)
     }
     if (staged.kind === 'values') {
       check(action === 'write', 'VALIDATION')
@@ -125,7 +144,7 @@ export function createSession(
     check(r.replace === true, 'CONFIRM')
     const at = new Date().toISOString()
     const renamed = await apply(empty(), { kind: 'rename', name }, user, note, at)
-    return activate(await apply(renamed, cmd, user, note, at), id, true)
+    return save(await apply(renamed, cmd, user, note, at), id)
   }
   async function download(f: Output): Promise<Transfer> {
     const { s, analysis } = active
@@ -163,7 +182,7 @@ export function createSession(
       case 'open':
         return active.view()
       case 'select':
-        return activate(p, r.v, false)
+        return select(r.v)
       case 'apply':
         if ('v' in r.cmd && r.cmd.kind !== 'create') check(r.cmd.v === current, 'STALE')
         return commit(r.cmd, r.user, r.note)

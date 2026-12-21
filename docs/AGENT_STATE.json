@@ -25,9 +25,12 @@
     "P4.9b",
     "P4.9c",
     "P4.9d",
-    "P4.9"
+    "P4.9",
+    "P4.10a",
+    "P4.10b",
+    "P4.10"
   ],
-  "next_task": "P4.10 scripts/measure.mjs",
+  "next_task": "P4.11 src/session.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -38,5 +41,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "perf: keep calibration data inside the worker and page UI queries"
+  "last_commit_message": "perf: reuse the last variant and measure worker and UI latency separately"
 }

@@ -7,7 +7,7 @@ Datum 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, np
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, lokale Offline-Installation mit deaktivierten Lifecycle-Skripten |
-| Vitest | 53 von 53 Tests in sechs Dateien bestanden |
+| Vitest | 55 von 55 Tests in sechs Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
@@ -16,7 +16,7 @@ Datum 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, np
 | Playwright | 20 von 20 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 53 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 55 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -74,6 +74,29 @@ MEASURE_SIZES=100000 MEASURE_RUNS=3 node scripts/measure.mjs
 ```
 
 Die Rohdaten liegen als NDJSON für den [Vergleichsstand](measurements/p49-before.ndjson), für [P4.9](measurements/p49-after.ndjson) und für den [100.000er-Block](measurements/p49-max.ndjson) vor.
+
+## P4.10 · Zeit bis zur Anzeige
+
+Die Messung verwendet den oben beschriebenen Ablauf und dieselbe Browser- und Prozessorkonfiguration. Die [Ausgangsversion](https://github.com/Upgrade92/SolveEtCalibra/commit/4192bd13c9d6d7f3ab41e21b83aec49f5196fbec) baut beim Zurückwechseln die Auswertung einer unveränderten Variante erneut auf. P4.10 hält für diesen Fall die vorherige Auswertung im Worker bereit. Dafür belegt eine weitere Auswertung Speicher. Jede gespeicherte Änderung verwirft den bisherigen Stand, auch wenn sie ausschließlich Berechtigungen betrifft.
+
+```sh
+MEASURE_PHASES=1 MEASURE_SIZES=10000,100000 MEASURE_RUNS=5 node scripts/measure.mjs
+```
+
+Der Messmodus erfasst im Testbrowser für jede Nachricht drei Zeitspannen. Die erste reicht vom Versand bis zum Eintreffen der Antwort, einschließlich Wartezeit und Datentransfer. Die zweite beginnt bei Eintreffen der Antwort und endet, sobald ein MutationObserver die erwarteten Inhalte im DOM erkennt. Die dritte reicht vom Versand bis zum nächsten Animationscallback nach dieser Aktualisierung. Dieser Zeitpunkt kann vor der tatsächlichen Bildausgabe liegen. Alle Angaben sind Mediane aus je fünf Läufen in Millisekunden. Die Messung verändert weder den produktiven Worker noch das Nachrichtenformat.
+
+| Direkter Rückwechsel | Parameter | Bis zur Antwort | Anschließend bis zum DOM | Vom Versand bis zum Animationscallback |
+| --- | ---: | ---: | ---: | ---: |
+| P4.9 | 10.000 | 7,3 | 3,5 | 19,7 |
+| P4.10 | 10.000 | 2,4 | 2,6 | 11,8 |
+| P4.9 | 100.000 | 86,1 | 3,2 | 93,4 |
+| P4.10 | 100.000 | 2,3 | 2,5 | 8,7 |
+
+Die fünf Antwortzeiten beim Rückwechsel mit 100.000 Parametern lagen vorher zwischen 76,2 und 102,1 ms und nachher zwischen 1,7 und 3,6 ms. Der Vorteil gilt für den direkten Rückwechsel ohne zwischenzeitliche Speicherung. Die erste A2L-Übernahme bleibt teuer. Ihr Median bis zur Antwort lag bei 100.000 Parametern im ersten Messblock bei 362,8 ms und im zweiten bei 468,9 ms. Die Werte streuten in beiden Messblöcken stark. Die Messung trennt die einzelnen Schritte innerhalb des Workers noch nicht.
+
+Die Rohdaten für [P4.9](measurements/p410-before.ndjson) und [P4.10](measurements/p410-after.ndjson) enthalten ausschließlich Operationsnamen, Laufzeiten und Angaben zur Testumgebung. Die vier `catalogue`-Antworten gehören zu den ersten vier Suchänderungen. Beim Löschen des Suchfelds verwendet die Seite die vorhandene erste Seite. Die letzte `select`-Antwort gehört zum Rückwechsel.
+
+Ein [separater Lauf für Bildabstände und Antwortgrößen](measurements/p410-frames.ndjson) mit je fünf Wiederholungen bestätigte dieselben Größen für die Einzeländerung wie in P4.9. Bei 10.000 Parametern betrug die mediane Gesamtdauer 513,1 ms und der Median der p95-Bildabstände 59,4 ms. Bei 100.000 Parametern waren es 1.665,5 ms und 48,9 ms. Damit wird das Ziel von 60 FPS auch nach der Optimierung noch nicht durchgehend erreicht.
 
 ## Grenzen und Wiederaufnahme
 

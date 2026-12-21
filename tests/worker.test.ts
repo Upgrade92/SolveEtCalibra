@@ -1,4 +1,5 @@
-import { it, expect } from 'vitest'
+import { it, expect, vi } from 'vitest'
+import * as projection from '../src/projection'
 import { createSession } from '../src/session'
 import { seed, send, source, write } from './fixture'
 import { encode, parseA2L } from '../src/formats'
@@ -271,4 +272,71 @@ it('keeps the filtered printout complete with unexpanded events past page 1', as
   expect(printed.at(-1)?.evidence).toContain('"software": "Unit"')
   expect(JSON.stringify(printed)).not.toContain('ASAP2_VERSION')
   expect(await run({ op: 'print', search: 'unknown', ...state })).toEqual([])
+})
+
+it('reuses just the previous variant until the next successful commit, even for grant-only changes', async () => {
+  const p = await demo()
+  const build = vi.spyOn(projection, 'projectView')
+  try {
+    const run = harness(p)
+    const first = await run({ op: 'open' })
+    expect(first.first.detail?.engineer).toBe(true)
+    const select = (v: string) => run({ op: 'select', v })
+    await select('Winter')
+    await expect(select('Unknown')).rejects.toThrow('UNKNOWN')
+    const count = build.mock.calls.length
+    expect(await select('Basis')).toEqual(first)
+    await select('Basis')
+    expect(build.mock.calls).toHaveLength(count)
+    await select('Winter')
+    const changed = await run({
+      op: 'apply',
+      expected: first.tip,
+      user: 'admin',
+      note: 'Clear',
+      cmd: { kind: 'grant', keys: [], groups: [] },
+    })
+    const back = await select('Basis')
+    expect(back.hash).toBe(first.hash)
+    expect(back.tip).toBe(changed.tip)
+    expect(back.first.detail?.engineer).toBe(false)
+    const before = build.mock.calls.length
+    await select('Getriebe')
+    await select('Winter')
+    expect(build.mock.calls.length - before).toBe(2)
+  } finally {
+    build.mockRestore()
+  }
+})
+it('never revives a cached variant from an earlier project or a failed save', async () => {
+  const p = await demo()
+  let reject = true
+  const run = harness(p, async () => {
+    if (reject) throw Error('QUOTA')
+  })
+  await run({ op: 'select', v: 'Winter' })
+  const expected = tip(p)
+  await expect(
+    run({
+      op: 'apply',
+      expected,
+      ...auth,
+      cmd: { kind: 'write', v: 'Winter', patch: { IdleSpeed: 920 } },
+    }),
+  ).rejects.toThrow('QUOTA')
+  await run({ op: 'select', v: 'Basis' })
+  expect((await run({ op: 'select', v: 'Winter' })).first.detail?.raw).toBe(900)
+  reject = false
+  const other = await write(p, { IdleSpeed: 835 }, 'pilot', 'Basis')
+  const state = { expected, v: 'Winter' }
+  const { ticket } = await run({
+    op: 'import',
+    ...state,
+    file: new File([toJSON(other)], 'replacement.json'),
+  })
+  await run({ op: 'confirm', ...state, ...auth, ticket, action: 'restore', replace: true })
+  await run({ op: 'select', v: 'Winter' })
+  const restored = await run({ op: 'select', v: 'Basis' })
+  expect(restored.first.detail?.raw).toBe(835)
+  expect(restored.tip).toBe(tip(other))
 })

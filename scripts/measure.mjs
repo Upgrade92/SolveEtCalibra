@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test'
 import { preview } from 'vite'
 import { cpus, availableParallelism } from 'node:os'
 
+const phases = process.env.MEASURE_PHASES === '1'
 const sizes = (process.env.MEASURE_SIZES ?? '1024,10000').split(',').map(Number)
 const runs = Number(process.env.MEASURE_RUNS ?? 3)
 if (
@@ -25,12 +26,17 @@ try {
       cpu: cpus()[0]?.model,
       workers: availableParallelism(),
       sizes,
+      mode: phases ? 'phases' : 'frames',
       runs,
     }),
   )
   for (const size of sizes) {
-    for (let i = 0; i <= runs; i++) {
-      const sample = await scenario(browser, size, i === 0)
+    for (let i = phases ? 1 : 0; i <= runs; i++) {
+      const sample = await scenario(
+        browser,
+        size,
+        phases ? 'phases' : i === 0 ? 'traffic' : 'frames',
+      )
       console.log(JSON.stringify({ size, run: i, ...sample }))
     }
   }
@@ -63,9 +69,69 @@ function captureMessages() {
     }
   }
 }
-async function scenario(browser, size, trace) {
+// A separate run keeps request tracking and DOM observation out of frame measurements.
+// Only the synthetic scenario is supported. Never record request or response content.
+function capturePhases() {
+  window.phases = []
+  window.Worker = class extends Worker {
+    constructor(...args) {
+      super(...args)
+      this.calls = new Map()
+      this.addEventListener('message', ({ data }) => {
+        const call = this.calls.get(data.id)
+        if (!call) return
+        this.calls.delete(data.id)
+        const received = performance.now()
+        const round = (ms) => Number(ms.toFixed(2))
+        const item = { op: call.op, replyMs: round(received - call.start) }
+        window.phases.push(item)
+        if ('error' in data) throw Error('Worker error during timing')
+        const { op } = call
+        const result = data.result
+        const key = op === 'catalogue' ? result.detail?.key : result.first?.detail?.key
+        const ready = () => {
+          if (op === 'import')
+            return document
+              .querySelector('dialog .info')
+              ?.textContent.includes(String(result.count))
+          if (document.querySelector('dialog,.catalogue[aria-busy=true],.detail[inert]'))
+            return false
+          if (!key || document.querySelector('.detail code')?.textContent !== key) return false
+          return (
+            op !== 'apply' ||
+            document.querySelector('.detail .last p')?.textContent ===
+              result.first.detail.last?.note
+          )
+        }
+        const observer = new MutationObserver(() => {
+          if (!ready()) return
+          observer.disconnect()
+          item.domMs = round(performance.now() - received)
+          requestAnimationFrame(() => {
+            item.frameMs = round(performance.now() - call.start)
+          })
+        })
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+          attributes: true,
+        })
+      })
+    }
+    postMessage(data, ...args) {
+      const op = data.request.op
+      if (['open', 'import', 'confirm', 'apply', 'catalogue', 'select'].includes(op))
+        this.calls.set(data.id, { op, start: performance.now() })
+      return super.postMessage(data, ...args)
+    }
+  }
+}
+
+async function scenario(browser, size, mode) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
-  if (trace) await page.addInitScript(captureMessages)
+  if (mode === 'traffic') await page.addInitScript(captureMessages)
+  if (mode === 'phases') await page.addInitScript(capturePhases)
   try {
     await page.goto('http://127.0.0.1:4192/')
     const button = (name) => page.getByRole('button', { name, exact: true })
@@ -75,7 +141,7 @@ async function scenario(browser, size, trace) {
  /end MODULE /end PROJECT`
     await button('Import').click()
     const dialog = page.getByRole('dialog')
-    if (!trace)
+    if (mode === 'frames')
       await page.evaluate(
         () =>
           new Promise((done) => {
@@ -122,7 +188,37 @@ async function scenario(browser, size, trace) {
     await waitForKey('T[0]')
     if ((await page.getByLabel('Rohwert', { exact: true }).inputValue()) !== '17')
       throw Error('Stale value')
-    if (trace) return { traffic: await page.evaluate(() => window.traffic) }
+    if (mode === 'phases') {
+      const steps = await page.evaluate(
+        () =>
+          new Promise((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done(window.phases))),
+          ),
+      )
+      const expected = [
+        'open',
+        'import',
+        'confirm',
+        'catalogue',
+        'catalogue',
+        'catalogue',
+        'catalogue',
+        'apply',
+        'select',
+        'select',
+      ]
+      if (
+        steps.length !== expected.length ||
+        steps.some(
+          (step, i) =>
+            step.op !== expected[i] ||
+            ![step.replyMs, step.domMs, step.frameMs].every((x) => Number.isFinite(x) && x >= 0),
+        )
+      )
+        throw Error('Incomplete phase observations ' + JSON.stringify(steps))
+      return { steps }
+    }
+    if (mode === 'traffic') return { traffic: await page.evaluate(() => window.traffic) }
     const times = await page.evaluate(
       () =>
         new Promise((done) =>
