@@ -1,0 +1,30 @@
+# Technische Dokumentation · SolveEtCalibra
+
+Orientierung an [Anhang IV der Verordnung (EU) 2024/1689](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4). Version und Build ergeben sich aus package.json, Lockdatei und Commit der jeweiligen Auslieferung. Die Zuordnung ist freiwillig. Der Stand ist ein Entwicklungswerkzeug, ohne TÜV-Prüfung oder behördliche Zulassung.
+
+## 1 · Zweck und Schnittstellen
+
+Kalibrierteams bearbeiten offline lokale Parameterstände, vergleichen Varianten und dokumentieren Entscheidungen. Die Software liest Definitionen und Speicherabbilder aus Dateien und stellt Exporte bereit. Keine Verbindung zu einem Bus, keine Fahrzeugsteuerung, kein Flashen. Unterstützte Formate und Betriebsgrenzen sind im README je Stand zu pflegen.
+
+## 2 · Entwicklung und Logik
+
+KI-unterstützte Erstellung von Entwurf, Code und Tests. Die Ausführung verwendet keine lernenden Modelle, Modellgewichte, Trainingsdaten, Inferenzdienste oder automatisierte personenbezogene Bewertung. Die Eingabe besteht aus den ausgewählten Dateien und Nutzerkommandos. Architektur und Datenmodell stehen in [ARCHITECTURE.md](ARCHITECTURE.md). Die normative Spezifikation ist [FORMAL_SPECIFICATION.md](FORMAL_SPECIFICATION.md).
+
+| Kontrolle | Prüfbarkeit | Menschlicher Eingriff |
+| --- | --- | --- |
+| INV-01 | SHA-256 über kanonische Ereignisse | externen Hash vergleichen |
+| INV-02 | Größen, Typen, Prüfsummen, Adressbindung | Schema und Bytefolge abgleichen |
+| INV-03 | Parameter oder Gruppe vor dem Commit | Administrator vergibt Rechte |
+| INV-04 | punktweiser Dreiwegevergleich | Pilot entscheidet Konflikte |
+| INV-05 | Mengenoperationen und Typgleichheit | offene Werte neu kalibrieren |
+| INV-06 | Grenze, Z-Score, Quartile | Stichprobe und Messkontext beurteilen |
+| INV-07 | CB Warning und Review am Hash | Authority prüft, Pilot gibt frei |
+| INV-08 | Fold über feste Vorgänger | Basis vor Verzweigung wählen |
+
+## 3–5 · Aufsicht, Leistung und Risiken
+
+Statistische Warnungen hängen von der lokalen Historie ab. Wiederholte Werte, geringe Stichproben, Drift, fehlerhafte Umrechnungen oder Grenzen können falsche oder fehlende Warnungen erzeugen. Die UI soll Werte, Grenzen und Gründe vor der Freigabe offenlegen. Fehlende Daten und Ausreißer stoppen den Vorgang. Ein neuer Stand wird erneut geprüft. Bei Zweifeln Export verwerfen und zum bekannten Stand zurückkehren. Einsatz erfordert kundige Prüfer, getrennte Identitäten und unabhängige Validierung. Sicherheits- und Datenschutzmaßnahmen samt Restrisiken stehen in [EU_COMPLIANCE.md](EU_COMPLIANCE.md).
+
+## 6–9 · Änderungen, Normenbezug und Beobachtung
+
+Git-Änderung, SBOM, Testergebnis und verwendeten Browser je Release zuordnen. Der Testplan in [TEST_STRATEGY.md](TEST_STRATEGY.md) unterscheidet Ziel und Ausführungsbeleg. Änderungen an Parsern, Datenmodell oder Regeln verlangen Wiederholung der betroffenen und übergreifenden Tests. Keine behauptete harmonisierte Norm oder EU-Konformitätserklärung. Ohne Telemetrie erfolgen Beobachtung über freiwillige Fehlermeldungen, Abhängigkeitsprüfung und verantwortlichen Betreiber. Sicherheitsvorfälle nach [SECURITY.md](../SECURITY.md) behandeln.

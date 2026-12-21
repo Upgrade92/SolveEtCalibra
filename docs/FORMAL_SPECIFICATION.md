@@ -1,0 +1,92 @@
+# Formale Spezifikation · Datenmodell 1
+
+## Universum und Semantik
+
+Sei K die Menge zugelassener, eindeutiger Bezeichner, H die Menge der 64-stelligen SHA-256-Hexwerte und ⊥ ein fehlender Verweis oder Wert. Zahlen sind endliche, durch den jeweiligen Speichertyp darstellbare Rohwerte. −0 normalisiert zu 0. Bytebereiche sind halboffen und liegen in [0,2³²). Kollisionen, unbekannte Schlüssel, gefährliche Objektnamen, NaN, Überläufe und unbekannte Formate führen zur Ablehnung. Zeichenketten werden als UTF-8 kodiert. Sortierung erfolgt lexikografisch nach UTF-16-Codeeinheiten ohne Gebietsschema.
+
+| Typ | Definition |
+| --- | --- |
+| Project | Name, lokale Benutzer, geordnete Ereignisfolge J und daraus abgeleitete Register |
+| User, Role | eindeutiges Kürzel und genau eine Rolle aus Administrator, Calibration Pilot, Calibration Engineer, Type Approval Authority |
+| Responsibility | Relation User × (Parameter oder Funktionsgruppe), durch Administrator ersetzt |
+| SoftwareA2L | Quelltext und Abbildung S von Parametern auf Adresse, Typ, Bytefolge, Umrechnung, Grenzen, Einheit und Gruppe |
+| Dataset | Revisionshash, Variante, Elternhash, Schema-ID, partielle Änderung D und ausstehende Prüfpflicht |
+| Variant, DeltaVariant | ID, xCU, optionaler fester Basishash und Head. Ein neuer Zweig hält eine leere Differenz |
+| CalibrationComponent | Name, aufsteigende Version, Quellrevision und eindeutige Teilmenge ihrer Schlüssel |
+| Attribute, Label | benannte Metadaten pro Parameter einschließlich RXSWIN, Regulation Number und Status mit Farbcodierung |
+| Comment | nichtleere, getrimmte Begründung eines Ereignisses |
+| ReviewPolicy | Kennzeichen aus Schema oder Metadaten, offene Prüfpflicht und an den Hash gebundene Entscheidung |
+| VehicleRelease | Name und injektive Zuordnung von xCU zu freigegebenem Revisionshash |
+
+Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sonst X(k). Schreibaufrufe arbeiten als reine Zustandsübergänge T(P,e) → P′ oder Fehler. Jeder Fehler erhält P einschließlich J. Zugriff auf unbekannte Referenzen ist ein Fehler. Jede Revision hat genau einen direkten Datenvorgänger oder ist eine Wurzel. Der zweite Merge-Elternteil ist zusätzlich im Kommando belegt. Der erste gemeinsame Datenvorgänger bestimmt die Dreiwege-Basis. Eine erzeugte ID darf kein vorhandenes Objekt überschreiben.
+
+## INV-01 · unveränderliches Journal
+
+**Vorbedingung** Gültiger Akteur, Begründung, gültiger Zeitpunkt und zulässiges Kommando. Sei h₀ = 0⁶⁴. C ist JSON mit rekursiv sortierten Objektschlüsseln, ursprünglicher Arrayreihenfolge und ohne Leerzeichen.
+
+**Nachbedingung** hᵢ = SHA256(UTF8(C(eᵢ))) für den Ereigniskörper mit prev=hᵢ₋₁, Akteur, Zeitpunkt, Kommentar, Kommando und Warnung. Das Kommando bindet neue Struktur oder bereits gehashte Referenzen und Änderungen. J′[0..|J|) = J. Bestehende Revisionsdatensätze bleiben gleich. Review und Release ergänzen nur Entscheidungen. Induktion über J bindet damit sämtliche früheren Strukturen und Werte.
+
+**Fehler** HASH, VALIDATION, STALE oder COMMENT. Replay prüft Hash, Reihenfolge, Autorisierung, Warnung und alle Übergänge neu. Eine vollständig neu berechnete oder gekürzte Kette ist ohne extern verankerten Endhash nicht authentifizierbar.
+
+## INV-02 · adressgebundener Import
+
+**Vorbedingung** S ist am Ziel vorhanden. Die Intervalle Iₖ der Elemente sind paarweise disjunkt. Datensätze haben korrekte Länge, Start- und Abschlusssemantik und Prüfsumme. Intel HEX verlangt Summe modulo 256 = 0, Motorola Summe inklusive Count und Prüfsumme modulo 256 = 255.
+
+**Nachbedingung** Die empfangenen Adressen bilden eine nichtleere Vereinigung ganzer Iₖ. Ein Element wird genau einmal unter seiner Byteordnung dekodiert. Nicht gelieferte Werte bleiben erhalten. Keine direkte Übernahme von Dateiinhalt in SQL oder HTML.
+
+**Fehler** SCHEMA, ADDRESS, CHECKSUM, FORMAT, TYPE. Unbekannte Ablageformen ohne belegbare Adressgrenzen werden gesperrt.
+
+## INV-03 · Schreibberechtigung
+
+**Vorbedingung** Für alle betroffenen k gilt write(u,k) genau dann, wenn u Pilot oder Administrator ist oder u Engineer mit expliziter Zuweisung k oder Gruppe(k) ist. Eine leere Relation gewährt dem Engineer keine Rechte. Für Rollenzuweisungen ist Administration erforderlich. Schema- und Variantenverwaltung erfolgt durch Pilot oder Administration.
+
+**Nachbedingung** Nur autorisierte Werte werden übernommen. Alle Schlüssel einer Sammeloperation werden vor Übernahme geprüft. Eine Komponente referenziert ihre unveränderliche Quellversion. Anwendung prüft Kompatibilität und Rechte erneut. Approval und Release haben gesonderte Rechte.
+
+**Fehler** FORBIDDEN, UNKNOWN, TYPE. Auch eine einzelne verbotene Änderung verwirft den gesamten Vorschlag.
+
+## INV-04 · Dreiwege-Merge
+
+**Vorbedingung** Gemeinsamer Vorfahr und identisches Schema der drei Stände. Seien b,a,c die effektiven Werte inklusive ⊥. Vergleiche erfolgen auf Rohwerten.
+
+| Bedingung in dieser Reihenfolge | Ergebnis |
+| --- | --- |
+| a = c | a |
+| a = b | c |
+| c = b | a |
+| sonst | Konflikt (b,a,c) |
+
+**Nachbedingung** Für jeden Konflikt wählt ausschließlich der Pilot explizit einen Zweig. Konfliktmenge und Schlüssel der Auflösungen stimmen exakt überein. Das Ergebnis wird gegen den aktuellen Ziel-Head differenziert. Disjunkte Teilmengen partitionieren dom S. Punktweise Auswertung und sortierte Vereinigung sind unabhängig vom Worker-Zeitplan.
+
+**Fehler** BASE, CONFLICT, FORBIDDEN, STALE. Eine erneute Berechnung vor dem Commit verhindert die Übernahme veralteter Vorschauen.
+
+## INV-05 · Migration
+
+**Vorbedingung** Schemawechsel auf gültiges S′. Gleichheit umfasst Schlüssel und kompatible Rohdarstellung samt Umrechnung. Reine Adressverschiebung ist zulässig.
+
+**Nachbedingung** ADDED = dom S′ ∖ dom S, REMOVED = dom S ∖ dom S′. TYPE_CHANGED umfasst die inkompatiblen gemeinsamen Schlüssel. Die drei Klassen sowie die kompatiblen Schlüssel sind paarweise disjunkt und überdecken die Vereinigung. Nur kompatible Schlüssel erben Werte. Gelöschte oder inkompatible Werte dürfen bei späterer Wiedereinführung nicht wiederauftauchen. Klassen im Journal ausweisen.
+
+**Fehler** SCHEMA oder FORBIDDEN. Fehlende Werte blockieren Release mit INCOMPLETE.
+
+## INV-06 · Prüfung
+
+**Vorbedingung** Physikalischer Wert x = f(raw) ist endlich. Stichprobe sind bis zu 32 kompatible Vorgängerwerte desselben Parameters, jüngster zuerst. Keine Mischung fremder Einheiten. Ein Schemawechsel beendet die Stichprobe.
+
+**Nachbedingung** LIMIT bei x < min oder x > max. Ab vier historischen Werten zusätzlich Z bei σ > 0 und |x−μ| > 3σ mit Populationsstreuung. IQR bei x außerhalb [Q₁−1,5·IQR, Q₃+1,5·IQR], IQR = Q₃−Q₁. Für sortierte Werte gilt Qₚ = lineare Interpolation an (n−1)p. Bei IQR = 0 werden Abweichungen markiert. Fehlende Werte liefern MISSING. Vor jedem Release wird neu gerechnet. Nur eine leere Befundmenge darf passieren.
+
+**Fehler** OUTLIER, INCOMPLETE oder TYPE. Befundcodes sind deterministisch. Sie ersetzen die technische Bewertung durch Menschen nicht.
+
+## INV-07 · homologationsrelevante Änderung
+
+**Vorbedingung** Regulierte Schlüssel tragen ein Schema-Kennzeichen oder entsprechende Attribute. Auch das Hinzufügen und Entfernen der Kennzeichnung ist prüfpflichtig.
+
+**Nachbedingung** Für regulierte Änderungen enthält dasselbe unveränderliche Ereignis eine CB Warning. Ein Nachfolger erbt offene Pflichten bis zu einer Freigabe. Ein neuer Hash verlangt dann erneut eine Entscheidung. Nur die Authority darf für den konkreten Hash genehmigen. Nur der Pilot darf nach INV-06 und erfüllter Prüfpflicht freigeben. Ein Fahrzeug bündelt ausschließlich freigegebene Hashes verschiedener xCUs. Warnungen bleiben nach Freigabe erhalten.
+
+**Fehler** REVIEW_REQUIRED, FORBIDDEN, RELEASED oder VEHICLE. Der Review ist eine interne Prozessregel.
+
+## INV-08 · Delta-Auflösung
+
+**Vorbedingung** Der Basishash ist vorhanden und älter. Jede Kette terminiert an einer Wurzel. Migrationsgrenzen folgen INV-05.
+
+**Nachbedingung** R(⊥)=∅. R(r) = compatible(R(parent(r)),Sᵣ) ⊕ Dᵣ. Ein Override ist genau dann gespeichert, wenn er vom übernommenen Wert abweicht. Durch Einsetzen folgt für gleiche S das rechtsüberschreibende Falten entlang des gesamten Pfads. Neue Änderungen der Basis verändern keine historischen Zweige.
+
+**Fehler** BASE, NO_CHANGE, UNKNOWN. Fehlende Vorgänger und zyklische Eingaben werden verworfen.

@@ -1,0 +1,26 @@
+# Teststrategie und Rückverfolgung
+
+Jede Zeile benennt genau eine Invariante. Für jede gibt es eine ausführbare Unit-Familie U und eine generative Familie P mit derselben Nummer. Integrations- und Browserfälle sind Abnahmeziele. Der Ausführungsbericht nennt separat die tatsächlich gelaufenen Fälle. Ein bestandener Stichprobentest ist kein allgemeiner mathematischer Beweis.
+
+| Vertrag | Unit | fast-check | Integration | Playwright |
+| --- | --- | --- | --- | --- |
+| INV-01 | U01 Vorgänger und Manipulation | P01 beliebige Rohwerte und Replay | I01 JSON und SQLite deterministisch, korrupter Import | E01 neu laden und Audit lesen |
+| INV-02 | U02 Fremdadresse und fehlendes Schema | P02 Byte-Rundlauf und Defekt | I02 A2L und beide Dateitypen | E02 Import ablehnen |
+| INV-03 | U03 gemischte Schreibmenge verweigern | P03 unzugewiesene Werte | I03 Rechte bei Komponentenanwendung | E03 Rolle wechseln |
+| INV-04 | U04 drei Merge-Fälle, Pilot | P04 Zweigtausch, Partitionierung | I04 Commit mit Konfliktentscheidung | E04 Zweige zusammenführen |
+| INV-05 | U05 Klassen und Adressumzug | P05 Wertübernahme trotz Umzug | I05 Entfernen und Wiedereinführen | E05 Software wechseln |
+| INV-06 | U06 Grenzen, Stichprobe, Streuung | P06 beliebige Grenzverletzung | I06 Release mit Befund abweisen | E06 Befund anzeigen |
+| INV-07 | U07 Warnung, Sperre und Freigabe | P07 geänderte geschützte Werte | I07 Prüfpflicht über Nachfolger und Fahrzeug | E07 Rolle für Review wechseln |
+| INV-08 | U08 feste Basis, sparsamer Patch | P08 beliebige Änderungsfolgen | I08 verzweigte Historie erneut öffnen | E08 Variante anlegen |
+
+## Verfahren und Kriterien
+
+1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.
+2. In Phase 2 fokussiert Vitest gültige und ungültige Übergänge. Für abgewiesene Befehle unveränderten Stand prüfen. Leere, abgeschnittene, überlappende und übergroße Eingaben, gefährliche Schlüssel, falsche Prüfsummen und ungültige Zahlentypen berücksichtigen. Keine echten Fahrzeuge oder Kundendaten.
+3. Integration verwendet echtes SQLite WASM. Gleiche Journalfolge muss zu gleichem JSON und bei identischer SQLite-Version zu gleichem Snapshot führen. Unbekannte Tabellen und abweichende Projektionen ablehnen. Speicherfehler, konkurrierende Tabs und Fallback als eigene Browserfälle vorsehen.
+4. Phase 3 testet den Produktionsbuild unter einem Unterpfad. Chromium mit frischem Profil, keine fremden HTTP-Ziele. Mobile Breite, Tastaturbedienung, Offline-Neustart nach Service-Worker-Installation, Export und Wiederherstellung prüfen. Weitere Zielbrowser, große Referenzkorpora und Framezeiten vor Serieneinsatz gesondert qualifizieren.
+5. Phase 4 verlangt Typprüfung, grüne Tests, reproduzierbaren Build, CycloneDX-Ausgabe und Bewertung der Dependency-Meldungen. CI darf einen fehlgeschlagenen Prüfschritt nicht als Freigabe werten. Referenzleistungsziel sind 16,7 ms pro Frame bei Interaktion. Für eine belastbare Aussage Hardware, Datenmenge, Frametime-Perzentile, Speicher und Browser dokumentieren.
+
+## Reproduktion
+
+Mit Node 24 und der Lockdatei arbeiten. npm ci, npm test, npm run build und npm run e2e in dieser Reihenfolge ausführen. Für lokale Browserläufe Chromium über Playwright installieren oder PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH setzen. Fehlerfälle werden mit Seed, Pfad, Commit und Browserstand dokumentiert. CI-Artefakte müssen ohne private Kalibrierungen auskommen.

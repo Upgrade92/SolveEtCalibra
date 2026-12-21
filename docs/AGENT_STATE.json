@@ -1,7 +1,22 @@
 {
-  "current_phase": "PHASE_0_SPEC",
-  "completed_tasks": [],
-  "next_task": "P0.1 docs/ARCHITECTURE.md",
-  "active_invariants_verified": {"INV-01": false, "INV-02": false, "INV-03": false, "INV-04": false, "INV-05": false, "INV-06": false, "INV-07": false, "INV-08": false},
-  "last_commit_message": "chore: initialize SolveEtCalibra checkpoints"
+  "current_phase": "PHASE_1_TESTS",
+  "completed_tasks": [
+    "P0.1",
+    "P0.2",
+    "P0.3",
+    "P0.4",
+    "P0.5"
+  ],
+  "next_task": "P1.1 tests/invariants.test.ts",
+  "active_invariants_verified": {
+    "INV-01": false,
+    "INV-02": false,
+    "INV-03": false,
+    "INV-04": false,
+    "INV-05": false,
+    "INV-06": false,
+    "INV-07": false,
+    "INV-08": false
+  },
+  "last_commit_message": "docs: record gate zero cross-checks"
 }
