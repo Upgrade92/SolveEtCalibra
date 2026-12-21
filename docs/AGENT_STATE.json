@@ -1,22 +1,27 @@
 {
-  "current_phase": "PHASE_1_TESTS",
+  "current_phase": "PHASE_2_CORE",
   "completed_tasks": [
     "P0.1",
     "P0.2",
     "P0.3",
     "P0.4",
-    "P0.5"
+    "P0.5",
+    "P1.1",
+    "P1.2",
+    "P2.1",
+    "P2.2",
+    "P2.3"
   ],
-  "next_task": "P1.1 tests/invariants.test.ts",
+  "next_task": "P2.4 src/engine.worker.ts",
   "active_invariants_verified": {
-    "INV-01": false,
-    "INV-02": false,
-    "INV-03": false,
-    "INV-04": false,
-    "INV-05": false,
-    "INV-06": false,
-    "INV-07": false,
-    "INV-08": false
+    "INV-01": true,
+    "INV-02": true,
+    "INV-03": true,
+    "INV-04": true,
+    "INV-05": true,
+    "INV-06": true,
+    "INV-07": true,
+    "INV-08": true
   },
-  "last_commit_message": "docs: record gate zero cross-checks"
+  "last_commit_message": "feat: add deterministic relational SQLite and validated JSON replay"
 }

@@ -1,0 +1,265 @@
+import {z} from 'zod'
+import {type Param,type Raw,type Schema,packValue,parseA2L,physical,safe} from './formats'
+import {check} from './image'
+
+export const roles={admin:'Administrator',pilot:'Calibration Pilot',engineer:'Calibration Engineer',authority:'Type Approval Authority'} as const
+export type User=keyof typeof roles
+const id=z.string().refine(safe),keys=z.array(id).max(100000),source=z.string().max(8000000)
+const attributes=z.record(z.string().trim().min(1).max(64),z.string().max(250))
+const command=z.discriminatedUnion('kind',[
+ z.strictObject({kind:z.literal('create'),v:id,xcu:id,source}),
+ z.strictObject({kind:z.literal('write'),v:id,patch:z.record(id,z.number())}),
+ z.strictObject({kind:z.literal('metadata'),v:id,key:id,attributes,label:z.enum(['critical','checked','draft',''])}),
+ z.strictObject({kind:z.literal('branch'),v:id,id}),
+ z.strictObject({kind:z.literal('migrate'),v:id,source}),
+ z.strictObject({kind:z.literal('grant'),keys,groups:keys}),
+ z.strictObject({kind:z.literal('merge'),v:id,other:id,choices:z.record(id,z.enum(['A','B']))}),
+ z.strictObject({kind:z.literal('capture'),v:id,id,keys}),
+ z.strictObject({kind:z.literal('use'),v:id,id,version:z.number().int().positive()}),
+ z.strictObject({kind:z.literal('approve'),v:id}),
+ z.strictObject({kind:z.literal('release'),v:id}),
+ z.strictObject({kind:z.literal('vehicle'),id,variants:keys}),
+ z.strictObject({kind:z.literal('rename'),name:z.string().trim().min(1).max(80)})
+])
+export type Command=z.infer<typeof command>
+type Metadata=Extract<Command,{kind:'metadata'}>
+type Delta={ADDED:string[];REMOVED:string[];TYPE_CHANGED:string[]}
+export type Event={hash:string;prev:string;parent:string|null;user:User;note:string;at:string;cmd:Command;warning:boolean;changes:Delta|null}
+type Revision={hash:string;parent:string|null;v:string;schema:string;patch:Raw;pending:boolean;meta:Record<string,Metadata>}
+interface Variant{xcu:string;head:string;base:string|null}
+type Component={rev:string;keys:string[]}
+export interface Project{
+ name:string;log:Event[];schemas:Record<string,Schema>;variants:Record<string,Variant>;revs:Record<string,Revision>
+ grants:{keys:string[];groups:string[]};approved:string[];released:string[]
+ components:Record<string,Component[]>;vehicles:Record<string,Record<string,string>>
+}
+export const empty=():Project=>({name:'Projekt',log:[],schemas:{},variants:{},revs:{},grants:{keys:[],groups:[]},approved:[],released:[],components:{},vehicles:{}})
+export function canonical(value:unknown):string{
+ if(Array.isArray(value))return '['+value.map(canonical).join(',')+']'
+ if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical((value as Record<string,unknown>)[k])).join(',')+'}'
+ check(value!==undefined&&(typeof value!=='number'||Number.isFinite(value)),'VALIDATION')
+ return JSON.stringify(value)
+}
+export async function sha(input:string|Uint8Array){
+ const data=typeof input==='string'?new TextEncoder().encode(input):Uint8Array.from(input)
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('')
+}
+export function validateInput(x:unknown,depth=0){
+ check(depth<20,'VALIDATION')
+ if(x&&typeof x==='object'){
+ check(Array.isArray(x)||[null,Object.prototype].includes(Object.getPrototypeOf(x)),'VALIDATION')
+ for(const [k,v] of Object.entries(x)){
+ check(k!=='prototype'&&!(k in Object.prototype),'VALIDATION');validateInput(v,depth+1)
+ }
+ }
+}
+export function head(p:Project,v:string){
+ const key=safe(v)&&p.variants[v]?.head
+ check(key&&p.revs[key],'UNKNOWN')
+ return p.revs[key]!
+}
+export function schema(p:Project,r:Revision){const s=p.schemas[r.schema];check(s,'SCHEMA');return s}
+export function compatible(a?:Param,b?:Param){return !!(a&&b&&a.type===b.type&&a.unit===b.unit&&a.offset===b.offset&&a.factor===b.factor)}
+export function diff(a:Schema,b:Schema):Delta{
+ const x=Object.keys(a.params).sort(),y=Object.keys(b.params).sort()
+ return {ADDED:y.filter(k=>!a.params[k]),REMOVED:x.filter(k=>!b.params[k]),TYPE_CHANGED:x.filter(k=>b.params[k]&&!compatible(a.params[k],b.params[k]))}
+}
+function lineage(p:Project,hash:string){
+ const seen=new Set<string>(),path:Revision[]=[]
+ let h:string|null=hash
+ while(h!==null){
+ const r:Revision|undefined=p.revs[h];check(r&&!seen.has(h),'BASE')
+ seen.add(h);path.push(r);h=r.parent
+ }
+ return path
+}
+export function values(p:Project,hash:string):Raw{
+ const out:Raw={};let prev:Schema|undefined
+ for(const r of lineage(p,hash).reverse()){
+ const s=schema(p,r)
+ if(prev&&prev!==s)for(const k of Object.keys(out))if(!compatible(prev.params[k],s.params[k]))delete out[k]
+ Object.assign(out,r.patch);prev=s
+ }
+ return out
+}
+export function issues(x:number,min:number,max:number,sample:number[]){
+ const flags:string[]=[]
+ if(x<min||x>max)flags.push('LIMIT')
+ const n=sample.length
+ if(n>=4){
+ const mean=sample.reduce((s,v)=>s+v/n,0)
+ const sd=Math.sqrt(sample.reduce((s,v)=>s+((v-mean)**2)/n,0))
+ if(sd>0&&Math.abs(x-mean)>3*sd)flags.push('Z')
+ const a=[...sample].sort((a,b)=>a-b)
+ const quant=(q:number)=>{const t=q*(n-1),i=Math.floor(t);return a[i]!+(a[i+1]!-a[i]!)*(t-i)}
+ const lo=quant(.25),hi=quant(.75),margin=(hi-lo)*1.5
+ if(x<lo-margin||x>hi+margin)flags.push('IQR')
+ }
+ return flags
+}
+export function inspect(p:Project,v:string){
+ const r=head(p,v),s=schema(p,r),raw=values(p,r.hash)
+ const history:Record<string,number[]>={},findings:Record<string,string[]>={}
+ for(const a of lineage(p,r.hash).slice(1)){
+ if(a.schema!==r.schema)break
+ for(const [k,x] of Object.entries(a.patch)){
+ const series=history[k]??=[]
+ if(series.length<32)series.push(physical(s.params[k]!,x))
+ }
+ }
+ for(const def of Object.values(s.params)){
+ const k=def.key,x=raw[k],flags=x===undefined?['MISSING']:issues(physical(def,x),def.min,def.max,history[k]??[])
+ if(flags.length)findings[k]=flags
+ }
+ return {raw,history,findings}
+}
+export function canWrite(p:Project,user:User,def:Param){
+ return user==='pilot'||user==='admin'||(user==='engineer'&&(p.grants.keys.includes(def.key)||p.grants.groups.includes(def.group)))
+}
+export function regulated(def?:Param,meta?:Metadata){
+ return !!def?.protected||!!meta&&Object.keys(meta.attributes).some(k=>/^(RXSWIN|Regulation Number|homologation)$/i.test(k)&&meta.attributes[k]?.trim())
+}
+export type MergeResult={patch:Raw;conflicts:Record<string,[number|null,number|null,number|null]>}
+export function merge(base:Raw,a:Raw,b:Raw):MergeResult{
+ const result:MergeResult={patch:{},conflicts:{}}
+ for(const k of [...new Set([...Object.keys(base),...Object.keys(a),...Object.keys(b)])].sort()){
+ const x=base[k],y=a[k],z=b[k]
+ if(y!==z&&y!==x&&z!==x){result.conflicts[k]=[x??null,y??null,z??null];continue}
+ const value=y===x?z:y
+ if(value!==undefined)result.patch[k]=value
+ }
+ return result
+}
+export function inputs(p:Project,v:string,other:string):[Raw,Raw,Raw]{
+ const a=head(p,v),b=head(p,other)
+ const path=new Set(lineage(p,a.hash).map(r=>r.hash))
+ const base=lineage(p,b.hash).find(r=>path.has(r.hash))
+ check(base&&v!==other&&a.schema===b.schema&&base.schema===a.schema,'BASE')
+ return [values(p,base.hash),values(p,a.hash),values(p,b.hash)]
+}
+export function preview(p:Project,v:string,other:string){return merge(...inputs(p,v,other))}
+export const tip=(p:Project)=>p.log.at(-1)?.hash??'0'.repeat(64)
+
+export async function apply(p:Project,input:Command,user:User,note:string,at:string):Promise<Project>{
+ check(typeof note==='string'&&note.trim()&&note.length<=2000,'COMMENT')
+ check(typeof at==='string'&&z.iso.datetime().safeParse(at).success&&Object.hasOwn(roles,user),'VALIDATION')
+ validateInput(input)
+ const parsed=command.safeParse(input);check(parsed.success,'VALIDATION')
+ const cmd=parsed.data,supervisor=user==='admin'||user==='pilot'
+ const q={...p,variants:{...p.variants},schemas:{...p.schemas},revs:{...p.revs},vehicles:{...p.vehicles},components:{...p.components}}
+ let warning=false,changes:Delta|null=null,patch:Raw={},newSchema:Schema|undefined
+ const current='v' in cmd&&cmd.kind!=='create'?head(p,cmd.v):undefined
+ const parent=current?.hash??null,meta={...current?.meta}
+ let makeRevision=false,otherPending=false
+ switch(cmd.kind){
+ case 'rename':check(user==='admin','FORBIDDEN');q.name=cmd.name;break
+ case 'grant':check(user==='admin','FORBIDDEN');q.grants={keys:cmd.keys,groups:cmd.groups};break
+ case 'create':
+ check(supervisor,'FORBIDDEN');check(!p.variants[cmd.v],'DUPLICATE')
+ newSchema=parseA2L(cmd.source);makeRevision=true;break
+ case 'branch':
+ check(supervisor,'FORBIDDEN');check(!p.variants[cmd.id],'DUPLICATE')
+ q.variants[cmd.id]={xcu:p.variants[cmd.v]!.xcu,base:current!.hash,head:current!.hash};break
+ case 'capture':{
+ check(supervisor,'FORBIDDEN')
+ const data=values(p,current!.hash)
+ check(cmd.keys.length&&new Set(cmd.keys).size===cmd.keys.length&&cmd.keys.every(k=>data[k]!==undefined),'UNKNOWN')
+ q.components[cmd.id]=[...(p.components[cmd.id]??[]),{rev:current!.hash,keys:cmd.keys}];break
+ }
+ case 'vehicle':{
+ check(user==='pilot','FORBIDDEN');check(!p.vehicles[cmd.id]&&cmd.variants.length>=2,'VEHICLE')
+ const members:Record<string,string>={}
+ for(const v of cmd.variants){
+ const variant=p.variants[v];check(variant&&p.released.includes(variant.head)&&!members[variant.xcu],'VEHICLE');members[variant.xcu]=variant.head
+ }
+ q.vehicles[cmd.id]=members;break
+ }
+ case 'approve':
+ check(user==='authority','FORBIDDEN');check(current!.pending&&!p.approved.includes(current!.hash)&&!p.released.includes(current!.hash),'REVIEW_REQUIRED')
+ q.approved=[...p.approved,current!.hash];break
+ case 'release':{
+ check(user==='pilot','FORBIDDEN');check(!p.released.includes(current!.hash),'RELEASED')
+ const flags=Object.values(inspect(p,cmd.v).findings)
+ check(!flags.some(items=>items.includes('MISSING')),'INCOMPLETE')
+ check(!current!.pending||p.approved.includes(current!.hash),'REVIEW_REQUIRED')
+ check(!flags.length,'OUTLIER')
+ q.released=[...p.released,current!.hash];break
+ }
+ case 'migrate':{
+ check(supervisor,'FORBIDDEN')
+ const s=schema(p,current!)
+ check(s.source!==cmd.source,'NO_CHANGE')
+ newSchema=parseA2L(cmd.source);changes=diff(s,newSchema)
+ for(const k of new Set([...Object.keys(s.params),...Object.keys(newSchema.params)])){
+ if(regulated(s.params[k],meta[k])||regulated(newSchema.params[k],meta[k]))warning=true
+ if(!newSchema.params[k])delete meta[k]
+ }
+ makeRevision=true;break
+ }
+ case 'metadata':{
+ check(supervisor,'FORBIDDEN')
+ const param=schema(p,current!).params[cmd.key];check(param,'UNKNOWN')
+ check(!meta[cmd.key]||canonical(meta[cmd.key])!==canonical(cmd),'NO_CHANGE')
+ warning=regulated(param,meta[cmd.key])||regulated(param,cmd)
+ meta[cmd.key]=cmd;makeRevision=true;break
+ }
+ case 'merge':case 'write':case 'use':{
+ const s=schema(p,current!),base=values(p,current!.hash)
+ let proposed:Raw={}
+ if(cmd.kind==='merge'){
+ const result=preview(p,cmd.v,cmd.other)
+ const conflicts=Object.keys(result.conflicts)
+ check(user==='pilot'||(!conflicts.length&&user==='admin'),'FORBIDDEN')
+ check(canonical(conflicts.sort())===canonical(Object.keys(cmd.choices).sort()),'CONFLICT')
+ proposed=result.patch
+ for(const k of conflicts){
+ const x=result.conflicts[k]![cmd.choices[k]==='A'?1:2];check(x!==null,'CONFLICT');proposed[k]=x
+ }
+ const other=head(p,cmd.other)
+ otherPending=other.pending&&!p.released.includes(other.hash)
+ for(const key of Object.keys(proposed))if(proposed[key]!==base[key]&&regulated(s.params[key],other.meta[key]))warning=true
+ }else if(cmd.kind==='use'){
+ const c=p.components[cmd.id]?.[cmd.version-1];check(c,'UNKNOWN')
+ const from=p.revs[c.rev]!,data=values(p,c.rev)
+ for(const k of c.keys){
+ const old=schema(p,from).params[k];check(compatible(old,s.params[k]),'TYPE')
+ if(regulated(old,from.meta[k])&&base[k]!==data[k])warning=true
+ proposed[k]=data[k]!
+ }
+ }else proposed=cmd.patch
+ for(const k of Object.keys(proposed).sort()){
+ const def=s.params[k];check(def,'UNKNOWN')
+ check(canWrite(p,user,def),'FORBIDDEN')
+ const x=proposed[k]!;packValue(def,x)
+ if(x===base[k])continue
+ patch[k]=x===0?0:x
+ if(regulated(def,meta[k]))warning=true
+ }
+ check(Object.keys(patch).length,'NO_CHANGE')
+ if(cmd.kind==='write')cmd.patch=patch
+ makeRevision=true;break
+ }
+ }
+ const body={prev:tip(p),parent,at,user,note:note.trim(),cmd,warning,changes}
+ const hash=await sha(canonical(body))
+ q.log=[...p.log,{...body,hash}]
+ if(makeRevision&&'v'in cmd){
+ const pending=warning||otherPending||!!current?.pending&&!p.released.includes(current.hash)
+ if(newSchema)q.schemas[hash]=newSchema
+ q.revs[hash]={hash,parent,v:cmd.v,schema:newSchema?hash:current!.schema,patch,meta,pending}
+ q.variants[cmd.v]=cmd.kind==='create'?{xcu:cmd.xcu,base:null,head:hash}:{...p.variants[cmd.v]!,head:hash}
+ }
+ return q
+}
+export async function replay(events:Event[]){
+ check(Array.isArray(events)&&events.length<=50000,'VALIDATION')
+ let p=empty()
+ for(const e of events){
+ validateInput(e)
+ const {hash,...body}=e
+ check(e.prev===tip(p)&&hash===await sha(canonical(body)),'HASH')
+ p=await apply(p,e.cmd,e.user,e.note,e.at)
+ check(hash===tip(p),'HASH')
+ }
+ return p
+}
