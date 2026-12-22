@@ -1,7 +1,5 @@
 # SolveEtCalibra · Produktvergleich und Abnahmekriterien
 
-Stand 22.12.2026. Als Bezug dient die öffentliche [Produktbeschreibung von AVL CRETA 6](https://www.avl.com/en-at/testing-solutions/all-testing-products-and-software/connected-development-software-tools/avl-creta), abgerufen am 22.12.2026. AVL beschreibt unter anderem die gemeinsame Analyse vieler Datensätze, Prüfen und Vergleichen von Ständen, konfigurierbare Abläufe, Aufgabenverteilung, Offline-Abonnements und Automatisierung. Ein direkter Test der kommerziellen Anwendung liegt diesem Vergleich nicht zugrunde. Die folgenden Kriterien sind eigene Entwicklungsziele. Eine Gleichwertigkeit ist damit nicht belegt.
-
 ## Arbeitsabläufe und Lücken
 
 | Arbeitsablauf | Ausgangslage P4.11 | Abnahmekriterium für SolveEtCalibra | Stand und Priorität |
