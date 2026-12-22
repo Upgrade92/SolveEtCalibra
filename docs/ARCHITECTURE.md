@@ -69,6 +69,10 @@ Bei Rekonstruktion Projektionen in topologischer Reihenfolge oder mit aufgeschob
 
 OPFS nutzt vollständige SQLite-Abbilder über austauschbare Dateischreiber. Falls OPFS beim ersten Zugriff fehlt, speichert IndexedDB das Abbild in einer Transaktion. Speicherauswahl persistent festhalten. Speicherfehler melden, keine automatische Rücksetzung bei Korruption. Die Speicherwahl, das Lesen und die Erstanlage liegen unter derselben Web-Lock-Sperre wie spätere Schreibvorgänge. Gleichzeitig startende Tabs lesen dadurch dieselbe Erstanlage. Jeder spätere Schreibvorgang vergleicht den erwarteten Hash mit dem aktuell gespeicherten Abbild. Nach Browserbereinigung ist nur ein gesicherter Export wiederherstellbar.
 
+### Aktualisierung der statischen Anwendung
+
+Der [Build des Service Workers](../scripts/offline.mjs) erzeugt aus Pfaden und Inhalten einen Cache-Namen für den jeweiligen Anwendungspfad. Der Worker fordert alle Dateien unter Umgehung des lokalen HTTP-Caches an und aktiviert die Ausgabe erst nach erfolgreichem Befüllen des Anwendungscaches. Offene Tabs werden übernommen und bei einem Wechsel der Steuerung benachrichtigt. Sie laden ihre Formulare nicht automatisch neu. Navigationen verwenden das aktuelle HTML. Für bereits laufende Anwendungen kann der Worker Dateien im Verzeichnis `assets/` zusätzlich in den beiden zuletzt angelegten älteren Caches desselben Geltungsbereichs nachschlagen. Weitere Caches dieses Pfades entfernt er bei der Aktivierung. Diese Ablage enthält nur statische Ressourcen. Projektstände verbleiben im lokalen Projektspeicher. Ein über mehrere Ausgaben offener Tab sollte rechtzeitig gespeichert und neu geladen werden.
+
 ## Worker-Protokoll
 
 Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nacheinander und antwortet pro ID mit einem Ergebnis oder einem Fehler. Die Nachrichtentypen stehen in [protocol.ts](../src/protocol.ts). [engine.worker.ts](../src/engine.worker.ts) bindet SQLite, Speicher und Merge-Worker an. [session.ts](../src/session.ts) verwaltet die aktive Variante, [projection.ts](../src/projection.ts) liefert die angeforderten Ausschnitte.

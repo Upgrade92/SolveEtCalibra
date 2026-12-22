@@ -103,3 +103,7 @@
 - **P4.18c** Aufgabenliste und Verlauf sind in der Oberfläche verfügbar. Der direkte Weg zu den Parametern der Gruppe und zurück behält die Aufgabenauswahl. Neun Fach- und Worker-Fälle sowie beide Browserabläufe mit Eskalation, Rückgabe, erneuter Einreichung und Offline-Neustart bestanden.
 
 - **P4.18** Aufgaben, Zuständigkeiten und Prüfschritte dokumentiert. Frische Installation, 100 Vitest- und 30 Browserfälle, Typprüfung, Formatprüfung, bytegleicher Build, Stückliste, npm audit und Dokumentenabgleich bestanden. Als Nächstes folgt die getrennte Verwaltung mehrerer lokaler Projekte mit expliziter Sicherung.
+
+- **P4.18d** Neue Versionen aktivieren sich nach vollständiger Installation für nachfolgende Seitenaufrufe. Der Updatehinweis lädt keine offenen Tabs neu. Der Browserfall mit zwei Ausgaben, altem Entwurf und Offline-Aufruf der neuen Anwendung lief dreimal erfolgreich.
+
+- **P4.18e** Aktualisierung bei offenen Tabs dokumentiert. Sauberer Build und lokale Ausgabe sind bytegleich. Alle 100 Vitest- und 31 Browserfälle, Formatprüfung, Typprüfung, SBOM, npm audit und Dokumentenabgleich bestanden. Die neue Anwendung lässt offene Entwürfe im bisherigen Tab stehen.

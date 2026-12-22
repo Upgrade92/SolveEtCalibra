@@ -13,7 +13,7 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 22.12.2026 · Lokale Prüfung im Linux
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 30 von 30 Fällen unter /SolveEtCalibra/ bestanden |
+| Playwright | 31 von 31 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
 Die 100 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
@@ -183,3 +183,9 @@ Die beiden neuen Aufgabenabläufe im Browser, ein Parallelstart und neun neue Vi
 | Persistenz und Anzeige | JSON- und SQLite-Replay lieferten denselben Aufgabenstand. Ein fehlgeschlagener Speichervorgang ließ den vorherigen Verlauf bestehen. Der Worker fand eine Aufgabe auf Seite zwei unter 14 Einträgen. Die Aufgabenansicht mit zwei Einträgen zeigte bei acht Breiten zwischen 320 und 1.440 Pixeln keine horizontale Seitenüberbreite. |
 
 Alle Fälle verwenden lokale Rollen und synthetische Daten. Geprüft wurde die Übergabe innerhalb eines lokalen Projekts. Eine standortübergreifende Zustellung oder Authentisierung ist nicht Bestandteil des Ablaufs.
+
+## P4.18d und P4.18e · Aktualisierung bei geöffneten Tabs
+
+Beim Wechsel von P4.17 auf P4.18 erschien in einem Browser mit mehreren offenen Tabs nach erneutem Laden weiterhin die vorherige Navigation. Der neue [Browserfall](../e2e/update.spec.ts) verwendet zwei Ausgaben unter derselben lokalen Adresse. Das HTML ist für zehn Minuten cachebar. Nach Installation der zweiten Ausgabe blieb der ungespeicherte Kommentar im ersten Tab erhalten. Dort erschien der Updatehinweis. Ein zweiter Tab zeigte ohne Netzwerkzugriff das neue HTML mit dem Menüpunkt Aufgaben. Eine Datei aus der vorherigen Ausgabe blieb im ersten Tab verfügbar.
+
+Der Fall bestand in drei Einzelwiederholungen und im vollständigen Durchlauf aus frischer Installation. Die beiden Produktionsbuilds aus lokalem Arbeitsbaum und sauberem Archiv waren bytegleich. Die Prüfung deckt einen Versionswechsel mit Chromium ab. Die letzten zwei älteren Caches sind eine begrenzte Hilfe für laufende Sitzungen. Sie dienen nicht der Sicherung von Projektdaten oder ungespeicherten Eingaben. Wer selbst neu lädt, muss offene Änderungen vorher speichern.

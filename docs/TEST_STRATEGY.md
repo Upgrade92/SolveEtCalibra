@@ -47,6 +47,8 @@ Für Hinzufügen, Migration und Projektneuanlage zählt der Test die Aufrufe von
 
 Der [Parallelstart](../e2e/workbench.spec.ts) hält die Speichersperre in einem leeren Browserprofil, bis zwei weitere Tabs auf die Sperre warten. Nach dem Aufheben müssen beide ohne manuelle Wiederholung denselben Ausgangswert anzeigen. Der separate Test konkurrierender Autoren muss den zweiten Schreibversuch auf einen veralteten Stand weiterhin ablehnen.
 
+Der [Aktualisierungstest](../e2e/update.spec.ts) erzeugt eine zweite Ausgabe mit eigenem HTML-Titel und einer zusätzlichen Datei über denselben produktiven Build des Service Workers. Ein temporärer lokaler Server wechselt die Ausgabe bei gleichbleibender Origin und cachebarem HTML. Der ursprüngliche Tab muss den ungespeicherten Kommentar erhalten und den Wechsel melden. Ein neuer Tab muss offline das neue HTML anzeigen. Auf eine ausschließlich in der vorherigen Ausgabe enthaltene Datei muss der alte Tab weiterhin zugreifen können.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

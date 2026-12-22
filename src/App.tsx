@@ -68,6 +68,7 @@ export default function App() {
     [error, setError] = useState(''),
     [msg, setMsg] = useState('')
   const [offlineError, setOfflineError] = useState(false),
+    [updateReady, showUpdate] = useState(false),
     [open, setOpen] = useState(false)
   const [taskLink, link] = useState<TaskLink>()
   const go = (pg: Page, task?: TaskLink) => {
@@ -99,7 +100,17 @@ export default function App() {
     void run({ op: 'open' })
     const warn = () => setOfflineError(true)
     window.addEventListener('offline-error', warn)
-    return () => window.removeEventListener('offline-error', warn)
+    const sw = navigator.serviceWorker
+    let controlled = !!sw?.controller
+    const update = () => {
+      if (controlled) showUpdate(true)
+      controlled = true
+    }
+    sw?.addEventListener('controllerchange', update)
+    return () => {
+      sw?.removeEventListener('controllerchange', update)
+      window.removeEventListener('offline-error', warn)
+    }
   }, [])
   useEffect(() => {
     if (!msg) return
@@ -306,6 +317,18 @@ export default function App() {
                 </div>
               )}
             </div>
+            {updateReady && (
+              <div role="status" className="notice">
+                Neue Version verfügbar. Speichere offene Änderungen und lade die Seite neu.
+                <button
+                  className="icon"
+                  aria-label="Updatehinweis schließen"
+                  onClick={() => showUpdate(false)}
+                >
+                  <X />
+                </button>
+              </div>
+            )}
             {offlineError && (
               <div role="alert" className="notice">
                 Offline-Cache nicht verfügbar. Vor dem Schließen sichern.

@@ -25,7 +25,7 @@ Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weiter
 4. Änderungen kontrollieren, begründen und **Vorlage übernehmen** wählen. Suche und Filter ändern nur die Anzeige. Die neue Revision enthält die geänderten Rohwerte. Metadaten und Freigaben werden nicht übertragen. Geschützte Änderungen verlangen ein Review. Die Prüfung und Bündelung zum Fahrzeug erfolgen wie oben beschrieben.
 5. Unter **Verwendung** zeigen **Übernahmen** alle Anwendungen der Version, **Aktive Varianten** die heute wirksamen Werte und **Fahrzeugstände** die zum Zeitpunkt der Bündelung wirksamen Werte. Eine spätere manuelle Änderung beendet die Zuordnung für den jeweiligen Schlüssel in dieser Variante. Über **Nachweis als JSON** die vollständigen Zuordnungen exportieren und die Prüfsumme getrennt sichern. Dieser Nachweis kann vertrauliche Kennungen und den Vorlagenkommentar enthalten. Für die Wiederherstellung weiterhin den Projektexport verwenden.
 
-Die Beispielvorlage wird nur beim erstmaligen Anlegen von Orion GT erzeugt. Wenn nach einer Aktualisierung noch die bisherige Oberfläche erscheint, alle Tabs dieser Anwendung schließen und sie online neu öffnen. Die lokalen Projektdaten behalten.
+Die Beispielvorlage wird nur beim erstmaligen Anlegen von Orion GT erzeugt.
 
 ## Eine Aufgabe vom Auftrag bis zur Prüfung bearbeiten
 
@@ -97,6 +97,8 @@ Mit `MEASURE_HISTORY=1 MEASURE_DASHBOARD=1 MEASURE_RUNS=3 node scripts/measure.m
 [Pages-Einstellungen](https://github.com/Upgrade92/SolveEtCalibra/settings/pages) öffnen und als Veröffentlichungsquelle **GitHub Actions** wählen. Der [Workflow](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) prüft Pushes auf main und Pull Requests. Er veröffentlicht bei erfolgreicher Prüfung von main oder manuellem Start auf main das Verzeichnis dist. Zieladresse nach erfolgreichem Deploy ist [upgrade92.github.io/SolveEtCalibra/](https://upgrade92.github.io/SolveEtCalibra/). Auch ohne Pages steht der gebaute Stand im erfolgreichen Prüfjob als Artefakt zur Verfügung.
 
 Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzeitversion und Prüfsumme des WASM-Moduls. Die CI archiviert die Stückliste getrennt von den statischen Dateien. Private Kalibrierungen gehören weder in dieses öffentliche Repository noch in CI-Artefakte.
+
+**Aktualisieren bei Offline-Nutzung** Die Anwendung lädt neue Versionen beim Online-Aufruf im Hintergrund. Nach vollständiger Installation verwenden neu geöffnete oder neu geladene Tabs die neue Ausgabe. Bestehende Tabs bleiben offen. Den eigenen Entwurf vor dem Neuladen speichern. Wer noch eine ältere Ausgabe ohne Updatehinweis sieht, öffnet die Seite online und lädt sie nach abgeschlossener Installation erneut. Die lokalen Browserdaten enthalten das Projekt und sollten erhalten bleiben.
 
 ## Unterstütztes Datenprofil
 

@@ -28,19 +28,36 @@ writeFileSync(
   `
 const prefix='SolveEtCalibra:'+self.registration.scope+':', cache=prefix+'${version}';
 const files=${JSON.stringify(files)};
-self.addEventListener('install', e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(files))));
-self.addEventListener('activate', e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cache)await caches.delete(key)
- await self.clients.claim()
-})()));
-self.addEventListener('fetch', e=>{
- const req=e.request
- if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return
- e.respondWith((async()=>{
- const store=await caches.open(cache)
- const hit=await store.match(req.mode==='navigate'?'./index.html':req,{ignoreVary:true})
- return hit||fetch(req)
- })())
-});
+const older = async () => (await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==cache).reverse()
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const store=await caches.open(cache)
+  // Revalidate index.html as well as assets before switching versions.
+  const requests=files.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'}))
+  await store.addAll(requests)
+  await self.skipWaiting()
+})()))
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  // Retain two prior builds for open tabs, including a previously waiting update.
+  for(const key of (await older()).slice(2)) await caches.delete(key)
+  await self.clients.claim()
+})()))
+self.addEventListener('fetch', event => {
+  const req=event.request
+  if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)) return
+  event.respondWith((async () => {
+    const store=await caches.open(cache)
+    const navigation=req.mode==='navigate'
+    const hit=await store.match(navigation?'./index.html':req,{ignoreVary:true})
+    if(hit) return hit
+    // Older bundles can still request their own versioned assets. Never serve old HTML.
+    if(!navigation && req.url.startsWith(self.registration.scope+'assets/')){
+      for(const key of (await older()).slice(0,2)){
+        const asset=await caches.match(req,{cacheName:key,ignoreVary:true})
+        if(asset) return asset
+      }
+    }
+    return fetch(req)
+  })())
+})
 `,
 )
