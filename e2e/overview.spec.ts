@@ -1,0 +1,27 @@
+import { expect, test, type Page } from '@playwright/test'
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+test('dashboard drills down to the requested variant, supports filtering and updates after editing', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await button(page, 'Projektübersicht').click()
+  await expect(page.getByText('1–3 von 3', { exact: true })).toBeVisible()
+  await page.getByLabel('xCU filtern').selectOption('ECM_01')
+  await expect(page.getByText('1–2 von 2', { exact: true })).toBeVisible()
+  await button(page, 'Status · Review offen').click()
+  await expect(page.getByText('1–1 von 1', { exact: true })).toBeVisible()
+  await expect(button(page, 'Winter öffnen')).toHaveCount(0)
+  await button(page, 'Status · Alle Varianten').click()
+  await page.getByLabel('Varianten suchen').fill('WiNtEr')
+  await button(page, 'Winter öffnen').click()
+  await expect(page.getByLabel('Rohwert', { exact: true })).toHaveValue('900')
+  await page.getByLabel('Rohwert', { exact: true }).fill('1500')
+  await page.getByLabel('Kommentar').fill('Prüffall')
+  await button(page, 'Änderung speichern').click()
+  await expect(page.getByText('Prüffall')).toBeVisible()
+  await button(page, 'Projektübersicht').click()
+  await button(page, 'Status · Mit Befunden').click()
+  await expect(page.getByText('1–1 von 1', { exact: true })).toBeVisible()
+  await button(page, 'Winter prüfen').click()
+  await expect(page.getByText('LIMIT', { exact: true })).toBeVisible()
+})

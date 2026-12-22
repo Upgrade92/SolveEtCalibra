@@ -21,6 +21,16 @@ Jede Zeile benennt genau eine Invariante. Für jede gibt es eine ausführbare Un
 
 Für Hinzufügen, Migration und Projektneuanlage zählt der Test die Aufrufe von `parseA2L` bis zur Übernahme. Erwartet wird je ein Aufruf. Der unabhängige Wiederaufbau aus dem Journal muss den Parser erneut ausführen und dasselbe Projekt ergeben. Abgewiesene Rollen, eine verworfene Vorschau, ein erneuter Versuch nach Speicherfehler und ein Seitenwechsel zwischen Änderungsklassen sind separat abgedeckt.
 
+## Projektweite Analysen und Automatisierung
+
+[Projektübersicht](../tests/overview.test.ts) und [Browserfall](../e2e/overview.spec.ts) prüfen 200 Varianten, gemeinsam genutzte Revisionen, getrennte Befund- und Reviewzahlen, Filter und Aktualisierung nach der Änderung eines Wertes. Die Integrität nach dem Offline-Neustart prüft [history.mjs](../scripts/history.mjs) mit zwei Journallängen und bytegleichem Export.
+
+[Revisionsvergleich](../tests/comparison.test.ts) und [Browserfall](../e2e/comparison.spec.ts) prüfen Basisvererbung, fremde Revisionen und xCUs, Nullen, fehlende Werte, Einheitenwechsel, reine Adressänderung, Seitengrenzen, Vorzeichen bei Tausch, Metadaten und den Hash der gefilterten CSV. Ein schreibgeschützter Testspeicher bricht bei jedem Speicherversuch ab.
+
+[Die Prozess-Tests](../tests/check-project.test.ts) starten Node aus einem temporären Verzeichnis. Sie vergleichen das Ergebnis mit der Projektübersicht, erzwingen beide Freigaberegeln und prüfen die Exitcodes. Ein verändertes Ereignis in einem anderen Zweig muss auch bei gezielter Variantenauswahl zum Abbruch führen. Fehlerausgaben dürfen keine Dateipfade, Kommentare oder Parameterinhalte preisgeben.
+
+[Gruppenprüfung](../tests/peers.test.ts) und [Browserfall](../e2e/peers.spec.ts) prüfen die Quartile an einer bekannten Stichprobe, die Auswahlreihenfolge, die Behandlung gemeinsam genutzter Revisionen und den Ausschluss inkompatibler, fehlender und grenzverletzender Werte. Ein Wechsel von vier auf drei nutzbare Referenzen muss den Hinweis entfernen und zur ausstehenden Wertung führen. Ein Schreibvorgang im Projekt muss die zwischengespeicherte Auswertung verwerfen.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

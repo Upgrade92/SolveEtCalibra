@@ -2,11 +2,22 @@ import { chromium } from '@playwright/test'
 import { preview } from 'vite'
 import { cpus, availableParallelism } from 'node:os'
 
+const history = process.env.MEASURE_HISTORY === '1'
+const dashboard = process.env.MEASURE_DASHBOARD === '1'
+const peers = process.env.MEASURE_PEERS === '1'
+const variants = Number(process.env.MEASURE_VARIANTS ?? 200)
 const phases = process.env.MEASURE_PHASES === '1'
-const sizes = (process.env.MEASURE_SIZES ?? '1024,10000').split(',').map(Number)
+const sizes = (process.env.MEASURE_SIZES ?? (history ? '100,1000' : '1024,10000'))
+  .split(',')
+  .map(Number)
 const runs = Number(process.env.MEASURE_RUNS ?? 3)
 if (
-  !sizes.every((n) => Number.isSafeInteger(n) && n >= 12 && n <= 100000) ||
+  ((dashboard || peers) && !history) ||
+  (history && phases) ||
+  !Number.isSafeInteger(variants) ||
+  variants < 3 ||
+  variants > 1000 ||
+  !sizes.every((n) => Number.isSafeInteger(n) && n >= 12 && n <= (history ? 10000 : 100000)) ||
   !Number.isSafeInteger(runs) ||
   runs < 1
 )
@@ -26,11 +37,20 @@ try {
       cpu: cpus()[0]?.model,
       workers: availableParallelism(),
       sizes,
-      mode: phases ? 'phases' : 'frames',
+      mode: history ? 'history' : phases ? 'phases' : 'frames',
       runs,
     }),
   )
   for (const size of sizes) {
+    if (history) {
+      const { makeHistory, historyRun } = await import('./history.mjs')
+      const data = await makeHistory(size, variants)
+      for (let run = 1; run <= runs; run++)
+        console.log(
+          JSON.stringify({ size, run, ...(await historyRun(browser, data, dashboard, peers)) }),
+        )
+      continue
+    }
     for (let i = phases ? 1 : 0; i <= runs; i++) {
       const sample = await scenario(
         browser,

@@ -1,3 +1,6 @@
+import { buildPeerCheck, peerValues } from './peers'
+import { buildComparison, revisions } from './differences'
+import { overview, summarize } from './overview'
 import {
   apply,
   prepareSchema,
@@ -67,6 +70,9 @@ export function createSession(
   services: Services,
   compare: Compare = async (parts) => merge(...parts),
 ) {
+  let group: { key: string; data: ReturnType<typeof buildPeerCheck> } | undefined
+  let diff: { key: string; data: ReturnType<typeof buildComparison> } | undefined
+  let summaries: ReturnType<typeof summarize> | undefined
   let current = Object.keys(p.variants)[0]!
   let active = projectView(p, current, services.storage)
   let serial = 0,
@@ -94,6 +100,9 @@ export function createSession(
     const projection = projectView(next, v, services.storage)
     const view = projection.view()
     await services.save(next)
+    summaries = undefined
+    diff = undefined
+    group = undefined
     previous = undefined
     p = next
     current = v
@@ -210,6 +219,24 @@ export function createSession(
         return changePage(staged.prepared.changes(active.s), r.offset)
       case 'export':
         return download(r.format)
+      case 'peerValues':
+        return peerValues(p, r.v, r.peers, r.key, r.offset)
+      case 'peers': {
+        const key = JSON.stringify([r.v, r.peers])
+        if (group?.key !== key)
+          group = { key, data: buildPeerCheck(p, r.v, r.peers, active.analysis.raw) }
+        return group.data(r)
+      }
+      case 'revisions':
+        return revisions(p, r.variant, r.offset)
+      case 'compare':
+      case 'compareExport': {
+        const key = JSON.stringify([r.a, r.b])
+        if (diff?.key !== key) diff = { key, data: buildComparison(p, r.a, r.b) }
+        return r.op === 'compare' ? diff.data.page(r) : diff.data.download(r)
+      }
+      case 'overview':
+        return overview((summaries ??= summarize(p)), r)
       case 'catalogue':
         return active.catalogue(r)
       case 'convert':

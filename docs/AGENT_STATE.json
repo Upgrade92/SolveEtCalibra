@@ -30,9 +30,19 @@
     "P4.10b",
     "P4.10",
     "P4.11a",
-    "P4.11"
+    "P4.11",
+    "P4.12a",
+    "P4.12",
+    "P4.13",
+    "P4.14a",
+    "P4.14",
+    "P4.15a",
+    "P4.15",
+    "P4.16a",
+    "P4.16",
+    "P4.16b"
   ],
-  "next_task": "P4.12 scripts/measure.mjs",
+  "next_task": "P4.17 tests/templates.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -43,5 +53,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "perf: parse the selected A2L schema once for preview and confirmation"
+  "last_commit_message": "feat: add calibration dashboard, revision comparisons, group screening and CI checks"
 }

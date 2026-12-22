@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
-import { Dialog, Note, describe, request, useWorkspace, usePages } from './workspace'
+import { Dialog, Note, describe, request, useWorkspace, usePages, save } from './workspace'
 import type { ImportResult, Output, Transfer, SchemaAction } from './protocol'
 const types: Record<Output, string> = {
   json: 'Projekt als JSON',
@@ -11,14 +11,6 @@ const types: Record<Output, string> = {
   audit: 'Audit als JSON',
   csv: 'Audit als CSV',
   md: 'Audit als Markdown',
-}
-function save(name: string, bytes: Uint8Array<ArrayBuffer>) {
-  const a = document.createElement('a'),
-    url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }))
-  a.href = url
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
 }
 function Changes({ ticket }: { ticket: number }) {
   const { items, total, more } = usePages({ op: 'changes', ticket }, 'Weitere Schemaänderungen')
@@ -146,26 +138,7 @@ export function TransferPanel({
               </button>
             ))}
           </div>
-          {exported && (
-            <div className="history">
-              <h3>
-                <ShieldCheck />
-                SHA-256
-              </h3>
-              <small>{exported.name}</small>
-              <code>{exported.hash}</code>
-              <button
-                onClick={() =>
-                  save(
-                    exported.name + '.sha256',
-                    new TextEncoder().encode(exported.hash + '  ' + exported.name + '\n'),
-                  )
-                }
-              >
-                Prüfsumme speichern
-              </button>
-            </div>
-          )}
+          {exported && <Checksum exported={exported} />}
           <small>
             PDF über Audit-Log und Druckansicht erstellen. Prüfsumme getrennt aufbewahren.
           </small>
@@ -273,5 +246,28 @@ export function TransferPanel({
         </div>
       )}
     </Dialog>
+  )
+}
+
+export function Checksum({ exported }: { exported: Pick<Transfer, 'name' | 'hash'> }) {
+  return (
+    <div className="history">
+      <h3>
+        <ShieldCheck />
+        SHA-256
+      </h3>
+      <small>{exported.name}</small>
+      <code>{exported.hash}</code>
+      <button
+        onClick={() =>
+          save(
+            exported.name + '.sha256',
+            new TextEncoder().encode(exported.hash + '  ' + exported.name + '\n'),
+          )
+        }
+      >
+        Prüfsumme speichern
+      </button>
+    </div>
   )
 }

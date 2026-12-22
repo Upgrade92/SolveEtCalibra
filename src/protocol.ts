@@ -1,3 +1,6 @@
+import type { PeerQuery, PeerPage, peerValues } from './peers'
+import type { DiffQuery, DiffPage, revisions } from './differences'
+import type { OverviewQuery, overview } from './overview'
 import type { Command, User, MergeResult, Event } from './core'
 import type { Param } from './formats'
 
@@ -84,7 +87,15 @@ export type StateRequest =
       name?: string
     } & Context &
       Actor)
+export const diffSize = 20
+export const peerSize = 12
 export type Read =
+  | ({ op: 'peers' } & PeerQuery)
+  | { op: 'peerValues'; peers: string[]; key: string; offset: number }
+  | ({ op: 'compare' } & DiffQuery)
+  | ({ op: 'compareExport' } & Omit<DiffQuery, 'offset'>)
+  | { op: 'revisions'; variant: string; offset: number }
+  | ({ op: 'overview' } & OverviewQuery)
   | ({ op: 'catalogue' } & CatalogueQuery)
   | { op: 'convert'; key: string; raw: number }
   | { op: 'history'; key: string; offset: number }
@@ -105,6 +116,12 @@ export type Replies = Record<StateRequest['op'], View> & {
   import: ImportResult
   discard: boolean
   export: Transfer
+  peers: PeerPage
+  peerValues: ReturnType<typeof peerValues>
+  compare: DiffPage
+  compareExport: Transfer
+  revisions: ReturnType<typeof revisions>
+  overview: ReturnType<typeof overview>
   catalogue: Catalogue
   convert: number | null
   history: PageData<Change>

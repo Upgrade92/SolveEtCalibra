@@ -1,22 +1,22 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 22.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
 ## Durchführung
 
 | Schritt | Beobachtung |
 | --- | --- |
-| Neuinstallation aus Lockdatei | 71 installierte Pakete, lokale Offline-Installation mit deaktivierten Lifecycle-Skripten |
-| Vitest | 59 von 59 Tests in sechs Dateien bestanden |
+| Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
+| Vitest | 77 von 77 Tests in zehn Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 20 von 20 Fällen unter /SolveEtCalibra/ bestanden |
+| Playwright | 23 von 23 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 59 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 77 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -120,3 +120,37 @@ In der [getrennten Messung mit je drei Zeitläufen](measurements/p411-frames.ndj
 Die Veröffentlichung auf [GitHub Pages](https://upgrade92.github.io/SolveEtCalibra/) erfolgt nach dem erfolgreichen Prüfjob für den jeweiligen Stand von main. [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) ordnet Tests, SBOM, statischen Build und Deployment dem Commit zu.
 
 Die Ergebnisse sind Stichproben und keine formalen Beweise für alle Eingaben. Die Statuswerte in AGENT_STATE bezeichnen das Bestehen der zugeordneten Tests. Offen bleiben vollständige ASAM-Konformität mit Referenzkorpus, Zeit- und Speichermessungen auf Zielhardware einschließlich 60-FPS-Ziel, unabhängige Sicherheitsprüfung, zusätzliche Browser, authentisierte Rollen, signierte externe Nachweise und regulatorische Eignungsprüfung. Ein vollständiges Projekt wird beim Speichern als SQLite-Abbild aufgebaut. Sehr große Projekte und lange Historien benötigen zusätzliche Last- und Wiederanlauftests.
+
+## P4.12 · Wiederanlauf und Speicher bei 200 Varianten
+
+Am 22.12.2026 wurde [P4.11](https://github.com/Upgrade92/SolveEtCalibra/commit/573f9c225f0a929e477c97e42fa5d8f9ec936a2c) mit `MEASURE_HISTORY=1 MEASURE_RUNS=3 node scripts/measure.mjs` geprüft. Zum Demoprojekt kamen 100 oder 1.000 Einzeländerungen und 197 Zweige mit je einer eigenen Änderung. Der Test importiert das Projekt in ein frisches Chromium-Profil, schaltet das Netzwerk ab und lädt die Seite neu. Die Uhr läuft vom Neuladen bis zum sichtbaren Rohwertfeld. Der Test prüft den Wert, die Zahl der Zweige und den erneut exportierten vollständigen JSON-Inhalt.
+
+| Ereignisse | JSON in Byte | Offline-Neustart | UI-Heap in Byte | Worker-Heap in Byte |
+| ---: | ---: | ---: | ---: | ---: |
+| 508 | 198.119 | 910,0 ms | 3.665.488 | 2.146.100 |
+| 1.408 | 542.819 | 1.387,3 ms | 3.740.404 | 2.461.064 |
+
+Mediane der [je drei Messungen](measurements/p412-history.ndjson) in Chromium 158. Alle sechs Exporte waren bytegleich. Die Speicherwerte messen nach der automatisiert ausgelösten Speicherbereinigung den belegten JavaScript-Heap der Seite und des Engine-Workers über Chromium DevTools. Spitzenverbrauch, WASM-Speicher, Browserprozess und Betriebssystem sind darin nicht vollständig erfasst. Die 200 Varianten sind kleine synthetische Datensätze mit gemeinsamem Ursprung.
+
+## P4.13 · Projektübersicht offline
+
+Mit `MEASURE_HISTORY=1 MEASURE_DASHBOARD=1 MEASURE_RUNS=3 node scripts/measure.mjs` wurde zusätzlich die Zeit vom Klick auf „Projektübersicht“ bis zur sichtbaren ersten Ergebnisseite mit Gesamtzahl gemessen. Der Worker prüft alle 200 aktuellen Stände. Bei 508 Ereignissen lag der Median bei 134,9 ms, bei 1.408 Ereignissen bei 147,9 ms. Im zweiten Fall belegte der Worker nach der Speicherbereinigung im Median 2.513.320 Byte JavaScript-Heap. In [allen sechs Durchläufen](measurements/p413-overview.ndjson) blieb der exportierte Snapshot bytegleich. Die Ergebnisse beziehen sich auf die oben beschriebenen kleinen synthetischen Schemas. Eine Aussage über 200 unabhängige Großprojekte lässt sich daraus nicht ableiten.
+
+## P4.14 und P4.15 · Vergleich und Prüfung von Projektdateien
+
+Im unveränderten Orion-GT-Projekt liefert Basis → Winter drei geänderte Parameter. IdleSpeed steigt um 100 rpm, StartSpeed um 60 rpm, EgrLimit behält 28 % bei veränderten Attributen. Playwright prüft die Gegenrichtung, einen Vorgänger, den unveränderten aktiven Rohwert und die SHA-256-Prüfsumme der heruntergeladenen CSV. Die Tests des Workers prüfen unter anderem eine gefilterte Ausgabe mit 35 Treffern bei 20 sichtbaren Zeilen. Der Vergleich wurde bei Breiten von 390, 810, 1.024 und 1.440 Pixeln ohne horizontalen Seitenüberlauf geprüft.
+
+Die Kommandozeilenprüfung meldete für das gesamte Beispielprojekt Exitcode 2 wegen des ausstehenden Reviews. Für Winter lieferte sie 0 bei geforderter Freigabebereitschaft sowie 2 bei geforderter Freigabe. Für Getriebe ergab die strengere Regel 0. Die geänderte Journaldatei scheiterte mit 1, auch wenn nur Getriebe als Ziel ausgewählt war. Diese Prüfungen validieren das lokale Datenmodell. Eine externe Signatur oder Identitätsprüfung findet dabei nicht statt.
+
+## P4.16 · Variantenprüfung und ausgeschlossene Referenzwerte
+
+Im Browserfall stehen dem Zielwert 800 rpm die vier Referenzwerte 901, 902, 903 und 904 rpm gegenüber. Die Quartile betragen 901,75 und 903,25 rpm. Der resultierende Vergleichsbereich reicht von 899,5 bis 905,5 rpm. Der Zielwert fällt auf. Nach Entfernen einer Referenz erfolgt bei drei Werten keine Einstufung. Ob fachlich vergleichbare Stände ausgewählt wurden, muss der Prüfer entscheiden.
+
+Der Produktionsbuild wurde mit `MEASURE_HISTORY=1 MEASURE_DASHBOARD=1 MEASURE_PEERS=1 MEASURE_RUNS=3 node scripts/measure.mjs` offline geprüft. Auf jeder Seite wurden 200 Varianten geladen. Von den 198 weiteren Motorvarianten hatten 19 einen über der A2L-Obergrenze liegenden Wert für IdleSpeed. Der Test prüft die Auswahl der 198 Referenzen, die 179 verwendbaren Werte, das Öffnen der Einzelwerte und den erneuten Export. Alle sechs JSON-Exporte stimmten bytegenau mit der Eingabe überein.
+
+| Ereignisse | Offline-Neustart | Projektübersicht | Variantenprüfung |
+| ---: | ---: | ---: | ---: |
+| 508 | 878,7 ms | 106,4 ms | 97,6 ms |
+| 1.408 | 1.414,3 ms | 154,4 ms | 142,1 ms |
+
+Mediane der [je drei Messungen](measurements/p416-screening.ndjson). Die Zeit der Gruppenprüfung beginnt mit dem Klick auf „Gruppe prüfen“ und endet mit der ersten Seite der 14 ausgewerteten Parameter. Die Auswahl der Gruppe und das Öffnen der Einzelwerte liegen außerhalb dieses Intervalls. Die Testdaten teilen sich einen gemeinsamen Ursprung. Die Messung belegt weder die Eignung von Vergleichsgruppen aus dem Feld noch die Laufzeit bei gleichzeitig sehr vielen Varianten und Parametern.

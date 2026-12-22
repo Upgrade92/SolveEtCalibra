@@ -1,0 +1,7 @@
+{"chromium":"158.0.8127.0","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","workers":9,"sizes":[100,1000],"mode":"history","runs":3}
+{"size":100,"run":1,"variants":200,"events":508,"jsonBytes":198119,"offlineMs":944.5,"uiHeapBytes":3664752,"workerHeapBytes":2142912,"identical":true}
+{"size":100,"run":2,"variants":200,"events":508,"jsonBytes":198119,"offlineMs":910,"uiHeapBytes":3665520,"workerHeapBytes":2146100,"identical":true}
+{"size":100,"run":3,"variants":200,"events":508,"jsonBytes":198119,"offlineMs":883.9,"uiHeapBytes":3665488,"workerHeapBytes":2146252,"identical":true}
+{"size":1000,"run":1,"variants":200,"events":1408,"jsonBytes":542819,"offlineMs":1424.2,"uiHeapBytes":3740400,"workerHeapBytes":2460992,"identical":true}
+{"size":1000,"run":2,"variants":200,"events":1408,"jsonBytes":542819,"offlineMs":1387.3,"uiHeapBytes":3741624,"workerHeapBytes":2461904,"identical":true}
+{"size":1000,"run":3,"variants":200,"events":1408,"jsonBytes":542819,"offlineMs":1361.1,"uiHeapBytes":3740404,"workerHeapBytes":2461064,"identical":true}

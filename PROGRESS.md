@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.12 scripts/measure.mjs`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.17 tests/templates.test.ts`
 
 ## Protokoll
 
@@ -63,3 +63,23 @@
 - **P4.11a** Der Test erfasste bei Hinzufügen, Migration und neuem Projekt je zwei Aufrufe von parseA2L. Das ausgewählte Schema wird nun einmal erstellt. Replay prüft es erneut. Die Migration klassifiziert bei Bedarf und liefert höchstens 50 Einträge pro Abruf. 59 Fachtests und der Build bestanden.
 
 - **P4.11** P4.10 wurde in GitHub Actions 50921168405 erfolgreich veröffentlicht. P4.11 bestand 59 Fachtests und 20 Browserfälle einschließlich Wiederherstellung. Bei 100.000 Parametern sank die kombinierte Antwortzeit für Vorschau und Übernahme im Median von 539,6 auf 417,9 ms. Nächster Schritt ist die Messung von Speicherbedarf und Wiederanlauf bei langen Journalen.
+
+- **P4.12a** Öffentliche AVL-Produktbeschreibung mit dem lokalen Stand abgeglichen. Die Roadmap priorisiert Projektübersicht, revisionsgenauen Vergleich und eine eigenständige Datenprüfung für CI. Der bestehende Wiederanlauftest wird um lange Historien und viele Varianten erweitert.
+
+- **P4.12** Bei 200 Varianten und bis zu 1.408 Ereignissen waren alle sechs Exporte nach Offline-Neustart bytegleich. Mediane des Neustarts lagen bei 910 und 1.387 ms. Heap-Werte und Grenzen stehen im Prüfbericht.
+
+- **P4.13** Projektübersicht mit Filtern, direktem Einstieg in Prüfung und Kalibrierdaten sowie seitenweiser Übertragung ergänzt. 63 Tests und der neue Browserfall bestanden. Bei 200 Varianten mit 1.408 Ereignissen dauerte der erste Aufruf offline im Median 147,9 ms.
+
+- **P4.14a** Schreibgeschützter Worker-Vergleich für zwei Revisionen derselben xCU, Schema- und Metadatenänderungen, kompakten Seitenabruf und CSV mit SHA-256 ergänzt. Fünf neue Fälle zunächst rot, danach 68 Tests und die Typprüfung grün.
+
+- **P4.14** Ansicht Vergleich mit Historienwahl, Richtungswechsel, Metadaten-Details und gefiltertem CSV samt separater SHA-256-Datei fertiggestellt. Der neue Playwright-Test prüft die heruntergeladenen Bytes und die unveränderte aktive Variante. Darstellung bei 390, 810, 1.024 und 1.440 Pixeln kontrolliert.
+
+- **P4.15a** Neues Kommando check:project spielt das gesamte Journal nach und prüft auf Wunsch eine bestimmte Variante oder verlangt eine protokollierte Freigabe. Die fünf Prozess-Tests prüfen die Exitcodes 0, 1 und 2 einschließlich Manipulation, fehlerhafter Eingaben und Freigabezustand. 73 Tests bestanden.
+
+- **P4.15** Projektprüfung für lokale Pipelines, Vergleich und Dashboards dokumentiert. Vollständiger Lauf mit 73 Vitest- und 22 Browserfällen, Typprüfung, Build, SBOM, Format- und Dokumentenprüfung bestanden. npm audit meldete keine Schwachstellen.
+
+- **P4.16a** Der Worker prüft alle aktiven Parameter gegen eine gewählte Vergleichsgruppe. Er zählt jeden Referenzhash einmal und erklärt ausgeschlossene Werte. Die IQR-Prüfung benötigt vier nutzbare Referenzen und beeinflusst die Freigabe nicht. 77 Tests bestanden.
+
+- **P4.16** Unter Vergleich zeigt die Variantenprüfung Werte, Quartile, Vergleichsbereich und Ausschlussgründe der ausgewählten Referenzstände. Die beiden Vergleichs-Browserfälle bestanden. Offline-Prüfung mit 200 Varianten und bis zu 1.408 Ereignissen sechsmal mit bytegleichem JSON-Export abgeschlossen.
+
+- **P4.16b** Frische Installation aus Lockdatei mit 77 Vitest- und 23 Browserfällen, Build, Formatprüfung, SBOM, npm audit und Dokumentenabgleich bestanden. Gruppenprüfung mit 198 Referenzständen und 179 nutzbaren Leerlaufwerten reproduziert. Nächster Schritt sind Vorlagen mit Herkunft und Übernahmevorschau.

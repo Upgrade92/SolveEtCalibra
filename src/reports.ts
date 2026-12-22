@@ -163,14 +163,7 @@ export function audit(p: Project, format: 'csv' | 'md' | 'audit') {
       e.parent ?? '',
     ]
   })
-  if (format === 'csv')
-    return [columns, ...rows]
-      .map((row) =>
-        row
-          .map((x) => '"' + (/^\s*[=+@-]/.test(x) ? "'" : '') + x.replaceAll('"', '""') + '"')
-          .join(','),
-      )
-      .join('\r\n')
+  if (format === 'csv') return [columns, ...rows].map(csvLine).join('\r\n')
   const esc = (x: string) =>
     x
       .replaceAll('&', '&amp;')
@@ -187,4 +180,14 @@ export function audit(p: Project, format: 'csv' | 'md' | 'audit') {
       .map((row) => '| ' + row.map(esc).join(' | ') + ' |')
       .join('\n')
   )
+}
+
+export function csvLine(row: (string | number)[]) {
+  return row
+    .map((field) => {
+      const x = String(field)
+      const guard = typeof field === 'string' && /^\s*[=+@-]/.test(x) ? "'" : ''
+      return '"' + guard + x.replaceAll('"', '""') + '"'
+    })
+    .join(',')
 }

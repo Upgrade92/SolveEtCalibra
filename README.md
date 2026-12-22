@@ -8,12 +8,22 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 ## In fünf Minuten ausprobieren
 
-1. Im Projekt **Orion GT** die Variante **Basis · ECM_01** öffnen. Unter **Kalibrierdaten** beispielsweise die Leerlaufdrehzahl auswählen. Einen neuen Rohwert und eine Begründung eingeben, dann speichern. Im Audit-Log stehen Kommentar, Vorgänger und Hash.
-2. Unter **Varianten** den Winterzweig vergleichen. Die Leerlaufdrehzahl ist in beiden Zweigen geändert. Als Calibration Pilot eine der beiden Seiten wählen und die Entscheidung begründen.
-3. In **Prüfung** die CB Warning lesen. Im Rollenmenü zur Type Approval Authority wechseln und nach Prüfung den konkreten Stand bestätigen. Zurück als Calibration Pilot den befundfreien Stand freigeben. Änderungen lösen eine erneute Prüfung aus.
-4. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Die SUMS-Druckansicht befindet sich im **Audit-Log**.
+1. **Projektübersicht** öffnen. Im unveränderten Beispiel Orion GT fehlen keine Werte. Bei **Basis** ist ein Review offen, **Winter** ist freigabebereit und **Getriebe** ist freigegeben. Die Statuskarten und die Legende filtern die Liste. Über einen Variantennamen lassen sich die Kalibrierdaten direkt öffnen.
+2. Unter **Vergleich** die Stände Basis und Winter wählen. Winter hat 100 rpm mehr Leerlaufdrehzahl und 60 rpm mehr Startdrehzahl. Bei EgrLimit unterscheiden sich die Metadaten. Die Zeile aufklappen, um die Änderungen zu sehen. Für einen Zeitvergleich dieselbe Variante auf beiden Seiten wählen und unter **Stand** einen Vorgänger auswählen.
+3. **Vergleich als CSV** exportiert alle Treffer des aktuellen Filters mit beiden Revisionshashes und bietet die Prüfsumme getrennt an. Metadaten können vertrauliche Inhalte enthalten. Beide Stände bleiben unverändert.
+4. Zum Bearbeiten unter **Kalibrierdaten** in Basis die Leerlaufdrehzahl auswählen, einen Rohwert und eine Begründung eintragen und speichern. Unter **Varianten** den Winterzweig zusammenführen. Als Calibration Pilot eine Konfliktseite wählen und die Entscheidung begründen.
+5. In **Prüfung** die CB Warning lesen. Im Rollenmenü zur Type Approval Authority wechseln und nach Prüfung den konkreten Stand bestätigen. Zurück als Calibration Pilot den befundfreien Stand freigeben. Änderungen lösen eine erneute Prüfung aus.
+6. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Die SUMS-Druckansicht befindet sich im **Audit-Log**.
 
 Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weitere xCU anlegen, den aktiven Stand migrieren oder als Administrator ein neues Projekt beginnen. Erst danach HEX oder S-Record auswählen. Bei einer Migration die Klassen ADDED, REMOVED und TYPE_CHANGED kontrollieren. Für reine Wertänderungen gelten die zugewiesenen Parameter- und Gruppenrechte. Pro Browserprofil und Origin ist ein Projekt aktiv. Projektwechsel durch Import ersetzt das gesamte lokale Journal nach Bestätigung.
+
+## Eine Variante mit einer Gruppe vergleichen
+
+Unter **Vergleich → Variantenprüfung** steht die im Kopfbereich aktive Variante im Mittelpunkt. Nur Varianten derselben xCU auswählen, die fachlich zum Einsatzzweck passen. **Gruppe prüfen** zeigt für jeden Parameter, wie viele Referenzwerte nutzbar sind. Mit **Einzelwerte** lassen sich die beteiligten Stände und die Gründe für Ausschlüsse prüfen. Das Auswählen oder Entfernen einer Referenz verwirft die Anzeige der bisherigen Ergebnisse.
+
+Für die statistische Einordnung sind mindestens vier verschiedene, vom Ziel abweichende Referenzrevisionen mit kompatiblen, vorhandenen und innerhalb ihrer A2L-Grenzen liegenden Werten erforderlich. Die kleine Orion-GT-Demo hat anfangs nur eine weitere Motorvariante. Daher zeigt sie zunächst **Ohne Wertung**. Ein gemeinsamer Ursprung kann die Aussagekraft einer Gruppe auch bei mehreren Revisionen einschränken.
+
+Das blaue Feld zeigt die mittleren 50 % der Referenzwerte. Der Punkt zeigt den Wert der aktiven Variante. Ein Punkt außerhalb des berechneten Bereichs ist ein Prüfhinweis. Die Gruppenwahl bleibt flüchtig. Für die Freigabe und das Kommando `check:project` gelten die festen Prüfregeln des Projekts.
 
 ## Lokal bauen und prüfen
 
@@ -36,11 +46,33 @@ npm audit --audit-level=high
 
 Playwright prüft die gebaute Anwendung unter `/SolveEtCalibra/`. Für eine vorhandene Chromium-Installation kann PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH gesetzt werden. Das Testverfahren und die Ausführungsgrenzen stehen im [Prüfbericht](docs/VALIDATION.md).
 
+## Ein Kalibrierprojekt lokal oder in einer eigenen Pipeline prüfen
+
+Über **Export → Projekt als JSON** einen Snapshot außerhalb des öffentlichen Repositorys speichern. Der folgende Aufruf benötigt Node 24 und die installierten Abhängigkeiten einschließlich Vite. Der Pfad ist ein Beispiel. Die Prüfung läuft ohne Browser und schreibt keine Änderungen in das Projekt.
+
+```sh
+npm run --silent check:project -- ../projekt.json
+npm run --silent check:project -- ../projekt.json --variant Winter
+npm run --silent check:project -- ../projekt.json --variant Getriebe --require-released
+```
+
+Der Prüfer validiert die gesamte Ereigniskette und spielt auch bei einer Variantenauswahl alle Befehle nach. Standardmäßig müssen alle ausgewählten Varianten vollständig, befundfrei und ohne offenes Review sein. Mit `--require-released` zählt ausschließlich eine für den aktuellen Revisionshash protokollierte Freigabe.
+
+| Exitcode | Bedeutung |
+| ---: | --- |
+| 0 | Alle gewählten Varianten erfüllen die Regel |
+| 1 | Aufruf oder Datei ungültig, Journalprüfung fehlgeschlagen, Projekt leer, Variante unbekannt oder Prüfer nicht verfügbar |
+| 2 | Gültiges Projekt, mindestens eine Variante verfehlt die Regel |
+
+Die Standardausgabe enthält genau ein JSON-Objekt mit `version` und `ok`. Bei gültigen Eingaben folgen `policy`, der Journal-Endhash `head` und `variants` mit Status, Befundzahlen, Reviewpflicht und Ergebnis `passed` je Stand. Andernfalls benennt `error` die Fehlerklasse. Die öffentliche CI testet diese Schnittstelle mit synthetischen Projekten. Interne Varianten- und xCU-Kennungen sowie Hashes gehören in geschützte Protokolle. Ein lokal gespeicherter Freigabevermerk belegt keine Identität.
+
 ## Leistung prüfen
 
 Das Projekt und die Umrechnungstabellen bleiben im Worker. Die Parameterliste zeigt acht Zeilen und die Details einer Auswahl. Die Prüfung lädt je 50 Befunde nach. Für den Audit-Druck werden alle Treffer des aktuellen Filters geladen.
 
 Nach dem Produktionsbuild misst `node scripts/measure.mjs` die Antwortgrößen und in separaten Durchläufen die Bildabstände. Mit `MEASURE_PHASES=1` erfasst das Skript für jeden Schritt die Zeit bis zur Antwort, zur Aktualisierung der Seite und zum folgenden Animationsframe. Die [Messwerte und Grenzen](docs/VALIDATION.md#messung-des-worker-protokolls) zeigen auch den Test mit 100.000 Parametern.
+
+Mit `MEASURE_HISTORY=1 MEASURE_DASHBOARD=1 MEASURE_RUNS=3 node scripts/measure.mjs` werden zusätzlich ein Offline-Neustart und die Projektübersicht für 200 synthetische Varianten geprüft. Mit `MEASURE_PEERS=1` im selben Aufruf kommt die Variantenprüfung hinzu. Zum Abschluss muss der JSON-Export bytegleich mit der Eingabe sein.
 
 ## GitHub Pages
 
@@ -65,6 +97,7 @@ A2L-Dateien vor realer Nutzung unabhängig gegen die [ASAM-Spezifikation](https:
 
 ## Entwurf und Nachweise
 
+- [Produktvergleich und nächste Abnahmekriterien](docs/PRODUCT_ROADMAP.md)
 - [Architektur](docs/ARCHITECTURE.md) und [formale Spezifikation](docs/FORMAL_SPECIFICATION.md)
 - [Teststrategie](docs/TEST_STRATEGY.md), [Gate 0](docs/GATE_0.md) und [Prüfbericht](docs/VALIDATION.md)
 - [EU-Einordnung](docs/EU_COMPLIANCE.md), [technische Dokumentation](docs/TECHNICAL_DOCUMENTATION_EU.md) und [Sicherheitsmeldungen](SECURITY.md)

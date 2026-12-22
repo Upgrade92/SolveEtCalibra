@@ -75,6 +75,12 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 **Fehler** OUTLIER, INCOMPLETE oder TYPE. Befundcodes sind deterministisch. Sie ersetzen die technische Bewertung durch Menschen nicht.
 
+### Ergänzende Variantenprüfung
+
+Für Zielvariante v und eine nicht leere Auswahl anderer Varianten derselben xCU zählt jeder aktuelle Revisionshash höchstens einmal. Den Hash des Ziels ausschließen. Bei mehreren Namen für denselben Stand zählt der lexikografisch erste. Für jeden Zielparameter separat die kompatiblen, vorhandenen, innerhalb ihrer eigenen A2L-Grenzen liegenden physikalischen Referenzwerte bilden. Auf diese Werte dieselbe Quartilsinterpolation und IQR-Grenze wie oben anwenden. Die Intervallgrenzen sind eingeschlossen. Bei fehlendem Zielwert, weniger als vier verwendbaren Referenzen oder nicht endlich darstellbaren Bereichsgrenzen erfolgt keine statistische Wertung.
+
+Diese optionale Auswertung ist ein Lesevorgang. Sie verändert weder die Stichprobe der historischen Prüfung noch die Vorbedingungen der Freigabe. Unterschiedliche Revisionshashes garantieren keine statistische Unabhängigkeit.
+
 ## INV-07 · homologationsrelevante Änderung
 
 **Vorbedingung** Regulierte Schlüssel tragen ein Schema-Kennzeichen oder entsprechende Attribute. Auch das Hinzufügen und Entfernen der Kennzeichnung ist prüfpflichtig.

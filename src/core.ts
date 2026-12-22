@@ -155,7 +155,7 @@ export function diff(a: Schema, b: Schema): SchemaDelta {
     TYPE_CHANGED: x.filter((k) => b.params[k] && !compatible(a.params[k], b.params[k])),
   }
 }
-function lineage(p: Project, hash: string) {
+export function lineage(p: Project, hash: string) {
   const seen = new Set<string>(),
     path: Revision[] = []
   let h: string | null = hash
@@ -180,6 +180,20 @@ export function values(p: Project, hash: string): Raw {
   }
   return out
 }
+// The caller chooses the comparison population. Both screens use the same quartiles.
+export function iqrBand(sample: number[]) {
+  check(sample.length >= 4, 'VALIDATION')
+  const a = [...sample].sort((a, b) => a - b)
+  const quant = (q: number) => {
+    const t = q * (a.length - 1),
+      i = Math.floor(t)
+    return a[i]! + (a[i + 1]! - a[i]!) * (t - i)
+  }
+  const q1 = quant(0.25),
+    q3 = quant(0.75),
+    margin = (q3 - q1) * 1.5
+  return { q1, q3, median: quant(0.5), lower: q1 - margin, upper: q3 + margin }
+}
 export function issues(x: number, min: number, max: number, sample: number[]) {
   const flags: string[] = []
   if (x < min || x > max) flags.push('LIMIT')
@@ -188,16 +202,8 @@ export function issues(x: number, min: number, max: number, sample: number[]) {
     const mean = sample.reduce((s, v) => s + v / n, 0)
     const sd = Math.sqrt(sample.reduce((s, v) => s + (v - mean) ** 2 / n, 0))
     if (sd > 0 && Math.abs(x - mean) > 3 * sd) flags.push('Z')
-    const a = [...sample].sort((a, b) => a - b)
-    const quant = (q: number) => {
-      const t = q * (n - 1),
-        i = Math.floor(t)
-      return a[i]! + (a[i + 1]! - a[i]!) * (t - i)
-    }
-    const lo = quant(0.25),
-      hi = quant(0.75),
-      margin = (hi - lo) * 1.5
-    if (x < lo - margin || x > hi + margin) flags.push('IQR')
+    const { lower, upper } = iqrBand(sample)
+    if (x < lower || x > upper) flags.push('IQR')
   }
   return flags
 }

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import {
   Activity,
+  ArrowLeftRight,
+  LayoutDashboard,
   Archive,
   CarFront,
   Check,
@@ -25,13 +27,17 @@ import {
 import { roles, type User, type Command } from './core'
 import { Context, Dialog, describe, request, type Page, type Modal } from './workspace'
 import type { View, StateRequest } from './protocol'
+import { Comparison } from './Comparison'
+import { Overview } from './Overview'
 import { Workbench } from './Workbench'
 import { Workflow, Audit } from './Workflow'
 import { TransferPanel } from './TransferPanel'
 import logo from './mark.svg'
 
 const nav = {
+  Projektübersicht: LayoutDashboard,
   Kalibrierdaten: SlidersHorizontal,
+  Vergleich: ArrowLeftRight,
   Varianten: GitBranch,
   Komponenten: Archive,
   Fahrzeug: CarFront,
@@ -119,7 +125,9 @@ export default function App() {
     report: setError,
   }
   const titles: Record<Page, string> = {
+    Projektübersicht: 'Datenqualität und Freigaben für alle xCUs im Projekt',
     Kalibrierdaten: 'Parameter und Rohwerte des aktiven Steuergeräts',
+    Vergleich: 'Varianten und frühere Revisionen derselben xCU vergleichen',
     Varianten: 'Basisstände verzweigen und Änderungen zusammenführen',
     Komponenten: 'Parametersätze als versionierte Teilmengen verwalten',
     Fahrzeug: 'Freigegebene Steuergeräte zu einem Fahrzeugstand bündeln',
@@ -150,7 +158,7 @@ export default function App() {
               const Icon = nav[pg]
               return (
                 <div key={pg}>
-                  {(i === 0 || i === 4) && (
+                  {(i === 0 || pg === 'Prüfung') && (
                     <div className="eyebrow">{i === 0 ? 'Arbeitsbereich' : 'Verwaltung'}</div>
                   )}
                   <button
@@ -261,16 +269,22 @@ export default function App() {
                   <p>{titles[page]}</p>
                 )}
               </div>
-              <div className="flex gap-2">
-                <button onClick={() => setModal('Import')}>
-                  <Upload />
-                  Import
-                </button>
-                <button className="primary" onClick={() => setModal('Export')}>
-                  <Download />
-                  Export
-                </button>
-              </div>
+              {page === 'Vergleich' ? (
+                <span className="state">
+                  <LockKeyhole /> Schreibgeschützt
+                </span>
+              ) : (
+                <div className="flex gap-2">
+                  <button onClick={() => setModal('Import')}>
+                    <Upload />
+                    Import
+                  </button>
+                  <button className="primary" onClick={() => setModal('Export')}>
+                    <Download />
+                    Export
+                  </button>
+                </div>
+              )}
             </div>
             {offlineError && (
               <div role="alert" className="notice">
@@ -290,7 +304,11 @@ export default function App() {
                 </button>
               </div>
             )}
-            {page === 'Kalibrierdaten' ? (
+            {page === 'Projektübersicht' ? (
+              <Overview />
+            ) : page === 'Vergleich' ? (
+              <Comparison key={v + view.tip} />
+            ) : page === 'Kalibrierdaten' ? (
               <Workbench key={v + a.schema} />
             ) : page === 'Audit-Log' ? (
               <Audit key={view.tip} />

@@ -41,7 +41,9 @@ export function request<R extends Request>(request: R): Promise<Replies[R['op']]
   })
 }
 export type Page =
+  | 'Projektübersicht'
   | 'Kalibrierdaten'
+  | 'Vergleich'
   | 'Varianten'
   | 'Komponenten'
   | 'Fahrzeug'
@@ -100,6 +102,7 @@ export function useRead<R extends Read>(query: R | undefined) {
 }
 
 type PageQuery =
+  | { op: 'revisions'; variant: string }
   | { op: 'review' | 'warnings' }
   | { op: 'history'; key: string }
   | { op: 'audit'; search: string }
@@ -139,6 +142,8 @@ export const messages: Record<string, string> = {
   VALIDATION:
     'Eingabe ungültig. IDs beginnen mit Buchstabe oder Unterstrich und enthalten keine Leerzeichen.',
   NO_CHANGE: 'Keine Änderung gegenüber dem aktuellen Stand.',
+  XCU: 'Für den Vergleich müssen beide Varianten zur selben xCU gehören.',
+  REVISION: 'Der Stand gehört nicht zur ausgewählten Variante.',
   BASE: 'Gemeinsame Basis oder identisches Schema fehlt.',
   CONFLICT: 'Bitte alle Konflikte auflösen.',
   REVIEW_REQUIRED: 'Diese Revision benötigt eine Freigabe der Prüfstelle.',
@@ -187,4 +192,13 @@ export function Dialog({ title, children }: { title: string; children: ReactNode
       <div className="pad stack">{children}</div>
     </dialog>
   )
+}
+
+export function save(name: string, bytes: Uint8Array<ArrayBuffer>) {
+  const a = document.createElement('a'),
+    url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }))
+  a.href = url
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 5000)
 }
