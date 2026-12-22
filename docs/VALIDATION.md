@@ -7,28 +7,28 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 22.12.2026 · Lokale Prüfung im Linux
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
-| Vitest | 91 von 91 Tests in 13 Dateien bestanden |
+| Vitest | 100 von 100 Tests in 15 Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 27 von 27 Fällen unter /SolveEtCalibra/ bestanden |
+| Playwright | 30 von 30 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 91 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 100 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
 | Vertrag | Ausführung und Regression |
 | --- | --- |
-| INV-01 | U01 und P01, Manipulation, eingefrorene Objekte, Datenbank-Trigger, deterministische JSON- und SQLite-Rekonstruktion, Offline-Neustart, Bestätigung vor Austausch und Zeitkonflikt zweier Tabs |
+| INV-01 | U01 und P01, Manipulation, eingefrorene Objekte, Datenbank-Trigger, deterministische JSON- und SQLite-Rekonstruktion, Offline-Neustart, Bestätigung vor Austausch und gleichzeitigen Erststart und Zeitkonflikt zweier Tabs |
 | INV-02 | U02 und P02, Prüfsummen beider Formate, Startadressen, verbotene Schlüssel, Ausrichtung, inkompatible Adressen, S2/S3/S6, Big Endian, sichere Zahlendarstellung und gültiger HEX-Import im Browser. Modulauswahl bei Adressüberschneidung, MOD_PAR und validierte Serialisierung der fünf Kernblöcke |
-| INV-03 | U03 und P03, gemischte Schreibmenge, Gruppenrechte, Komponenten, Vorlagen mit verdeckten Sperren und schreibgeschützte Authority |
+| INV-03 | U03 und P03, gemischte Schreibmenge, Gruppenrechte, Aufgaben bei Rechteentzug, Komponenten, Vorlagen mit verdeckten Sperren und schreibgeschützte Authority |
 | INV-04 | U04 und P04, disjunkte Partitionen, Konfliktentscheidung für beide Seiten, interaktive Auflösung sowie Vorschauen für 1.024 eindeutige Werte und 61 Konflikte auf zwei Seiten |
 | INV-05 | U05 und P05, Adresswechsel, Entfernung und Wiederkehr, geänderte Umrechnungstabelle und interaktive Migration |
 | INV-06 | U06 und P06, Quartile, konstante Stichprobe, Grenzwertverletzung, Metadaten ohne Doppelzählung, Release-Sperre und fehlender Wert im Browser |
-| INV-07 | U07 und P07, Wegnahme des Flags, Schutz der Vorlagenquelle und des Ziels, erneute Prüfung von Nachfolgern, Freigabe und Fahrzeug über zwei xCUs |
+| INV-07 | U07 und P07, Wegnahme des Flags, getrennte Aufgabenprüfung, Schutz der Vorlagenquelle und des Ziels, erneute Prüfung von Nachfolgern, Freigabe und Fahrzeug über zwei xCUs |
 | INV-08 | U08 und P08, fester Basishash, sparsame Änderungen, verschachtelte Auflösung und Anlage im Browser |
 
 Zusätzliche Browserprüfung mit ausgeblendeter OPFS-Schnittstelle und echtem IndexedDB-Speicher. Der Netzwerktest erfasste beim untersuchten Arbeitsablauf keine Anfragen der Seite an fremde Hosts. Nach Trennung des Netzwerks startete der Build mit lokal geändertem Wert erneut. Der Service Worker beschränkt die Cache-Suche auf den eigenen Pfad und behandelt bei fest gebündelten Dateien abweichende Vary-Header des Vorschauhosts einheitlich.
@@ -169,3 +169,17 @@ Die 14 neuen Vitest-Fälle und vier zusätzlichen Browserfälle sind in den Summ
 | Bedienung | Die Auswahl von v1 aus 14 Versionen blieb beim Zielwechsel erhalten. Ein Rollenwechsel schloss den Entwurf. Nach dem Offline-Neustart waren beide selbst angelegten Versionen bei 390 Pixeln Breite abrufbar. Die Vorschau der Demo zeigte bei acht geprüften Breiten zwischen 320 und 1.440 Pixeln keine horizontale Seitenüberbreite. |
 
 Ein zusätzlicher Kontrolllauf mit 200 Varianten, 1.408 Ereignissen und 542.819 Byte JSON bestätigte nach Offline-Neustart die bisherigen 198 Referenzen, 179 nutzbare Leerlaufwerte und den bytegleichen Export. Die Messdaten verwenden bewusst das ursprüngliche Beispiel ohne Vorlage. Die Laufzeit bei großen Vorlagenbibliotheken, die fachliche Eignung realer Anwendungskombinationen und der tatsächliche Einbau im Fahrzeug sind damit nicht geprüft.
+
+## P4.17e und P4.18 · Gemeinsamer Erststart und Aufgaben
+
+Die beiden neuen Aufgabenabläufe im Browser, ein Parallelstart und neun neue Vitest-Fälle sind in den Summen oben enthalten. Die Neuinstallation in einem getrennten Verzeichnis ergab ein bytegleiches Auslieferungsverzeichnis. Typprüfung, Formatprüfung, Stücklistenprüfung, Abgleich der acht Invarianten und der SQL-Definitionen sowie die lokalen Dokumentenverweise bestanden.
+
+| Geprüfter Ablauf | Beobachtung |
+| --- | --- |
+| Gleichzeitiger Erststart | Vor der Änderung erzeugten zwei wartende Tabs beim Erststart einen Konflikt mit STALE. Nach der Änderung zeigten beide 800 rpm. Beim späteren Schreibkonflikt wurde der zweite Schreibversuch weiterhin abgelehnt. Nach dem Neuladen stand der zuerst gespeicherte Wert 807 im zweiten Tab. |
+| Verantwortung | Die Gruppe Motor konnte in Orion GT dem Engineer zugewiesen werden, Thermik blieb gesperrt. In der Testgruppe mit zwei einzeln vergebenen Schlüsseln verhinderte der Entzug eines Rechts den Abschluss trotz unverändertem Revisionshash. |
+| Revision und Prüfpflicht | Der Engineer reichte die Aufgabe ein und änderte über die verknüpfte Funktionsgruppe IdleSpeed von 800 auf 802. Die Prüfstelle konnte den geänderten Stand erst nach Rückgabe und erneuter Einreichung abschließen. Das formale Review blieb offen. Der Domänentest wies die Freigabe ohne getrennte Genehmigung ab. |
+| Eskalation | Eine eskalierte Aufgabe erschien beim Administrator unter „Bei mir“. Nach Neuzuweisung an den Pilot blieben Auftrag und Verlauf bei Variantenwechsel und nach einem Offline-Neustart bei 390 Pixeln sichtbar. |
+| Persistenz und Anzeige | JSON- und SQLite-Replay lieferten denselben Aufgabenstand. Ein fehlgeschlagener Speichervorgang ließ den vorherigen Verlauf bestehen. Der Worker fand eine Aufgabe auf Seite zwei unter 14 Einträgen. Die Aufgabenansicht mit zwei Einträgen zeigte bei acht Breiten zwischen 320 und 1.440 Pixeln keine horizontale Seitenüberbreite. |
+
+Alle Fälle verwenden lokale Rollen und synthetische Daten. Geprüft wurde die Übergabe innerhalb eines lokalen Projekts. Eine standortübergreifende Zustellung oder Authentisierung ist nicht Bestandteil des Ablaufs.

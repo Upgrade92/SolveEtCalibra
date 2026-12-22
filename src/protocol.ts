@@ -1,3 +1,4 @@
+import type { TaskQuery, TaskDetailQuery, taskList, taskDetail, taskOptions } from './tasks'
 import type { UsageQuery, UsagePage } from './templateTrace'
 import type { TemplateRef, TemplateQuery, TemplatePreview, templates } from './templates'
 import type { PeerQuery, PeerPage, peerValues } from './peers'
@@ -100,7 +101,11 @@ export type StateRequest =
 export const diffSize = 20
 export const peerSize = 12
 export const templateSize = 12
+export const taskSize = 12
 export type Read =
+  | ({ op: 'tasks' } & TaskQuery)
+  | ({ op: 'taskDetail' } & TaskDetailQuery)
+  | { op: 'taskOptions'; group: string }
   | ({ op: 'templateUsage' } & UsageQuery)
   | ({ op: 'templateReport' } & TemplateRef)
   | { op: 'templates'; offset: number; search?: string }
@@ -131,6 +136,9 @@ export type Replies = Record<StateRequest['op'], View> & {
   import: ImportResult
   discard: boolean
   export: Transfer
+  tasks: ReturnType<typeof taskList>
+  taskDetail: ReturnType<typeof taskDetail>
+  taskOptions: ReturnType<typeof taskOptions>
   templateUsage: UsagePage
   templateReport: Transfer
   templates: ReturnType<typeof templates>

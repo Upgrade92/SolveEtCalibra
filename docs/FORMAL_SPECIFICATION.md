@@ -16,6 +16,7 @@ Sei K die Menge zugelassener, eindeutiger Bezeichner, H die Menge der 64-stellig
 | TemplateVersion | Name, Versionsnummer ab 1, Ereignishash, benannte Quellvariante, feste Quellrevision, nichtleere Menge belegter Schlüssel, Gültigkeitsbereich, Akteur, Zeitpunkt und Kommentar |
 | Attribute, Label | benannte Metadaten pro Parameter einschließlich RXSWIN, Regulation Number und Status mit Farbcodierung |
 | Comment | nichtleere, getrimmte Begründung eines Ereignisses |
+| Task | projektweit eindeutige ID, Variante, Funktionsgruppe, Titel, zuständige Rolle, Ausgangsrevision, Status, ggf. eingereichte Revision und letztes Aufgabenereignis |
 | ReviewPolicy | Kennzeichen aus Schema oder Metadaten, offene Prüfpflicht und an den Hash gebundene Entscheidung |
 | VehicleRelease | Name und injektive Zuordnung von xCU zu freigegebenem Revisionshash |
 
@@ -50,6 +51,23 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 Pilot oder Administration dürfen eine Version anlegen. Ihre Nummer ist eins plus die Zahl der vorherigen Versionen desselben Namens. Für Version t mit Auswahl Kₜ, Quelle s und Ziel z müssen Vorlagenhash, xCU und bei Gültigkeitsbereich `schema` auch der A2L-Quelltext übereinstimmen. Für jedes k ∈ Kₜ müssen ein Quellwert, ein kompatibler Zielparameter und write(u,k) vorliegen. Kompatibilität umfasst Kennung, Datentyp, Einheit, Faktor, Offset und Umrechnungstabelle. Der physikalische Quellwert muss im geschlossenen Grenzintervall des Ziels liegen. Eine Verletzung verwirft den gesamten Vorgang, auch bei einem im Ziel bereits identischen Rohwert.
 
 Die Änderungsmenge ist M = {k ∈ Kₜ | R(s)(k) ≠ R(z)(k)}. Für M = ∅ wird NO_CHANGE gemeldet. Andernfalls gilt D′ = R(s) eingeschränkt auf M. Die Auswahl und die Quelle bleiben fest. Die Zielmetadaten bleiben erhalten. Ein geschützter Schlüssel in M löst nach INV-07 eine Prüfpflicht aus, wenn die Kennzeichnung auf einer der beiden Seiten vorliegt. Eine offene Prüfpflicht des Ziels bleibt bestehen.
+
+### Zuständigkeit und Aufgabenstatus
+
+Sei G(v,g) die Menge der Schlüssel im aktuellen Schema der Variante v mit Gruppe g. Eine Zuweisung an Pilot oder Engineer setzt G(v,g) ≠ ∅ und write(u,k) für jedes k ∈ G(v,g) voraus. Für die Berechtigung zählt der aktuelle Zustand der Rechte. Ein Aufgabenereignis verändert ausschließlich das Journal und dessen Aufgabenprojektion. Es vergibt keine Rechte und verändert weder den Revisionshash noch die Entscheidungen aus INV-07.
+
+| Ausgang | Schritt | Rolle und Bedingung | Ziel |
+| --- | --- | --- | --- |
+| Keine Aufgabe | Anlegen | Pilot oder Administrator, freie ID und zulässige Zuweisung | Offen |
+| Offen | Starten | Zuständige Rolle mit vollständigen Rechten | In Arbeit |
+| In Arbeit | Einreichen | Zuständige Rolle mit vollständigen Rechten | Zur Prüfung mit aktuellem Revisionshash |
+| Zur Prüfung | Zurückgeben | Prüfstelle | In Arbeit ohne Einreichung |
+| Zur Prüfung | Abschließen | Prüfstelle, gleicher Revisionshash und weiterhin gültige Zuweisung | Erledigt mit eingereichtem Hash |
+| Offen, in Arbeit oder zur Prüfung | Eskalieren | Zuständige Rolle, Pilot oder Administrator. In der Prüfung zusätzlich die Prüfstelle | Eskaliert |
+| Offen, in Arbeit oder eskaliert | Neu zuweisen | Pilot oder Administrator, zulässige neue Rolle. Dieselbe Rolle nur nach Eskalation | Offen ohne Einreichung |
+| Jeder noch laufende Zustand | Abbrechen | Pilot oder Administrator | Abgebrochen |
+
+Alle Schritte erfordern einen Kommentar. Folgeschritte referenzieren die gleiche Variante und den Hash des letzten Aufgabenereignisses. Durch Schemawechsel verlorene Gruppen und entzogene Rechte verhindern reguläre Bearbeitung und Abschluss. Eskalation und Abbruch bleiben möglich. Erledigt und Abgebrochen sind Endzustände. Eine offene Aufgabe ist keine zusätzliche Freigabesperre. Der Abschluss ersetzt keine der bestehenden Prüfungen.
 
 ## INV-04 · Dreiwege-Merge
 

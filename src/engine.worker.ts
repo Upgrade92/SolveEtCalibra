@@ -45,9 +45,8 @@ async function parallel(parts: [Raw, Raw, Raw]) {
 }
 async function initialize() {
   const SQL = await init({ locateFile: () => url })
-  const db = await connect()
-  const p = db.initial ? await fromDB(SQL, db.initial) : await demo()
-  if (!db.initial) await db.save(toDB(SQL, p))
+  const db = await connect(async () => toDB(SQL, await demo()))
+  const p = await fromDB(SQL, db.initial)
   return createSession(
     p,
     {

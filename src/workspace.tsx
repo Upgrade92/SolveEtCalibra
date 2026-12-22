@@ -48,16 +48,19 @@ export type Page =
   | 'Komponenten'
   | 'Vorlagen'
   | 'Fahrzeug'
+  | 'Aufgaben'
   | 'Prüfung'
   | 'Audit-Log'
   | 'Zugriffsrechte'
 export type Modal = 'Import' | 'Export' | 'Datenschutz' | null
+export type TaskLink = { id: string; group: string; v: string }
 type Workspace = View & {
   user: User
   busy: boolean
   commit: (cmd: Command, note: string) => Promise<boolean>
   switchTo: (v: string) => void
-  go: (page: Page) => void
+  taskLink?: TaskLink
+  go: (page: Page, task?: TaskLink) => void
   modal: (m: Modal) => void
   report: (error: string) => void
   run: (req: StateRequest) => Promise<boolean>
@@ -145,6 +148,9 @@ export const messages: Record<string, string> = {
   NO_CHANGE: 'Keine Änderung gegenüber dem aktuellen Stand.',
   XCU: 'Beide Varianten müssen zur selben xCU gehören.',
   LIMIT: 'Ein Vorlagenwert liegt außerhalb der A2L-Grenzen des Ziels.',
+  TASK_GROUP: 'Die Funktionsgruppe ist in diesem Stand nicht vorhanden.',
+  TASK_OWNER: 'Zum Bearbeiten sind Rechte für die ganze Funktionsgruppe erforderlich.',
+  TASK_STALE: 'Der eingereichte Stand wurde geändert. Aufgabe zur Bearbeitung zurückgeben.',
   TEMPLATE_SCOPE: 'Diese Vorlage erfordert denselben A2L-Quelltext.',
   REVISION: 'Der Stand gehört nicht zur ausgewählten Variante.',
   BASE: 'Gemeinsame Basis oder identisches Schema fehlt.',

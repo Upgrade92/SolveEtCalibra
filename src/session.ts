@@ -1,3 +1,4 @@
+import { taskList, taskDetail, taskOptions } from './tasks'
 import { templateUsage, templateReport } from './templateTrace'
 import { templates, prepareTemplate } from './templates'
 import { buildPeerCheck, peerValues } from './peers'
@@ -211,6 +212,12 @@ export function createSession(
         return active.view()
       case 'select':
         return select(r.v)
+      case 'tasks':
+        return taskList(p, current, r)
+      case 'taskDetail':
+        return taskDetail(p, current, r)
+      case 'taskOptions':
+        return taskOptions(p, current, r.group)
       case 'templateReport':
         return templateReport(p, r)
       case 'templateUsage':

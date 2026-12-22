@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Activity,
+  ListChecks,
   ArrowLeftRight,
   LayoutDashboard,
   Files,
@@ -26,9 +27,18 @@ import {
   X,
 } from 'lucide-react'
 import { roles, type User, type Command } from './core'
-import { Context, Dialog, describe, request, type Page, type Modal } from './workspace'
+import {
+  Context,
+  Dialog,
+  describe,
+  request,
+  type Page,
+  type TaskLink,
+  type Modal,
+} from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
+import { Tasks } from './TaskBoard'
 import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
 import { Workbench } from './Workbench'
@@ -44,6 +54,7 @@ const nav = {
   Komponenten: Archive,
   Vorlagen: Files,
   Fahrzeug: CarFront,
+  Aufgaben: ListChecks,
   Prüfung: ShieldCheck,
   'Audit-Log': FileClock,
   Zugriffsrechte: Users,
@@ -58,7 +69,9 @@ export default function App() {
     [msg, setMsg] = useState('')
   const [offlineError, setOfflineError] = useState(false),
     [open, setOpen] = useState(false)
-  const go = (pg: Page) => {
+  const [taskLink, link] = useState<TaskLink>()
+  const go = (pg: Page, task?: TaskLink) => {
+    link(task)
     setOpen(false)
     setPage(pg)
     setError('')
@@ -69,6 +82,7 @@ export default function App() {
     setError('')
     try {
       const next = await request(req)
+      if (req.op === 'select') link(undefined)
       setView(next)
       setModal(null)
       if (req.op !== 'open' && req.op !== 'select')
@@ -122,6 +136,7 @@ export default function App() {
     busy,
     commit,
     switchTo,
+    taskLink,
     go,
     modal: setModal,
     run,
@@ -135,6 +150,7 @@ export default function App() {
     Vorlagen: 'Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen',
     Komponenten: 'Parametersätze als versionierte Teilmengen verwalten',
     Fahrzeug: 'Freigegebene Steuergeräte zu einem Fahrzeugstand bündeln',
+    Aufgaben: 'Arbeit je Funktionsgruppe zuweisen, prüfen und bei Bedarf eskalieren',
     Prüfung: 'Grenzwerte, Auffälligkeiten und Freigabeentscheidungen',
     'Audit-Log': 'Unveränderliche Ereignisfolge im lokalen Projekt',
     Zugriffsrechte: 'Lokale Rollen und Verantwortlichkeiten verwalten',
@@ -162,7 +178,7 @@ export default function App() {
               const Icon = nav[pg]
               return (
                 <div key={pg}>
-                  {(i === 0 || pg === 'Prüfung') && (
+                  {(i === 0 || pg === 'Aufgaben') && (
                     <div className="eyebrow">{i === 0 ? 'Arbeitsbereich' : 'Verwaltung'}</div>
                   )}
                   <button
@@ -310,6 +326,8 @@ export default function App() {
             )}
             {page === 'Projektübersicht' ? (
               <Overview />
+            ) : page === 'Aufgaben' ? (
+              <Tasks />
             ) : page === 'Vorlagen' ? (
               <TemplateLibrary />
             ) : page === 'Vergleich' ? (

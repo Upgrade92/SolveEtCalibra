@@ -39,6 +39,14 @@ Für Hinzufügen, Migration und Projektneuanlage zählt der Test die Aufrufe von
 
 [Herkunftstests](../tests/template-trace.test.ts) unterscheiden unveränderte und tatsächlich übernommene Werte, spätere manuelle Rückkehr zum gleichen Zahlenwert, Zweige, Merge-Entscheidungen, Migration und historische Fahrzeugmitglieder. [Browserfälle](../e2e/templates.spec.ts) prüfen zusätzlich die Bestätigung mit aktivem Filter, Review, Freigabe und Fahrzeugbündelung, die Prüfsumme des Downloads, Offlinebetrieb auf Mobilbreite, Entwurfsabbruch bei Rollenwechsel und die Auswahl auf einer Folgeseite.
 
+## Aufgaben, Zuständigkeiten und gleichzeitiger Start
+
+[Aufgabentests](../tests/tasks.test.ts) prüfen zulässige Übergänge, fremde Rollen und Zweige, veraltete Aufgabenhashes, fehlende Gruppen, eingeschränkte Einzelrechte, die Rückgabe geänderter Einreichungen und beide Endzustände. Ein Abschluss durch die Prüfstelle muss den separaten Review am geschützten Kalibrierstand offen lassen. JSON und SQLite müssen den Verlauf reproduzieren.
+
+[Worker-Fälle](../tests/task-session.test.ts) prüfen die Rollenfilter, die Aufgabenauswahl auf einer Folgeseite, Anzeige fremder Varianten, Verlauf und Speicherfehler. [Browserfälle](../e2e/tasks.spec.ts) führen über die Funktionsgruppe zum Kalibrierstand und zurück. Sie decken Einreichung, Änderung, Rückgabe und Abschluss sowie Eskalation, Neuzuweisung und den Offline-Neustart ab.
+
+Der [Parallelstart](../e2e/workbench.spec.ts) hält die Speichersperre in einem leeren Browserprofil, bis zwei weitere Tabs auf die Sperre warten. Nach dem Aufheben müssen beide ohne manuelle Wiederholung denselben Ausgangswert anzeigen. Der separate Test konkurrierender Autoren muss den zweiten Schreibversuch auf einen veralteten Stand weiterhin ablehnen.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

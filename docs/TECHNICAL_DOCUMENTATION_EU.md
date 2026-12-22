@@ -31,6 +31,8 @@ Für Vorlagen bestimmt der Ersteller den Gültigkeitsbereich. Auch eine noch nic
 
 Der Verwendungsnachweis beruht auf dem lokalen Journal. Er ordnet tatsächlich übernommene Parameter einem dokumentierten Fahrzeugstand zu. Ein Einbau oder eine Programmierung am realen Fahrzeug ist damit nicht nachgewiesen. Vor der Weitergabe des JSON-Berichts Projekt-, Varianten- und Fahrzeugkennungen sowie den Vorlagenkommentar auf Vertraulichkeit prüfen.
 
+Aufgaben beziehen sich auf lokale Rollen und Funktionsgruppen. Die Prüfstelle kann nur den eingereichten Stand abschließen. Ein Rollenwechsel im selben Browser ist möglich. Der Verlauf weist deshalb keine personelle Unabhängigkeit nach. Eskalationen erscheinen in der lokalen Aufgabenansicht ohne externe Benachrichtigung. Prüfer müssen Zuständigkeiten und notwendige Freigaben organisatorisch sicherstellen. Auftragstitel und Kommentare sind Teil des exportierten Journals und sollten keine unnötigen personenbezogenen Daten enthalten.
+
 ## 6–9 · Änderungen, Normenbezug und Beobachtung
 
 Git-Änderung, SBOM, Testergebnis und verwendeten Browser je Release zuordnen. Der Testplan in [TEST_STRATEGY.md](TEST_STRATEGY.md) unterscheidet Ziel und Ausführungsbeleg. Änderungen an Parsern, Datenmodell oder Regeln verlangen Wiederholung der betroffenen und übergreifenden Tests. Keine behauptete harmonisierte Norm oder EU-Konformitätserklärung. Ohne Telemetrie erfolgen Beobachtung über freiwillige Fehlermeldungen, Abhängigkeitsprüfung und verantwortlichen Betreiber. Sicherheitsvorfälle nach [SECURITY.md](../SECURITY.md) behandeln.

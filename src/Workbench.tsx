@@ -357,9 +357,9 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
   )
 }
 export function Workbench() {
-  const { hash, first, groups } = useWorkspace()
+  const { hash, first, groups, taskLink, go } = useWorkspace()
   const [query, setQuery] = useState(''),
-    [filter, setFilter] = useState(''),
+    [filter, setFilter] = useState(taskLink?.group ?? ''),
     [selected, setSelected] = useState('')
   const [offset, setOffset] = useState(0),
     [sorted, setSorted] = useState(false)
@@ -386,6 +386,12 @@ export function Workbench() {
   }
   return (
     <>
+      {taskLink && (
+        <button className="back-task" onClick={() => go('Aufgaben', taskLink)}>
+          <ChevronLeft />
+          Zurück zu {taskLink.id}
+        </button>
+      )}
       <Metrics />
       <div className="workgrid">
         <section className="card catalogue" aria-busy={waiting}>

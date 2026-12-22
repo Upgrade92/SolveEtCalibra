@@ -20,50 +20,60 @@ async function indexStore() {
   }
   return access
 }
-export async function connect() {
-  const access = await indexStore()
-  const mode = await access<string>('mode')
-  let dir: FileSystemDirectoryHandle | undefined
-  if (mode !== 'IndexedDB') {
-    try {
-      dir = await navigator.storage.getDirectory()
-      // Verify that the implementation supports writable, atomically replaced files.
-      const probe = await dir.getFileHandle('solve-et-calibra-probe', { create: true })
-      check(typeof probe.createWritable === 'function', 'OPFS')
-    } catch (err) {
-      if (mode === 'OPFS') throw err
-      dir = undefined
+export function connect(seed: () => Promise<Uint8Array>) {
+  // Choose the backend and create an initial project exactly once across all tabs.
+  return navigator.locks.request(key, async () => {
+    const access = await indexStore()
+    const mode = await access<string>('mode')
+    let dir: FileSystemDirectoryHandle | undefined
+    if (mode !== 'IndexedDB') {
+      try {
+        dir = await navigator.storage.getDirectory()
+        // Verify that the implementation supports writable, atomically replaced files.
+        const probe = await dir.getFileHandle('solve-et-calibra-probe', { create: true })
+        check(typeof probe.createWritable === 'function', 'OPFS')
+      } catch (err) {
+        if (mode === 'OPFS') throw err
+        dir = undefined
+      }
     }
-  }
-  const storage = dir ? 'OPFS' : 'IndexedDB'
-  if (!mode) await access('mode', storage)
-  const filename = 'solve-et-calibra-v1.sqlite'
-  const read = async () => {
-    if (!dir) return access<Uint8Array>('project')
-    try {
-      return new Uint8Array(
-        await (await (await dir.getFileHandle(filename)).getFile()).arrayBuffer(),
-      )
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'NotFoundError') return undefined
-      throw e
+    const storage = dir ? 'OPFS' : 'IndexedDB'
+    if (!mode) await access('mode', storage)
+    const filename = 'solve-et-calibra-v1.sqlite'
+    const read = async () => {
+      if (!dir) return access<Uint8Array>('project')
+      try {
+        return new Uint8Array(
+          await (await (await dir.getFileHandle(filename)).getFile()).arrayBuffer(),
+        )
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'NotFoundError') return undefined
+        throw e
+      }
     }
-  }
-  const initial = await read()
-  let hash = initial ? await sha(initial) : null
-  async function save(data: Uint8Array) {
-    return navigator.locks.request(key, async () => {
-      const last = await read()
-      check((last ? await sha(last) : null) === hash, 'STALE')
-      const next = await sha(data)
+    async function write(data: Uint8Array) {
       if (dir) {
         const file = await dir.getFileHandle(filename, { create: true })
         const out = await file.createWritable()
         await out.write(Uint8Array.from(data))
         await out.close()
       } else await access('project', data)
-      hash = next
-    })
-  }
-  return { initial, storage, save }
+    }
+    let initial = await read()
+    if (!initial) {
+      initial = await seed()
+      await write(initial)
+    }
+    let hash = await sha(initial)
+    function save(data: Uint8Array) {
+      return navigator.locks.request(key, async () => {
+        const last = await read()
+        check(last && (await sha(last)) === hash, 'STALE')
+        const next = await sha(data)
+        await write(data)
+        hash = next
+      })
+    }
+    return { initial, storage, save }
+  })
 }

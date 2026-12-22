@@ -1,3 +1,11 @@
+import {
+  createTask,
+  assignTask,
+  taskAction,
+  transition,
+  type Task,
+  type GroupRights,
+} from './taskPolicy'
 import { z } from 'zod'
 import { type Param, type Raw, type Schema, packValue, parseA2L, physical, safe } from './formats'
 import { check } from './image'
@@ -14,6 +22,9 @@ const id = z.string().refine(safe),
   source = z.string().max(8000000)
 const attributes = z.record(z.string().trim().min(1).max(64), z.string().max(250))
 const command = z.discriminatedUnion('kind', [
+  createTask,
+  assignTask,
+  taskAction,
   z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source }),
   z.strictObject({ kind: z.literal('write'), v: id, patch: z.record(id, z.number()) }),
   z.strictObject({
@@ -93,6 +104,7 @@ export interface Project {
   grants: { keys: string[]; groups: string[] }
   approved: string[]
   released: string[]
+  tasks: Record<string, Task>
   templates: Record<string, TemplateVersion[]>
   components: Record<string, Component[]>
   vehicles: Record<string, Record<string, string>>
@@ -106,6 +118,7 @@ export const empty = (): Project => ({
   grants: { keys: [], groups: [] },
   approved: [],
   released: [],
+  tasks: {},
   templates: {},
   components: {},
   vehicles: {},
@@ -259,6 +272,19 @@ export function canWrite(p: Project, user: User, def: Param) {
     (user === 'engineer' &&
       (p.grants.keys.includes(def.key) || p.grants.groups.includes(def.group)))
   )
+}
+// Assigning work must never grant additional parameter rights.
+export function taskGroup(p: Project, v: string, group: string): GroupRights {
+  let count = 0
+  let engineer = true
+  const granted = new Set(p.grants.keys)
+  const whole = p.grants.groups.includes(group)
+  for (const param of Object.values(schema(p, head(p, v)).params)) {
+    if (param.group !== group) continue
+    count++
+    if (!whole && !granted.has(param.key)) engineer = false
+  }
+  return { count, engineer: count > 0 && engineer }
 }
 export function regulated(def?: Param, meta?: Metadata) {
   return (
@@ -436,7 +462,17 @@ async function execute(
     meta = { ...current?.meta }
   let makeRevision = false,
     otherPending = false
+  let nextTask: ReturnType<typeof transition> | undefined
   switch (cmd.kind) {
+    case 'createTask':
+    case 'taskAction':
+    case 'assignTask': {
+      const previous = p.tasks[cmd.id]
+      const group = cmd.kind === 'createTask' ? cmd.group : previous?.group
+      check(group, 'UNKNOWN')
+      nextTask = transition(previous, cmd, user, current!.hash, taskGroup(p, cmd.v, group))
+      break
+    }
     case 'rename':
       check(user === 'admin', 'FORBIDDEN')
       q.name = cmd.name
@@ -600,6 +636,9 @@ async function execute(
   const body = { prev: tip(p), parent, at, user, note: note.trim(), cmd, warning, changes }
   const hash = await sha(canonical(body))
   q.log = [...p.log, { ...body, hash }]
+  if (nextTask) {
+    q.tasks = { ...p.tasks, [nextTask.id]: { ...nextTask, hash, user, at, note: body.note } }
+  }
   if (cmd.kind === 'template') {
     const { id, v, scope, keys } = cmd,
       versions = p.templates[id] ?? []

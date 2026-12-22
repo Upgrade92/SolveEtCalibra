@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.18 tests/tasks.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.19 tests/projects.test.ts`
 
 ## Protokoll
 
@@ -93,3 +93,13 @@
 - **P4.17d** Die Vorlagenbibliothek bietet Suche, Versionen, Vorschau und einen JSON-Nachweis. Vier Browserfälle prüfen unter anderem Offlinebetrieb, Rollenwechsel, Auswahl auf Folgeseiten, den bytegleichen Rundlauf des bisherigen Orion-GT-Projekts und den Weg bis zum Fahrzeug. Die neue Demo enthält Kaltstart v1.
 
 - **P4.17** Vorlagen von der Quellrevision bis zum Fahrzeugstand dokumentiert. Frische Installation, 91 Vitest- und 27 Browserfälle, Typprüfung, Formatprüfung, reproduzierbarer Build, Stückliste, npm audit und Dokumentenabgleich bestanden. Offline-Kontrolllauf mit 200 Varianten und 1.408 Ereignissen bestätigte den bytegleichen Export. Als Nächstes folgen Aufgaben, Zuständigkeiten und Prüfschritte.
+
+- **P4.17e** Den konkurrierenden Erststart mit zwei Tabs reproduziert. Speicherwahl und Erstanlage erfolgen unter derselben Web-Lock-Sperre. Beide Tabs starten, echte veraltete Schreibzugriffe bleiben blockiert. Alle drei gezielten Browserfälle einschließlich IndexedDB bestanden.
+
+- **P4.18a** Fünf neue Domänenfälle zuerst rot, jetzt einschließlich Typprüfung grün. Zuständigkeit verlangt Rechte für die ganze Funktionsgruppe. Prüfung bindet die eingereichte Revision. Eskalation, Neuzuweisung und Abbruch bleiben nachvollziehbar. Aufgaben erzeugen weder Kalibrierrevisionen noch Freigaben.
+
+- **P4.18b** Drei zusätzliche Worker-Fälle bestanden. Aufgaben lassen sich je Variante und projektweit durchsuchen. Verantwortliche, Prüfstelle und Eskalationsbearbeiter sehen die ihnen zugeordneten Schritte. Der Verlauf zeigt Akteur, Begründung und zugehörigen Stand. Fehler beim Speichern verändern den Aufgabenstand nicht.
+
+- **P4.18c** Aufgabenliste und Verlauf sind in der Oberfläche verfügbar. Der direkte Weg zu den Parametern der Gruppe und zurück behält die Aufgabenauswahl. Neun Fach- und Worker-Fälle sowie beide Browserabläufe mit Eskalation, Rückgabe, erneuter Einreichung und Offline-Neustart bestanden.
+
+- **P4.18** Aufgaben, Zuständigkeiten und Prüfschritte dokumentiert. Frische Installation, 100 Vitest- und 30 Browserfälle, Typprüfung, Formatprüfung, bytegleicher Build, Stückliste, npm audit und Dokumentenabgleich bestanden. Als Nächstes folgt die getrennte Verwaltung mehrerer lokaler Projekte mit expliziter Sicherung.

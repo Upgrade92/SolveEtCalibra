@@ -169,6 +169,8 @@ export function projectView(p: Project, v: string, storage: string) {
             e.hash,
             actions[e.cmd.kind],
             'id' in e.cmd ? e.cmd.id : '',
+            e.cmd.kind === 'createTask' ? e.cmd.title + ' ' + e.cmd.group : '',
+            e.cmd.kind === 'taskAction' ? e.cmd.action : '',
             e.warning ? 'CB Warning' : '',
             'v' in e.cmd ? e.cmd.v : '',
           ]

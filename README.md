@@ -27,6 +27,14 @@ Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weiter
 
 Die Beispielvorlage wird nur beim erstmaligen Anlegen von Orion GT erzeugt. Wenn nach einer Aktualisierung noch die bisherige Oberfläche erscheint, alle Tabs dieser Anwendung schließen und sie online neu öffnen. Die lokalen Projektdaten behalten.
 
+## Eine Aufgabe vom Auftrag bis zur Prüfung bearbeiten
+
+1. Im Beispiel **Basis** aktivieren. Als Calibration Pilot unter **Aufgaben → Neue Aufgabe** einen Titel eintragen, die Funktionsgruppe **Motor** und den **Calibration Engineer** wählen. Den Auftrag im Kommentar beschreiben. Die Anwendung vergibt eine eindeutige ID. Auch Administratoren können Aufgaben anlegen und zuweisen.
+2. Im Rollenmenü zum Engineer wechseln. **Bei mir** zeigt die nächsten eigenen Schritte. **Starten** auswählen, einen Kommentar eintragen und bestätigen. Über **Parameter der Gruppe Motor öffnen** direkt zu den zugehörigen Kalibrierdaten springen. **Zurück zu A-001** führt zur ersten Aufgabe, bei weiteren Aufgaben steht dort die jeweilige ID.
+3. **Zur Prüfung geben** bindet die aktuelle Revision. Als Type Approval Authority unter **Bei mir** die Einreichung prüfen. Nach einer Änderung des Standes muss die Aufgabe zur Bearbeitung zurückgegeben und erneut eingereicht werden. Die Zuständigkeit für den gesamten Funktionsumfang wird erneut geprüft.
+4. Bei einem Hindernis unter **Nächster Schritt** die Aktion **Eskalieren** wählen und begründen. Pilot und Administrator sehen den Fall unter **Bei mir** und können ihn neu zuweisen. **Gesamtes Projekt** bezieht alle Varianten ein. Vor einem Eingriff an einem anderen Stand dessen Variante aktivieren.
+5. Der **Verlauf** dokumentiert je Schritt Rolle, Revision, Kommentar und Ereignis. Ein Aufgabenabschluss lässt das formale Review unter **Prüfung** und die Freigabe des Kalibrierstands unberührt. Die lokale Aufgabenliste verschickt keine Nachrichten. Für die Zuweisung an den Engineer sind bereits vorhandene Schreibrechte für alle Parameter der Gruppe erforderlich.
+
 ## Eine Variante mit einer Gruppe vergleichen
 
 Unter **Vergleich → Variantenprüfung** steht die im Kopfbereich aktive Variante im Mittelpunkt. Nur Varianten derselben xCU auswählen, die fachlich zum Einsatzzweck passen. **Gruppe prüfen** zeigt für jeden Parameter, wie viele Referenzwerte nutzbar sind. Mit **Einzelwerte** lassen sich die beteiligten Stände und die Gründe für Ausschlüsse prüfen. Das Auswählen oder Entfernen einer Referenz verwirft die Anzeige der bisherigen Ergebnisse.

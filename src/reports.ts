@@ -122,6 +122,9 @@ export async function demo(withTemplate = true) {
   return p
 }
 export const actions: Record<Command['kind'], string> = {
+  createTask: 'Aufgabe angelegt',
+  assignTask: 'Aufgabe neu zugewiesen',
+  taskAction: 'Aufgabenstatus geändert',
   create: 'Schema angelegt',
   rename: 'Projekt benannt',
   write: 'Werte geändert',

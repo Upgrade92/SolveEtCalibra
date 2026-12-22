@@ -256,3 +256,40 @@ test('search resolves a case-insensitive ID and an address outside the first pag
   await button(page, 'Alle zeigen').click()
   await expect(page.getByRole('heading', { name: 'Leerlaufdrehzahl' })).toBeVisible()
 })
+
+test('two simultaneous first opens share one initial project without a stale write', async ({
+  page,
+  context,
+}) => {
+  const gate = await context.newPage()
+  await gate.route('**/lock-test', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Storage gate</title>' }),
+  )
+  await gate.goto('./lock-test')
+  // Let both tabs reach the storage lock before allowing the first write.
+  await gate.evaluate(
+    () =>
+      new Promise<void>((ready) => {
+        void navigator.locks.request('SolveEtCalibra-v1', () => new Promise<void>(() => ready()))
+      }),
+  )
+  const other = await context.newPage()
+  await Promise.all([page.goto('./'), other.goto('./')])
+  await expect
+    .poll(() =>
+      gate.evaluate(
+        async () =>
+          (await navigator.locks.query()).pending?.filter(
+            (lock) => lock.name === 'SolveEtCalibra-v1',
+          ).length,
+      ),
+    )
+    .toBe(2)
+  await gate.close()
+  for (const tab of [page, other]) {
+    await expect(
+      tab.getByRole('heading', { name: 'Kalibrierdaten', exact: true }).or(tab.getByRole('alert')),
+    ).toHaveText('Kalibrierdaten')
+    await expect(tab.getByLabel('Rohwert', { exact: true })).toHaveValue('800')
+  }
+})
