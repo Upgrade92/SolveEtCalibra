@@ -13,6 +13,7 @@ Sei K die Menge zugelassener, eindeutiger Bezeichner, H die Menge der 64-stellig
 | Dataset | Revisionshash, Variante, Elternhash, Schema-ID, partielle Änderung D und ausstehende Prüfpflicht |
 | Variant, DeltaVariant | ID, xCU, optionaler fester Basishash und Head. Ein neuer Zweig hält eine leere Differenz |
 | CalibrationComponent | Name, aufsteigende Version, Quellrevision und eindeutige Teilmenge ihrer Schlüssel |
+| TemplateVersion | Name, Versionsnummer ab 1, Ereignishash, benannte Quellvariante, feste Quellrevision, nichtleere Menge belegter Schlüssel, Gültigkeitsbereich, Akteur, Zeitpunkt und Kommentar |
 | Attribute, Label | benannte Metadaten pro Parameter einschließlich RXSWIN, Regulation Number und Status mit Farbcodierung |
 | Comment | nichtleere, getrimmte Begründung eines Ereignisses |
 | ReviewPolicy | Kennzeichen aus Schema oder Metadaten, offene Prüfpflicht und an den Hash gebundene Entscheidung |
@@ -43,6 +44,12 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 **Nachbedingung** Nur autorisierte Werte werden übernommen. Alle Schlüssel einer Sammeloperation werden vor Übernahme geprüft. Eine Komponente referenziert ihre unveränderliche Quellversion. Anwendung prüft Kompatibilität und Rechte erneut. Approval und Release haben gesonderte Rechte.
 
 **Fehler** FORBIDDEN, UNKNOWN, TYPE. Auch eine einzelne verbotene Änderung verwirft den gesamten Vorschlag.
+
+### Vorlagenübernahme
+
+Pilot oder Administration dürfen eine Version anlegen. Ihre Nummer ist eins plus die Zahl der vorherigen Versionen desselben Namens. Für Version t mit Auswahl Kₜ, Quelle s und Ziel z müssen Vorlagenhash, xCU und bei Gültigkeitsbereich `schema` auch der A2L-Quelltext übereinstimmen. Für jedes k ∈ Kₜ müssen ein Quellwert, ein kompatibler Zielparameter und write(u,k) vorliegen. Kompatibilität umfasst Kennung, Datentyp, Einheit, Faktor, Offset und Umrechnungstabelle. Der physikalische Quellwert muss im geschlossenen Grenzintervall des Ziels liegen. Eine Verletzung verwirft den gesamten Vorgang, auch bei einem im Ziel bereits identischen Rohwert.
+
+Die Änderungsmenge ist M = {k ∈ Kₜ | R(s)(k) ≠ R(z)(k)}. Für M = ∅ wird NO_CHANGE gemeldet. Andernfalls gilt D′ = R(s) eingeschränkt auf M. Die Auswahl und die Quelle bleiben fest. Die Zielmetadaten bleiben erhalten. Ein geschützter Schlüssel in M löst nach INV-07 eine Prüfpflicht aus, wenn die Kennzeichnung auf einer der beiden Seiten vorliegt. Eine offene Prüfpflicht des Ziels bleibt bestehen.
 
 ## INV-04 · Dreiwege-Merge
 
@@ -96,3 +103,9 @@ Diese optionale Auswertung ist ein Lesevorgang. Sie verändert weder die Stichpr
 **Nachbedingung** R(⊥)=∅. R(r) = compatible(R(parent(r)),Sᵣ) ⊕ Dᵣ. Ein Override ist genau dann gespeichert, wenn er vom übernommenen Wert abweicht. Durch Einsetzen folgt für gleiche S das rechtsüberschreibende Falten entlang des gesamten Pfads. Neue Änderungen der Basis verändern keine historischen Zweige.
 
 **Fehler** BASE, NO_CHANGE, UNKNOWN. Fehlende Vorgänger und zyklische Eingaben werden verworfen.
+
+### Herkunft eines wirksamen Vorlagenwerts
+
+Für jede Variante und jeden Schlüssel ist die Herkunft entweder der Hash einer konkreten Übernahme oder ⊥. Eine Verzweigung erbt die Zuordnung der Basis im Zeitpunkt der Verzweigung. Eine Übernahme belegt nur M mit ihrem Hash. Ein Merge übernimmt für tatsächlich geänderte Schlüssel die Zuordnung des anderen Zweigs. Sonstige Wertänderungen setzen die betroffenen Schlüssel auf ⊥. Eine Migration entfernt die Herkunft gelöschter oder inkompatibler Schlüssel. Unberührte Schlüssel behalten ihre Zuordnung. Numerische Gleichheit allein stellt eine verlorene Herkunft nie wieder her.
+
+Ein Fahrzeugstand verwendet die Zuordnung zum Zeitpunkt seines Journalereignisses. Spätere Änderungen eines Mitglieds beeinflussen diese Auskunft nicht. Bei einer erneuten Übernahme über eine andere Vorlage zählt deren konkretes Ereignis. Eine indirekte Kette inhaltlich ähnlicher Vorlagen wird nicht behauptet.

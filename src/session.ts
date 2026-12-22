@@ -1,8 +1,11 @@
+import { templateUsage, templateReport } from './templateTrace'
+import { templates, prepareTemplate } from './templates'
 import { buildPeerCheck, peerValues } from './peers'
 import { buildComparison, revisions } from './differences'
 import { overview, summarize } from './overview'
 import {
   apply,
+  getTemplate,
   prepareSchema,
   empty,
   inputs,
@@ -70,6 +73,8 @@ export function createSession(
   services: Services,
   compare: Compare = async (parts) => merge(...parts),
 ) {
+  let trace: { id: string; version: number; read: ReturnType<typeof templateUsage> } | undefined
+  let preparedTemplate: ReturnType<typeof prepareTemplate> | undefined
   let group: { key: string; data: ReturnType<typeof buildPeerCheck> } | undefined
   let diff: { key: string; data: ReturnType<typeof buildComparison> } | undefined
   let summaries: ReturnType<typeof summarize> | undefined
@@ -93,6 +98,7 @@ export function createSession(
     current = v
     active = projection
     staged = undefined
+    preparedTemplate = undefined
     comparison = undefined
     return view
   }
@@ -100,6 +106,7 @@ export function createSession(
     const projection = projectView(next, v, services.storage)
     const view = projection.view()
     await services.save(next)
+    trace = undefined
     summaries = undefined
     diff = undefined
     group = undefined
@@ -108,6 +115,7 @@ export function createSession(
     current = v
     active = projection
     staged = undefined
+    preparedTemplate = undefined
     comparison = undefined
     return view
   }
@@ -203,7 +211,51 @@ export function createSession(
         return active.view()
       case 'select':
         return select(r.v)
+      case 'templateReport':
+        return templateReport(p, r)
+      case 'templateUsage':
+        if (!trace || trace.id !== r.id || trace.version !== r.version)
+          trace = { id: r.id, version: r.version, read: templateUsage(p, r) }
+        return trace.read(r)
+      case 'templates':
+        return templates(p, r.offset, r.search)
+      case 'templatePreview': {
+        const t = preparedTemplate
+        if (!t || t.source.id !== r.id || t.source.version !== r.version || t.user !== r.user) {
+          preparedTemplate = undefined
+          preparedTemplate = prepareTemplate(p, current, active.analysis.raw, r, ++serial)
+        }
+        return preparedTemplate!.read(r)
+      }
+      case 'reviseTemplate': {
+        const t = getTemplate(p, r.id, r.version)
+        check(t.hash === r.template, 'STALE')
+        check(p.variants[t.v]!.xcu === p.variants[current]!.xcu, 'XCU')
+        check(
+          t.keys.every((k) => active.analysis.raw[k] !== undefined),
+          'INCOMPLETE',
+        )
+        return commit(
+          { kind: 'template', v: current, id: t.id, keys: t.keys, scope: r.scope },
+          r.user,
+          r.note,
+        )
+      }
+      case 'confirmTemplate': {
+        const t = preparedTemplate
+        check(
+          t && t.ticket === r.ticket && t.source.hash === r.template && t.user === r.user,
+          'STALE',
+        )
+        const { id, version, hash } = t.source
+        return commit(
+          { kind: 'applyTemplate', id, version, v: current, template: hash },
+          r.user,
+          r.note,
+        )
+      }
       case 'apply':
+        check(r.cmd.kind !== 'applyTemplate', 'CONFIRM')
         if ('v' in r.cmd && r.cmd.kind !== 'create') check(r.cmd.v === current, 'STALE')
         return commit(r.cmd, r.user, r.note)
       case 'import':

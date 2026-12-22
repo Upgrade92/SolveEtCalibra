@@ -1419,3 +1419,11 @@ dialog::backdrop,
     font-size: 10px;
   }
 }
+@media (max-height: 790px) {
+  aside nav button {
+    min-height: 38px;
+  }
+  nav .eyebrow {
+    margin-top: 16px;
+  }
+}

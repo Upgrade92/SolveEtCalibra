@@ -1,3 +1,5 @@
+import type { UsageQuery, UsagePage } from './templateTrace'
+import type { TemplateRef, TemplateQuery, TemplatePreview, templates } from './templates'
 import type { PeerQuery, PeerPage, peerValues } from './peers'
 import type { DiffQuery, DiffPage, revisions } from './differences'
 import type { OverviewQuery, overview } from './overview'
@@ -75,6 +77,14 @@ type Context = { v: string; expected: string }
 type Actor = { user: User; note: string }
 export type StateRequest =
   | { op: 'open' }
+  | ({
+      op: 'reviseTemplate'
+      template: string
+      scope: Extract<Command, { kind: 'template' }>['scope']
+    } & TemplateRef &
+      Context &
+      Actor)
+  | ({ op: 'confirmTemplate'; ticket: number; template: string } & Context & Actor)
   | { op: 'select'; v: string }
   | ({ op: 'apply'; cmd: Command; expected: string } & Actor)
   | ({
@@ -89,7 +99,12 @@ export type StateRequest =
       Actor)
 export const diffSize = 20
 export const peerSize = 12
+export const templateSize = 12
 export type Read =
+  | ({ op: 'templateUsage' } & UsageQuery)
+  | ({ op: 'templateReport' } & TemplateRef)
+  | { op: 'templates'; offset: number; search?: string }
+  | ({ op: 'templatePreview' } & TemplateQuery)
   | ({ op: 'peers' } & PeerQuery)
   | { op: 'peerValues'; peers: string[]; key: string; offset: number }
   | ({ op: 'compare' } & DiffQuery)
@@ -116,6 +131,10 @@ export type Replies = Record<StateRequest['op'], View> & {
   import: ImportResult
   discard: boolean
   export: Transfer
+  templateUsage: UsagePage
+  templateReport: Transfer
+  templates: ReturnType<typeof templates>
+  templatePreview: TemplatePreview
   peers: PeerPage
   peerValues: ReturnType<typeof peerValues>
   compare: DiffPage

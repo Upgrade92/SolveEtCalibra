@@ -32,6 +32,20 @@ const command = z.discriminatedUnion('kind', [
     other: id,
     choices: z.record(id, z.enum(['A', 'B'])),
   }),
+  z.strictObject({
+    kind: z.literal('template'),
+    v: id,
+    id,
+    keys,
+    scope: z.enum(['schema', 'xcu']),
+  }),
+  z.strictObject({
+    kind: z.literal('applyTemplate'),
+    v: id,
+    id,
+    version: z.number().int().positive(),
+    template: z.string().regex(/^[0-9a-f]{64}$/),
+  }),
   z.strictObject({ kind: z.literal('capture'), v: id, id, keys }),
   z.strictObject({ kind: z.literal('use'), v: id, id, version: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('approve'), v: id }),
@@ -67,6 +81,8 @@ interface Variant {
   head: string
   base: string | null
 }
+export type TemplateVersion = Pick<Event, 'hash' | 'at' | 'note' | 'user'> &
+  Omit<Extract<Command, { kind: 'template' }>, 'kind'> & { rev: string; version: number }
 type Component = { rev: string; keys: string[] }
 export interface Project {
   name: string
@@ -77,6 +93,7 @@ export interface Project {
   grants: { keys: string[]; groups: string[] }
   approved: string[]
   released: string[]
+  templates: Record<string, TemplateVersion[]>
   components: Record<string, Component[]>
   vehicles: Record<string, Record<string, string>>
 }
@@ -89,6 +106,7 @@ export const empty = (): Project => ({
   grants: { keys: [], groups: [] },
   approved: [],
   released: [],
+  templates: {},
   components: {},
   vehicles: {},
 })
@@ -251,6 +269,61 @@ export function regulated(def?: Param, meta?: Metadata) {
       ))
   )
 }
+export function getTemplate(p: Project, id: string, version: number) {
+  check(safe(id) && Number.isSafeInteger(version) && version > 0, 'UNKNOWN')
+  const template = p.templates[id]?.[version - 1]
+  check(template, 'UNKNOWN')
+  return template
+}
+// Preview and replay must classify each key against exactly the same rules.
+// No values, warnings or authorizations are accepted from the UI.
+export function templatePlan(p: Project, v: string, t: TemplateVersion, user: User, base: Raw) {
+  const target = head(p, v),
+    from = p.revs[t.rev]!
+  const origin = schema(p, from),
+    dest = schema(p, target)
+  const scopeError =
+    p.variants[t.v]!.xcu !== p.variants[v]!.xcu
+      ? 'XCU'
+      : t.scope === 'schema' && origin.source !== dest.source
+        ? 'TEMPLATE_SCOPE'
+        : undefined
+  const data = values(p, t.rev)
+  function* rows() {
+    for (const key of t.keys) {
+      const def = origin.params[key]!,
+        d = dest.params[key]
+      const raw = data[key]!,
+        value = physical(def, raw),
+        before = base[key]
+      const error: 'UNKNOWN' | 'TYPE' | 'FORBIDDEN' | 'LIMIT' | undefined = !d
+        ? 'UNKNOWN'
+        : !compatible(def, d)
+          ? 'TYPE'
+          : !canWrite(p, user, d)
+            ? 'FORBIDDEN'
+            : value < d.min || value > d.max
+              ? 'LIMIT'
+              : undefined
+      yield {
+        key,
+        raw,
+        value,
+        unit: def.unit,
+        type: def.type,
+        before:
+          before !== undefined && d
+            ? { raw: before, value: physical(d, before), unit: d.unit, type: d.type }
+            : undefined,
+        target: d ? { min: d.min, max: d.max, unit: d.unit, type: d.type } : undefined,
+        error,
+        changed: raw !== before,
+        regulated: regulated(def, from.meta[key]) || regulated(d, target.meta[key]),
+      }
+    }
+  }
+  return { scopeError, rows }
+}
 export type MergeResult = {
   patch: Raw
   conflicts: Record<string, [number | null, number | null, number | null]>
@@ -383,6 +456,7 @@ async function execute(
       check(!p.variants[cmd.id], 'DUPLICATE')
       q.variants[cmd.id] = { xcu: p.variants[cmd.v]!.xcu, base: current!.hash, head: current!.hash }
       break
+    case 'template':
     case 'capture': {
       check(supervisor, 'FORBIDDEN')
       const data = values(p, current!.hash)
@@ -392,6 +466,7 @@ async function execute(
           cmd.keys.every((k) => data[k] !== undefined),
         'UNKNOWN',
       )
+      if (cmd.kind === 'template') break
       q.components[cmd.id] = [
         ...(p.components[cmd.id] ?? []),
         { rev: current!.hash, keys: cmd.keys },
@@ -456,6 +531,7 @@ async function execute(
     }
     case 'merge':
     case 'write':
+    case 'applyTemplate':
     case 'use': {
       const s = schema(p, current!),
         base = values(p, current!.hash)
@@ -479,6 +555,17 @@ async function execute(
         for (const key of Object.keys(proposed))
           if (proposed[key] !== base[key] && regulated(s.params[key], other.meta[key]))
             warning = true
+      } else if (cmd.kind === 'applyTemplate') {
+        const t = getTemplate(p, cmd.id, cmd.version)
+        check(t.hash === cmd.template, 'STALE')
+        const plan = templatePlan(p, cmd.v, t, user, base)
+        if (plan.scopeError) throw Error(plan.scopeError)
+        for (const row of plan.rows()) {
+          if (row.error) throw Error(row.error)
+          if (!row.changed) continue
+          proposed[row.key] = row.raw
+          if (row.regulated) warning = true
+        }
       } else if (cmd.kind === 'use') {
         const c = p.components[cmd.id]?.[cmd.version - 1]
         check(c, 'UNKNOWN')
@@ -513,6 +600,23 @@ async function execute(
   const body = { prev: tip(p), parent, at, user, note: note.trim(), cmd, warning, changes }
   const hash = await sha(canonical(body))
   q.log = [...p.log, { ...body, hash }]
+  if (cmd.kind === 'template') {
+    const { id, v, scope, keys } = cmd,
+      versions = p.templates[id] ?? []
+    const entry: TemplateVersion = {
+      id,
+      v,
+      scope,
+      keys,
+      version: versions.length + 1,
+      rev: current!.hash,
+      hash,
+      at,
+      user,
+      note: body.note,
+    }
+    q.templates = { ...p.templates, [id]: [...versions, entry] }
+  }
   if (makeRevision && 'v' in cmd) {
     const pending =
       warning || otherPending || (!!current?.pending && !p.released.includes(current.hash))

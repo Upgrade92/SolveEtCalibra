@@ -8,7 +8,8 @@ export async function makeHistory(edits, variants) {
   const { demo } = await load('./src/reports.ts')
   const { apply } = await load('./src/core.ts')
   const { toJSON } = await load('./src/database.ts')
-  let p = await demo()
+  // Preserve the original benchmark journal across demo revisions.
+  let p = await demo(false)
   async function send(cmd) {
     p = await apply(
       p,

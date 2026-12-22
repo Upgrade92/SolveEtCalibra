@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.17 tests/templates.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.18 tests/tasks.test.ts`
 
 ## Protokoll
 
@@ -83,3 +83,13 @@
 - **P4.16** Unter Vergleich zeigt die Variantenprüfung Werte, Quartile, Vergleichsbereich und Ausschlussgründe der ausgewählten Referenzstände. Die beiden Vergleichs-Browserfälle bestanden. Offline-Prüfung mit 200 Varianten und bis zu 1.408 Ereignissen sechsmal mit bytegleichem JSON-Export abgeschlossen.
 
 - **P4.16b** Frische Installation aus Lockdatei mit 77 Vitest- und 23 Browserfällen, Build, Formatprüfung, SBOM, npm audit und Dokumentenabgleich bestanden. Gruppenprüfung mit 198 Referenzständen und 179 nutzbaren Leerlaufwerten reproduziert. Nächster Schritt sind Vorlagen mit Herkunft und Übernahmevorschau.
+
+- **P4.17a** Fünf neue Tests für Vorlagen zuerst rot, danach mit Typprüfung grün. Vorlagen binden den tatsächlichen Quellzweig, die Revision und die Auswahl. Schutzmerkmale, Schema, Grenzen und Rechte werden bei der Übernahme geprüft. JSON und SQLite bleiben rücklesbar.
+
+- **P4.17b** Vier neue Sitzungsfälle zuerst rot, jetzt einschließlich Typprüfung grün. Die Vorschau zeigt je zwölf Parameter. Nicht sichtbare Sperren verhindern die Übernahme. Die Bestätigung bindet Rolle, Auswahl, Ziel, Projektstand und Vorlagenhash. Direkte Übernahme ohne Vorschau wird abgewiesen.
+
+- **P4.17c** Der Verwendungsnachweis folgt pro Parameter der letzten tatsächlichen Übernahme. Er zeigt Anwendungen, aktuell wirksame Varianten und feste Fahrzeugstände. Der JSON-Nachweis enthält die Zuordnung aller betroffenen Schlüssel mit Prüfsumme. Alle 13 neuen Kern- und Sitzungstests bestanden.
+
+- **P4.17d** Die Vorlagenbibliothek bietet Suche, Versionen, Vorschau und einen JSON-Nachweis. Vier Browserfälle prüfen unter anderem Offlinebetrieb, Rollenwechsel, Auswahl auf Folgeseiten, den bytegleichen Rundlauf des bisherigen Orion-GT-Projekts und den Weg bis zum Fahrzeug. Die neue Demo enthält Kaltstart v1.
+
+- **P4.17** Vorlagen von der Quellrevision bis zum Fahrzeugstand dokumentiert. Frische Installation, 91 Vitest- und 27 Browserfälle, Typprüfung, Formatprüfung, reproduzierbarer Build, Stückliste, npm audit und Dokumentenabgleich bestanden. Offline-Kontrolllauf mit 200 Varianten und 1.408 Ereignissen bestätigte den bytegleichen Export. Als Nächstes folgen Aufgaben, Zuständigkeiten und Prüfschritte.

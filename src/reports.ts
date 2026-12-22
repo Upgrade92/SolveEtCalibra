@@ -47,7 +47,7 @@ function a2l(
     '/end PROJECT',
   ].join('\n')
 }
-export async function demo() {
+export async function demo(withTemplate = true) {
   let p = empty()
   const step = async (cmd: Command, note: string, user: User = 'pilot') => {
     p = await apply(
@@ -108,6 +108,17 @@ export async function demo() {
     'Motor und Ladedruck zugewiesen',
     'admin',
   )
+  if (withTemplate)
+    await step(
+      {
+        kind: 'template',
+        v: 'Winter',
+        id: 'Kaltstart',
+        scope: 'xcu',
+        keys: ['IdleSpeed', 'StartSpeed'],
+      },
+      'Leerlauf und Startdrehzahl für den Kaltstart',
+    )
   return p
 }
 export const actions: Record<Command['kind'], string> = {
@@ -118,6 +129,8 @@ export const actions: Record<Command['kind'], string> = {
   migrate: 'Schema gewechselt',
   branch: 'Variante angelegt',
   merge: 'Varianten vereint',
+  template: 'Vorlage erstellt',
+  applyTemplate: 'Vorlage übernommen',
   capture: 'Komponente erstellt',
   use: 'Komponente angewendet',
   grant: 'Rechte geändert',

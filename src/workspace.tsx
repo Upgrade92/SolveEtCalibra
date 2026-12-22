@@ -46,6 +46,7 @@ export type Page =
   | 'Vergleich'
   | 'Varianten'
   | 'Komponenten'
+  | 'Vorlagen'
   | 'Fahrzeug'
   | 'Prüfung'
   | 'Audit-Log'
@@ -142,7 +143,9 @@ export const messages: Record<string, string> = {
   VALIDATION:
     'Eingabe ungültig. IDs beginnen mit Buchstabe oder Unterstrich und enthalten keine Leerzeichen.',
   NO_CHANGE: 'Keine Änderung gegenüber dem aktuellen Stand.',
-  XCU: 'Für den Vergleich müssen beide Varianten zur selben xCU gehören.',
+  XCU: 'Beide Varianten müssen zur selben xCU gehören.',
+  LIMIT: 'Ein Vorlagenwert liegt außerhalb der A2L-Grenzen des Ziels.',
+  TEMPLATE_SCOPE: 'Diese Vorlage erfordert denselben A2L-Quelltext.',
   REVISION: 'Der Stand gehört nicht zur ausgewählten Variante.',
   BASE: 'Gemeinsame Basis oder identisches Schema fehlt.',
   CONFLICT: 'Bitte alle Konflikte auflösen.',

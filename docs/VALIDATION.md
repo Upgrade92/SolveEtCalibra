@@ -7,16 +7,16 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 22.12.2026 · Lokale Prüfung im Linux
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
-| Vitest | 77 von 77 Tests in zehn Dateien bestanden |
+| Vitest | 91 von 91 Tests in 13 Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 23 von 23 Fällen unter /SolveEtCalibra/ bestanden |
+| Playwright | 27 von 27 Fällen unter /SolveEtCalibra/ bestanden |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 77 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 91 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -24,11 +24,11 @@ Die 77 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installie
 | --- | --- |
 | INV-01 | U01 und P01, Manipulation, eingefrorene Objekte, Datenbank-Trigger, deterministische JSON- und SQLite-Rekonstruktion, Offline-Neustart, Bestätigung vor Austausch und Zeitkonflikt zweier Tabs |
 | INV-02 | U02 und P02, Prüfsummen beider Formate, Startadressen, verbotene Schlüssel, Ausrichtung, inkompatible Adressen, S2/S3/S6, Big Endian, sichere Zahlendarstellung und gültiger HEX-Import im Browser. Modulauswahl bei Adressüberschneidung, MOD_PAR und validierte Serialisierung der fünf Kernblöcke |
-| INV-03 | U03 und P03, gemischte Schreibmenge, Gruppenrechte, Komponentenanwendung und schreibgeschützte Authority |
+| INV-03 | U03 und P03, gemischte Schreibmenge, Gruppenrechte, Komponenten, Vorlagen mit verdeckten Sperren und schreibgeschützte Authority |
 | INV-04 | U04 und P04, disjunkte Partitionen, Konfliktentscheidung für beide Seiten, interaktive Auflösung sowie Vorschauen für 1.024 eindeutige Werte und 61 Konflikte auf zwei Seiten |
 | INV-05 | U05 und P05, Adresswechsel, Entfernung und Wiederkehr, geänderte Umrechnungstabelle und interaktive Migration |
 | INV-06 | U06 und P06, Quartile, konstante Stichprobe, Grenzwertverletzung, Metadaten ohne Doppelzählung, Release-Sperre und fehlender Wert im Browser |
-| INV-07 | U07 und P07, Wegnahme des Flags, erneute Prüfung von Nachfolgern, Freigabe und Fahrzeug über zwei xCUs |
+| INV-07 | U07 und P07, Wegnahme des Flags, Schutz der Vorlagenquelle und des Ziels, erneute Prüfung von Nachfolgern, Freigabe und Fahrzeug über zwei xCUs |
 | INV-08 | U08 und P08, fester Basishash, sparsame Änderungen, verschachtelte Auflösung und Anlage im Browser |
 
 Zusätzliche Browserprüfung mit ausgeblendeter OPFS-Schnittstelle und echtem IndexedDB-Speicher. Der Netzwerktest erfasste beim untersuchten Arbeitsablauf keine Anfragen der Seite an fremde Hosts. Nach Trennung des Netzwerks startete der Build mit lokal geändertem Wert erneut. Der Service Worker beschränkt die Cache-Suche auf den eigenen Pfad und behandelt bei fest gebündelten Dateien abweichende Vary-Header des Vorschauhosts einheitlich.
@@ -154,3 +154,18 @@ Der Produktionsbuild wurde mit `MEASURE_HISTORY=1 MEASURE_DASHBOARD=1 MEASURE_PE
 | 1.408 | 1.414,3 ms | 154,4 ms | 142,1 ms |
 
 Mediane der [je drei Messungen](measurements/p416-screening.ndjson). Die Zeit der Gruppenprüfung beginnt mit dem Klick auf „Gruppe prüfen“ und endet mit der ersten Seite der 14 ausgewerteten Parameter. Die Auswahl der Gruppe und das Öffnen der Einzelwerte liegen außerhalb dieses Intervalls. Die Testdaten teilen sich einen gemeinsamen Ursprung. Die Messung belegt weder die Eignung von Vergleichsgruppen aus dem Feld noch die Laufzeit bei gleichzeitig sehr vielen Varianten und Parametern.
+
+## P4.17 · Vorlagen vom Quellstand bis zum Fahrzeug
+
+Die 14 neuen Vitest-Fälle und vier zusätzlichen Browserfälle sind in den Summen oben enthalten. Die [Teststrategie](TEST_STRATEGY.md) verlinkt den ausführbaren Nachweis. Nach einer Neuinstallation aus der Lockdatei waren alle Dateien im Auslieferungsverzeichnis bytegleich mit dem lokalen Produktionsbuild. Die Formatprüfung, der Abgleich der acht Invarianten in den Entwicklungsdokumenten und der Abgleich der SQL-Definitionen waren erfolgreich.
+
+| Geprüfter Ablauf | Beobachtung |
+| --- | --- |
+| Fest gebundene Quelle | Bei zwei Versionen desselben Namens bleibt die ältere Auswahl nach einer Änderung der Quelle reproduzierbar. JSON und SQLite stellen auch den Namen eines Zweigs mit gemeinsamem Basishash wieder her. |
+| Vollständige Berechtigungsprüfung | 45 Schlüssel, zwölf sichtbare Zeilen, ein fehlendes Recht auf dem letzten Schlüssel. Schon die erste Seite meldet die Sperre. Bestätigung mit fremder Rolle oder veralteter Vorschau und Umgehung der Vorschau scheitern. |
+| Übernahme mit Filter | Bei Suche nach IdleSpeed bleibt eine Zeile sichtbar. Nach Bestätigung werden beide angekündigten Änderungen der Vorlage Kaltstart übernommen. Nach Review und Freigabe enthält der historische Fahrzeugstand Nord die beiden Schlüssel IdleSpeed und StartSpeed. Die SHA-256-Prüfsumme der heruntergeladenen JSON-Datei stimmt mit der Anzeige überein. |
+| Herkunft nach Änderungen | Zweige erben den Nachweis, eine manuelle Rückkehr zum gleichen Zahlenwert erzeugt ihn nicht erneut. Der Merge übernimmt nur tatsächlich geänderte Schlüssel. Gelöschte oder inkompatible Definitionen beenden die Zuordnung. Frühere Fahrzeugstände bleiben erhalten. |
+| Bestehendes Projekt | Das ursprüngliche Orion-GT-JSON ohne Vorlagen wurde im Browser importiert und nach einem abgebrochenen Entwurf bytegleich exportiert. Der ursprüngliche SHA-256-Wert ist `5ea21b3787ff7f079c298df9bdba1002a692d68fc78ef0d6088fd3b5f1e6acc2`. |
+| Bedienung | Die Auswahl von v1 aus 14 Versionen blieb beim Zielwechsel erhalten. Ein Rollenwechsel schloss den Entwurf. Nach dem Offline-Neustart waren beide selbst angelegten Versionen bei 390 Pixeln Breite abrufbar. Die Vorschau der Demo zeigte bei acht geprüften Breiten zwischen 320 und 1.440 Pixeln keine horizontale Seitenüberbreite. |
+
+Ein zusätzlicher Kontrolllauf mit 200 Varianten, 1.408 Ereignissen und 542.819 Byte JSON bestätigte nach Offline-Neustart die bisherigen 198 Referenzen, 179 nutzbare Leerlaufwerte und den bytegleichen Export. Die Messdaten verwenden bewusst das ursprüngliche Beispiel ohne Vorlage. Die Laufzeit bei großen Vorlagenbibliotheken, die fachliche Eignung realer Anwendungskombinationen und der tatsächliche Einbau im Fahrzeug sind damit nicht geprüft.

@@ -69,7 +69,7 @@ function Multi({ options, ...props }: Selection & { options: string[] }) {
     <Options {...props} options={show} query={query} change={change} search={options.length > 12} />
   )
 }
-function Keys({ source, ...props }: Selection & { source: 'assigned' | 'all' }) {
+export function Keys({ source, ...props }: Selection & { source: 'assigned' | 'all' }) {
   const [query, change] = useState('')
   const { items, more } = usePages({ op: 'keys', source, search: query }, 'Weitere Parameter')
   return <Options {...props} options={items} query={query} change={change} search more={more} />

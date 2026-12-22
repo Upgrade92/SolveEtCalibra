@@ -27,6 +27,10 @@ Statistische Warnungen hängen von der lokalen Historie ab. Wiederholte Werte, g
 
 Die ergänzende Variantenprüfung setzt eine fachlich passende Auswahl von Referenzständen voraus. Sie lässt fehlende und inkompatible Werte sowie Überschreitungen der jeweiligen A2L-Grenzen aus der Vergleichsmenge heraus und zeigt die Ausschlussgründe. Gerade bei gemeinsamen Basisständen, kleinen Gruppen und gewollten Variantenunterschieden können Quartilsgrenzen irreführend sein. Die Auswertung löst keine Änderung oder Freigabe aus. Die lokale Kommandozeilenprüfung bewertet das gespeicherte Journal ohne diese frei gewählte Gruppe.
 
+Für Vorlagen bestimmt der Ersteller den Gültigkeitsbereich. Auch eine noch nicht freigegebene Quellrevision kann als Vorlage dienen. Vor der Übernahme sind Herkunft, Reifegrad, fachliche Bedeutung der Kennungen und Eignung für das Ziel zu prüfen. Übereinstimmende Datentypen, Einheiten und Umrechnungen allein belegen keine funktionale Gleichwertigkeit. Eine Genehmigung der Quelle gilt nicht für die neue Zielrevision. Schreibrechte und Prüfpflichten gelten auch bei gefilterter Anzeige.
+
+Der Verwendungsnachweis beruht auf dem lokalen Journal. Er ordnet tatsächlich übernommene Parameter einem dokumentierten Fahrzeugstand zu. Ein Einbau oder eine Programmierung am realen Fahrzeug ist damit nicht nachgewiesen. Vor der Weitergabe des JSON-Berichts Projekt-, Varianten- und Fahrzeugkennungen sowie den Vorlagenkommentar auf Vertraulichkeit prüfen.
+
 ## 6–9 · Änderungen, Normenbezug und Beobachtung
 
 Git-Änderung, SBOM, Testergebnis und verwendeten Browser je Release zuordnen. Der Testplan in [TEST_STRATEGY.md](TEST_STRATEGY.md) unterscheidet Ziel und Ausführungsbeleg. Änderungen an Parsern, Datenmodell oder Regeln verlangen Wiederholung der betroffenen und übergreifenden Tests. Keine behauptete harmonisierte Norm oder EU-Konformitätserklärung. Ohne Telemetrie erfolgen Beobachtung über freiwillige Fehlermeldungen, Abhängigkeitsprüfung und verantwortlichen Betreiber. Sicherheitsvorfälle nach [SECURITY.md](../SECURITY.md) behandeln.

@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowLeftRight,
   LayoutDashboard,
+  Files,
   Archive,
   CarFront,
   Check,
@@ -28,6 +29,7 @@ import { roles, type User, type Command } from './core'
 import { Context, Dialog, describe, request, type Page, type Modal } from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
+import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
 import { Workbench } from './Workbench'
 import { Workflow, Audit } from './Workflow'
@@ -40,6 +42,7 @@ const nav = {
   Vergleich: ArrowLeftRight,
   Varianten: GitBranch,
   Komponenten: Archive,
+  Vorlagen: Files,
   Fahrzeug: CarFront,
   Prüfung: ShieldCheck,
   'Audit-Log': FileClock,
@@ -129,6 +132,7 @@ export default function App() {
     Kalibrierdaten: 'Parameter und Rohwerte des aktiven Steuergeräts',
     Vergleich: 'Varianten und frühere Revisionen derselben xCU vergleichen',
     Varianten: 'Basisstände verzweigen und Änderungen zusammenführen',
+    Vorlagen: 'Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen',
     Komponenten: 'Parametersätze als versionierte Teilmengen verwalten',
     Fahrzeug: 'Freigegebene Steuergeräte zu einem Fahrzeugstand bündeln',
     Prüfung: 'Grenzwerte, Auffälligkeiten und Freigabeentscheidungen',
@@ -306,6 +310,8 @@ export default function App() {
             )}
             {page === 'Projektübersicht' ? (
               <Overview />
+            ) : page === 'Vorlagen' ? (
+              <TemplateLibrary />
             ) : page === 'Vergleich' ? (
               <Comparison key={v + view.tip} />
             ) : page === 'Kalibrierdaten' ? (

@@ -31,6 +31,14 @@ Für Hinzufügen, Migration und Projektneuanlage zählt der Test die Aufrufe von
 
 [Gruppenprüfung](../tests/peers.test.ts) und [Browserfall](../e2e/peers.spec.ts) prüfen die Quartile an einer bekannten Stichprobe, die Auswahlreihenfolge, die Behandlung gemeinsam genutzter Revisionen und den Ausschluss inkompatibler, fehlender und grenzverletzender Werte. Ein Wechsel von vier auf drei nutzbare Referenzen muss den Hinweis entfernen und zur ausstehenden Wertung führen. Ein Schreibvorgang im Projekt muss die zwischengespeicherte Auswertung verwerfen.
 
+## Vorlagen und Verwendungsnachweis
+
+[Domänentests](../tests/templates.test.ts) prüfen feste Quellen, gemeinsam genutzte Basishashes, Versionen, beide Gültigkeitsbereiche, Konvertierung, Grenzwerte, Schreibrechte und Schutzmerkmale. JSON- und SQLite-Rundläufe müssen die Zuordnung rekonstruieren. Ein Altprojekt darf beim Einlesen keine zusätzlichen Ereignisse erhalten.
+
+[Sitzungstests](../tests/template-session.test.ts) trennen Vorschau und Bestätigung. Sie versuchen eine Übernahme ohne Vorschau, mit geänderter Rolle, mit ungültiger ID und nach einem Speicherfehler. Bei 45 Schlüsseln muss ein fehlendes Recht auf Seite vier schon auf Seite eins die Übernahme blockieren. Eine neue Version darf die Schlüsselauswahl im Worker wiederverwenden.
+
+[Herkunftstests](../tests/template-trace.test.ts) unterscheiden unveränderte und tatsächlich übernommene Werte, spätere manuelle Rückkehr zum gleichen Zahlenwert, Zweige, Merge-Entscheidungen, Migration und historische Fahrzeugmitglieder. [Browserfälle](../e2e/templates.spec.ts) prüfen zusätzlich die Bestätigung mit aktivem Filter, Review, Freigabe und Fahrzeugbündelung, die Prüfsumme des Downloads, Offlinebetrieb auf Mobilbreite, Entwurfsabbruch bei Rollenwechsel und die Auswahl auf einer Folgeseite.
+
 ## Verfahren und Kriterien
 
 1. Phase 1 legt Tests vor Fachcode fest. Leere Implementierungen müssen an den erwarteten fachlichen Aussagen scheitern. Referenzvektoren unabhängig von den Serialisierern vorgeben. fast-check mit wiederholbarem Seed, mindestens 50 Fällen je Eigenschaft und Ausgabe des verkleinerten Gegenbeispiels bei Fehlern verwenden.

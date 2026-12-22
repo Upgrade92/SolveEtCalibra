@@ -40,9 +40,14 @@
     "P4.15",
     "P4.16a",
     "P4.16",
-    "P4.16b"
+    "P4.16b",
+    "P4.17a",
+    "P4.17b",
+    "P4.17c",
+    "P4.17d",
+    "P4.17"
   ],
-  "next_task": "P4.17 tests/templates.test.ts",
+  "next_task": "P4.18 tests/tasks.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -53,5 +58,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add calibration dashboard, revision comparisons, group screening and CI checks"
+  "last_commit_message": "feat: ship scoped calibration templates and track usage to vehicle releases"
 }
