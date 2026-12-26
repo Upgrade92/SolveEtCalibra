@@ -69,7 +69,10 @@
     "P4.19e",
     "P4.19",
     "P4.19f",
-    "P4.19g"
+    "P4.19g",
+    "P4.19-IP",
+    "E4.5a",
+    "E4.5b"
   ],
   "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
@@ -82,5 +85,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: offer an explicit isolated demo when a local project is unavailable"
+  "last_commit_message": "test: verify four guided demos and record the pre-E3 release checkpoint"
 }

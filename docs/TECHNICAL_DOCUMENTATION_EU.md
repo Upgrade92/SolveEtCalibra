@@ -52,3 +52,9 @@ Das Beispiel wird isoliert aus synthetischen Befehlen erzeugt. Die Dateiprüfung
 E2 trennt die Speicheradressen mehrerer Projekte innerhalb eines Browserprofils. Die bisherige Ablage wird als Stammprojekt weiterverwendet. Eine lokale Kopie kann identische Ereignisse und Prüfsummen haben. Für die Zuordnung vor einer Änderung sind der angezeigte lokale Name und die ID im Projektmenü maßgeblich. Eine Wiederherstellung mit neuer ID verändert das ursprüngliche Projekt nicht. Die Funktion zum ausdrücklichen Ersetzen wirkt auf das aktive Projekt samt Verlauf.
 
 Alle Projekte teilen die Speicherquote und die Zugriffsgrenze der Origin. Das Löschen der Websitedaten kann sämtliche lokalen Stände entfernen. Sicherungsdateien und getrennt verwahrte Prüfsummen je Projekt sind erforderlich, wenn die Daten erhalten bleiben sollen. Die lokale ID kann in Verlauf und Lesezeichen des Browsers stehen. Der Praxisbetrieb erfordert separate Vorgaben für die Aufbewahrung, Zugriffskontrolle und Wiederherstellung. [Abnahme und offene Grenzen](VALIDATION.md).
+
+## E4.5 · Schulungsmaterial und Auslieferung
+
+Die [Videoanleitung](demos/README.md) verwendet synthetische Beispiele. Der Produktionsbuild enthält vier optionale WebM-Dateien. Die browserseitige Anleitung liest den lokalen Kapiteldatensatz ohne Projektsitzung. FFmpeg und ffprobe sind externe Werkzeuge zur Neuerstellung der Filme und gehören nicht zur Laufzeit des Produkts oder zur npm-SBOM. Ein erneuter Schnitt kann andere Zeitstempel, UUIDs und Prüfsummen enthalten.
+
+Die [Community-Lizenz](../LICENSE) und [kommerziellen Voraussetzungen](../COMMERCIAL.md) gelten im jeweils beschriebenen Umfang. Die proprietären Dienste E6–E8 sind geplant und fehlen in der öffentlichen Fassung. Die Schulung illustriert lokal simulierte Rollen. Die Erprobung mit Fachanwendern sowie die projektbezogene Bewertung der Werkzeugeignung bleiben offen.

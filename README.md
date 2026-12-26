@@ -6,6 +6,19 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Vier Kurzvideos mit interaktiver Schrittfolge
+
+[Videoanleitungen öffnen](https://upgrade92.github.io/SolveEtCalibra/?film=01) oder in **Kalibrierdaten → 4 Kurzvideos** starten. Wähle eine Karte und dann Wiedergabe. Die Pfeile und die Kapitelliste pausieren am gewählten Schritt. Die Anleitung öffnet in einem eigenen Tab ohne Zugriff auf den Projektspeicher. Für Details das Video im Vollbild ansehen.
+
+| Ablauf | Was du im Beispiel prüfst | Video |
+| --- | --- | --- |
+| [01 · Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?film=01) | THM_01 ergänzen, ECM_01 und TCM_01 vergleichen und den SHA-256-Wert des gespeicherten Manifests prüfen. | [51 s · WebM](https://upgrade92.github.io/SolveEtCalibra/demos/demo-01-winterversuch.webm) |
+| [02 · Delta und Dreiwege-Merge](https://upgrade92.github.io/SolveEtCalibra/?film=02) | Basis und Winter vergleichen, eine Wertänderung begründen und den Konflikt als Calibration Pilot lösen. | [55 s · WebM](https://upgrade92.github.io/SolveEtCalibra/demos/demo-02-delta-merge.webm) |
+| [03 · Prüfung und SUMS-Audit](https://upgrade92.github.io/SolveEtCalibra/?film=03) | Vom Engineer über die Type Approval Authority zum Pilot wechseln und beide Entscheidungen im Audit-Log prüfen. Die lokale Simulation dient zur Einführung in den Ablauf rund um UN ECE R156. | [56 s · WebM](https://upgrade92.github.io/SolveEtCalibra/demos/demo-03-sums-freigabe.webm) |
+| [04 · Projektkopie und Wiederherstellung](https://upgrade92.github.io/SolveEtCalibra/?film=04) | Zwei Tabs getrennt bearbeiten und nach einem simulierten Dateischaden die externe Sicherung in ein neues Projekt einlesen. | [55 s · WebM](https://upgrade92.github.io/SolveEtCalibra/demos/demo-04-multi-projekt-recovery.webm) |
+
+Alle vier Filme verwenden synthetische Daten und Texteinblendungen ohne Ton. Die Werkstatt lädt beim Start keine Videos. Nach vollständiger Installation des Offline-Caches bleiben alle Schritte als Text verfügbar. Für die Offline-Wiedergabe vorher **WebM speichern** wählen. [Aufnahmen neu erzeugen](docs/demos/README.md)
+
 ## Winterversuch mit fünf Steuergeräten
 
 [Winterversuch direkt starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) öffnet nur das Beispiel. Dieser Einstieg benötigt keinen Projektspeicher. Er eignet sich zum Vorführen auf einem geteilten Bildschirm. Die Schaltfläche **Werkstatt öffnen** öffnet die vollständige Anwendung in einem neuen Tab mit den lokalen Projektdaten. Bei einer älteren Offline-Version zunächst den Updatehinweis abwarten und neu laden.
@@ -28,7 +41,7 @@ Für eigene Daten unter **Fahrzeug → Neuer Stand** mindestens zwei freigegeben
 3. **Vergleich als CSV** exportiert alle Treffer des aktuellen Filters mit beiden Revisionshashes und bietet die Prüfsumme getrennt an. Metadaten können vertrauliche Inhalte enthalten. Beide Stände bleiben unverändert.
 4. Zum Bearbeiten unter **Kalibrierdaten** in Basis die Leerlaufdrehzahl auswählen, einen Rohwert und eine Begründung eintragen und speichern. Unter **Varianten** den Winterzweig zusammenführen. Als Calibration Pilot eine Konfliktseite wählen und die Entscheidung begründen.
 5. In **Prüfung** die CB Warning lesen. Im Rollenmenü zur Type Approval Authority wechseln und nach Prüfung den konkreten Stand bestätigen. Zurück als Calibration Pilot den befundfreien Stand freigeben. Änderungen lösen eine erneute Prüfung aus.
-6. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Die SUMS-Druckansicht befindet sich im **Audit-Log**.
+6. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Das **Audit-Log** zeigt den lokalen SUMS-Prüfverlauf. **Druck / PDF** bereitet alle gefilterten Einträge auf.
 
 Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weitere xCU anlegen, den aktiven Stand migrieren oder als Administrator ein neues Projekt beginnen. Erst danach HEX oder S-Record auswählen. Bei einer Migration die Klassen ADDED, REMOVED und TYPE_CHANGED kontrollieren. Für reine Wertänderungen gelten die zugewiesenen Parameter- und Gruppenrechte. Ein neues A2L-Projekt erhält eine eigene Ablage.
 
@@ -94,6 +107,8 @@ npx playwright install --with-deps chromium
 npm run e2e
 npm audit --audit-level=high
 ```
+
+Mit `npm run record:demos` lassen sich die vier Filme aus einer temporären Produktionsfassung neu erstellen. Dafür zusätzlich FFmpeg mit libass und libvpx, ffprobe und DejaVu Sans installieren. [Aufbau und Grenzen](docs/demos/README.md)
 
 Playwright prüft die gebaute Anwendung unter `/SolveEtCalibra/`. Für eine vorhandene Chromium-Installation kann PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH gesetzt werden. Das Testverfahren und die Ausführungsgrenzen stehen im [Prüfbericht](docs/VALIDATION.md).
 
@@ -173,3 +188,9 @@ A2L-Dateien vor realer Nutzung unabhängig gegen die [ASAM-Spezifikation](https:
 - [Teststrategie](docs/TEST_STRATEGY.md), [Gate 0](docs/GATE_0.md) und [Prüfbericht](docs/VALIDATION.md)
 - [EU-Einordnung](docs/EU_COMPLIANCE.md), [technische Dokumentation](docs/TECHNICAL_DOCUMENTATION_EU.md) und [Sicherheitsmeldungen](SECURITY.md)
 - [Fortschritt](PROGRESS.md) und [maschineller Arbeitsstand](docs/AGENT_STATE.json)
+
+## Lizenz
+
+Die eigenen Inhalte dieses Repositorys stehen ab diesem Lizenzstand unter der [GNU Affero General Public License, Version 3](LICENSE) (`AGPL-3.0-only`). Bereits erteilte Rechte an früheren Ständen bleiben bestehen. Drittanbieter behalten ihre Lizenzen, die im Build unter `THIRD_PARTY_NOTICES.txt` aufgeführt sind.
+
+Kommerzielle Nutzung ist unter der AGPL möglich. Für eine abweichende Lizenz des Kerns und geplante proprietäre Enterprise-Dienste gelten die Voraussetzungen in [COMMERCIAL.md](COMMERCIAL.md). Dort sind auch die Quellcodepflichten bei geänderten Netzwerkfassungen erläutert.

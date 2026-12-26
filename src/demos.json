@@ -1,0 +1,288 @@
+[
+  {
+    "id": "01",
+    "file": "demo-01-winterversuch.webm",
+    "title": "Winterversuch",
+    "summary": "Fünf Steuergeräte abgleichen und das Manifest lokal prüfen.",
+    "duration": 51,
+    "chapters": [
+      {
+        "start": 0,
+        "label": "Vorprüfung",
+        "instruction": "Im isolierten Winterversuch fehlt THM_01. Der Nachweis bleibt gesperrt."
+      },
+      {
+        "start": 5,
+        "label": "Thermik ergänzen",
+        "instruction": "Wähle Thermik aus. Damit sind alle fünf Steuergeräte erfasst."
+      },
+      {
+        "start": 10,
+        "label": "Nachweis öffnen",
+        "instruction": "Vergleiche Winter_02 mit Serie_01. Zwei Revisionen haben sich geändert."
+      },
+      {
+        "start": 15,
+        "label": "Motor prüfen",
+        "instruction": "Öffne ECM_01 und prüfe den neuen Wert für EgrLimit."
+      },
+      {
+        "start": 20,
+        "label": "Änderung einordnen",
+        "instruction": "EgrLimit fällt von 28 auf 26 %. Auch die RXSWIN-Kennung wechselt."
+      },
+      {
+        "start": 25,
+        "label": "Getriebe prüfen",
+        "instruction": "Öffne TCM_01. Wie hat sich der Schaltpunkt verschoben?"
+      },
+      {
+        "start": 30,
+        "label": "Schaltpunkt lesen",
+        "instruction": "ShiftUp steigt von 3.200 auf 3.300 rpm. Die Differenz beträgt 100 rpm."
+      },
+      {
+        "start": 35,
+        "label": "Manifest speichern",
+        "instruction": "Lade die JSON-Datei herunter und bewahre die SHA-256-Prüfsumme getrennt auf."
+      },
+      {
+        "start": 40,
+        "label": "Datei vergleichen",
+        "instruction": "Wähle das gespeicherte Manifest zur lokalen Prüfung wieder aus."
+      },
+      {
+        "start": 45,
+        "label": "Ergebnis lesen",
+        "instruction": "Die Bytes stimmen überein. Für die Herkunft brauchst du einen unabhängigen Beleg."
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "file": "demo-02-delta-merge.webm",
+    "title": "Delta und Dreiwege-Merge",
+    "summary": "Basis und Winter vergleichen und einen Wertkonflikt begründet lösen.",
+    "duration": 55,
+    "chapters": [
+      {
+        "start": 0,
+        "label": "Stände vergleichen",
+        "instruction": "Öffne als Calibration Pilot den Vergleich für Basis und Winter."
+      },
+      {
+        "start": 4,
+        "label": "Differenz lesen",
+        "instruction": "IdleSpeed liegt im Winter 100 rpm höher. Die Ansicht ist schreibgeschützt."
+      },
+      {
+        "start": 9,
+        "label": "Ziel wählen",
+        "instruction": "Kehre zu den Kalibrierdaten zurück. Die aktive Variante ist Basis."
+      },
+      {
+        "start": 13,
+        "label": "Wert ändern",
+        "instruction": "Ändere die Leerlaufdrehzahl in Basis von 800 auf 820 rpm."
+      },
+      {
+        "start": 17,
+        "label": "Änderung begründen",
+        "instruction": "Dokumentiere den Versuch im Kommentar."
+      },
+      {
+        "start": 21,
+        "label": "Revision speichern",
+        "instruction": "Speichere die Änderung im Zielzweig. Winter bleibt unverändert."
+      },
+      {
+        "start": 25,
+        "label": "Quellzweig öffnen",
+        "instruction": "Öffne Varianten und kontrolliere Winter als Quelle für den Dreiwege-Merge."
+      },
+      {
+        "start": 29,
+        "label": "Konflikt erkennen",
+        "instruction": "Vergleiche beide Zweige mit dem gemeinsamen Ursprung von 780 rpm."
+      },
+      {
+        "start": 34,
+        "label": "Konflikt lösen",
+        "instruction": "Für IdleSpeed stehen 820 und 900 rpm zur Wahl. Wähle den Winterwert."
+      },
+      {
+        "start": 39,
+        "label": "Entscheidung festhalten",
+        "instruction": "Halte fest, warum der Winterwert für diesen Versuch Vorrang hat."
+      },
+      {
+        "start": 43,
+        "label": "Zusammenführen",
+        "instruction": "Übernimm die Entscheidung und die eindeutigen Werte gemeinsam."
+      },
+      {
+        "start": 47,
+        "label": "Ergebnis öffnen",
+        "instruction": "Öffne erneut die Kalibrierdaten von Basis."
+      },
+      {
+        "start": 51,
+        "label": "Übernahme prüfen",
+        "instruction": "Basis zeigt jetzt 900 rpm. Die nächste Prüfung gilt für diese neue Revision."
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "file": "demo-03-sums-freigabe.webm",
+    "title": "Prüfung und SUMS-Audit",
+    "summary": "Den Rollenwechsel und die lokale Freigabe am Beispiel von UN ECE R156 verfolgen.",
+    "duration": 56,
+    "chapters": [
+      {
+        "start": 0,
+        "label": "Rollen verstehen",
+        "instruction": "Wähle Calibration Engineer. Alle Rollen im Beispiel sind lokal simuliert."
+      },
+      {
+        "start": 5,
+        "label": "Prüfung öffnen",
+        "instruction": "Öffne die Prüfung für Basis und kontrolliere die CB Warning."
+      },
+      {
+        "start": 10,
+        "label": "Sperre prüfen",
+        "instruction": "Ein Review ist offen. Der Engineer darf den Stand nicht selbst freigeben."
+      },
+      {
+        "start": 15,
+        "label": "Prüfstelle wählen",
+        "instruction": "Wechsle zur Type Approval Authority und prüfe die konkrete Revision."
+      },
+      {
+        "start": 20,
+        "label": "Befund dokumentieren",
+        "instruction": "Begründe die Entscheidung zum prüfpflichtigen Parameter."
+      },
+      {
+        "start": 24,
+        "label": "Review bestätigen",
+        "instruction": "Bestätige das Review. Die Freigabe ist ein eigener Schritt."
+      },
+      {
+        "start": 29,
+        "label": "Rolle wechseln",
+        "instruction": "Wechsle zum Calibration Pilot. Kontrolliere den Status der Prüfung."
+      },
+      {
+        "start": 33,
+        "label": "Freigabe begründen",
+        "instruction": "Dokumentiere den Prüfbezug für die Freigabe des Beispielstands."
+      },
+      {
+        "start": 37,
+        "label": "Stand freigeben",
+        "instruction": "Gib die geprüfte Revision frei und kontrolliere die Bestätigung."
+      },
+      {
+        "start": 42,
+        "label": "SUMS-Audit öffnen",
+        "instruction": "Öffne das Audit-Log. Freigabe und Review stehen in getrennten Einträgen."
+      },
+      {
+        "start": 46,
+        "label": "Freigabe nachlesen",
+        "instruction": "Klappe die Freigabe auf und vergleiche Revision und Vorgänger."
+      },
+      {
+        "start": 51,
+        "label": "Nachweis einordnen",
+        "instruction": "Der Verlauf hilft bei der SUMS-Dokumentation. Die Demo belegt keine Konformität."
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "file": "demo-04-multi-projekt-recovery.webm",
+    "title": "Projektkopie und Wiederherstellung",
+    "summary": "In zwei Tabs arbeiten und eine externe Sicherung unter neuer Projekt-ID einlesen.",
+    "duration": 55,
+    "chapters": [
+      {
+        "start": 0,
+        "label": "Projekte öffnen",
+        "instruction": "Öffne die Projektverwaltung des Stammprojekts."
+      },
+      {
+        "start": 3,
+        "label": "Kopie anlegen",
+        "instruction": "Wähle eine lokale Kopie für den zweiten Versuchsstand."
+      },
+      {
+        "start": 6,
+        "label": "Kopie benennen",
+        "instruction": "Vergib den lokalen Namen Winter Nord."
+      },
+      {
+        "start": 9,
+        "label": "Kopie speichern",
+        "instruction": "Kopiere den gespeicherten Verlauf in ein eigenes Projekt."
+      },
+      {
+        "start": 12,
+        "label": "Parallel öffnen",
+        "instruction": "Öffne Winter Nord im zweiten Tab. Beide Varianten heißen Basis."
+      },
+      {
+        "start": 16,
+        "label": "Kopie bearbeiten",
+        "instruction": "Speichere in Winter Nord 824 rpm mit einer Begründung."
+      },
+      {
+        "start": 20,
+        "label": "Stammprojekt bearbeiten",
+        "instruction": "Zurück im ersten Tab speicherst du für Basis separat 819 rpm."
+      },
+      {
+        "start": 24,
+        "label": "Sicherung vorbereiten",
+        "instruction": "Öffne die Projektverwaltung im Stammprojekt mit 819 rpm."
+      },
+      {
+        "start": 27,
+        "label": "Export wählen",
+        "instruction": "Erstelle eine Sicherung außerhalb des Browsers."
+      },
+      {
+        "start": 30,
+        "label": "Datei speichern",
+        "instruction": "Lade das Projekt als JSON herunter. Verwahre die Prüfsumme getrennt."
+      },
+      {
+        "start": 34,
+        "label": "Dateischaden simulieren",
+        "instruction": "Nur im Testprofil wird die Stammdatei beschädigt. Das Öffnen schlägt fehl."
+      },
+      {
+        "start": 38,
+        "label": "Wiederherstellung starten",
+        "instruction": "Wähle die Wiederherstellung aus einer externen Sicherung."
+      },
+      {
+        "start": 42,
+        "label": "Sicherung auswählen",
+        "instruction": "Lies die gespeicherte JSON-Datei ein und vergib den Namen Rückspiel."
+      },
+      {
+        "start": 46,
+        "label": "Neue ID vergeben",
+        "instruction": "Öffne die Sicherung als neues Projekt. Die defekte Datei bleibt erhalten."
+      },
+      {
+        "start": 50,
+        "label": "Stände vergleichen",
+        "instruction": "Rückspiel enthält 819 rpm. Winter Nord hat weiterhin seinen eigenen Wert von 824 rpm."
+      }
+    ]
+  }
+]

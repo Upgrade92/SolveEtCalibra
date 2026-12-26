@@ -1,10 +1,15 @@
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { DemoGuide } from './DemoGuide'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
+import './demos.css'
 
-createRoot(document.getElementById('root')!).render(<App />)
+const film = new URLSearchParams(location.search).get('film')
+createRoot(document.getElementById('root')!).render(
+  film === null ? <App /> : <DemoGuide id={film} />,
+)
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
   navigator.serviceWorker
     .register('./sw.js', { scope: './' })

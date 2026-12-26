@@ -4,6 +4,12 @@ import tailwind from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwind()],
+  define: {
+    'import.meta.env.VITE_SOURCE_URL': JSON.stringify(
+      process.env.VITE_SOURCE_URL ??
+        'https://github.com/Upgrade92/SolveEtCalibra/tree/' + (process.env.GITHUB_SHA || 'main'),
+    ),
+  },
   worker: { format: 'es' },
   build: { assetsInlineLimit: 0 },
 })

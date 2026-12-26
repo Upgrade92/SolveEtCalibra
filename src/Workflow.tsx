@@ -134,6 +134,11 @@ export function Audit() {
         </button>
       </div>
       <div className="pad">
+        <h3>SUMS-Audit · Lokaler Prüfverlauf</h3>
+        <p>
+          Öffne einen Eintrag für Revision und Prüfsumme. Die Rollen sind simuliert. Der Ausdruck
+          enthält alle gefilterten Ereignisse.
+        </p>
         <input
           type="search"
           placeholder="Historie durchsuchen …"

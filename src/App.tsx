@@ -49,6 +49,8 @@ import { ProjectPanel, ProjectRecovery } from './ProjectPanel'
 import { primary, type ProjectEntry } from './projects'
 import { TransferPanel } from './TransferPanel'
 import logo from './mark.svg'
+import { SourceLinks } from './SourceLinks'
+import { DemoIndex, DemoLink } from './DemoGuide'
 
 const nav = {
   Projektübersicht: LayoutDashboard,
@@ -148,6 +150,8 @@ export default function App() {
         {error ? (
           <>
             <p role="alert">{error}</p>
+            <DemoLink />
+            <SourceLinks />
             <button onClick={() => location.reload()}>Erneut öffnen</button>
             {projectId !== undefined && alternatives.length > 0 && (
               <ProjectRecovery entries={alternatives} projectId={projectId} />
@@ -200,6 +204,7 @@ export default function App() {
           {offlineError && <p role="alert">Offline-Cache nicht verfügbar.</p>}
           {updateReady && <p role="status">Neue Version verfügbar. Zum Aktualisieren neu laden.</p>}
           <Trial standalone />
+          <SourceLinks />
         </main>
       </Context.Provider>
     )
@@ -377,6 +382,7 @@ export default function App() {
                 </span>
               ) : (
                 <div className="flex gap-2">
+                  {page === 'Kalibrierdaten' && <DemoLink />}
                   <button onClick={() => setModal('Import')}>
                     <Upload />
                     Import
@@ -429,12 +435,16 @@ export default function App() {
             ) : page === 'Vergleich' ? (
               <Comparison key={v + view.tip} />
             ) : page === 'Kalibrierdaten' ? (
-              <Workbench key={v + a.schema} />
+              <>
+                <Workbench key={v + a.schema} />
+                <DemoIndex />
+              </>
             ) : page === 'Audit-Log' ? (
               <Audit key={view.tip} />
             ) : (
               <Workflow key={v + page + user + view.tip} page={page} />
             )}
+            <SourceLinks />
           </main>
         </div>
         {modal === 'Datenschutz' && (

@@ -87,3 +87,10 @@ Der Direktaufruf über den Vorführlink wird zusätzlich mit leerem Profil und n
 | Fehler während der Anlage | In einem isolierten Browserprofil nach Anforderung der ersten IndexedDB-Einfügung einen Quotenfehler auslösen. Beim nächsten Versuch beide Einfügungen anfordern und die Transaktion abbrechen. Beide Male den Schlüsselsatz direkt prüfen. Erst ein erfolgreicher dritter Versuch darf genau einen Eintrag sichtbar machen. |
 
 Für die Versionsübernahme zusätzlich das vorherige Produktionspaket in einem temporären Profil öffnen. OPFS und IndexedDB getrennt prüfen. Einen Wert ändern und den SHA-256-Wert des gespeicherten Abbilds bestimmen. Das neue Paket unter derselben Origin laden, den Wert kontrollieren, eine Kopie anlegen und öffnen. Bei beiden Schritten den ursprünglichen Speicherort erneut lesen und die Prüfsumme vergleichen.
+
+## E4.5 · Videoführung und Lizenzstand
+
+- [Katalog und Lizenz](../tests/demos.test.ts) prüfen vier eindeutige Sollpfade, WebM-Kennung, README-Links, Laufzeitfenster, Kapitelabstände, Textlängen und die Lizenzangabe in Paket, Lockdatei und Dokumenten.
+- [Aufnahme](demos/README.md) erzeugt die gezeigten Zustände über Playwright. Pro Film gilt ein neuer Kontext. Vor Übernahme müssen die fachlichen Gegenproben und die VP9-, Auflösungs- und Laufzeitprüfung aller vier Filme bestehen. Nach einem geänderten Arbeitsablauf neu aufnehmen.
+- [Browserfälle](../e2e/demos.spec.ts) prüfen den gebauten Stand unter dem Pages-Unterpfad. Einstieg ohne Vorabdownload, Entwurf im Ursprungstab, zugänglicher Lizenztext, Wiedergabe und Sprung ins letzte Kapitel jedes Films, Tastatur, 390 Pixel Breite, keine Projektdatenbank in der Hilfe sowie Offline-Text bei fehlendem Video. Der [Updatefall](../e2e/update.spec.ts) prüft weiterhin den Wechsel mit offenem Entwurf.
+- Manuell prüfen, ob Fachbegriffe, Zeiger und Werte bei voller Auflösung lesbar sind. Für die Anwenderabnahme gelten die Zielwerte in der [Roadmap](PRODUCT_ROADMAP.md). Eine Browserprüfung allein kann den Lernerfolg nicht belegen.

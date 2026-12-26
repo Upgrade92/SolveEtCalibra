@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import demos from '../src/demos.json' with { type: 'json' }
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const packages = [
   'react',
@@ -14,9 +15,10 @@ const packages = [
 const notices = packages.map(
   (name) => name + '\n\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'),
 )
+copyFileSync(new URL('../LICENSE', import.meta.url), 'dist/LICENSE.txt')
 writeFileSync('dist/THIRD_PARTY_NOTICES.txt', notices.join('\n\n'))
 const files = readdirSync('dist', { recursive: true, withFileTypes: true })
-  .filter((x) => x.isFile() && x.name !== 'sw.js')
+  .filter((x) => x.isFile() && x.name !== 'sw.js' && !x.name.endsWith('.webm'))
   .map((x) => x.parentPath.slice(5).replaceAll('\\', '/') + '/' + x.name)
   .map((x) => './' + x.replace(/^\//, ''))
   .sort()
@@ -44,9 +46,11 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 self.addEventListener('fetch', event => {
   const req=event.request
   if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)) return
+  const path = new URL(req.url).pathname
+  if(path.endsWith('.webm')) return
   event.respondWith((async () => {
     const store=await caches.open(cache)
-    const navigation=req.mode==='navigate'
+    const navigation=req.mode==='navigate' && !path.endsWith('.txt')
     const hit=await store.match(navigation?'./index.html':req,{ignoreVary:true})
     if(hit) return hit
     // Older bundles can still request their own versioned assets. Never serve old HTML.
@@ -61,3 +65,8 @@ self.addEventListener('fetch', event => {
 })
 `,
 )
+
+// Keep media out of the installation cache. Native video playback needs ranges.
+mkdirSync('dist/demos', { recursive: true })
+for (const { file } of demos)
+  copyFileSync(new URL('../docs/demos/' + file, import.meta.url), 'dist/demos/' + file)

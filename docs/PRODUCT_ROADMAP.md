@@ -4,7 +4,7 @@
 
 ## Stand am 26.12.2026
 
-E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Nächster Schritt ist **E3 / P4.20** mit Testfällen für versionierte Sollkonfigurationen. Die Etappen E3–E7 und die Erprobung mit Fachanwendern sind offen.
+E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Nächster Schritt ist **E3 / P4.20** mit Testfällen für versionierte Sollkonfigurationen. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. E3, E4, E5–E8 und die Abnahme durch Fachanwender sind offen.
 
 ## Priorisierung
 
@@ -18,13 +18,19 @@ Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen
 | --- | --- | --- | --- |
 | E1 · P0 · Vorführung | Domäne, UI, CI · auf P4.18 | G01–06 · Variante korrekt binden, Referenz als Sollmenge, Vorprüfung, historisches Manifest, lokaler Prüfjob, isoliertes Beispiel | Fünf xCUs, zwei Stände, ein prüfpflichtiger Wechsel. Alle Gegenproben unten bestanden. Kein Schreibzugriff des Beispiels auf das Arbeitsprojekt. |
 | E2 · P0 · Lokale Projekte | Speicher, QA · nach E1 | P4.19, G06, G17 · Projektverzeichnis, stabile Projekt-ID, getrennte SQLite-Ablage, explizite Sicherung, Wiederherstellung und Migration | Bestehendes Projekt bytegleich erhalten. Zwei Projekte mit gleichnamigen Zweigen in zwei Tabs. Abbruch, Speicherknappheit und veraltete Schreibvorgänge verändern kein fremdes Projekt. 100 Wechsel, null Zuordnungsfehler. |
-| E3 · P0 · Integrationsregeln | Fahrzeugarchitektur, Prüfverantwortliche · E1 und freigegebenes Sollmodell | G07–08 · Versionierte Sollstückliste, Bedingungen für Markt und Hardware, Softwarebelege, Abhängigkeiten, RXSWIN-Zuordnungen und Entscheidungsgründe | Positiv- und Negativkorpus je Regel mit unabhängiger Sollentscheidung. Alle verbotenen Kombinationen gesperrt. Unbekannte Pflichtmerkmale ergeben eine Sperre. Keine automatische Ableitung einer Gerätefreigabe aus A2L. |
-| E4 · P0 · Datenaustausch | Formatverantwortliche, unabhängiges Referenzlabor · Umfang parallel zu E2 klären | G09–10 · Korpus registrieren, A2L-Achsen und mehrdimensionale Werte, Speicherabbild, CDF-Profil, Rücklesevergleich | Pro unterstützter Konstruktion mindestens ein Positiv- und zwei Negativfälle. 100 % der vereinbarten Rohwerte und Adressen exakt. Einheiten, Skalierungstoleranz und Metadaten je Profil vorab festgelegt. Kein stiller Verlust. |
-| E5 · P1 · Serien von Varianten | Fachkalibrierung, Testmanagement · E3, E4 | G11–13 · Abhängigkeitsanalyse, regelgebundene Gruppen, kontrollierte Sammeländerungen, Bindung von Prüfstandsberichten | 200 Varianten, ein unzulässiges Ziel auf der letzten Seite, null Teilbuchungen. Alle bekannten Pflichtverletzungen erkannt. Für statistische Hinweise Fehlalarme und übersehene Fälle getrennt ausweisen. |
-| E6 · P0 vor Mehrpersonenpilot | Betreiber, IT-Sicherheit, Integration · Betreiberentscheidung vor Implementierung | G14–16 · Verträge für API und CI, zentral bestätigte Identität und Rechte, getrennte Mandanten, externe Belege, Konflikt- und Wiederanlaufverfahren | Zwei Mandanten, zwei Standorte. Keine Selbstfreigabe, kein mandantenfremder Zugriff, kein doppelter Import. Entzug, konkurrierende Offline-Änderung, unterbrochene Übermittlung und Rücksicherung im Betreiberumfeld testen. |
-| E7 · P0 vor Produktiveinsatz | Unabhängige Qualitätssicherung und Betreiber · E2–E6 | G17–18 · kombinierte Last, Fehleranalyse, Bedrohungsmodell, Werkzeugbewertung, Incident- und Rücknahmeübung | Risiken, Geltungsbereich und Prüfergebnis dokumentiert. Keine ungelöste kritische Abweichung. Vereinbarte Wiederanlaufzeit und Datenverlustgrenze durch Rückspielversuch bestätigt. Ausdrückliche fachliche und betriebliche Freigabe erforderlich. |
+| E3 · P0 · P4.20 | Fahrzeugarchitektur und Prüfstelle · auf E1/E2 | G07–08 · Sollstückliste und Regeln | Jede Sollentscheidung reproduzierbar. Ungeklärte Pflichtmerkmale sperren. |
+| E4 · P0 · Datenaustausch | Formatverantwortliche und unabhängiges Referenzlabor · auf E3 | G09–10 · A2L, CDF und In-Place-Patching | Vollständiger Rücklesevergleich. Kein stiller Verlust. |
+| E4.5 · P1 · Einstieg | Fachtraining und UI · auf E1/E2, vorziehbar | Tour, Videos und Lesefassung | Vier geprüfte Pfade. Kein Zugriff auf produktive Daten bei der Aufnahme. |
+| E5 · P1 · Serien von Varianten | Fachkalibrierung und Testmanagement · auf E3/E4 | G11–13 · Abhängigkeiten, Gruppen, Prüfstandsberichte | Mindestens 200 Ziele. Jede unzulässige Änderung stoppt die ganze Serie. |
+| E6 · P0 vor Mehrpersonenpilot | Betreiber, IT-Sicherheit, Integration · nach Entscheidung zur Betriebsform | G14–16 · Enterprise-Server, Identität, API | Zwei Mandanten und zwei Standorte. Keine Selbstfreigabe oder unberechtigte Buchung. |
+| E7 · P0 vor Pilotabnahme | Integration und unabhängige Qualitätssicherung · E4–E6 | G17–18 · Brücken und Werkzeugbewertung | Abgenommene Rundläufe, Lastprofil und geprüfte Vorlagen. Kritische Befunde sperren. |
+| E8 · P0 vor Übergabe | Betreiber, Lizenzverantwortliche und Pilotkunde · E6/E7 | Installation, Betrieb, Rücknahme und Lizenzpaket | Unabhängige Neuinstallation und Wiederanlauf bestanden. Ohne dokumentierte Freigaben kein Betrieb. |
 
-**Architekturgrenze.** Für E6 braucht es eine gesondert verantwortete Betreiberumgebung. Die lokale Ausgabe kann einen Integrationsvertrag ausprobieren, aber keine unabhängige Identität garantieren. Ein Pilot benötigt gesonderte Datenfreigabe, Zugriffs- und Löschregeln, Netzgrenzen, Schlüsselverantwortung und eine schriftliche Definition des Einsatzbereichs.
+### Open Core und Verantwortlichkeiten
+
+Dieses öffentliche Repository enthält die lokale Browser-Werkstatt E1–E4.5 unter [AGPL-3.0-only](../LICENSE). Die lokalen E5-Operationen bleiben hier. Zentrale E5-Jobs und alle Multi-User-, Server-, SSO- und HSM-Komponenten sowie die Enterprise-Pakete E6–E8 werden separat in privaten proprietären Repositories entwickelt. Öffentlich bleiben die Schnittstellenbeschreibung und synthetische Vertragstests. Weder private Abhängigkeiten noch Kundendaten gelangen in das Pages-Bündel. Vor jeder geschlossenen Kombination ist die Rechtekette zu prüfen. [Architektur](ARCHITECTURE.md) · [Kommerzielle Lizenzoption](../COMMERCIAL.md)
+
+Für jede Etappe dokumentiert die zuständige Stelle den geprüften Commit, Eingaben, vorab festgelegte Sollentscheidungen, beobachtete Ergebnisse und Abweichungen. **Stopp** sperrt die betroffene Freigabe bis zur Korrektur und erfolgreichen Wiederholung aller betroffenen Gegenproben. Ein fehlender Beleg zählt als offene Abnahme.
 
 ## E1 · Abnahmereihenfolge
 
@@ -50,9 +56,74 @@ Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen
 
 [Prüfaufbau und Einschränkungen](TEST_STRATEGY.md) · [Ergebnisse](VALIDATION.md)
 
-## E3 · Nächster Prüfumfang
+## E3 · Integrationsregeln (P4.20)
 
-P4.20 beginnt mit einem synthetischen Regelkorpus. Zwei einzeln zulässige Softwarestände müssen in einer verbotenen Kombination gemeinsam scheitern. Ein fehlender Hardwarebeleg oder ein unbekanntes Pflichtmerkmal muss den passenden Sperrgrund liefern. Die Entscheidung soll auf die damals aktive Version des Sollmodells zurückführen. Für einen Fachpiloten bleiben ein freigegebenes Sollmodell und unabhängig bewertete Referenzfälle erforderlich.
+1. In `tests/integration-rules.test.ts` mit einem synthetischen Regelkorpus beginnen. Zwei einzeln zulässige Softwarestände gemeinsam verbieten. Hardwarebeleg entfernen, einen falschen Markt einsetzen, RXSWIN ändern und zwei Regelversionen gegeneinander prüfen.
+2. Versionierte Sollstückliste je Fahrzeugfamilie, Geltungszeitraum und Markt mit Pflicht- und optionalen xCUs, Hardwarerevision, Softwarebeleg und RXSWIN-Zuordnung modellieren. Voraussetzungen, Ausschlüsse und Vorrang von Sperren explizit abbilden. Die bisherige Referenzmenge allein genügt dafür nicht.
+3. Vorprüfung, Speichern, Manifest und CLI verwenden dieselbe Entscheidung mit Regel-ID, Grund, Sollversion, Inhaltsprüfsumme und geprüften Istständen. Historische Nachweise mit der damals gebundenen Version nachspielen.
+
+**Abnahme.** Je Regel mindestens ein positiver und zwei negative Fälle mit unabhängig festgelegten Ergebnissen. Alle verbotenen Kombinationen auch ohne UI gesperrt. Nach einem Modellwechsel bleiben alte Nachweise reproduzierbar. Vor einem Fachpiloten ist ein fachlich freigegebenes Modell erforderlich.
+
+**Stopp.** Fehlende oder mehrdeutige Zuordnung, unbekanntes Pflichtmerkmal, widersprüchliche Regeln, beschädigte Modellversion oder abweichende CLI-Entscheidung. Aus einer A2L folgt keine Gerätefreigabe.
+
+## E4 · Datenaustausch und In-Place-Patching
+
+| Teilpaket | Abnahme | Stopp |
+| --- | --- | --- |
+| A2L und CDF-Profil | Profilversion, Einheiten, Dimensionen, Achsenreferenzen, Mehrdimensionalität, Layout, Byteordnung, Metadaten und Skalierungstoleranzen vorab registrieren. Referenzwerkzeug liest die exportierten Daten mit denselben Adressen und Rohwerten. | Unbekannte Konstruktion mit Wertwirkung, fehlende Achse, Dimensionsbruch oder stiller Verlust. |
+| Verbale Umrechnungstabellen | `COMPU_VTAB` und `COMPU_VTAB_RANGE` mit Einzelwerten, Intervallgrenzen, Lücken und Default-Text gegen den Korpus prüfen. Rückrichtung nur bei eindeutigem Rohwert zulassen. | Überlappungen, widersprüchliche Zuordnungen oder eine automatische Rückrechnung eines mehrdeutigen Texts. |
+| Intel HEX und S-Record | Gezieltes Patchen im bestehenden Adressraum auf einer Arbeitskopie. Änderungen auf freigegebene Parameterbytes und betroffene Satzprüfsummen begrenzen. Auch Satzgrenzen, erweiterte Adressen und Big Endian abdecken. Unabhängig zurücklesen und Differenzmenge gegen die Erlaubnisliste prüfen. | Adresslücke, Doppelbelegung, falsche Ausgangsprüfsumme, unklare Signaturabdeckung, geänderter Header, Startsatz, fremdes Firmwarebyte oder unerwartet geänderte Formatierung. Keine Teilausgabe. |
+
+Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 100 % der vereinbarten Rohwerte und Adressen exakt. Ein unveränderter Durchlauf muss bytegleich sein. Originaldatei erhalten. Der heutige Export erzeugt ein neues Parameterabbild. Ein Fahrzeugzugriff ist außerhalb des Umfangs.
+
+## E4.5 · Automatisiertes Video-Onboarding und Guided Tour
+
+**Umfang.** Interaktive Schritt-für-Schritt-Hilfe mit einzeln anwählbaren Kapiteln in der UI. Playwright führt Winterversuch, Delta-Merge, lokale SUMS-Freigabe und Wiederherstellung in frischen Profilen aus. Aufnahme, Text und Kapitelmarken verwenden denselben Ablauf. Einstieg über README und Werkstatt, ohne automatische Videodownloads.
+
+**Abnahme.** Vier abspielbare WebM-Dateien von je 45–60 Sekunden. Eingeblendete Schritte, erkennbare Klickziele, lesbare Pausen, Tastaturbedienung und Textzugriff ohne Video. Alle vier Endzustände im Recorder prüfen. Das Öffnen der Hilfe erhält laufende Eingaben. Für die fachliche Abnahme lösen mindestens vier von fünf erstmals eingewiesenen Personen die E1-Aufgabe in fünf Minuten.
+
+**Stopp.** Aufnahmen aus Kundenprofilen, fingierte Prüfergebnisse, unlesbare oder überdeckte Ziele, ein gebrochener Pfad, falsche Freigabe oder Verlust einer Eingabe. Nach Änderungen an den gezeigten Abläufen neu aufzeichnen und nachprüfen.
+
+## E5 · Serien von Varianten
+
+**Umfang.** Abhängigkeitsanalyse je xCU, Schema, Regel und Einsatzbereich. Betroffene Varianten und Ausschlüsse vorab auflisten. Sammeländerungen an eine feste Menge von Ausgangsrevisionen binden. Prüfstandsberichte mit ID, Prüfstand, Messkonfiguration, Ergebnis, Dateihash und getesteter Revision verknüpfen.
+
+**Abnahme.** Mindestens 200 Varianten über mehrere Seiten. Alle zulässigen Änderungen gemeinsam buchen und erneut einlesen. Bei einem gesperrten letzten Ziel, abgelaufenen Rechten oder konkurrierender Änderung null Teilbuchungen. Alle bekannten Pflichtverstöße erkennen. Fehlalarme und übersehene statistische Fälle getrennt ausweisen. Nach Wertwechsel gilt ein alter Bericht nur für die alte Revision.
+
+**Stopp.** Unvollständige Vorschau, verdeckte Teilbuchung, ungeklärte Abhängigkeit oder fehlender, veränderter oder falsch zugeordneter Pflichtbericht.
+
+## E6 · Enterprise-Server und kryptografische Identität
+
+**Umfang.** Zentrale Mandanten-Datenbank, SSO über OIDC, serverseitige Rechte und Funktionstrennung. Lokale Dropdown-Rollen verlieren im Dienst jede Autorität. Die Freigabe bindet Mandant, Person, Rolle, Entscheidung, Revision, Sollmodell und Nachweishash. Je Betreiberprofil eine verifizierte WebAuthn-/Passkey-Assertion mit einmaliger, an diesen Vorgang gebundener Challenge oder eine HSM-Signatur über den Freigabedatensatz mit getrennt belegter Person und Berechtigung. Ein Login allein genehmigt keinen Stand. Widerruf, Rotation, unabhängige Prüfung und Archivierung vorsehen.
+
+Die versionierte REST-API mit OpenAPI, Fehlerkatalog, Autorisierung, Idempotenz, Versionskonflikten und Beispielen für Import, Prüfung, Freigabe und Export dokumentieren. Datenfreigabe, Löschung, Netzgrenzen, Schlüsselverantwortung und externe Nachweise mit dem Betreiber vereinbaren.
+
+**Abnahme.** Zwei Mandanten, zwei Standorte. Je freigegebenem Signaturprofil verifizierbarer Originalbeleg und abgewiesene Gegenproben für veränderte Revision, Mandantenwechsel, wiederholte Challenge, Rechteentzug und Selbstfreigabe. Unterbrochene Übermittlung und Wiederholung buchen genau einmal. Gleichzeitige Offline-Änderungen lösen einen expliziten Konflikt aus. Rücksicherung und API-Vertrag im Betreiberumfeld testen.
+
+**Stopp.** Fremdzugriff, ungeprüfte Identität, ersetzbare Entscheidung, fehlende Nachprüfung oder stiller Konflikt. Bei Ausfall des Identitäts- oder Signaturdienstes keine Freigabe.
+
+## E7 · Ökosystem-Brücken und Tool-Qualifizierung
+
+**Umfang.** Pro Zielversion dokumentierte Import-/Export-Adapter für vereinbarte INCA- und CANape-Austauschformate. Jira- und Codebeamer-Webhooks mit Ereignis-ID, Rückverweis, Wiederholungs- und Fehlerbehandlung. Versions-, Feld- und Einheitenzuordnungen sowie erlaubte Datenflüsse vorab freigeben.
+
+Das Vorlagenpaket umfasst Einsatzgrenzen, Fehlerwirkungsanalyse, Begründung von Tool Impact und Tool Error Detection, Herleitung des Tool Confidence Level (TCL), Qualifizierungsplan, Prüfkorpus, Ergebnisbericht und Änderungsbewertung. Für SUMS ergänzen eine Zuordnung von RXSWIN, Softwareständen, Änderungen, Prüfungen, Freigaben und Aufbewahrung den Nachweisindex. Bezugspunkte sind [ISO 26262-8](https://www.iso.org/standard/68390.html) und [UN ECE R156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update). Die anzuwendenden Ausgaben und der Einsatzkontext sind projektspezifisch festzulegen. Vorlagen allein qualifizieren kein Werkzeug.
+
+**Abnahme.** Zielwerkzeuge bestätigen alle vereinbarten Rundläufe. Doppelte und vertauschte Ereignisse sowie Ausfälle führen zu keiner falschen Statusbuchung. Unabhängige Qualitätssicherung prüft das ausgefüllte Paket einschließlich Bedrohungsmodell, kombinierter Last nach E1-Messplan und Rückverfolgbarkeit jeder Anforderung zum Test.
+
+**Stopp.** Stiller Datenverlust, unkontrollierter Statuswechsel, offene kritische Abweichung, fehlende unabhängige Bewertung oder unbelegte Qualifikationsbehauptung.
+
+## E8 · Pilot- und Lizenzpaket
+
+**Lieferumfang.** Versionierte Docker-/On-Premise-Referenz mit fixierten Images, SBOM, Konfigurationsvorlage ohne Geheimnisse, Migrations- und Rücknahmeweg. Betriebshandbuch mit Rollen, Überwachung, Störungsmeldung und Updates. SLA- und Backup-Runbook mit Verantwortlichen, Eskalationsfristen, Aufbewahrung, Wiederanlaufzeit (RTO) und maximalem Datenverlust (RPO). Vertrag nennt Nutzungsumfang, Laufzeit, Support, Datenrückgabe und Löschung.
+
+**Abnahme-Checkliste für Entwicklungsdienstleister und Tier-1-Zulieferer**
+
+- [ ] Einsatzgrenze, Lizenzkette, Ansprechpartner, Datenfreigaben, SLA, RTO und RPO vorab schriftlich vereinbart.
+- [ ] Betreiber installiert in leerer Zielumgebung anhand des Handbuchs und prüft Mandantentrennung, Rollen, Adapter und einen vollständigen Freigabenachweis.
+- [ ] Betreiber übt Ausfall, Eskalation, Rücknahme und Wiederherstellung aus externer Sicherung. Gemessene Zeiten und Datenverlust halten die vereinbarten Grenzen ein. Nachweise bleiben überprüfbar.
+- [ ] Datenexport und Pilotende geprobt. Fachverantwortliche, Betrieb und unabhängige Qualitätssicherung zeichnen das Ergebnis ab.
+
+**Stopp.** Ein offener Pflichtpunkt, ungeklärte Rechte, überschrittenes Wiederanlaufziel oder kritischer Befund blockiert die Übergabe. Ein Pilot begründet keine Serienfreigabe.
 
 ## Bisherige Arbeitsabläufe bis P4.19
 

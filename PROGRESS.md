@@ -141,3 +141,9 @@
 - **P4.19f** GitHub Actions 51932269186 bestätigte für 86324d8 alle 126 Vitest- und 43 Browserfälle sowie das Pages-Deployment. Die fünf lokalen Zeitüberschreitungen wurden mit unveränderten Limits am finalen Build erfolgreich nachgeprüft. Der Prüfbericht enthält den Link zum vollständigen Nachweis.
 
 - **P4.19g** Das Live-Testprofil meldete ein fehlendes Stammprojekt. Für diesen Zustand stehen jetzt eine explizite Neuanlage des synthetischen Beispiels mit separater ID und der Winterversuch ohne Projektspeicher zur Verfügung. 4 von 4 Wiederanlauffällen, Typprüfung, Build und SBOM lokal bestanden. Ein verlorener Stand wird niemals stillschweigend neu angelegt.
+
+- **P4.19-IP** Für neue Stände AGPL-3.0-only, Hinweise im Build, kommerzielle Option unter Rechtevorbehalt. Lokaler E5-Umfang und separate Enterprise-Repositories abgegrenzt. E3 bis E8 mit Abnahme- und Stoppbedingungen geplant. Dokumentlinks, DDL und Invarianten abgeglichen.
+
+- **E4.5a** Vier WebM-Filme mit zusammen 50 Kapiteln aus isolierten Playwright-Profilen erzeugt. Fachliche Endzustände und Laufzeiten geprüft. Einstieg, Schrittfolge und Offline-Lesefassung integriert. Sechs neue Browserfälle im Einzellauf bestanden. E3 bleibt das nächste fachliche Arbeitspaket.
+
+- **E4.5b** 128 von 128 Vitest-Fällen mit Standardlimits bei begrenzter lokaler Parallelität. 49 von 50 Playwright-Fällen direkt bestanden, der Vorlagentest im unveränderten Nachlauf. Lokale Zeitüberschreitungen in docs/VALIDATION.md dokumentiert. Frische Installation, bytegleicher Build, SBOM, npm audit, Prettier, Dokumentprüfung und Sichtproben der 50 Kapitel bestanden. Die fachliche Erprobung bleibt offen. Nächster Schritt ist der E3-Regelkorpus.

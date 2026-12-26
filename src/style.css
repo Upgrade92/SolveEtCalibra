@@ -1415,3 +1415,21 @@ dialog::backdrop,
     margin-top: 16px;
   }
 }
+
+.source-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 18px 0 6px;
+  font-size: 12px;
+  color: #536579;
+}
+.source-links a:hover {
+  text-decoration: underline;
+}
+@media print {
+  .source-links {
+    display: none;
+  }
+}

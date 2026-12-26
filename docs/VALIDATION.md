@@ -6,17 +6,40 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux
 
 | Schritt | Beobachtung |
 | --- | --- |
-| Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
-| Vitest | 126 von 126 Tests in 20 Dateien bestanden |
+| Neuinstallation aus Lockdatei | 71 installierte Pakete aus einem separaten Git-Archiv mit deaktivierten Lifecycle-Skripten. Erneuter Build mit bytegleichem Inhalt von `dist/` einschließlich aller vier Filme. |
+| Vitest | 128 von 128 Tests in 21 Dateien bestanden, einschließlich CLI, Integration und Lizenz-/Videotests |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | [43 von 43 Fällen im ersten E2-Lauf bestanden](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51932269186), darunter neun neue Fälle für getrennte Projekte. Der nachfolgende 44. Fall prüft den separaten Einstieg bei fehlender Stammdatei. Das Ergebnis des jeweiligen Gesamtstands steht im [Auslieferungslauf](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml). Der [Ausgangsstand E1](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51900347859) bestand alle 34 damaligen Fälle. |
-| Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
+| Playwright | 49 von 50 Fällen im ersten lokalen Durchlauf bestanden. Ein Vorlagentest bestand danach mit unverändertem Limit. Damit sind alle 50 Fälle abgedeckt, darunter sechs neue Videotests. [Vorheriger Stand mit 44 Fällen](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51933118710) · [Auslieferungsläufe](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) |
+| Sichtprüfung | Videoanleitung und Werkstatt mit zehn Breiten von 320 bis 1.440 Pixeln auf horizontale Überbreite geprüft. Desktop- und Mobilansicht zusätzlich gesichtet. |
 
-Die 126 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 128 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+
+## Lizenzstand und Video-Onboarding · E4.5
+
+Die öffentliche Ausgabe enthält die [GNU AGPL Version 3](../LICENSE), einen Quellcodeverweis und gesonderte Drittanbieterhinweise. Lizenzkennzeichnung und Katalog werden mit [Vitest](../tests/demos.test.ts) geprüft. Die kommerzielle Rechtekette und die Pilotabnahme bleiben gesonderte Aufgaben. E3 bis E8 sind im [Produktplan](PRODUCT_ROADMAP.md) abgegrenzt.
+
+Beim ersten `npm test` überschritten zwei CLI-Fälle in `tests/check-project.test.ts` fünf Sekunden. Ein Zwischenlauf mit einem Testprozess neben dem Browserlauf bestand diese beiden Fälle, überschritt aber für die Gruppe fehlerhafter Eingaben das explizite 15-Sekunden-Limit. Im abschließenden getrennten Lauf mit zwei zugewiesenen CPU-Kernen und lokalem Node-Kompiliercache bestand `npm test` alle 128 Fälle mit unveränderten Standardlimits. Die CI-Vorgaben wurden beibehalten.
+
+Der lokale Lauf von `npm run e2e` bestand alle sechs neuen Browserfälle sowie 43 der 44 bestehenden Fälle direkt. Bei `e2e/templates.spec.ts` (zweite Vorlagenversion und Offline-Wiederaufruf) überschritt der erste Klick auf Vorlagen das Zeitlimit von fünf Sekunden. Der Test bestand mit `npm run e2e -- --last-failed` am unveränderten Build. Vorlagenlogik, Produktivcode und Zeitlimit blieben für den Nachlauf unverändert.
+
+### Vier Aufnahmen und 50 Kapitel
+
+`npm run record:demos` baute die Anwendung temporär, bediente die Produktionsfassung über Playwright und erzeugte die nachstehenden VP9/WebM-Dateien. FFmpeg und ffprobe 7.1.6, DejaVu Sans, 1.280 × 1.000 Pixel, 20 Bilder pro Sekunde, ohne Ton. Die Zeitachse enthält mindestens drei Sekunden je Schritt. Der Begleittext liegt oberhalb des App-Bilds. Die Zeigerposition stammt aus dem bedienten Element. Nach dem Klick blendet der Zeiger aus. Je Kapitel wurde eine Bildprobe der fertigen Datei gesichtet. [Aufbau und Reproduktion](demos/README.md)
+
+| Film | Kapitel | Dauer | Geprüftes Ergebnis |
+| --- | ---: | ---: | --- |
+| [Winterversuch](demos/demo-01-winterversuch.webm) | 10 | 51 s | THM_01 sperrt zunächst. ECM_01 und TCM_01 zeigen die erwarteten Änderungen. SHA-256 der heruntergeladenen Datei unabhängig berechnet und Original wieder eingelesen. |
+| [Dreiwege-Merge](demos/demo-02-delta-merge.webm) | 13 | 55 s | Basis und Winter weichen um 100 rpm ab. Ausgangspunkt 780, Konflikt 820 gegen 900. Nach begründeter Entscheidung hat Basis 900 rpm. |
+| [SUMS-Audit](demos/demo-03-sums-freigabe.webm) | 12 | 56 s | Engineer gesperrt. Authority-Review und Pilotfreigabe getrennt nachlesbar. Der geöffnete Eintrag enthält die Freigabe mit Datenbasis und Vorgänger. |
+| [Wiederherstellung](demos/demo-04-multi-projekt-recovery.webm) | 15 | 55 s | 819 rpm im Stammprojekt und 824 rpm in der Kopie. Nach simuliertem OPFS-Schaden stimmen der neue JSON-Export und die Sicherung bytegleich überein. Das beschädigte Stammabbild bleibt erhalten. |
+
+Alle vier Dateien stimmen zwischen `docs/demos/` und `dist/demos/` bytegenau überein. Die [sechs neuen Browserfälle](../e2e/demos.spec.ts) prüfen die Videoansicht, den Projektschutz, den Lizenzlink sowie den Textzugriff bei fehlendem Video. Die App fordert keine WebM-Dateien im Installationscache an. Beim Aufruf der Anleitung wird keine Projektdatenbank angelegt. Lokale Sichtprüfung der Werkstatt und der Anleitung bei 1.440 und 390 Pixeln sowie ergänzend 320 Pixeln. Keine horizontale Seitenüberbreite in zehn geprüften Breiten zwischen 320 und 1.440 Pixeln.
+
+**Grenzen.** Synthetische Daten und lokal gewählte Rollen. Die Aufnahmen zeigen das Verhalten dieser Ausgabe. Zeitstempel und IDs können sich beim Neuerstellen ändern. Die Bedienbarkeit durch neue Fachanwender, die unabhängige Identität der Freigebenden und die Werkzeugqualifikation wurden damit nicht abgenommen.
 
 ## Invarianten und Belege
 

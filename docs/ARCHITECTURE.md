@@ -1,5 +1,16 @@
 # Architektur und Vertrauensgrenzen
 
+## Repository- und Lizenzgrenze
+
+| Grenze | Code und Artefakte | Verantwortung |
+| --- | --- | --- |
+| Öffentlich · Community Edition | `Upgrade92/SolveEtCalibra` unter [AGPL-3.0-only](../LICENSE). E1–E4.5 einschließlich Browser, lokaler Worker, CLI, Tests, Formatprofile, Tour und Recorder. E5 bleibt für rein lokale Serienoperationen hier. | Ein Browserprofil, expliziter Dateiaustausch, synthetische Beispiele. Der statische Build läuft ohne Enterprise-Zugang, Kundendaten oder Servergeheimnisse. |
+| Privat · Enterprise | E6–E8 in separaten proprietären Repositories mit eigener CI, Artefaktablage und Zugriffsverwaltung. Multi-User-Dienst, Mandanten-Datenbank, SSO/OIDC, WebAuthn-Prüfung, HSM, Adapter, Betrieb und Pilotlizenzen. | Der Betreiber verantwortet Identitäten, Autorisierung, Schlüssel und unabhängige Freigaben. Auch eine zentrale Ausführung von E5 gehört auf diese Seite. |
+
+Geplanter Übergang sind versionierte Datenverträge und eine dokumentierte REST-API. Öffentlich prüfbar bleiben Schema, synthetische Vertragstests und lokale Exporte. Keine privaten Module, proprietären SDKs, dynamisch nachgeladenen Enterprise-Bundles oder Betreiberzugänge im öffentlichen Abhängigkeitsbaum, in Pages oder den Aufnahmeprofilen. Der Dienst muss jede Berechtigung und jeden Stand selbst prüfen. Lokale Rollen sind keine Identitätsnachweise.
+
+Vor Integration prüfen die Verantwortlichen die Rechte an der konkreten Kombination und die Herkunft aller Beiträge. Bei ungeklärten Rechten bleibt die geschlossene Auslieferung gesperrt. [Lizenzmodell](../COMMERCIAL.md) · [Abnahmebedingungen](PRODUCT_ROADMAP.md)
+
 ## C4 · Systemkontext
 
 ```mermaid
@@ -71,7 +82,13 @@ OPFS nutzt vollständige SQLite-Abbilder über austauschbare Dateischreiber. Fal
 
 ### Aktualisierung der statischen Anwendung
 
-Der [Build des Service Workers](../scripts/offline.mjs) erzeugt aus Pfaden und Inhalten einen Cache-Namen für den jeweiligen Anwendungspfad. Der Worker fordert alle Dateien unter Umgehung des lokalen HTTP-Caches an und aktiviert die Ausgabe erst nach erfolgreichem Befüllen des Anwendungscaches. Offene Tabs werden übernommen und bei einem Wechsel der Steuerung benachrichtigt. Sie laden ihre Formulare nicht automatisch neu. Navigationen verwenden das aktuelle HTML. Für bereits laufende Anwendungen kann der Worker Dateien im Verzeichnis `assets/` zusätzlich in den beiden zuletzt angelegten älteren Caches desselben Geltungsbereichs nachschlagen. Weitere Caches dieses Pfades entfernt er bei der Aktivierung. Diese Ablage enthält nur statische Ressourcen. Projektstände verbleiben im lokalen Projektspeicher. Ein über mehrere Ausgaben offener Tab sollte rechtzeitig gespeichert und neu geladen werden.
+Der [Build des Service Workers](../scripts/offline.mjs) erzeugt aus Pfaden und Inhalten einen Cache-Namen für den jeweiligen Anwendungspfad. Der Worker fordert alle für die Offline-Installation vorgesehenen Dateien unter Umgehung des lokalen HTTP-Caches an und aktiviert die Ausgabe erst nach erfolgreichem Befüllen des Anwendungscaches. Offene Tabs werden übernommen und bei einem Wechsel der Steuerung benachrichtigt. Sie laden ihre Formulare nicht automatisch neu. Navigationen zur App verwenden das aktuelle HTML. Direkte Abrufe der Lizenztexte erhalten die Textdateien. Für bereits laufende Anwendungen kann der Worker Dateien im Verzeichnis `assets/` zusätzlich in den beiden zuletzt angelegten älteren Caches desselben Geltungsbereichs nachschlagen. Weitere Caches dieses Pfades entfernt er bei der Aktivierung. Diese Ablage enthält nur statische Ressourcen. Projektstände verbleiben im lokalen Projektspeicher. Ein über mehrere Ausgaben offener Tab sollte rechtzeitig gespeichert und neu geladen werden.
+
+### Videoanleitungen und Quellcode
+
+Die [Videoanleitung](../src/DemoGuide.tsx) startet über `?film=01` bis `?film=04` vor dem Öffnen einer Werkstattsitzung. Sie benötigt weder Projektverzeichnis noch SQLite. Jeder Link aus der Werkstatt öffnet einen anderen Tab. Die lokale Kapiteldatei bleibt über das App-Bündel offline lesbar. Ein Videoplayer lädt nur die gewählte Aufzeichnung vom selben Host. Der Service Worker überlässt WebM und HTTP-Teilabrufe dem Browser. Das vermeidet einen Download aller Filme beim Installieren. [Aufnahme und Prüfung](demos/README.md)
+
+Im Pages-Build verweist **Quellcode** über `GITHUB_SHA` auf die ausgelieferte Revision einschließlich Build-Skripten. Lokale Builds verlinken standardmäßig den öffentlichen Hauptzweig. Für eigene Fassungen vor dem Build `VITE_SOURCE_URL` auf die vollständigen Quellen des konkreten Stands setzen. Die Ausgabe enthält `LICENSE.txt` und `THIRD_PARTY_NOTICES.txt`.
 
 ## Lokale Projekte und Wiederanlauf
 
