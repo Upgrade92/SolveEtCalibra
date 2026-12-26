@@ -87,6 +87,7 @@ Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nac
 
 | Operation | Eingabe | Ergebnis für die Oberfläche |
 | --- | --- | --- |
+| `recoverExample` | Nur nach fehlgeschlagenem Start der Werkstatt, lesbarem Verzeichnis und ausdrücklicher Auswahl eines freien lokalen Namens | Neues synthetisches Projekt unter eigener ID, ohne Zugriff zum Schreiben auf die ursprüngliche Datei |
 | `recoverProject` | Nach Fehler beim Öffnen des Arbeitsprojekts und lesbarem Verzeichnis, freier lokaler Name und JSON- oder SQLite-Datei | Prüfung und Neuanlage mit eigener ID ohne Überschreiben des beschädigten Standes. Im Beispiel und bei intakter Sitzung gesperrt |
 | `projects` | Aktive Variante und erwarteter Endhash | Lokale Adressen und Namen, ohne Projektinhalte |
 | `createProject` | Name, erwarteter Stand und Kopie oder gültige Importvorschau, bei A2L zusätzlich Administrator, Kommentar, Variante und xCU | Neue Adresse erst nach erfolgreicher Speicherung. Aktive Sitzung bleibt unverändert |

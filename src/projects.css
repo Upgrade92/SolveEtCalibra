@@ -139,3 +139,11 @@ button.project-picker {
   overflow-wrap: anywhere;
   padding-block: 8px;
 }
+.project-recovery a {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

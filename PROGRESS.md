@@ -139,3 +139,5 @@
 - **P4.19** E2 lokal umgesetzt. 126 Fach- und Integrationstests, neun neue Browserfälle in Einzelläufen, beide Speicherarten im Versionswechsel, identische Produktionspakete, Format, Typprüfung, SBOM, npm audit und Dokumentabgleich geprüft. Aufrufzeitlimits im lokalen Vorlagentest im Prüfbericht erfasst. Der GitHub-Workflow prüft den vollständigen Stand vor Veröffentlichung. E3 startet mit synthetischen Regeltests.
 
 - **P4.19f** GitHub Actions 51932269186 bestätigte für 86324d8 alle 126 Vitest- und 43 Browserfälle sowie das Pages-Deployment. Die fünf lokalen Zeitüberschreitungen wurden mit unveränderten Limits am finalen Build erfolgreich nachgeprüft. Der Prüfbericht enthält den Link zum vollständigen Nachweis.
+
+- **P4.19g** Das Live-Testprofil meldete ein fehlendes Stammprojekt. Für diesen Zustand stehen jetzt eine explizite Neuanlage des synthetischen Beispiels mit separater ID und der Winterversuch ohne Projektspeicher zur Verfügung. 4 von 4 Wiederanlauffällen, Typprüfung, Build und SBOM lokal bestanden. Ein verlorener Stand wird niemals stillschweigend neu angelegt.

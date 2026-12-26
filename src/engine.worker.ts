@@ -99,10 +99,12 @@ self.onmessage = ({
   queue = queue.then(async () => {
     const opening = !engine && request.op === 'open' && !request.example
     try {
-      if (request.op === 'recoverProject') {
+      if (request.op === 'recoverProject' || request.op === 'recoverExample') {
         check(recoveryAvailable, 'FORBIDDEN')
         const SQL = await init({ locateFile: () => url })
-        const data = toDB(SQL, await snapshot(SQL, request.file))
+        const project =
+          request.op === 'recoverExample' ? await demo() : await snapshot(SQL, request.file)
+        const data = toDB(SQL, project)
         const result = await restoreSeparate(request.label, data)
         recoveryAvailable = false
         scope.postMessage({ id, result } satisfies Response)

@@ -68,7 +68,8 @@
     "P4.19d",
     "P4.19e",
     "P4.19",
-    "P4.19f"
+    "P4.19f",
+    "P4.19g"
   ],
   "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
@@ -81,5 +82,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "docs: link the green Pages workflow and complete the E2 verification record"
+  "last_commit_message": "feat: offer an explicit isolated demo when a local project is unavailable"
 }

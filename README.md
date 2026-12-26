@@ -44,6 +44,8 @@ Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weiter
 
 Falls nur die externe Sicherung übrig ist und das Verzeichnis gelesen werden kann, auf dem Fehlerbildschirm **Aus Sicherung wiederherstellen** wählen. Datei und freien lokalen Namen angeben. **Prüfen und als neues Projekt öffnen** liest den Verlauf und legt bei Erfolg eine neue ID an. Die beschädigte Datei bleibt erhalten. Das neue Projekt anschließend über den Projektlink in diesem Browserprofil öffnen. Bei einem beschädigten Verzeichnis kann die Sicherung in einem frischen, zugelassenen Browserprofil importiert werden.
 
+Für eine Vorführung trotz fehlender Stammdatei gibt es zwei Wege. **Winterversuch ohne Projektspeicher öffnen** zeigt nur das Fahrzeugbeispiel. **Separates Beispiel anlegen** startet nach Bestätigung eine eigene lokale Werkstatt mit den synthetischen Daten von Orion GT. Den bisherigen Stand erhältst du nur aus einem erhaltenen Projekt oder seiner Sicherung zurück. Beim nächsten Aufruf der Grundadresse kannst du das zusätzliche Projekt wieder auswählen.
+
 Ein Link auf eine Kopie enthält hinter dem Hashzeichen ihre lokale ID. Das Öffnen setzt denselben Ursprung und dasselbe Browserprofil voraus. Der Link enthält keine Kalibrierdaten. Ohne Projekt-ID öffnet die Werkstatt das Stammprojekt. Für andere Geräte die gesicherte Datei über einen zugelassenen Weg übertragen.
 
 **Sicherungsgrenze.** Lokale Kopien teilen sich das Speicherkontingent. Beim Löschen der Websitedaten können alle Projekte gemeinsam verloren gehen. Jedes benötigte Projekt außerhalb des Browsers sichern. Die Projekttrennung verhindert versehentliche Zuordnungsfehler innerhalb der Anwendung. Alle Projekte desselben Profils bleiben für Anwendungen derselben Origin grundsätzlich zugänglich.

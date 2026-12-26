@@ -214,17 +214,20 @@ export function ProjectRecovery({
   entries: ProjectEntry[]
   projectId: string
 }) {
-  const [active, setActive] = useState(false),
+  const [active, setActive] = useState<'example' | 'backup'>(),
     [busy, setBusy] = useState(false)
   const [file, setFile] = useState<File>(),
     [label, setLabel] = useState(''),
     [error, report] = useState('')
   async function recover() {
-    if (!file || !label.trim()) return
+    if (!label.trim() || (active !== 'example' && !file)) return
     setBusy(true)
     report('')
     try {
-      const entry = await request({ op: 'recoverProject', file, label })
+      const entry =
+        active === 'example'
+          ? await request({ op: 'recoverExample', label })
+          : await request({ op: 'recoverProject', file: file!, label })
       switchProject(entry.id)
     } catch (e) {
       report(describe(e))
@@ -242,33 +245,64 @@ export function ProjectRecovery({
                 {row.label} öffnen
               </button>
             ))}
-          <button onClick={() => setActive(true)}>Aus Sicherung wiederherstellen</button>
+          <button
+            onClick={() => {
+              setLabel('')
+              setActive('backup')
+            }}
+          >
+            Aus Sicherung wiederherstellen
+          </button>
+          <button
+            onClick={() => {
+              setLabel('Orion GT')
+              setActive('example')
+            }}
+          >
+            Separates Beispiel anlegen
+          </button>
+          <a href="./?demo=winter">Winterversuch ohne Projektspeicher öffnen</a>
         </>
       ) : (
         <>
-          <p>
-            Wähle die gesicherte Datei. Nach erfolgreicher Prüfung öffnet sich ein eigenes Projekt.
-            Vorhandene Daten bleiben erhalten.
-          </p>
+          {active === 'example' ? (
+            <p>
+              Das synthetische Beispiel Orion GT erhält eine eigene lokale Projekt-ID. Das bisherige
+              Projekt bleibt unverändert. Dieses Beispiel stellt keine verlorenen Daten wieder her.
+            </p>
+          ) : (
+            <p>
+              Wähle die gesicherte Datei. Nach erfolgreicher Prüfung öffnet sich ein eigenes
+              Projekt. Vorhandene Daten bleiben erhalten.
+            </p>
+          )}
           <fieldset disabled={busy} className="stack">
-            <label>
-              Sicherung als JSON oder SQLite
-              <input
-                type="file"
-                accept=".json,.sqlite"
-                onChange={(e) => {
-                  setFile(e.target.files?.[0])
-                  report('')
-                }}
-              />
-            </label>
+            {active === 'backup' && (
+              <label>
+                Sicherung als JSON oder SQLite
+                <input
+                  type="file"
+                  accept=".json,.sqlite"
+                  onChange={(e) => {
+                    setFile(e.target.files?.[0])
+                    report('')
+                  }}
+                />
+              </label>
+            )}
             <LocalLabel label={label} change={setLabel} />
-            <button className="primary" disabled={!file || !label.trim()} onClick={recover}>
-              Prüfen und als neues Projekt öffnen
+            <button
+              className="primary"
+              disabled={(active === 'backup' && !file) || !label.trim()}
+              onClick={recover}
+            >
+              {active === 'example'
+                ? 'Beispiel speichern und öffnen'
+                : 'Prüfen und als neues Projekt öffnen'}
             </button>
             <button
               onClick={() => {
-                setActive(false)
+                setActive(undefined)
                 setFile(undefined)
                 report('')
               }}
@@ -276,7 +310,7 @@ export function ProjectRecovery({
               Zurück
             </button>
           </fieldset>
-          {busy && <p role="status">Sicherung wird geprüft …</p>}
+          {busy && <p role="status">Projekt wird vorbereitet …</p>}
           {error && <p role="alert">{error}</p>}
         </>
       )}

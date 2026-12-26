@@ -359,3 +359,30 @@ test('recovery can start from an external backup alone without overwriting a dam
     }),
   ).toBe(damaged)
 })
+
+test('unavailable primary offers an explicit separate example without reseeding the missing file', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await expect(value(page)).toHaveValue('800')
+  await page.evaluate(async () =>
+    (await navigator.storage.getDirectory()).removeEntry('solve-et-calibra-v1.sqlite'),
+  )
+  await page.reload()
+  await expect(page.getByRole('alert')).toContainText('PROJECT_MISSING')
+  await expect(
+    page.getByRole('link', { name: 'Winterversuch ohne Projektspeicher öffnen' }),
+  ).toHaveAttribute('href', './?demo=winter')
+  await button(page, 'Separates Beispiel anlegen').click()
+  await field(page, 'Lokaler Projektname').fill('Neuer Versuch')
+  await button(page, 'Beispiel speichern und öffnen').click()
+  await expect(button(page, 'Projekte')).toContainText('Neuer Versuch')
+  await expect(value(page)).toHaveValue('800')
+  await button(page, 'Projekte').click()
+  await expect(button(page, 'Kopie anlegen')).toBeVisible()
+  const original = await page.context().newPage()
+  await original.goto('./')
+  await expect(original.getByRole('alert')).toContainText('PROJECT_MISSING')
+  await button(original, 'Neuer Versuch öffnen').click()
+  await expect(value(original)).toHaveValue('800')
+})

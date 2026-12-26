@@ -149,11 +149,15 @@ export type Request =
   | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
       Context)
   | { op: 'discard'; ticket: number }
-export type WorkerRequest = Request | { op: 'recoverProject'; label: string; file: File }
+export type WorkerRequest =
+  | Request
+  | { op: 'recoverProject'; label: string; file: File }
+  | { op: 'recoverExample'; label: string }
 export type Replies = Record<StateRequest['op'], View> & {
   projects: ProjectEntry[]
   createProject: ProjectEntry
   recoverProject: ProjectEntry
+  recoverExample: ProjectEntry
   import: ImportResult
   discard: boolean
   export: Transfer
