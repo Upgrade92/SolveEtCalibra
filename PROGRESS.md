@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.20 tests/integration-rules.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.21 tests/exchange-profile.test.ts`
 
 ## Protokoll
 
@@ -151,3 +151,5 @@
 - **E4.5c** [GitHub Actions 51966359045](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51966359045) bestätigte für 66ecd93 alle 128 Vitest- und 50 Playwright-Fälle auf Anhieb. SBOM geprüft, npm audit ohne gemeldeten Fund. GitHub Pages veröffentlichte die [vier Anleitungen](https://upgrade92.github.io/SolveEtCalibra/?film=01). Die Anwenderabnahme bleibt offen.
 
 - **I18N.1** DE und EN für Werkstatt, Dialoge, Winterversuch, Audit, Druck und 50 Kapitel der vier Videoanleitungen. [Englischer Einstieg](README.en.md). Sprachwahl per URL und lokalem Speicher. Eingaben, Projekt-JSON und Manifest bleiben beim Wechsel erhalten. 133 Vitest-Fälle, Build und 55 unterschiedliche Browserfälle über die lokalen Läufe bestanden. [Prüfprotokoll mit Nachläufen](docs/VALIDATION.md). Nächster Schritt bleibt P4.20 – E3 Integrationsregeln.
+
+- **P4.20** E3 · [Integrationsregeln](docs/INTEGRATION_RULES.md) mit versionierter Sollstückliste, Markt, Hardware, Softwarebeleg, RXSWIN, Abhängigkeiten und Ausschlüssen. Die Prüfstelle bindet das Modell. Vorprüfung, Speichern und Replay prüfen dieselben Regeln. Manifest v2 und CLI mit optional vorgegebenem Modellhash, historische Belege bleiben reproduzierbar. Orion-Beispiel und Bedienung in DE und EN. Lokal 156 Vitest- und 56 unterschiedliche Browserfälle bestanden, davon ein Vergleichstest im Nachlauf. Sechs Browserfälle am aufgeteilten Build erneut bestanden. [Prüfbericht](docs/VALIDATION.md). Als Nächstes folgt E4 mit den Grenzfällen für A2L-Achsen und verbale Umrechnungstabellen.

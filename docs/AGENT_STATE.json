@@ -74,9 +74,10 @@
     "E4.5a",
     "E4.5b",
     "E4.5c",
-    "I18N.1"
+    "I18N.1",
+    "P4.20"
   ],
-  "next_task": "P4.20 tests/integration-rules.test.ts",
+  "next_task": "P4.21 tests/exchange-profile.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -87,5 +88,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: localize the workbench, Winter Trial and 50 video chapters in German and English"
+  "last_commit_message": "feat: enforce versioned E3 vehicle integration rules and evidence"
 }

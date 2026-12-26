@@ -32,16 +32,25 @@ export async function checkProject(text: string, variant: string | undefined, re
   }
 }
 
-export async function checkVehicle(text: string, id: string, proof: Uint8Array, baseline?: string) {
+export async function checkVehicle(
+  text: string,
+  id: string,
+  proof: Uint8Array,
+  baseline?: string,
+  modelSha256?: string,
+) {
   const p = await fromJSON(text)
   const m = await manifest(p, id)
   const bytes = encodeManifest(m)
   const manifestMatches = equalBytes(bytes, proof)
+  const modelMatches = modelSha256 === undefined || m.integration?.modelSha256 === modelSha256
   const baselineMatches = baseline === undefined || m.baseline?.id === baseline
   return {
     version: 1,
     policy: 'vehicle',
-    ok: baselineMatches && manifestMatches,
+    ok: baselineMatches && manifestMatches && modelMatches,
+    ...(m.integration ? { integration: m.integration } : {}),
+    ...(modelSha256 !== undefined ? { modelMatches } : {}),
     vehicle: m.vehicle.hash,
     manifestSha256: await sha(bytes),
     units: m.units.length,

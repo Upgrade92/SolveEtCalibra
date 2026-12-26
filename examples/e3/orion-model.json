@@ -1,0 +1,94 @@
+{
+  "model": {
+    "id": "OrionGT",
+    "version": 1,
+    "family": "Orion",
+    "vehicleType": "GT",
+    "market": "EU",
+    "validFrom": "2026-01-01",
+    "validUntil": "2099-12-31",
+    "slots": [
+      {
+        "xcu": "ECM_01",
+        "required": true,
+        "choices": [
+          {
+            "hardware": "ECM_01-H1",
+            "software": "ECM_01-SW1",
+            "sha256": "fe9123f427e5251f371c8732df27a90f2a08cfdcdd73a0e944a9543507ec2bc3",
+            "rxswin": "OR-GT-001"
+          },
+          {
+            "hardware": "ECM_01-H1",
+            "software": "ECM_01-SW2",
+            "sha256": "d2c3e2121d6051f3d5fb9bf9d104021d73607c9510e3bf90c1490d4e4da4d7a1",
+            "rxswin": "OR-GT-001"
+          }
+        ]
+      },
+      {
+        "xcu": "TCM_01",
+        "required": true,
+        "choices": [
+          {
+            "hardware": "TCM_01-H1",
+            "software": "TCM_01-SW1",
+            "sha256": "df7ce7b33c2bf65ee8276a04732b5c83753e1c2ab3610f7e5d8fa3122d0df41d",
+            "rxswin": "SIM-TCM_01-SW1"
+          },
+          {
+            "hardware": "TCM_01-H1",
+            "software": "TCM_01-SW2",
+            "sha256": "22246af9f7e0de29107f59e0a61950fd0fa878553e331ea5cf946b864ac0530f",
+            "rxswin": "SIM-TCM_01-SW2"
+          }
+        ]
+      },
+      {
+        "xcu": "THM_01",
+        "required": false,
+        "choices": [
+          {
+            "hardware": "THM_01-H1",
+            "software": "THM_01-SW1",
+            "sha256": "9e7ab6ae7785e81a58bdb793cf0353255dde58e757ada2ed0a28813ab4e8c1f8",
+            "rxswin": "SIM-THM_01-SW1"
+          },
+          {
+            "hardware": "THM_01-H1",
+            "software": "THM_01-SW2",
+            "sha256": "d82fd0b9f480daab9ab8d7205cadaf790cbcbd13af54a1e057c74064faf2c7c0",
+            "rxswin": "SIM-THM_01-SW2"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "GT-01",
+        "kind": "excludes",
+        "when": {
+          "xcu": "ECM_01",
+          "software": "ECM_01-SW1"
+        },
+        "target": {
+          "xcu": "TCM_01",
+          "software": "TCM_01-SW2"
+        }
+      },
+      {
+        "id": "GT-02",
+        "kind": "requires",
+        "when": {
+          "xcu": "ECM_01",
+          "software": "ECM_01-SW2"
+        },
+        "target": {
+          "xcu": "THM_01",
+          "software": "THM_01-SW1"
+        }
+      }
+    ]
+  },
+  "sha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3"
+}

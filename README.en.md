@@ -15,6 +15,16 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.
 
+## Check an integration rule
+
+Use a fresh copy of the Orion GT example. Under **Review**, confirm the review for **Basis** as **Type Approval Authority**, then release it as **Calibration Pilot**. Each decision needs a comment.
+
+1. Open **Vehicle → New configuration → Integration rules** as **Type Approval Authority**. Load the [sample model](examples/e3/orion-model.json), inspect its rules and give a reason for activation. Activation binds every new vehicle in this project. Only a higher version for the same target can replace it.
+2. Switch to **Calibration Pilot**. Select **Basis** and **Getriebe**. Load the [blocked pair](examples/e3/orion-blocked.json). Rule `GT-01` prohibits combining those two software releases.
+3. Load the [allowed pair](examples/e3/orion-pass.json), enter a vehicle ID and comment, then create the configuration. Save its manifest and export the project as JSON. For CI, use `--model-sha256` with the independently approved model digest. [Format and CLI example (DE)](docs/INTEGRATION_RULES.md)
+
+The sample uses synthetic measurements. The workbench compares submitted evidence with the model. It does not read hardware or verify deployment on a vehicle.
+
 ## Four short guides
 
 Each guide has an English step list synchronized with the original German screen recording. Use the arrows to pause at a chapter. The 50 steps remain readable offline once the app is cached. To keep the videos offline, choose **Save WebM** while connected.

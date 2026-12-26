@@ -7,6 +7,14 @@ import {
   type GroupRights,
 } from './taskPolicy'
 import { z } from 'zod'
+import {
+  policySchema,
+  observationsSchema,
+  validateModel,
+  evaluateIntegration,
+  type Policy,
+  type IntegrationDecision,
+} from './integrationRules'
 import { type Param, type Raw, type Schema, packValue, parseA2L, physical, safe } from './formats'
 import { check } from './image'
 
@@ -61,7 +69,14 @@ const command = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('use'), v: id, id, version: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('approve'), v: id }),
   z.strictObject({ kind: z.literal('release'), v: id }),
-  z.strictObject({ kind: z.literal('vehicle'), id, variants: keys, baseline: id.optional() }),
+  z.strictObject({ kind: z.literal('integration'), policy: policySchema }),
+  z.strictObject({
+    kind: z.literal('vehicle'),
+    id,
+    variants: keys,
+    baseline: id.optional(),
+    observed: observationsSchema.optional(),
+  }),
   z.strictObject({ kind: z.literal('rename'), name: z.string().trim().min(1).max(80) }),
 ])
 export type Command = z.infer<typeof command>
@@ -107,6 +122,8 @@ export interface Project {
   tasks: Record<string, Task>
   templates: Record<string, TemplateVersion[]>
   components: Record<string, Component[]>
+  integration?: Policy
+  vehicleIntegrations?: Record<string, IntegrationDecision>
   vehicles: Record<string, Record<string, string>>
 }
 export const empty = (): Project => ({
@@ -545,10 +562,24 @@ async function execute(
       ]
       break
     }
+    case 'integration': {
+      check(user === 'authority', 'FORBIDDEN')
+      const { model, sha256 } = cmd.policy
+      check((await sha(canonical(model))) === sha256, 'INTEGRATION_HASH')
+      validateModel(model, p.integration?.model)
+      q.integration = cmd.policy
+      break
+    }
     case 'vehicle': {
       check(user === 'pilot', 'FORBIDDEN')
       const { members, ready } = composition(p, cmd.variants, cmd.baseline)
       check(!p.vehicles[cmd.id] && ready, 'VEHICLE')
+      const integration = evaluateIntegration(p, members, cmd.observed, at.slice(0, 10))
+      if (integration) {
+        const failure = integration.checks.find((c) => c.reason !== 'OK')
+        check(!failure, 'INTEGRATION:' + failure?.reason + ':' + failure?.rule)
+        q.vehicleIntegrations = { ...p.vehicleIntegrations, [cmd.id]: integration }
+      }
       q.vehicles[cmd.id] = members
       break
     }

@@ -1,7 +1,9 @@
+import { integrationMessages } from './integration'
 import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
   ...englishActions,
+  ...integrationMessages,
   unbekannt: 'unknown',
 
   // App

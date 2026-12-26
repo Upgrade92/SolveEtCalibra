@@ -89,7 +89,17 @@ export async function manifest(p: Project, id: string) {
         : buildComparison(p, a, b).page({ a, b }).counts
     units.push({ xcu: unit.xcu, before, current, changes })
   }
-  return { format: 'solve-et-calibra/vehicle/1', project, vehicle, baseline, units }
+  // Replay derives this snapshot at the vehicle event, before any later policy change.
+  const integration = p.vehicleIntegrations?.[id]
+  const before = reference ? p.vehicleIntegrations?.[reference.id] : undefined
+  return {
+    format: integration ? 'solve-et-calibra/vehicle/2' : 'solve-et-calibra/vehicle/1',
+    project,
+    vehicle,
+    baseline,
+    units,
+    ...(integration ? { integration, baselineIntegration: before ?? null } : {}),
+  }
 }
 
 export type Manifest = Awaited<ReturnType<typeof manifest>>

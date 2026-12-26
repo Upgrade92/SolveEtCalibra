@@ -221,7 +221,8 @@ stateDiagram-v2
 
 | Worker-Aufruf | Ergebnis und Begrenzung |
 | --- | --- |
-| `vehicles` und `vehiclePlan` | Historische Auswahl und aktuelle Vorprüfung. Die Suche begrenzt nur die Anzeige. `composition` prüft dieselbe Menge bei Schreiben und Replay. |
+| `vehicles` und `vehiclePlan` | Historische Auswahl und aktuelle Vorprüfung. Die Suche begrenzt nur die Anzeige. `composition` prüft dieselbe Menge bei Schreiben und Replay. Bei aktivem Modell kommt die Auswertung von `observed` hinzu. |
+| `integrationPolicy` | Aktuelle, geprüfte Sollkonfiguration oder `null`. Eigener Leseaufruf, damit die normalen Parameterseiten keine Modelle mitführen. |
 | `vehicleEvidence` | Vorher und nachher pro xCU, höchstens sechs Prüfattribute je Seite eines Mitglieds. Weitere Angaben im vollständigen Export. |
 | `compare` | Beim Öffnen einer Änderung zwei fest gebundene Revisionen. Je Seite bis zu 20 Parameter. Die Datenquelle gehört zum Cache-Schlüssel. |
 | `vehicleFile` und `verifyVehicle` | Kanonisches Manifest und exakter Vergleich gegen die ausgewählte lokale Datei, maximal 64 MiB je Datei. |
@@ -232,3 +233,11 @@ stateDiagram-v2
 Die App und [der Prüfjob](../src/checkProject.ts) verwenden dieselbe Logik. Der Job lädt das JSON neu und validiert das gesamte Journal. Das ist eine getrennte Ausführung mit gemeinsamer Implementierung. Eine unabhängige fachliche Referenzprüfung bleibt erforderlich.
 
 Beim direkten Einstieg über `?demo=winter` setzt die erste Nachricht `open` den Worker für seine gesamte Lebensdauer auf das synthetische Projekt. Die Initialisierung verzweigt vor SQLite, OPFS und IndexedDB. Schreiben, Laden und Kodieren eines Arbeitsprojekts sind in diesem Modus gesperrt. Die simulierende Ansicht innerhalb einer regulär geöffneten Werkstatt verwendet einen separaten Projektzustand für Leseabfragen und behält den Arbeitsbereich im Hintergrund.
+
+## E3 · Gebundene Integrationsregeln
+
+Der [Datenvertrag](INTEGRATION_RULES.md) trennt Sollmodell, Istbeleg und Projektjournal. Die [Oberfläche](../src/IntegrationPanel.tsx) zeigt vor der Aktivierung Hardware, Software, Zuordnung und Regeln an. Der [Domänenpfad](../src/core.ts) prüft die Rolle, das strikte Schema, die Inhaltsprüfsumme und die Version auch bei direktem Aufruf. Er protokolliert das Modell als `integration`-Ereignis. Die Rollensimulation und die lokale Uhr sind keine extern bestätigte Identität oder Zeitquelle.
+
+[Integrationsregeln](../src/integrationRules.ts) prüfen die Erreichbarkeit aller eingetragenen Alternativen bei Aktivierung. Die Laufzeitentscheidung bindet `vehicle.observed` an den aktuellen Modellhash und an die ausgewählten Revisionen. Sie entsteht jeweils aus der Vorprüfung oder dem validierten Befehl. Die UI kann keine Entscheidung vorgeben. Die Speicherseite verwendet den Ereignistag. Bei einem Wechsel des UTC-Tages entscheidet daher die erneute Prüfung im Schreibpfad.
+
+`Project.integration` und `Project.vehicleIntegrations` sind abgeleitete, unveränderliche Projektionen. JSON und SQLite behalten den vollständigen Befehl im Journal. Beim Wiederaufbau wird jede Aktivierung neu validiert, jede Entscheidung an der historischen Position berechnet und der damaligen Fahrzeug-ID zugeordnet. Tabellen und Sicherungsformat bleiben erhalten. Nur modellgebundene Nachweise verwenden `solve-et-calibra/vehicle/2`. Der Prüfjob kann die zulässige Modellprüfsumme zusätzlich vorgeben. Er protokolliert Regelbefunde und Revisionen ohne die Messwerte des Istbelegs.

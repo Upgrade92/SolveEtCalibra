@@ -55,7 +55,9 @@ Der Befund bezieht sich jeweils auf den Ausgangsstand. Die Etappen mit Zuständi
 | G17 · A, BM | Kleine Varianten und große Einzelstände lassen sich nicht auf kombinierte Last hochrechnen. | Referenzhardware, kalte und warme Läufe, Antwortperzentile, Spitzenspeicher einschließlich WASM, Quoten und Wiederanlauf. Gleicher Export vor und nach Neustart. | E2, E7, E8 |
 | G18 · Q, CM | CI, SBOM, Tests und lokale Dokumentation existieren. Unabhängige Eignungsbewertung und Betriebsnachweise fehlen. | Fehlermöglichkeitsanalyse pro Nutzungsfall, Rückverfolgbarkeit, unabhängige Sicherheits- und Fachprüfung, Wiederherstellung und Rücknahme einer fehlerhaften Version üben. | E7, E8 |
 
-## Stand nach E2 und dem vorgezogenen Video-Onboarding
+## Stand nach E3 und dem vorgezogenen Video-Onboarding
+
+G07 und G08 haben einen [lokalen Prüfpfad](INTEGRATION_RULES.md) mit einem synthetischen [Orion-Modell](../examples/e3/orion-model.json). Die bedingte Pflicht für THM_01 und die Sperre von zwei einzeln erlaubten Softwareständen sind getrennte Entscheidungen. Der Soll-Ist-Abgleich reicht bis zu den historischen Revisionshashes und RXSWIN-Zuordnungen. Eine vom Hersteller bestätigte Regelquelle und unabhängige Messdaten sind weiterhin offen.
 
 Die Tabelle dokumentiert den Ausgangsbefund. Bei G06 ergänzen [lokale Projekte](../src/projects.ts) und [getrennte Ablage](../src/storage.ts) den isolierten Winterversuch. Die [Browserprüfung](../e2e/projects.spec.ts) testet getrennte Stände, Rückspiel, Speicherausfall und Wiederanlauf. Die Last- und Betriebsziele aus G17 bleiben für E7 und E8 offen. Für G07 und G08 fehlen weiterhin ein fachlich freigegebenes Sollmodell und unabhängige Referenzentscheidungen.
 

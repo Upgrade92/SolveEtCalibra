@@ -2,6 +2,20 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.20 · E3 Integrationsregeln
+
+| Prüfung | Beobachtung am 26.12.2026 |
+| --- | --- |
+| `npm test` | 156 von 156 Fällen in 23 Dateien bestanden. Lokaler Lauf auf zwei CPU-Kernen mit unveränderten Testlimits. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX (135 Komponenten einschließlich SQLite) bestanden. Die Fahrzeugansicht wird beim Öffnen geladen. Das Hauptskript umfasst lokal 491,57 kB, der zusätzliche Fahrzeugcode 24,47 kB, jeweils vor Gzip. Der Service Worker enthält JS und CSS der Fahrzeugansicht. |
+| `npm run e2e` | Im ersten Lauf bestanden 55 von 56 Fällen. Beim ersten Aufruf überschritt „Vergleich“ das Klicklimit von vier Sekunden. Der unveränderte Test bestand im direkten Nachlauf. Nach Aufteilung des Builds bestanden die sechs betroffenen Fälle (Vergleich, E3, Update und drei Fahrzeugfälle) zusammen im ersten Lauf. Der vollständige Lauf des veröffentlichten Builds ist in GitHub Actions nachvollziehbar. |
+
+Die [23 neuen Fälle](../tests/integration-rules.test.ts) prüfen die Sollstückliste im Kern, im Worker-Pfad und über die CLI. Beispiele sind zwei einzeln zulässige, zusammen verbotene Stände, eine bedingt erforderliche xCU, fehlende und widersprüchliche Belege, falsche Zielmärkte und beide UTC-Grenztage. Auch direkte Befehle ohne Referenzfahrzeug müssen die aktiven Regeln erfüllen. Ein formal neu verkettetes Journal mit unzulässiger Messung scheitert beim Einlesen. Nach Modellwechsel lassen sich historische Manifeste über JSON und SQLite erneut herstellen. Die CLI prüft auch einen unabhängig vorgegebenen Modellhash und unterscheidet die Rückgabewerte 0, 1 und 2.
+
+Im [Browserfall](../e2e/integration-rules.spec.ts) verwirft die Werkstatt ein Modell mit falscher Prüfsumme. Die Prüfstelle aktiviert danach das intakte Beispiel. Der Kalibrierpilot sieht die Sperre `GT-01` auch nach dem Wechsel auf Englisch. Ein fehlerhafter Import nach gültiger Messung sperrt erneut. Nach erfolgreicher Bündelung und Offline-Neustart bei 390 Pixeln Breite bleibt das Manifest bytegleich.
+
+**Geltungsbereich.** Die [Orion-Belege](INTEGRATION_RULES.md) sind synthetisch. Geprüft wurde die Konsistenz der gelieferten Daten. Ein fachlich bestätigtes Modell und unabhängig erhobene Istbelege bleiben Voraussetzung für einen Fachpiloten.
+
 ## DE und EN vor E3 · I18N.1
 
 | Prüfung | Beobachtung am 26.12.2026 |

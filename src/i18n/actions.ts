@@ -2,6 +2,7 @@ import type { actions } from '../reports'
 
 // The audit search index supports both languages, independently of the current UI.
 export const englishActions = {
+  'Integrationsmodell aktiviert': 'Integration model activated',
   Freigegeben: 'Released',
   'Review bestätigt': 'Review confirmed',
   'Aufgabe angelegt': 'Task created',

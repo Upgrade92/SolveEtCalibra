@@ -47,6 +47,12 @@ Die [Erweiterung E1](PRODUCT_ROADMAP.md) unterstützt INV-01 und INV-07. Die ver
 
 Das Beispiel wird isoliert aus synthetischen Befehlen erzeugt. Die Dateiprüfung liest nur lokal. Der vollständige Projektexport enthält das Journal. Der kleinere Fahrzeugnachweis kann ebenfalls vertrauliche Informationen enthalten, darunter Projekt- und Zweignamen sowie frei erfasste Prüfattribute. Beide unterliegen den Schutz- und Löschvorgaben des Betreibers.
 
+## Integrationsnachweise
+
+Die [E3-Prüfung](INTEGRATION_RULES.md) bindet Ziel, Sollmodell, deklarierte Artefaktprüfsummen und RXSWIN an freigegebene Revisionen. Historische Nachweise können die jeweilige Modellversion der Referenz und des neuen Stands ausweisen. Das Fahrzeugmanifest der Version 2 enthält damit zusätzlich Hardware- und Softwarekennungen sowie die Prüfentscheidungen. Die Projektdatei enthält auch die Regeln und das Zuordnungsregister. Beides kann vertrauliche Produktdaten enthalten.
+
+Das mitgelieferte Orion-Modell ist synthetisch. Modellfreigabe, Herkunft der Messdaten und die Festlegung der erwarteten Modellprüfsumme für einen externen Prüfauftrag liegen bei den fachlich Verantwortlichen. Eine lokale Prüfsumme kann weder die Identität der Person noch die Installation auf einem bestimmten Gerät bestätigen.
+
 ## Lokale Arbeitsprojekte
 
 E2 trennt die Speicheradressen mehrerer Projekte innerhalb eines Browserprofils. Die bisherige Ablage wird als Stammprojekt weiterverwendet. Eine lokale Kopie kann identische Ereignisse und Prüfsummen haben. Für die Zuordnung vor einer Änderung sind der angezeigte lokale Name und die ID im Projektmenü maßgeblich. Eine Wiederherstellung mit neuer ID verändert das ursprüngliche Projekt nicht. Die Funktion zum ausdrücklichen Ersetzen wirkt auf das aktive Projekt samt Verlauf.

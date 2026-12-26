@@ -206,6 +206,7 @@ export const actions = {
   grant: 'Rechte geändert',
   approve: 'Review bestätigt',
   release: 'Freigegeben',
+  integration: 'Integrationsmodell aktiviert',
   vehicle: 'Fahrzeug gebündelt',
 } as const satisfies Record<Command['kind'], string>
 export function audit(p: Project, format: 'csv' | 'md' | 'audit') {

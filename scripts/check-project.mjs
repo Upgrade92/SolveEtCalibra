@@ -11,6 +11,7 @@ function options() {
       vehicle: { type: 'string' },
       manifest: { type: 'string' },
       baseline: { type: 'string' },
+      'model-sha256': { type: 'string' },
     },
     allowPositionals: true,
     tokens: true,
@@ -23,6 +24,8 @@ function options() {
     Object.values(values).includes('') ||
     !!values.vehicle !== !!values.manifest ||
     (values.vehicle && (values.variant || values['require-released'])) ||
+    (values['model-sha256'] !== undefined &&
+      (!values.vehicle || !/^[a-f0-9]{64}$/.test(values['model-sha256']))) ||
     (values.baseline && !values.vehicle)
   )
     throw Error('USAGE')
@@ -31,6 +34,7 @@ function options() {
     vehicle: values.vehicle,
     manifest: values.manifest,
     baseline: values.baseline,
+    modelSha256: values['model-sha256'],
     variant: values.variant,
     released: values['require-released'] ?? false,
   }
@@ -59,7 +63,7 @@ async function read(path, limit) {
 
 let error = 'USAGE'
 try {
-  const { path, variant, released, vehicle, manifest, baseline } = options()
+  const { path, variant, released, vehicle, manifest, baseline, modelSha256 } = options()
   error = 'ENGINE'
   const root = fileURLToPath(new URL('../', import.meta.url))
   const {
@@ -76,8 +80,21 @@ try {
   error = 'INVALID'
   const text = new TextDecoder('utf-8', { fatal: true }).decode(data)
   const report = vehicle
-    ? await checkVehicle(text, vehicle, proof, baseline)
+    ? await checkVehicle(text, vehicle, proof, baseline, modelSha256)
     : await checkProject(text, variant, released)
+  // Keep the install evidence in the manifest, not in build logs.
+  if (report.integration) {
+    const { id, version, modelSha256, day, passed, checks, units } = report.integration
+    report.integration = {
+      id,
+      version,
+      modelSha256,
+      day,
+      passed,
+      checks,
+      units: units.map(({ xcu, revision }) => ({ xcu, revision })),
+    }
+  }
   process.stdout.write(JSON.stringify(report) + '\n')
   process.exitCode = report.ok ? 0 : 2
 } catch (e) {

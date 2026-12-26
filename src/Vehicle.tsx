@@ -1,5 +1,7 @@
 import { useI18n } from './i18n'
 import { useState } from 'react'
+import { IntegrationPanel, IntegrationResult } from './IntegrationPanel'
+import type { Observations } from './integrationRules'
 import {
   ArrowRight,
   CarFront,
@@ -47,8 +49,11 @@ function Selection({
   const [selection, choose] = useState<string[]>(() =>
     example ? ref!.units.filter((u) => u.xcu !== 'THM_01').map((u) => u.v) : [],
   )
+  const policy = useRead(example ? undefined : { op: 'integrationPolicy' })
+  const [observed, observe] = useState<Observations>()
   const plan = useRead({
     op: 'vehiclePlan',
+    observed,
     variants: selection,
     baseline: base || undefined,
     example,
@@ -94,227 +99,253 @@ function Selection({
     if (!allowed) return
     if (
       await commit(
-        { kind: 'vehicle', id, variants: selection, ...(base ? { baseline: base } : {}) },
+        {
+          kind: 'vehicle',
+          id,
+          variants: selection,
+          ...(base ? { baseline: base } : {}),
+          ...(observed ? { observed } : {}),
+        },
         note,
       )
     )
       onDone(id)
   }
   return (
-    <div className="vh-grid">
-      <section className="card">
-        <div className="pad stack">
+    <>
+      {!example && policy !== undefined && (
+        <IntegrationPanel
+          policy={policy}
+          selection={selection}
+          observed={observed}
+          observe={observe}
+        />
+      )}
+      <div className="vh-grid">
+        <section className="card">
+          <div className="pad stack">
+            <div className="vh-line">
+              <h2>
+                <Cpu />
+                {example ? 'Winter_02' : tr('Varianten auswählen')}
+              </h2>
+              <span className="pill">
+                {selection.length} {tr('gewählt')}
+              </span>
+            </div>
+            {example ? (
+              <p>
+                {tr(
+                  'Zum Folgestand gehören dieselben fünf Steuergeräte wie zu Serie_01. Ergänze die fehlende Variante und prüfe anschließend die Änderungen.',
+                )}
+              </p>
+            ) : (
+              <>
+                <label>
+                  {tr('Referenzfahrzeug')}
+                  <select value={base} onChange={(e) => reference(e.target.value)}>
+                    <option value="">{tr('Eigenständiger Stand')}</option>
+                    {fleet.map((row) => (
+                      <option key={row.id} value={row.id}>
+                        {row.id} · {row.units.length} xCUs
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <p>
+                  {ref
+                    ? tr(
+                        'Die Auswahl startet mit den heutigen Revisionen der damaligen Varianten. Die xCU-Menge muss gleich bleiben.',
+                      )
+                    : tr(
+                        'Ohne Referenz entsteht eine eigene Fahrzeuglinie. Es wird keine Sollmenge aus einem früheren Stand geprüft.',
+                      )}
+                </p>
+                <input
+                  type="search"
+                  aria-label={tr('Varianten suchen')}
+                  placeholder={tr('Variante, xCU oder Revision suchen')}
+                  value={search}
+                  onChange={(e) => {
+                    find(e.target.value)
+                    move(0)
+                  }}
+                />
+              </>
+            )}
+          </div>
+          <div className="vh-options">
+            {matches.slice(offset, offset + 12).map((row) => {
+              const previous = slots.get(row.xcu)
+              const checked = picked.has(row.variant)
+              return (
+                <label className={checked ? 'vh-option selected' : 'vh-option'} key={row.variant}>
+                  <input
+                    type="checkbox"
+                    aria-label={example ? trialName(row.variant) : row.variant}
+                    checked={checked}
+                    onChange={() =>
+                      choose(
+                        checked
+                          ? selection.filter((k) => k !== row.variant)
+                          : [...selection, row.variant],
+                      )
+                    }
+                  />
+                  <span>
+                    <strong>{example ? trialName(row.variant) : row.variant}</strong>
+                    <small>
+                      {row.xcu}
+                      {!example && (
+                        <>
+                          {' '}
+                          · <code>{short(row.head)}</code>
+                        </>
+                      )}
+                    </small>
+                  </span>
+                  <span className={'state' + (row.released ? '' : ' amber')}>
+                    {!row.released
+                      ? tr('Offen')
+                      : example
+                        ? tr('Freigegeben')
+                        : previous
+                          ? previous.rev === row.head
+                            ? tr('Identisch')
+                            : tr('Geändert')
+                          : tr('Freigegeben')}
+                  </span>
+                </label>
+              )
+            })}
+            {!matches.length && (
+              <p className="pad">{tr('Keine Treffer. Die Auswahl bleibt erhalten.')}</p>
+            )}
+          </div>
+          {matches.length > 12 && (
+            <Pager offset={offset} total={matches.length} size={12} change={move} />
+          )}
+        </section>
+        <section className="card pad stack">
           <div className="vh-line">
             <h2>
-              <Cpu />
-              {example ? 'Winter_02' : tr('Varianten auswählen')}
+              <ListChecks />
+              {tr('Vorprüfung')}
             </h2>
-            <span className="pill">
-              {selection.length} {tr('gewählt')}
-            </span>
+            <strong>{count} xCUs</strong>
           </div>
-          {example ? (
-            <p>
+          {ref && (
+            <div className="vh-strip" aria-hidden="true">
+              {ref.units.map((unit) => (
+                <span key={unit.xcu} className={assigned.has(unit.xcu) ? 'filled' : ''} />
+              ))}
+            </div>
+          )}
+          <div
+            className={'vh-status ' + (plan?.ready ? 'ok' : selection.length ? 'warn' : '')}
+            role="status"
+          >
+            {plan?.ready ? <CheckCircle2 /> : <CircleAlert />}
+            <div>
+              <strong>
+                {!plan
+                  ? tr('Prüfung läuft …')
+                  : plan.ready
+                    ? tr('Zusammenstellung vollständig')
+                    : !selection.length
+                      ? tr('Noch keine Auswahl')
+                      : tr('Bündelung gesperrt')}
+              </strong>
+              {issues.map((value) => (
+                <div key={value}>{value}</div>
+              ))}
+              {!ref && assigned.size < 2 && (
+                <div>{tr('Mindestens zwei verschiedene xCUs auswählen.')}</div>
+              )}
+              {plan?.ready && <div>{tr('Alle ausgewählten Revisionen sind freigegeben.')}</div>}
+            </div>
+          </div>
+          {plan?.integration && observed && <IntegrationResult decision={plan.integration} />}
+          {plan?.integration && !observed && (
+            <p className="notice">
               {tr(
-                'Zum Folgestand gehören dieselben fünf Steuergeräte wie zu Serie_01. Ergänze die fehlende Variante und prüfe anschließend die Änderungen.',
+                'Istbeleg für die gewählten Revisionen laden. Die SHA-256-Werte bezeichnen Softwareartefakte. Die Werkstatt liest keine Fahrzeughardware aus.',
               )}
             </p>
-          ) : (
+          )}
+          {pending.map((row) => (
+            <div key={row.variant} className="vh-line vh-problem">
+              <div>
+                <strong>{example ? trialName(row.variant) : row.variant}</strong>
+                <small>
+                  {[
+                    row.review ? tr('Review offen') : '',
+                    row.missing ? row.missing + tr(' fehlend') : '',
+                    row.flagged ? row.flagged + tr(' auffällig') : '',
+                    row.status === 'ready' ? tr('Freigabe fehlt') : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </small>
+              </div>
+              <button
+                disabled={busy}
+                aria-label={named('{name} prüfen', row.variant)}
+                onClick={async () => {
+                  if (await run({ op: 'select', v: row.variant })) go('Prüfung')
+                }}
+              >
+                {tr('Prüfen')} <ArrowRight />
+              </button>
+            </div>
+          ))}
+          {!example && (
             <>
               <label>
-                {tr('Referenzfahrzeug')}
-                <select value={base} onChange={(e) => reference(e.target.value)}>
-                  <option value="">{tr('Eigenständiger Stand')}</option>
-                  {fleet.map((row) => (
-                    <option key={row.id} value={row.id}>
-                      {row.id} · {row.units.length} xCUs
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p>
-                {ref
-                  ? tr(
-                      'Die Auswahl startet mit den heutigen Revisionen der damaligen Varianten. Die xCU-Menge muss gleich bleiben.',
-                    )
-                  : tr(
-                      'Ohne Referenz entsteht eine eigene Fahrzeuglinie. Es wird keine Sollmenge aus einem früheren Stand geprüft.',
-                    )}
-              </p>
-              <input
-                type="search"
-                aria-label={tr('Varianten suchen')}
-                placeholder={tr('Variante, xCU oder Revision suchen')}
-                value={search}
-                onChange={(e) => {
-                  find(e.target.value)
-                  move(0)
-                }}
-              />
-            </>
-          )}
-        </div>
-        <div className="vh-options">
-          {matches.slice(offset, offset + 12).map((row) => {
-            const previous = slots.get(row.xcu)
-            const checked = picked.has(row.variant)
-            return (
-              <label className={checked ? 'vh-option selected' : 'vh-option'} key={row.variant}>
+                {tr('Fahrzeug-ID')}
                 <input
-                  type="checkbox"
-                  aria-label={example ? trialName(row.variant) : row.variant}
-                  checked={checked}
-                  onChange={() =>
-                    choose(
-                      checked
-                        ? selection.filter((k) => k !== row.variant)
-                        : [...selection, row.variant],
-                    )
-                  }
+                  placeholder={tr('z. B. Versuch_02')}
+                  maxLength={128}
+                  value={id}
+                  onChange={(e) => setId(e.target.value)}
                 />
-                <span>
-                  <strong>{example ? trialName(row.variant) : row.variant}</strong>
-                  <small>
-                    {row.xcu}
-                    {!example && (
-                      <>
-                        {' '}
-                        · <code>{short(row.head)}</code>
-                      </>
-                    )}
-                  </small>
-                </span>
-                <span className={'state' + (row.released ? '' : ' amber')}>
-                  {!row.released
-                    ? tr('Offen')
-                    : example
-                      ? tr('Freigegeben')
-                      : previous
-                        ? previous.rev === row.head
-                          ? tr('Identisch')
-                          : tr('Geändert')
-                        : tr('Freigegeben')}
-                </span>
               </label>
-            )
-          })}
-          {!matches.length && (
-            <p className="pad">{tr('Keine Treffer. Die Auswahl bleibt erhalten.')}</p>
-          )}
-        </div>
-        {matches.length > 12 && (
-          <Pager offset={offset} total={matches.length} size={12} change={move} />
-        )}
-      </section>
-      <section className="card pad stack">
-        <div className="vh-line">
-          <h2>
-            <ListChecks />
-            {tr('Vorprüfung')}
-          </h2>
-          <strong>{count} xCUs</strong>
-        </div>
-        {ref && (
-          <div className="vh-strip" aria-hidden="true">
-            {ref.units.map((unit) => (
-              <span key={unit.xcu} className={assigned.has(unit.xcu) ? 'filled' : ''} />
-            ))}
-          </div>
-        )}
-        <div
-          className={'vh-status ' + (plan?.ready ? 'ok' : selection.length ? 'warn' : '')}
-          role="status"
-        >
-          {plan?.ready ? <CheckCircle2 /> : <CircleAlert />}
-          <div>
-            <strong>
-              {!plan
-                ? tr('Prüfung läuft …')
-                : plan.ready
-                  ? tr('Zusammenstellung vollständig')
-                  : !selection.length
-                    ? tr('Noch keine Auswahl')
-                    : tr('Bündelung gesperrt')}
-            </strong>
-            {issues.map((value) => (
-              <div key={value}>{value}</div>
-            ))}
-            {!ref && assigned.size < 2 && (
-              <div>{tr('Mindestens zwei verschiedene xCUs auswählen.')}</div>
-            )}
-            {plan?.ready && <div>{tr('Alle ausgewählten Revisionen sind freigegeben.')}</div>}
-          </div>
-        </div>
-        {pending.map((row) => (
-          <div key={row.variant} className="vh-line vh-problem">
-            <div>
-              <strong>{example ? trialName(row.variant) : row.variant}</strong>
-              <small>
-                {[
-                  row.review ? tr('Review offen') : '',
-                  row.missing ? row.missing + tr(' fehlend') : '',
-                  row.flagged ? row.flagged + tr(' auffällig') : '',
-                  row.status === 'ready' ? tr('Freigabe fehlt') : '',
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </small>
-            </div>
-            <button
-              disabled={busy}
-              aria-label={named('{name} prüfen', row.variant)}
-              onClick={async () => {
-                if (await run({ op: 'select', v: row.variant })) go('Prüfung')
-              }}
-            >
-              {tr('Prüfen')} <ArrowRight />
-            </button>
-          </div>
-        ))}
-        {!example && (
-          <>
-            <label>
-              {tr('Fahrzeug-ID')}
-              <input
-                placeholder={tr('z. B. Versuch_02')}
-                maxLength={128}
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-              />
-            </label>
-            {id && (!safe(id) || conflict) && (
-              <small className="vh-error">
-                {conflict
-                  ? tr('ID bereits vergeben.')
-                  : tr(
-                      'Mit einem Buchstaben oder Unterstrich beginnen. Keine Leerzeichen verwenden.',
-                    )}
-              </small>
-            )}
-            <Note value={note} change={setNote} />
-            {user !== 'pilot' && <p>{tr('Nur der Calibration Pilot kann bündeln.')}</p>}
-          </>
-        )}
-        <button className="primary" disabled={example ? !plan?.ready : !allowed} onClick={submit}>
-          {example ? (
-            <>
-              <FileCheck2 />
-              {tr('Nachweis ansehen')}
-            </>
-          ) : (
-            <>
-              <CarFront />
-              {tr('Fahrzeug bündeln')}
+              {id && (!safe(id) || conflict) && (
+                <small className="vh-error">
+                  {conflict
+                    ? tr('ID bereits vergeben.')
+                    : tr(
+                        'Mit einem Buchstaben oder Unterstrich beginnen. Keine Leerzeichen verwenden.',
+                      )}
+                </small>
+              )}
+              <Note value={note} change={setNote} />
+              {user !== 'pilot' && <p>{tr('Nur der Calibration Pilot kann bündeln.')}</p>}
             </>
           )}
-        </button>
-        <small>
-          {tr(
-            'Geprüft werden xCU-Zuordnung und lokale Freigaben. Hardware und Softwarekompatibilität sind nicht geprüft.',
+          <button className="primary" disabled={example ? !plan?.ready : !allowed} onClick={submit}>
+            {example ? (
+              <>
+                <FileCheck2 />
+                {tr('Nachweis ansehen')}
+              </>
+            ) : (
+              <>
+                <CarFront />
+                {tr('Fahrzeug bündeln')}
+              </>
+            )}
+          </button>
+          {!plan?.integration && (
+            <small>
+              {tr(
+                'Geprüft werden xCU-Zuordnung und lokale Freigaben. Hardware und Softwarekompatibilität sind nicht geprüft.',
+              )}
+            </small>
           )}
-        </small>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   )
 }
 
@@ -580,6 +611,9 @@ function Evidence({ id, example }: { id: string; example: boolean }) {
             {example ? tr('Winterversuch') : data.project} · {stamp(vehicle.at)} ·{' '}
             {roles[vehicle.user]} · <code title={vehicle.hash}>{short(vehicle.hash)}</code>
           </p>
+          {data.integration && (
+            <IntegrationResult decision={data.integration} before={data.baselineIntegration} />
+          )}
           {baseline ? (
             <div className="vh-baseline">
               <GitCompare />

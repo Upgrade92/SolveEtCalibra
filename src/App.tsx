@@ -1,5 +1,5 @@
 import { useI18n, LanguageSwitch } from './i18n'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   Activity,
   ListChecks,
@@ -40,7 +40,6 @@ import {
 } from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
-import { Vehicle, Trial } from './Vehicle'
 import { Tasks } from './TaskBoard'
 import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
@@ -52,6 +51,9 @@ import { TransferPanel } from './TransferPanel'
 import logo from './mark.svg'
 import { SourceLinks } from './SourceLinks'
 import { DemoIndex, DemoLink } from './DemoGuide'
+
+const Vehicle = lazy(() => import('./Vehicle').then((m) => ({ default: m.Vehicle })))
+const Trial = lazy(() => import('./Vehicle').then((m) => ({ default: m.Trial })))
 
 const nav = {
   Projektübersicht: LayoutDashboard,
@@ -211,7 +213,9 @@ export default function App() {
           {updateReady && (
             <p role="status">{tr('Neue Version verfügbar. Zum Aktualisieren neu laden.')}</p>
           )}
-          <Trial standalone />
+          <Suspense fallback={<p role="status">{tr('Winterversuch wird vorbereitet …')}</p>}>
+            <Trial standalone />
+          </Suspense>
           <SourceLinks />
         </main>
       </Context.Provider>
@@ -442,7 +446,9 @@ export default function App() {
             {page === 'Projektübersicht' ? (
               <Overview />
             ) : page === 'Fahrzeug' ? (
-              <Vehicle />
+              <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                <Vehicle />
+              </Suspense>
             ) : page === 'Aufgaben' ? (
               <Tasks />
             ) : page === 'Vorlagen' ? (

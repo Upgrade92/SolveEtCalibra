@@ -4,9 +4,9 @@
 
 ## Stand am 26.12.2026
 
-E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Nächster Schritt ist **E3 / P4.20** mit Testfällen für versionierte Sollkonfigurationen. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. E3, E4, E5–E8 und die Abnahme durch Fachanwender sind offen.
+E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Ein fachlich freigegebenes E3-Modell, E4, E5–E8 und die Abnahme durch Fachanwender sind offen.
 
-Die lokale Werkstatt ist vor P4.20 auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste fachliche Schritt bleibt **P4.20 · E3 Integrationsregeln**.
+Die lokale Werkstatt ist vor P4.20 auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste fachliche Schritt ist **P4.21 · E4 Datenaustausch**.
 
 ## Priorisierung
 
@@ -60,15 +60,17 @@ Für jede Etappe dokumentiert die zuständige Stelle den geprüften Commit, Eing
 
 ## E3 · Integrationsregeln (P4.20)
 
-1. In `tests/integration-rules.test.ts` mit einem synthetischen Regelkorpus beginnen. Zwei einzeln zulässige Softwarestände gemeinsam verbieten. Hardwarebeleg entfernen, einen falschen Markt einsetzen, RXSWIN ändern und zwei Regelversionen gegeneinander prüfen.
-2. Versionierte Sollstückliste je Fahrzeugfamilie, Geltungszeitraum und Markt mit Pflicht- und optionalen xCUs, Hardwarerevision, Softwarebeleg und RXSWIN-Zuordnung modellieren. Voraussetzungen, Ausschlüsse und Vorrang von Sperren explizit abbilden. Die bisherige Referenzmenge allein genügt dafür nicht.
-3. Vorprüfung, Speichern, Manifest und CLI verwenden dieselbe Entscheidung mit Regel-ID, Grund, Sollversion, Inhaltsprüfsumme und geprüften Istständen. Historische Nachweise mit der damals gebundenen Version nachspielen.
+1. Der [synthetische Regelkorpus](../tests/integration-rules.test.ts) prüft verbotene Kombinationen, Voraussetzungen, fehlende Belege, falschen Markt, RXSWIN-Wechsel und zwei Modellversionen.
+2. Die [versionierte Sollstückliste](INTEGRATION_RULES.md) bindet das Projekt an eine Fahrzeugfamilie, einen Typ und Markt. Gültigkeitszeitraum, Pflicht- und optionale xCUs, Hardwarerevision, Softwarebeleg und RXSWIN-Zuordnung ergänzen die Referenzprüfung. Die Prüfstelle aktiviert die Version. Für eine andere Modellreihe ein eigenes Projekt anlegen.
+3. Vorprüfung, Speichern, Manifest und CLI werten dieselben Regeln aus. Der Nachweis nennt Regel-ID, Grund, Sollversion, Inhaltsprüfsumme und geprüfte Iststände. Der [Browserfall](../e2e/integration-rules.spec.ts) prüft Sperre, erlaubte Messung und Offline-Wiederaufruf. Der Prüfjob kann das Modell über `--model-sha256` unabhängig vorgeben.
 
 **Abnahme.** Je Regel mindestens ein positiver und zwei negative Fälle mit unabhängig festgelegten Ergebnissen. Alle verbotenen Kombinationen auch ohne UI gesperrt. Nach einem Modellwechsel bleiben alte Nachweise reproduzierbar. Vor einem Fachpiloten ist ein fachlich freigegebenes Modell erforderlich.
 
 **Stopp.** Fehlende oder mehrdeutige Zuordnung, unbekanntes Pflichtmerkmal, widersprüchliche Regeln, beschädigte Modellversion oder abweichende CLI-Entscheidung. Aus einer A2L folgt keine Gerätefreigabe.
 
 ## E4 · Datenaustausch und In-Place-Patching
+
+**P4.21** beginnt in `tests/exchange-profile.test.ts` mit unabhängig festgelegten Sollwerten und Ablehnungsfällen für A2L-Achsen und verbale Umrechnungstabellen. Danach folgen CDF-Profil und Patching mit getrennten Gegenproben.
 
 | Teilpaket | Abnahme | Stopp |
 | --- | --- | --- |

@@ -1,4 +1,5 @@
 import { composition, type Project } from './core'
+import { evaluateIntegration, observationsSchema, type Observations } from './integrationRules'
 import type { VariantSummary } from './overview'
 
 export function vehicleIndex(p: Project) {
@@ -26,8 +27,22 @@ export function vehiclePlan(
   summaries: VariantSummary[],
   variants: string[],
   baseline?: string,
+  observed?: Observations,
 ) {
-  const { missing, extra, duplicates, ready } = composition(p, variants, baseline)
+  const { members, missing, extra, duplicates, ready } = composition(p, variants, baseline)
   const rows = new Map(summaries.map((row) => [row.variant, row]))
-  return { missing, extra, duplicates, ready, selected: variants.map((v) => rows.get(v)!) }
+  const integration = evaluateIntegration(
+    p,
+    members,
+    observationsSchema.optional().parse(observed),
+    new Date().toISOString().slice(0, 10),
+  )
+  return {
+    missing,
+    extra,
+    duplicates,
+    ready: ready && (!integration || integration.passed),
+    integration,
+    selected: variants.map((v) => rows.get(v)!),
+  }
 }

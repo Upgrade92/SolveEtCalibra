@@ -100,3 +100,15 @@ Für die Versionsübernahme zusätzlich das vorherige Produktionspaket in einem 
 - [Unit- und Integrationsfälle](../tests/i18n.test.ts) prüfen Vorrang der Sprachwahl, gesperrten Speicher, benannte Platzhalter, Fehlercodes, Rollennamen und die Zuordnung aller 50 Kapitel zu Film und Startsekunde. Die zweisprachige Suche in Orion GT muss denselben Journalinhalt erhalten.
 - [Browserfälle](../e2e/i18n.spec.ts) wechseln DE → EN → DE bei offenem Entwurf und im Dialog. Sie prüfen den gespeicherten Wert nach dem Neuladen, dieselbe Projektadresse, einen bestehenden Importfehler, die Auswahl im Winterversuch und die Wiedergabeposition der Videoanleitung. Die englische Druckansicht wird mit dem aktiven Auditfilter geprüft.
 - Stopp bei abweichenden Bytes im JSON-Projektexport oder Fahrzeugmanifest, Verlust einer Eingabe, einem geänderten Berechtigungszustand oder einer verschobenen Kapitelzuordnung. Die Tests ersetzen keine fachliche Sprachabnahme.
+
+## E3 · G07 und G08
+
+| Stufe | Unabhängig vorgegebene Erwartungen |
+| --- | --- |
+| [Regelkorpus](../tests/integration-rules.test.ts) | E1 mit B1 zulässig. E1 mit B2 trotz vorhandener Bremse unzulässig. E2 mit B2 verlangt die Bremse. Bei gleichzeitigem Ausschluss und fehlender Voraussetzung müssen beide Gründe vorliegen. |
+| Identität und Beleg | Jeweils fehlende und falsche Hardware, Software, Prüfsumme, RXSWIN und Revision sperren. Typ, Familie, Markt, Pflichtmenge, Fremd- und Doppelbelege, Modellwechsel, Gültigkeitsgrenzen und konkurrierende Attributschreibweisen getrennt prüfen. |
+| Replay | Trotz neu berechnetem äußerem Ereignishash geänderte Hardware oder beschädigtes Modell ablehnen. Nach dem Wechsel von v1 auf v2 beide Stände über JSON und SQLite rekonstruieren. Ein früheres Manifest muss bytegleich bleiben. |
+| Prüfprozess | Externer CLI-Aufruf mit passender, abweichender und syntaktisch ungültiger Modellprüfsumme. Exitcodes 0, 2 und 1. Keine Artefaktwerte in der Prozessausgabe. |
+| [Browser](../e2e/integration-rules.spec.ts) | Manipuliertes Paket abweisen. Als Prüfstelle aktivieren, als Pilot gesperrtes Paar trotz freigegebener Köpfe ablehnen, Sprache wechseln, Istbeleg ersetzen, bei ungültiger Datei sperren und den zulässigen Nachweis offline wieder abrufen. |
+
+Vor einem Fachpiloten bleiben unabhängige Sollentscheidungen der Fahrzeugarchitektur, freigegebene Register und nachvollziehbare Messquellen erforderlich.

@@ -1,4 +1,5 @@
 import type { ProjectEntry } from './projects'
+import type { Observations, Policy } from './integrationRules'
 import type { vehicleEvidence } from './vehicleEvidence'
 import type { vehicleIndex, vehiclePlan } from './vehicles'
 import type { TaskQuery, TaskDetailQuery, taskList, taskDetail, taskOptions } from './tasks'
@@ -110,9 +111,16 @@ export type Read =
   | { op: 'projects' }
   | { op: 'exampleProject' }
   | { op: 'verifyVehicle'; example?: boolean; id: string; file: File }
+  | { op: 'integrationPolicy' }
   | { op: 'vehicles'; example?: boolean }
   | { op: 'vehicleEvidence' | 'vehicleFile'; id: string; example?: boolean }
-  | { op: 'vehiclePlan'; variants: string[]; baseline?: string; example?: boolean }
+  | {
+      op: 'vehiclePlan'
+      variants: string[]
+      baseline?: string
+      example?: boolean
+      observed?: Observations
+    }
   | ({ op: 'tasks' } & TaskQuery)
   | ({ op: 'taskDetail' } & TaskDetailQuery)
   | { op: 'taskOptions'; group: string }
@@ -189,6 +197,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   vehicleFile: Transfer
   exampleProject: Transfer
   verifyVehicle: { matches: boolean; hash: string }
+  integrationPolicy: Policy | null
   vehicles: ReturnType<typeof vehicleIndex>
   vehiclePlan: ReturnType<typeof vehiclePlan>
   permissions: { keys: string[]; groups: string[] }

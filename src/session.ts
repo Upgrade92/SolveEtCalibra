@@ -381,6 +381,8 @@ export function createSession(
         return vehicleEvidence(await source(r.example), r.id)
       case 'vehicleFile':
         return vehicleFile(await source(r.example), r.id)
+      case 'integrationPolicy':
+        return p.integration ?? null
       case 'vehicles':
         return vehicleIndex(await source(r.example))
       case 'vehiclePlan': {
@@ -390,6 +392,7 @@ export function createSession(
           r.example ? summarize(project) : (summaries ??= summarize(p)),
           r.variants,
           r.baseline,
+          r.observed,
         )
       }
       case 'merge': {

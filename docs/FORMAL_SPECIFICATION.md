@@ -136,6 +136,19 @@ Eine gespeicherte Zuordnung verwendet den gewählten Variantennamen aus dem Erei
 
 Das Manifest M(P,F) wird durch das Journal bis einschließlich F bestimmt. Für jede zulässige Fortschreibung J gilt M(P ⧺ J,F) = M(P,F). Der Dateivergleich prüft die exakten UTF-8-Bytes der kanonischen Darstellung. Die unabhängige CLI prüft vor der Ableitung auch den Rest des vorgelegten Journals. Die Funktion gibt keine Aussage zu Hardware, Ziel-VIN, tatsächlicher ECU-Firmware oder Vertrauenswürdigkeit einer Identität ab.
 
+### E3 · Entscheidungsbedingung für modellgebundene Stände
+
+Ergänzung zu INV-01, INV-03, INV-06 und INV-07. P bezeichnet das letzte aktivierte Modell im Präfix vor dem Fahrzeugereignis, H den SHA-256-Wert seiner kanonischen Darstellung. Nur die Prüfstelle darf P mit Kommentar setzen. Eine Folgeversion verlangt unveränderte Zielkennung und eine strikt höhere Versionsnummer. Jede Alternative muss in mindestens einer widerspruchsfreien Auswahl mit mindestens zwei xCUs erreichbar sein. Eine ausgeschöpfte Suchgrenze verhindert die Aktivierung.
+
+Ohne P gilt der bisherige Pfad nur für Befehle ohne Istbeleg. Mit P ist die Bündelung genau dann zulässig, wenn neben den bisherigen Bedingungen alle folgenden Aussagen gelten.
+
+1. Modellhash, Familie, Typ und Markt des Belegs stimmen mit P überein. Das UTC-Ereignisdatum liegt im geschlossenen Gültigkeitsintervall.
+2. Die Pflichtmenge ist Teilmenge von S und S ist Teilmenge der Modellmenge. Jede ausgewählte xCU hat genau eine Istzeile und es gibt keine andere Zeile.
+3. Jeder Revisionshash stimmt mit dem gewählten Kopf überein. Die zugelassene Software nennt genau eine passende Hardware, Artefaktprüfsumme und RXSWIN-Zuordnung. Kein belegtes RXSWIN-Revisionsattribut widerspricht ihr.
+4. Für jede Regel mit wahrer Quellbedingung muss der Zielstand bei `requires` vorliegen und bei `excludes` fehlen. Die Konjunktion aller Ergebnisse verhindert, dass eine spätere Regel eine Sperre aufhebt.
+
+Die Nachbedingung umfasst die unter H getroffene Entscheidung. Eine Änderung der aktiven Version verändert keine früheren Fahrzeugnachweise. Geprüft werden eingereichte Belege. Eine kontrollierte Herkunft ist außerhalb dieses lokalen Modells sicherzustellen.
+
 ## Adressierung lokaler Arbeitsprojekte
 
 Die Speicherabbildung S ordnet einer lokalen ID d genau ein SQLite-Abbild zu. Der feste Eintrag `default` adressiert den bisherigen Stand. Die lokale ID ist unabhängig von Projektname und Ereignishash. Für d ≠ e darf S(d) = S(e) gelten. Eine Worker-Sitzung bindet d bis zu ihrem Ende.

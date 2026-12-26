@@ -21,6 +21,17 @@ Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfs
 | Kalibrieringenieur | Calibration Engineer |
 | Prüfstelle | Type Approval Authority |
 
+## Neu · Integrationsregeln für Orion GT
+
+Zwei einzeln zugelassene Softwarestände können zusammen gesperrt sein. Unter **Fahrzeug → Neuer Stand → Integrationsregeln** kannst du das mit drei synthetischen JSON-Dateien nachvollziehen. Die Dateien stehen auch direkt im aufklappbaren Bereich zum Download bereit.
+
+1. Eine **Kopie des unveränderten Orion-GT-Beispiels** öffnen. Unter **Prüfung** als **Prüfstelle** das Review für Basis begründen und bestätigen. Anschließend als **Kalibrierpilot** die Revision mit Kommentar freigeben.
+2. Unter **Fahrzeug** als **Prüfstelle** die Integrationsregeln öffnen. [Beispielmodell](examples/e3/orion-model.json) laden, Zuordnungen prüfen, Aktivierung begründen und bestätigen. Das Modell ist ab jetzt für alle neuen Bündelungen dieses Projekts verbindlich. Ein Wechsel erfordert eine höhere Version für dasselbe Ziel.
+3. Als **Kalibrierpilot** die Varianten **Basis** und **Getriebe** wählen. Über **Istbeleg laden** das [unzulässige Paar](examples/e3/orion-blocked.json) prüfen. Die Regel `GT-01` sperrt die Kombination. Den [zulässigen Istbeleg](examples/e3/orion-pass.json) laden. Das Prüfprotokoll nennt die geprüften Revisionen.
+4. Eine neue Fahrzeug-ID und einen Kommentar eingeben, bündeln und das Manifest speichern. Für eigene Stände die **Istvorlage für Auswahl** mit unabhängig erhobenen Daten vervollständigen. Die Werkstatt liest keine Fahrzeughardware aus.
+
+[Modellformat, Sperren und CLI-Prüfung](docs/INTEGRATION_RULES.md) · Für eine fachliche Freigabe fehlen ein extern bestätigtes Modell und vertrauenswürdige Istbelege.
+
 ## Vier Kurzvideos mit interaktiver Schrittfolge
 
 [Videoanleitungen öffnen](https://upgrade92.github.io/SolveEtCalibra/?film=01) oder in **Kalibrierdaten → 4 Kurzvideos** starten. Wähle eine Karte und dann Wiedergabe. Die Pfeile und die Kapitelliste pausieren am gewählten Schritt. Die Anleitung öffnet in einem eigenen Tab ohne Zugriff auf den Projektspeicher. Für Details das Video im Vollbild ansehen.
@@ -159,9 +170,11 @@ Dieser Modus verlangt `--vehicle` und `--manifest` zusammen. `--baseline` forder
 
 | Exitcode | Fahrzeugprüfung |
 | ---: | --- |
-| 0 | Dateibytes und gegebenenfalls verlangte Referenz stimmen überein |
+| 0 | Dateibytes und gegebenenfalls verlangte Referenz und Modellprüfsumme stimmen überein |
 | 1 | Aufruf oder Datei unbrauchbar, Fahrzeug unbekannt oder Journal ungültig |
-| 2 | Gültiges Projekt, Nachweis oder angeforderte Referenz weicht ab |
+| 2 | Gültiges Projekt, Nachweis, angeforderte Referenz oder Modellprüfsumme weicht ab |
+
+Für verbindliche E3-Prüfungen zusätzlich `--model-sha256` mit der unabhängig festgelegten Sollprüfsumme angeben. Ein Stand ohne Modell verfehlt diese Bedingung ebenfalls. [Beispielaufruf](docs/INTEGRATION_RULES.md)
 
 Die Datei enthält Projekt- und Zweignamen, Prüfattribute, Zeitpunkte und Rollen. Vertraulich aufbewahren. Eine Neuspeicherung mit anderer Formatierung ändert die Bytes. Ein Treffer belegt die Übereinstimmung mit dem vorgelegten Projekt. Für Echtheit, tatsächlichen Einbau und technische Kompatibilität braucht es weitere Belege. Ein Manifest allein kann kein Projekt wiederherstellen.
 
