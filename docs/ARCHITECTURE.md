@@ -16,7 +16,7 @@ flowchart TB
   host -->|nur Programmdateien| app
 ```
 
-Der Browser hält genau ein aktives Projekt mit mehreren xCUs. Eine Projektkopie lässt sich als Snapshot austauschen. Der Empfänger prüft die Herkunft separat. Es gibt keine zentrale Identität, Synchronisation oder Verbindung zum Fahrzeug. Die vier lokalen Rollen sind Prozesssimulationen innerhalb eines vertrauenswürdigen Browserprofils. Eine unabhängige Freigabe erfordert einen externen Identitäts- und Signaturnachweis.
+Jeder Werkstatt-Tab bindet genau ein lokales Projekt mit mehreren xCUs. Mehrere Projekte können im selben Profil gleichzeitig geöffnet sein. Eine Projektkopie lässt sich als Snapshot austauschen. Der Empfänger prüft die Herkunft separat. Es gibt keine zentrale Identität, Synchronisation oder Verbindung zum Fahrzeug. Die vier lokalen Rollen sind Prozesssimulationen innerhalb eines vertrauenswürdigen Browserprofils. Eine unabhängige Freigabe erfordert einen externen Identitäts- und Signaturnachweis.
 
 ## C4 · Container und Komponenten
 
@@ -73,13 +73,24 @@ OPFS nutzt vollständige SQLite-Abbilder über austauschbare Dateischreiber. Fal
 
 Der [Build des Service Workers](../scripts/offline.mjs) erzeugt aus Pfaden und Inhalten einen Cache-Namen für den jeweiligen Anwendungspfad. Der Worker fordert alle Dateien unter Umgehung des lokalen HTTP-Caches an und aktiviert die Ausgabe erst nach erfolgreichem Befüllen des Anwendungscaches. Offene Tabs werden übernommen und bei einem Wechsel der Steuerung benachrichtigt. Sie laden ihre Formulare nicht automatisch neu. Navigationen verwenden das aktuelle HTML. Für bereits laufende Anwendungen kann der Worker Dateien im Verzeichnis `assets/` zusätzlich in den beiden zuletzt angelegten älteren Caches desselben Geltungsbereichs nachschlagen. Weitere Caches dieses Pfades entfernt er bei der Aktivierung. Diese Ablage enthält nur statische Ressourcen. Projektstände verbleiben im lokalen Projektspeicher. Ein über mehrere Ausgaben offener Tab sollte rechtzeitig gespeichert und neu geladen werden.
 
+## Lokale Projekte und Wiederanlauf
+
+[projects.ts](../src/projects.ts) trennt die Adresse eines Projekts von den Journalinhalten. Ein Worker bleibt ab der ersten Nachricht an eine Adresse gebunden. Der feste Eintrag `default` bezeichnet das bestehende Stammprojekt. [storage.ts](../src/storage.ts) öffnet weiter `SolveEtCalibra-v1` mit Store `state` und dem bisherigen Schlüssel `mode`. Das Stammprojekt nutzt je nach bisherigem Modus `solve-et-calibra-v1.sqlite` im OPFS oder den IndexedDB-Schlüssel `project`. Die Übernahme liest das Abbild am bisherigen Ort, ohne es neu zu schreiben. Die Web-Lock-Sperre behält ihren Namen für gleichzeitig offene frühere Ausgaben.
+
+Weitere Projekte erhalten eine UUID v4. Die Schlüssel `entry:<id>` und `project:<id>` enthalten den lokalen Verzeichniseintrag und die eigenen SQLite-Bytes. Beide werden in einer IndexedDB-Transaktion per `add` angelegt. Eine solche Transaktion kann Verzeichnis und Abbild gemeinsam zurückrollen, auch wenn das Stammprojekt OPFS verwendet. Die Namensprüfung trimmt und normalisiert nach NFC. Leere Namen, mehr als 80 UTF-16-Codeeinheiten, Steuerzeichen und bei Kleinschreibung schon belegte Namen werden abgewiesen. Die Namensprüfung erfolgt unter derselben Sperre wie die Buchung. Eine Sicherung enthält weiterhin ausschließlich das fachliche Projekt im bestehenden Format. Ein neuer lokaler Name einer Kopie ändert keinen früheren Hash.
+
+[ProjectPanel.tsx](../src/ProjectPanel.tsx) zeigt den gebundenen Eintrag. Neue Tabs erhalten die ID im Fragment `#project=<id>`. Sie gelangt beim Seitenabruf nicht in die HTTP-Anfrage. Ein bestätigter Wechsel ersetzt die Adresse und lädt den Tab neu. Ein isolierter Wechsel des Fragments im laufenden Tab wird zurückgenommen. Auf diese Weise können auch bei identischen Varianten und Endhashes weder Vorschauen noch Entwürfe oder Rollen zwischen Projekten wandern. Ein ungültiges Ziel, eine fehlende Datei bei gesetztem Modus oder ein fehlgeschlagenes Replay führen zum Fehlerbildschirm. Kann der Worker das Verzeichnis noch lesen, bietet er die übrigen Ziele zur expliziten Auswahl an. Die Vorführung öffnet auch im Fehlerfall kein Verzeichnis.
+
 ## Worker-Protokoll
 
 Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nacheinander und antwortet pro ID mit einem Ergebnis oder einem Fehler. Die Nachrichtentypen stehen in [protocol.ts](../src/protocol.ts). [engine.worker.ts](../src/engine.worker.ts) bindet SQLite, Speicher und Merge-Worker an. [session.ts](../src/session.ts) verwaltet die aktive Variante, [projection.ts](../src/projection.ts) liefert die angeforderten Ausschnitte.
 
 | Operation | Eingabe | Ergebnis für die Oberfläche |
 | --- | --- | --- |
-| `open`, `select` | Start oder Varianten-ID | Speicherart, Projektname, Variantenübersicht, Softwarestand, Hashes, Freigabestatus, Zähler, Gruppen und erste Seite |
+| `recoverProject` | Nach Fehler beim Öffnen des Arbeitsprojekts und lesbarem Verzeichnis, freier lokaler Name und JSON- oder SQLite-Datei | Prüfung und Neuanlage mit eigener ID ohne Überschreiben des beschädigten Standes. Im Beispiel und bei intakter Sitzung gesperrt |
+| `projects` | Aktive Variante und erwarteter Endhash | Lokale Adressen und Namen, ohne Projektinhalte |
+| `createProject` | Name, erwarteter Stand und Kopie oder gültige Importvorschau, bei A2L zusätzlich Administrator, Kommentar, Variante und xCU | Neue Adresse erst nach erfolgreicher Speicherung. Aktive Sitzung bleibt unverändert |
+| `open`, `select` | Start mit optionaler Projekt-ID oder Varianten-ID | Lokaler Eintrag, Speicherart, Projektname, Variantenübersicht, Softwarestand, Hashes, Freigabestatus, Zähler, Gruppen und erste Seite |
 | `apply` | Akteur, Begründung, typisiertes Kommando und erwarteter Endhash | Aktualisierte Übersicht nach erfolgreichem Speichern |
 | `overview` | xCU, Status, Suchbegriff, Position | Zähler der gefilterten Grundmenge und bis zu zwölf Varianten mit Prüfstatus |
 | `peers` | Auswahl der Referenzvarianten, Filter, Suchtext und Position | Zahl unterschiedlicher Revisionshashes, Zähler und bis zu zwölf Parameter mit Zielwert, Quartilen, Bereich und Wertung |
@@ -131,7 +142,7 @@ Das eigenständige [Prüfkommando](../scripts/check-project.mjs) liest höchsten
 
 Eine Sitzung hält höchstens eine offene Importvorschau. Ein neuer Importversuch, ein Variantenwechsel oder das erfolgreiche Speichern verwerfen sie. Eine verspätete Abbruchnachricht kann nur die passende Vorschau entfernen. Bei A2L-Vorschauen bindet die Domäne die ausgewählte Quelle und das daraus erzeugte Schema an dieselbe Vorschau. Die Bestätigung übergibt Aktion und Ziel. Nur der Worker hat Zugriff auf die vorbereitete Datenstruktur. Dieselbe Befehlsprüfung gilt für die direkte Anwendung und die Übernahme einer Vorschau. Bei einer Migration entsteht der Schemavergleich erst auf Anforderung oder bei der Übernahme. Das Ergebnis wird für dieselbe unveränderliche Ausgangsstruktur wiederverwendet. Im Journal steht weiterhin die Quelle, aus der das Schema beim Replay neu aufgebaut wird.
 
-Ein Projektwechsel über eine neue A2L oder einen Snapshot erfordert die explizite Ersetzungsbestätigung. Bei einem Speicherfehler bleibt der vorherige Stand aktiv. Nach einem Worker-Abbruch lädt ein Neustart den letzten persistenten Stand.
+Die Oberfläche legt neue A2L-Projekte separat an. Eine Sicherung wird standardmäßig unter einer neuen ID wiederhergestellt. Nur eine ausdrücklich gewählte und bestätigte Ersetzung darf das aktive Journal austauschen. Bei einem Speicherfehler bleibt der vorherige Stand aktiv. Nach einem Worker-Abbruch lädt ein Neustart den letzten persistenten Stand.
 
 Der Domänen-Worker führt auch die Statistik aus. Für große Merges gehen disjunkte lexikografisch sortierte Schlüsselbereiche an bis zu vier Worker. Die Zusammensetzung folgt der Bereichsfolge. Keine Zeit- oder Zufallsdaten als implizite Eingaben der Domäne. Eine Grenze für Bytes, Blocktiefe und Anzahl Parameter schützt den Speicher. 16,7 ms pro Frame sind ein Messziel auf definierter Referenzhardware.
 

@@ -46,3 +46,9 @@ Der [Prüfbericht](VALIDATION.md) ordnet die tatsächlich ausgeführten Unit-, P
 Die [Erweiterung E1](PRODUCT_ROADMAP.md) unterstützt INV-01 und INV-07. Die verantwortliche Person bestimmt bei der Bündelung, ob ein eigenständiges Fahrzeug oder ein Folgestand vorliegt. Eine Referenz verlangt die exakte Menge der damaligen xCUs. Für einen vorgeschriebenen Folgestand muss der nachgelagerte Prüfjob die erwartete Referenz separat vorgeben. Die Zeitstempel und Rollen sind lokale Angaben. Die technische Zuordnung ersetzt keine Prüfung von Hardware, tatsächlichem Einbau, sicherem Fahrverhalten oder Rechtskonformität.
 
 Das Beispiel wird isoliert aus synthetischen Befehlen erzeugt. Die Dateiprüfung liest nur lokal. Der vollständige Projektexport enthält das Journal. Der kleinere Fahrzeugnachweis kann ebenfalls vertrauliche Informationen enthalten, darunter Projekt- und Zweignamen sowie frei erfasste Prüfattribute. Beide unterliegen den Schutz- und Löschvorgaben des Betreibers.
+
+## Lokale Arbeitsprojekte
+
+E2 trennt die Speicheradressen mehrerer Projekte innerhalb eines Browserprofils. Die bisherige Ablage wird als Stammprojekt weiterverwendet. Eine lokale Kopie kann identische Ereignisse und Prüfsummen haben. Für die Zuordnung vor einer Änderung sind der angezeigte lokale Name und die ID im Projektmenü maßgeblich. Eine Wiederherstellung mit neuer ID verändert das ursprüngliche Projekt nicht. Die Funktion zum ausdrücklichen Ersetzen wirkt auf das aktive Projekt samt Verlauf.
+
+Alle Projekte teilen die Speicherquote und die Zugriffsgrenze der Origin. Das Löschen der Websitedaten kann sämtliche lokalen Stände entfernen. Sicherungsdateien und getrennt verwahrte Prüfsummen je Projekt sind erforderlich, wenn die Daten erhalten bleiben sollen. Die lokale ID kann in Verlauf und Lesezeichen des Browsers stehen. Der Praxisbetrieb erfordert separate Vorgaben für die Aufbewahrung, Zugriffskontrolle und Wiederherstellung. [Abnahme und offene Grenzen](VALIDATION.md).

@@ -135,3 +135,14 @@ Ergänzung zu INV-01 und INV-07. Für eine Auswahl V sei X die Folge der xCU-Ken
 Eine gespeicherte Zuordnung verwendet den gewählten Variantennamen aus dem Ereignis und den eingefrorenen Hash zur jeweiligen xCU. Urheberzweig und freigebender Zweig können anders heißen. Die Vorprüfung ist ein Lesevorgang. Erst die Domäne prüft zusätzlich Rolle, ID und Kommentar. Die Sitzung verlangt den erwarteten Journalstand. Ein Fehler erzeugt kein neues Fahrzeug.
 
 Das Manifest M(P,F) wird durch das Journal bis einschließlich F bestimmt. Für jede zulässige Fortschreibung J gilt M(P ⧺ J,F) = M(P,F). Der Dateivergleich prüft die exakten UTF-8-Bytes der kanonischen Darstellung. Die unabhängige CLI prüft vor der Ableitung auch den Rest des vorgelegten Journals. Die Funktion gibt keine Aussage zu Hardware, Ziel-VIN, tatsächlicher ECU-Firmware oder Vertrauenswürdigkeit einer Identität ab.
+
+## Adressierung lokaler Arbeitsprojekte
+
+Die Speicherabbildung S ordnet einer lokalen ID d genau ein SQLite-Abbild zu. Der feste Eintrag `default` adressiert den bisherigen Stand. Die lokale ID ist unabhängig von Projektname und Ereignishash. Für d ≠ e darf S(d) = S(e) gelten. Eine Worker-Sitzung bindet d bis zu ihrem Ende.
+
+- **Lesen** einer bekannten ID liefert ausschließlich das geprüfte S(d). Unbekannte IDs und fehlende registrierte Abbilder erzeugen einen Fehler. Die Erstanlage ist auf das neue Stammprojekt beschränkt.
+- **Speichern** prüft unter der Schreibsperre, ob der beim letzten Öffnen oder Speichern beobachtete Dateihash weiter gilt. Nur dann darf S′ = S ⊕ {d ↦ B} für das geprüfte Folgeabbild B gelten. Alle anderen Einträge bleiben gleich. Eine Ersetzung des vollständigen Journals verlangt zusätzlich eine ausdrückliche Bestätigung.
+- **Anlegen** verwendet eine frische ID e ∉ dom S und einen freien lokalen Namen. Der Verzeichniseintrag und S′(e) werden gemeinsam sichtbar. Für jedes d ∈ dom S bleibt S′(d) = S(d). Eine Kopie erhält das vollständige bisherige Journal unverändert. Eine bestätigte Importvorschau kann nur einmal erfolgreich verwendet werden.
+- **Abbruch** vor dem Commit lässt S unverändert. Bei Abbruch der Rückmeldung nach dem Commit kann das neue vollständige Projekt bereits sichtbar sein. Ein Neustart muss deshalb das Verzeichnis neu lesen. Ein Benutzer kann anschließend den Stand prüfen.
+
+INV-01 gilt innerhalb jedes übernommenen Journals. Die lokale Zuordnung ist kein übertragbarer Herkunftsnachweis.

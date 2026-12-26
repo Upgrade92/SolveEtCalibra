@@ -73,3 +73,16 @@ Mit Node 24 und der Lockdatei arbeiten. npm ci, npm test, npm run build und npm 
 Sollwerte im Winterversuch sind fünf xCUs, zwei geänderte Revisionen, eine Änderung mit Prüfbezug, EgrLimit von 28 % auf 26 % und ShiftUp von 3.200 auf 3.300 rpm. Die Prüfung umfasst keine fachliche Freigabe dieser synthetischen Werte.
 
 Der Direktaufruf über den Vorführlink wird zusätzlich mit leerem Profil und nach Offline-Neustart geprüft. Beide Male muss die IndexedDB-Datenbank des Arbeitsprojekts fehlen. Import, globaler Projektexport und der Name des regulären Beispielprojekts dürfen in der Vorführung nicht auftauchen.
+
+## E2 · Getrennte lokale Arbeitsprojekte
+
+| Prüfebene | Gegenprobe und erwartetes Verhalten |
+| --- | --- |
+| [Speichermodell](../tests/projects.test.ts) | Zwei verschiedene SQLite-Abbilder mit Zweig Base 100-mal abwechselnd öffnen und jedes Byte vergleichen. Unbekannte ID, fehlendes Abbild, verwaister Eintrag, geänderter Name, doppelter Name, veralteter Hash und fehlgeschlagene Buchung sperren. |
+| [Sitzung](../tests/project-session.test.ts) | Eine Kopie behält alle Ereignisse. Eine fehlgeschlagene Sicherungsübernahme darf mit derselben Vorschau wiederholt werden. Nach Erfolg oder Verwerfen sperrt das Ticket. Ein neues A2L-Projekt verlangt Administrator und Kommentar. Die direkte Vorführung darf keine Projektliste anfordern. |
+| [Browser](../e2e/projects.spec.ts) | Parallele Tabs, unveröffentlichter Kommentar, zwei gleichnamige Varianten, gezielt veralteter Schreiber und Offline-Neustart. 100 neue Worker nacheinander bei abgeschaltetem Netz starten und über ID, Variante und Rohwert kontrollieren. Fehlende Stammdatei und unbekannte ID dürfen kein anderes Projekt automatisch aktivieren. |
+| Wiederherstellung | JSON und SQLite herunterladen, den ursprünglichen Stand ändern, den Import abbrechen und dann separat bestätigen. Das erneut exportierte Ergebnis muss bytegleich sein. [Gezielter Ersatz](../e2e/workbench.spec.ts) bleibt bis zur ausdrücklichen Bestätigung gesperrt. |
+| Einzige lokale Datei beschädigt | Ein frisches Profil verwenden, die Sicherung exportieren und die Stammdatei absichtlich beschädigen. Eine veränderte Sicherung muss scheitern, danach muss die Originaldatei unter neuem Namen und eigener ID starten. Beschädigtes Original und erneuter Export jeweils bytegleich zur eigenen Referenz. |
+| Fehler während der Anlage | In einem isolierten Browserprofil nach Anforderung der ersten IndexedDB-Einfügung einen Quotenfehler auslösen. Beim nächsten Versuch beide Einfügungen anfordern und die Transaktion abbrechen. Beide Male den Schlüsselsatz direkt prüfen. Erst ein erfolgreicher dritter Versuch darf genau einen Eintrag sichtbar machen. |
+
+Für die Versionsübernahme zusätzlich das vorherige Produktionspaket in einem temporären Profil öffnen. OPFS und IndexedDB getrennt prüfen. Einen Wert ändern und den SHA-256-Wert des gespeicherten Abbilds bestimmen. Das neue Paket unter derselben Origin laden, den Wert kontrollieren, eine Kopie anlegen und öffnen. Bei beiden Schritten den ursprünglichen Speicherort erneut lesen und die Prüfsumme vergleichen.

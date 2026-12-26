@@ -55,6 +55,10 @@ Der Befund bezieht sich jeweils auf den Ausgangsstand. Die Etappen mit Zuständi
 | G17 · A, BM | Kleine Varianten und große Einzelstände lassen sich nicht auf kombinierte Last hochrechnen. | Referenzhardware, kalte und warme Läufe, Antwortperzentile, Spitzenspeicher einschließlich WASM, Quoten und Wiederanlauf. Gleicher Export vor und nach Neustart. | E2, E7 |
 | G18 · Q, CM | CI, SBOM, Tests und lokale Dokumentation existieren. Unabhängige Eignungsbewertung und Betriebsnachweise fehlen. | Fehlermöglichkeitsanalyse pro Nutzungsfall, Rückverfolgbarkeit, unabhängige Sicherheits- und Fachprüfung, Wiederherstellung und Rücknahme einer fehlerhaften Version üben. | E7 |
 
+## Stand nach E2
+
+Die Tabelle dokumentiert den Ausgangsbefund. Bei G06 ergänzen [lokale Projekte](../src/projects.ts) und [getrennte Ablage](../src/storage.ts) den isolierten Winterversuch. Die [Browserprüfung](../e2e/projects.spec.ts) testet getrennte Stände, Rückspiel, Speicherausfall und Wiederanlauf. Die Last- und Betriebsziele aus G17 bleiben für E7 offen. Für G07 und G08 fehlen weiterhin ein fachlich freigegebenes Sollmodell und unabhängige Referenzentscheidungen.
+
 ## Pilotgespräche und fairer Vergleich
 
 Für ein Erstgespräch je eine konkrete Entscheidung vorführen. In einem domänenübergreifenden Integrationsgespräch (AU) fällt ein fehlendes Steuergerät auf. Im Gespräch zur Build-Automatisierung (BM) scheitert ein ausgetauschtes Manifest. Bei einer Versuchsübergabe (VW) wird der Stand vor den letzten Änderungen reproduziert. Vor einem Pilotversuch sind die reale Topologie, führenden Identifikatoren, genehmigten Werkzeuge, Pflichtberichte und erlaubten Datenflüsse mit dem Betreiber zu klären.

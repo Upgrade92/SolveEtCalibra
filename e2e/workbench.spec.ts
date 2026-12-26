@@ -141,6 +141,8 @@ test('E01 exported SQLite restores only after confirmation', async ({ page }) =>
     mimeType: 'application/octet-stream',
     buffer: (await import('node:fs')).readFileSync(path),
   })
+  await expect(page.getByLabel('Wiederherstellungsziel')).toHaveValue('separate')
+  await page.getByLabel('Wiederherstellungsziel').selectOption('replace')
   await expect(button(page, 'Import übernehmen')).toBeDisabled()
   await page.getByRole('checkbox').check()
   await button(page, 'Import übernehmen').click()

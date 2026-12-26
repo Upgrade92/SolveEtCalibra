@@ -1,3 +1,4 @@
+import type { ProjectEntry } from './projects'
 import type { vehicleEvidence } from './vehicleEvidence'
 import type { vehicleIndex, vehiclePlan } from './vehicles'
 import type { TaskQuery, TaskDetailQuery, taskList, taskDetail, taskOptions } from './tasks'
@@ -40,6 +41,7 @@ export type CatalogueQuery = {
 }
 export type Catalogue = { rows: Row[]; detail?: Detail; offset: number; total: number }
 export type View = {
+  project?: ProjectEntry
   name: string
   v: string
   storage: string
@@ -79,7 +81,7 @@ export type SchemaAction = 'add' | 'new' | 'migrate'
 type Context = { v: string; expected: string }
 type Actor = { user: User; note: string }
 export type StateRequest =
-  | { op: 'open'; example?: boolean }
+  | { op: 'open'; example?: boolean; projectId?: string }
   | ({
       op: 'reviseTemplate'
       template: string
@@ -105,6 +107,7 @@ export const peerSize = 12
 export const templateSize = 12
 export const taskSize = 12
 export type Read =
+  | { op: 'projects' }
   | { op: 'exampleProject' }
   | { op: 'verifyVehicle'; example?: boolean; id: string; file: File }
   | { op: 'vehicles'; example?: boolean }
@@ -134,12 +137,23 @@ export type Read =
   | { op: 'keys'; source: 'assigned' | 'all'; search: string; offset: number }
   | { op: 'components' | 'permissions' }
   | { op: 'changes'; ticket: number; offset: number }
+export type CreateProject = { op: 'createProject'; label: string } & Context &
+  (
+    | { source: 'copy' }
+    | { source: 'snapshot'; ticket: number }
+    | ({ source: 'schema'; ticket: number; xcu: string; id: string } & Actor)
+  )
 export type Request =
   | StateRequest
+  | CreateProject
   | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
       Context)
   | { op: 'discard'; ticket: number }
+export type WorkerRequest = Request | { op: 'recoverProject'; label: string; file: File }
 export type Replies = Record<StateRequest['op'], View> & {
+  projects: ProjectEntry[]
+  createProject: ProjectEntry
+  recoverProject: ProjectEntry
   import: ImportResult
   discard: boolean
   export: Transfer
@@ -176,5 +190,6 @@ export type Replies = Record<StateRequest['op'], View> & {
   permissions: { keys: string[]; groups: string[] }
   changes: PageData<[keyof NonNullable<Event['changes']>, string]>
 }
-export type Result = Replies[Request['op']]
-export type Response = { id: number; result: Result } | { id: number; error: string }
+export type Result = Replies[WorkerRequest['op']]
+export type Response =
+  { id: number; result: Result } | { id: number; error: string; alternatives?: ProjectEntry[] }

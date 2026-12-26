@@ -61,9 +61,15 @@
     "E1.4b",
     "E1.4c",
     "E1.4d",
-    "E1.5"
+    "E1.5",
+    "P4.19a",
+    "P4.19b",
+    "P4.19c",
+    "P4.19d",
+    "P4.19e",
+    "P4.19"
   ],
-  "next_task": "P4.19 tests/projects.test.ts",
+  "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -74,5 +80,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "docs: record repeatable E1 results and set project isolation as next milestone"
+  "last_commit_message": "docs: record E2 acceptance and set versioned integration rules as next step"
 }

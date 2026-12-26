@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
 import { Dialog, Note, describe, request, useWorkspace, usePages, save } from './workspace'
+import { Destination, LocalLabel } from './ProjectPanel'
+import type { ProjectEntry } from './projects'
 import type { ImportResult, Output, Transfer, SchemaAction } from './protocol'
 const types: Record<Output, string> = {
   json: 'Projekt als JSON',
@@ -27,23 +29,28 @@ function discard(ticket: number | undefined) {
 }
 export function TransferPanel({
   mode,
+  separate,
   error,
   clear,
 }: {
   mode: 'Import' | 'Export'
+  separate: boolean
   error: string
   clear: () => void
 }) {
-  const { tip: expected, released, v, run, busy, user, go } = useWorkspace()
+  const { tip: expected, released, v, run, busy, user, go, project, name: journal } = useWorkspace()
   const [data, setData] = useState<Exclude<ImportResult, { kind: 'modules' }>>(),
     [file, setFile] = useState<File>(),
     [err, setErr] = useState(''),
     [note, setNote] = useState(''),
     [exported, setExport] = useState<Omit<Transfer, 'bytes'>>()
-  const [action, setAction] = useState<SchemaAction>('add'),
+  const [created, setCreated] = useState<ProjectEntry>(),
+    [saving, setSaving] = useState(false)
+  const [action, setAction] = useState<SchemaAction>(separate ? 'new' : 'add'),
+    [overwrite, setOverwrite] = useState(false),
     [xcu, setXcu] = useState('ECU_02'),
     [id, setId] = useState('Neu'),
-    [name, setName] = useState('Mein Projekt'),
+    [name, setName] = useState(''),
     [ok, setOk] = useState(false),
     [loading, setLoading] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
@@ -67,10 +74,18 @@ export function TransferPanel({
     setErr('')
     setData(undefined)
     setOk(false)
+    setOverwrite(false)
+    setName('')
     setFile(f)
     setLoading(!!f)
     if (!f) return
     try {
+      if (
+        separate &&
+        !/\.(json|sqlite)$/i.test(f.name) &&
+        !(user === 'admin' && /\.a2l$/i.test(f.name))
+      )
+        throw Error('FORMAT')
       const parsed = await request({ op: 'import', file: f, v, module, expected })
       if (cur === seq.current) {
         if (parsed.kind === 'modules') setModules(parsed.modules)
@@ -101,9 +116,30 @@ export function TransferPanel({
     }
   }
   const snapshot = data?.kind === 'snapshot'
-  const replace = snapshot || (data?.kind === 'schema' && action === 'new')
+  const replace = snapshot && overwrite
+  const creating = (snapshot && !overwrite) || (data?.kind === 'schema' && action === 'new')
   async function apply() {
     if (!data) return
+    if (creating) {
+      setSaving(true)
+      setErr('')
+      clear()
+      try {
+        const base = { op: 'createProject', label: name, ticket: data.ticket, v, expected } as const
+        const result = await request(
+          snapshot
+            ? { ...base, source: 'snapshot' }
+            : { ...base, source: 'schema', user, id, xcu, note },
+        )
+        pendingTicket.current = undefined
+        setCreated(result)
+      } catch (e) {
+        setErr(describe(e))
+      } finally {
+        setSaving(false)
+      }
+      return
+    }
     const done = await run({
       op: 'confirm',
       ticket: data.ticket,
@@ -120,9 +156,15 @@ export function TransferPanel({
     if (done) go('Kalibrierdaten')
   }
   return (
-    <Dialog title={mode + ' · ' + v}>
-      {mode === 'Export' ? (
+    <Dialog title={separate ? 'Projekt importieren' : mode + ' · ' + v} locked={saving || busy}>
+      {created ? (
+        <Destination entry={created} created />
+      ) : mode === 'Export' ? (
         <>
+          <div className="info">
+            <ShieldCheck />
+            {project?.label} · {journal}
+          </div>
           <p>
             Projektdateien enthalten die gesamte Historie. HEX und S19 exportieren die aktuellen
             Parameterwerte ohne sonstige Firmwarebereiche.
@@ -145,16 +187,30 @@ export function TransferPanel({
         </>
       ) : (
         <>
-          <p>
-            A2L definiert die Struktur. HEX, S19 und MOT werden gegen das aktive Schema geprüft.
-            JSON und SQLite stellen ein ganzes Projekt wieder her.
-          </p>
+          {separate ? (
+            <p>
+              Wähle eine JSON- oder SQLite-Sicherung{user === 'admin' ? ' oder eine A2L-Datei' : ''}
+              . Das aktive Projekt bleibt erhalten.
+            </p>
+          ) : (
+            <p>
+              A2L definiert die Struktur. HEX, S19 und MOT werden gegen das aktive Schema geprüft.
+              JSON und SQLite enthalten ein ganzes Projekt.
+            </p>
+          )}
           <label className="file">
             <FileUp />
             Lokale Datei auswählen
             <input
               type="file"
-              accept=".a2l,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite"
+              disabled={saving || busy}
+              accept={
+                separate
+                  ? user === 'admin'
+                    ? '.a2l,.json,.sqlite'
+                    : '.json,.sqlite'
+                  : '.a2l,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
+              }
               onChange={(e) => parse(e.target.files?.[0])}
             />
           </label>
@@ -181,28 +237,40 @@ export function TransferPanel({
                   ? data.snapshot + ' · ' + data.count + ' Ereignisse'
                   : data.count + ' Parameter eingelesen'}
               </div>
+              {snapshot && !separate && (
+                <label>
+                  Wiederherstellungsziel
+                  <select
+                    value={overwrite ? 'replace' : 'separate'}
+                    onChange={(e) => {
+                      setOverwrite(e.target.value === 'replace')
+                      setOk(false)
+                      setErr('')
+                    }}
+                  >
+                    <option value="separate">Als eigenes Projekt anlegen</option>
+                    <option value="replace">Aktuelles Projekt ersetzen</option>
+                  </select>
+                </label>
+              )}
               {data.kind === 'schema' && (
                 <>
-                  <label>
-                    Schema verwenden
-                    <select
-                      value={action}
-                      onChange={(e) => {
-                        setAction(e.target.value as SchemaAction)
-                        setOk(false)
-                      }}
-                    >
-                      <option value="add">Neue xCU-Variante hinzufügen</option>
-                      <option value="migrate">Aktive Variante migrieren</option>
-                      <option value="new" disabled={user !== 'admin'}>
-                        Neues Projekt (Administrator)
-                      </option>
-                    </select>
-                  </label>
-                  {action === 'new' && (
+                  {!separate && (
                     <label>
-                      Projektname
-                      <input value={name} onChange={(e) => setName(e.target.value)} />
+                      Schema verwenden
+                      <select
+                        value={action}
+                        onChange={(e) => {
+                          setAction(e.target.value as SchemaAction)
+                          setOk(false)
+                        }}
+                      >
+                        <option value="add">Neue xCU-Variante hinzufügen</option>
+                        <option value="migrate">Aktive Variante migrieren</option>
+                        <option value="new" disabled={user !== 'admin'}>
+                          Eigenes Projekt anlegen (Administrator)
+                        </option>
+                      </select>
                     </label>
                   )}
                   {action !== 'migrate' ? (
@@ -221,10 +289,20 @@ export function TransferPanel({
                   )}
                 </>
               )}
+              {creating && (
+                <>
+                  <LocalLabel label={name} change={setName} />
+                  <small>
+                    {snapshot
+                      ? 'Der Name im Journal bleibt erhalten. Der lokale Name gilt nur in diesem Browserprofil.'
+                      : 'Der lokale Name wird auch als Projektname im neuen Journal gespeichert.'}
+                  </small>
+                </>
+              )}
               {replace && (
                 <label className="notice">
-                  <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
-                  Aktuelles Projekt einschließlich Verlauf ersetzen. Ich habe benötigte Daten
+                  <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />„
+                  {project?.label}“ einschließlich Verlauf ersetzen. Ich habe benötigte Daten
                   gesichert.
                 </label>
               )}
@@ -232,7 +310,13 @@ export function TransferPanel({
               <button
                 className="primary"
                 onClick={apply}
-                disabled={busy || (replace && !ok) || (!snapshot && !note.trim())}
+                disabled={
+                  saving ||
+                  busy ||
+                  (replace && !ok) ||
+                  (creating && !name.trim()) ||
+                  (!snapshot && !note.trim())
+                }
               >
                 Import übernehmen
               </button>

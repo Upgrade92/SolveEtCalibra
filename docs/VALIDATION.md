@@ -7,16 +7,16 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
-| Vitest | 116 von 116 Tests in 18 Dateien bestanden |
+| Vitest | 126 von 126 Tests in 20 Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 33 von 33 Fällen für den Fahrzeugnachweis in der CI bestanden. Der zusätzliche 34. Fall für den Direkteinstieg bestand lokal. Die vollständige Abnahme des jeweiligen Commits ist im verknüpften Workflow ersichtlich. |
+| Playwright | 43 Fälle vorgesehen, davon neun neue Projektfälle lokal in Chromium bestanden. Für die vollständige Regression gelten die Ergebnisse des jeweiligen Commits im verknüpften Workflow. Der [Ausgangsstand E1](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51900347859) bestand alle 34 damaligen Fälle. |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 116 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 126 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -32,6 +32,32 @@ Die 116 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installi
 | INV-08 | U08 und P08, fester Basishash, sparsame Änderungen, verschachtelte Auflösung und Anlage im Browser |
 
 Zusätzliche Browserprüfung mit ausgeblendeter OPFS-Schnittstelle und echtem IndexedDB-Speicher. Der Netzwerktest erfasste beim untersuchten Arbeitsablauf keine Anfragen der Seite an fremde Hosts. Nach Trennung des Netzwerks startete der Build mit lokal geändertem Wert erneut. Der Service Worker beschränkt die Cache-Suche auf den eigenen Pfad und behandelt bei fest gebündelten Dateien abweichende Vary-Header des Vorschauhosts einheitlich.
+
+## E2 · Lokale Projekte und Wiederanlauf
+
+Prüfung mit künstlichen Eingaben. [Prüfschritte](TEST_STRATEGY.md) · [P4.19 im Browser](../e2e/projects.spec.ts) · [Speicher](../tests/projects.test.ts) · [Sitzungslogik](../tests/project-session.test.ts).
+
+| Versuch | Einzelbefund |
+| --- | --- |
+| Bestehende Version übernehmen | Im [E1-Produktionspaket](https://github.com/Upgrade92/SolveEtCalibra/tree/385eaf45c61162b6b4dcbadc5545a6364dc498ed) die Leerlaufdrehzahl auf 832 ändern. Bei gleicher lokaler Origin die Programmdateien austauschen. E2 öffnete denselben Wert in beiden Profilen. Ursprüngliches SQLite-Abbild vor und nach Öffnen und Kopieren jeweils identisch. |
+| Gleichnamige Zweige in drei Tabs | Stammprojekt und Kopie begannen mit Basis bei 800. Kopie auf 824, Stammprojekt auf 819 geändert. Ein dritter Tab mit altem Stand der Kopie scheiterte bei 825 mit STALE. Nach Offline-Neustart zeigte die Kopie 824, nach bestätigtem Wechsel das Stammprojekt 819. Ein ungespeicherter Kommentar blieb nur im Ursprung. |
+| 100 Wechsel | Im Speichermodell 100 bytegenaue Vergleiche. Zusätzlich 100 neue Worker nacheinander unter Netzsperre. Abwechselnd Stammprojekt bei 826 und Kopie bei 800. Alle 100 Zuordnungen aus ID, Zweig und Rohwert korrekt. |
+| Rückspiel | JSON und SQLite aus dem Projektmenü herunterladen. Nach einer Änderung der Quelle zunächst den Import abbrechen und dann unter neuem Namen bestätigen. Die exportierten Dateien stimmten mit den Sicherungen bytegenau überein. Das geänderte Original blieb erhalten. |
+| Eigene A2L | Administrator legte das separate Projekt Werkbank in einem Profil ohne OPFS an. Der ausgewählte Parameter war sichtbar. Nach dem Wechsel war die Ausgangsrolle des neuen Tabs aktiv. Die ursprüngliche IndexedDB-Ablage blieb gleich. |
+| Ausfall während der Anlage | Quotenfehler vor der zweiten Einfügung injiziert, beim zweiten Versuch echte IndexedDB-Transaktion abgebrochen. Beide Male fehlten die beiden neuen Schlüssel vollständig. Nach dem dritten Versuch genau ein Eintrag. |
+| Wiederanlauf | Unbekannte Adresse öffnete kein Ersatzprojekt. Nach Entnahme der Stammdatei ließ sich die erhaltene Kopie mit 853 öffnen. Bei einem beschädigten einzigen Stand scheiterte eine verfälschte externe Sicherung. Ein gültiger Export ließ sich anschließend unter eigener ID wiederherstellen und bytegleich zurücklesen. Die beschädigte Datei blieb unverändert. |
+| Darstellung | Start, Verzeichnis, Wechselbestätigung und langer Name bei zwölf Viewportbreiten von 320 bis 1.440 Pixeln ohne horizontales Überlaufen. |
+
+Die Versionsübernahme lief mit kontrolliertem Wechsel der statischen Dateien ohne Service Worker. Die Prüfung des tatsächlichen Cache-Wechsels ist ein separater [Browserfall](../e2e/update.spec.ts). In den zwei Migrationsläufen blieben folgende SHA-256-Werte des jeweiligen Originalabbilds erhalten. Der Zeitstempel im Journal erklärt unterschiedliche Ausgangswerte für die zwei Versuche.
+
+| Ablage | SHA-256 vor und nach der Übernahme |
+| --- | --- |
+| OPFS | `e4a91df72d50170a392db629082b5932e3f333bd2e68249aab85ada481f88df7` |
+| IndexedDB | `aa360eff0137a122fb71bdb59a4d8dfa6128adbdf94c13d654b68c285b1c6a05` |
+
+Lokal wurden die Vitest-Fälle mit zwei parallelen Prozessen und 30 Sekunden Zeitbudget je Test ausgeführt. Die Prüfschritte in GitHub Actions verwenden weiterhin die Standardvorgaben. Im lokalen Gesamtlauf mit 42 Fällen vor der zusätzlichen Wiederherstellung aus einer externen Datei liefen alle vier Vorlagentests beim ersten Aufruf der Vorlagenseite in ihr Fünf-Sekunden-Limit. Der zusätzliche Wiederherstellungsfall lief separat. Der Test mit 100 Worker-Starts hat ein eigenes Zeitbudget von vier Minuten. Die Anzahl ist ein Korrektheitskriterium. Eine Laufzeitgarantie für 100 vollständige Seitenwechsel ergibt sich daraus nicht.
+
+**Grenzen.** Der injizierte Fehler prüft die Reaktion auf Platzmangel. Die Versuche messen weder die Kapazität einer real gefüllten Platte noch den Schutz vor Stromausfall. Die Projekte teilen weiterhin ein Browserprofil. Lastabnahme auf Zielhardware, Wiederanlaufzeit beim Betreiber und Mandantentrennung sind offen. Eine lokale Kopie kann beim Verlust der Websitedaten zusammen mit dem Original verloren gehen.
 
 ## Messung des Worker-Protokolls
 

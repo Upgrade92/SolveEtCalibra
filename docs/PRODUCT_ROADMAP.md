@@ -4,11 +4,11 @@
 
 ## Stand am 26.12.2026
 
-E1 ist als lokale Vorführung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–05 sind für das beschriebene lokale Profil abgedeckt. Bei G06 ist das Vorführprojekt getrennt. Nächster Schritt ist **E2 / P4.19** mit Tests für Speicherung, Trennung und Wiederherstellung mehrerer eigener Projekte. Die Etappen E2–E7 und die Erprobung mit Fachanwendern sind offen.
+E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Nächster Schritt ist **E3 / P4.20** mit Testfällen für versionierte Sollkonfigurationen. Die Etappen E3–E7 und die Erprobung mit Fachanwendern sind offen.
 
 ## Priorisierung
 
-**Erstes Ziel ist ein nachvollziehbarer Fahrzeugstand.** In einer kurzen Vorführung muss ein zweites Team eine ausgelassene xCU finden, die betroffenen Revisionen samt Prüfentscheidung nachvollziehen und den exportierten Nachweis lokal reproduzieren können. Diese Kette verbindet Kalibrierung, Fahrzeugverantwortung und Build-Pipeline. Sie ist mit der vorhandenen Offline-Architektur prüfbar. Die Projektverwaltung P4.19 bleibt direkt danach eingeplant.
+**Erstes Ziel ist ein nachvollziehbarer Fahrzeugstand.** In einer kurzen Vorführung muss ein zweites Team eine ausgelassene xCU finden, die betroffenen Revisionen samt Prüfentscheidung nachvollziehen und den exportierten Nachweis lokal reproduzieren können. Diese Kette verbindet Kalibrierung, Fahrzeugverantwortung und Build-Pipeline. Sie ist mit der vorhandenen Offline-Architektur prüfbar. P4.19 trennt die benötigten Arbeitsprojekte und Beispielstände im Browser.
 
 Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen Voraussetzungen für den nächsten Versuch. Bei gleichem Risiko hat der kürzere unabhängig prüfbare Weg Vorrang. Alle Grenzwerte sind interne Abnahmeziele.
 
@@ -38,7 +38,23 @@ Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen
 
 **Weitere Validierung.** Ziel für die moderierte Vorführung sind höchstens fünf Minuten bis zum richtigen Befund und einem geprüften Export bei mindestens vier von fünf erstmals eingewiesenen Fachpersonen. Jede Fehlfreigabe beendet den Versuch. Dieser Benutzertest ist offen. Für die spätere Lastabnahme mindestens 30 kalte und 30 warme Läufe je vereinbartem Profil einschließlich einer kombinierten Last, p50 und p95, Spitzenverbrauch und Fehlerquote dokumentieren. Interne Ausgangsziele für das kleine 200-Varianten-Profil sind p95 unter 500 ms bis zur Übersicht und unter drei Sekunden bis zur Offline-Wiederaufnahme. Die bisherigen Mediane ersetzen diese Prüfung nicht.
 
-## Bisherige Arbeitsabläufe bis P4.18
+## E2 · Abnahme der lokalen Projektverwaltung
+
+| Schritt | Prüfung | Ergebnis |
+| --- | --- | --- |
+| E2.1 | Migration aus der bisherigen Version für OPFS und IndexedDB | Ursprünglicher Speicherort und Dateiprüfsumme nach Öffnen und Kopieren unverändert. |
+| E2.2 | Dieselbe Variante in zwei Projekten und ein dritter Tab mit veraltetem Stand | Getrennte Werte, Entwurf im Ursprung erhalten, veralteter Schreibversuch abgefangen. |
+| E2.3 | JSON und SQLite getrennt zurückspielen, neues Projekt aus A2L beginnen | Erneute Exporte bytegleich, eigene ID je Projekt, ursprünglicher Stand erhalten. |
+| E2.4 | Quotenfehler, Transaktionsabbruch, fehlende Datei und unbekannte ID | Kein halbfertiger Eintrag, keine stille Ersetzung, intakte Kopie ausdrücklich auswählbar. |
+| E2.5 | 100 abwechselnde Offline-Starts des Workers | 100 korrekte Zuordnungen für Projekt-ID, Variante und Rohwert. |
+
+[Prüfaufbau und Einschränkungen](TEST_STRATEGY.md) · [Ergebnisse](VALIDATION.md)
+
+## E3 · Nächster Prüfumfang
+
+P4.20 beginnt mit einem synthetischen Regelkorpus. Zwei einzeln zulässige Softwarestände müssen in einer verbotenen Kombination gemeinsam scheitern. Ein fehlender Hardwarebeleg oder ein unbekanntes Pflichtmerkmal muss den passenden Sperrgrund liefern. Die Entscheidung soll auf die damals aktive Version des Sollmodells zurückführen. Für einen Fachpiloten bleiben ein freigegebenes Sollmodell und unabhängig bewertete Referenzfälle erforderlich.
+
+## Bisherige Arbeitsabläufe bis P4.19
 
 | Arbeitsablauf | Ausgangslage P4.11 | Abnahmekriterium für SolveEtCalibra | Stand und Priorität |
 | --- | --- | --- | --- |
@@ -50,7 +66,7 @@ Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen
 | Vorlagen und Wiederverwendung | Versionierte Komponenten und Delta-Varianten | Vorlagen mit Herkunft und Gültigkeitsbereich, Übernahmevorschau und Verwendungsnachweis bis zum Fahrzeugstand | P4.17 · umgesetzt |
 | Projektarbeit und Prüfprozesse | Lokale Rollen, feste Prüfregel und Kommentar | Aufgaben und Zuständigkeiten je Funktion, prüfbare Statusübergänge und Eskalation. Übergeordnete Prüfpflichten müssen unveränderlich bleiben | P4.18 · lokal mit Rollen umgesetzt |
 | Datenformate und Werkzeuganbindung | Begrenztes A2L-Profil, HEX, S-Record, SQLite und JSON | Freigegebener Referenzkorpus, unabhängige Gegenprüfung, dokumentierte Formatgrenzen und reproduzierbare Rundläufe mit Zielwerkzeugen | Vor produktiver Nutzung |
-| Mehrere Offline-Projekte | Ein aktives Projekt pro Browserprofil und Origin | Projektverwaltung mit getrennten lokalen Speichern und expliziter Sicherung. Kein Datenverlust oder unbemerkter Projektwechsel | P4.19 · in E2 eingeplant |
+| Mehrere Offline-Projekte | Ein aktives Projekt pro Browserprofil und Origin | Projektverwaltung mit getrennten lokalen Speichern und expliziter Sicherung. Kein Datenverlust oder unbemerkter Projektwechsel | P4.19 · lokal umgesetzt |
 | Standortübergreifende Arbeit | Statische Anwendung mit lokal simulierter Identität | Für zentrale Verteilung, Synchronisierung und verbindliche Freigaben müssen Identitäten, Dienstbetrieb, Schlüsselverwaltung, Konfliktregeln und externe Nachweise mit dem Betreiber geklärt werden | Architekturentscheidung |
 | Qualifikation | Entwicklungsprüfungen mit synthetischen Daten | Repräsentativer Lasttest auf Zielhardware, unabhängige Fach- und Sicherheitsprüfung, geregelte Freigaben und Datenwiederherstellung | Vor produktiver Nutzung |
 

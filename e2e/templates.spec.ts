@@ -115,6 +115,7 @@ async function restore(page: Page, project: Project) {
     mimeType: 'application/json',
     buffer,
   })
+  await modal.getByLabel('Wiederherstellungsziel').selectOption('replace')
   await modal.getByRole('checkbox').check()
   await button(page, 'Import übernehmen').click()
   await expect(modal).toHaveCount(0)

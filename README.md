@@ -30,7 +30,23 @@ Für eigene Daten unter **Fahrzeug → Neuer Stand** mindestens zwei freigegeben
 5. In **Prüfung** die CB Warning lesen. Im Rollenmenü zur Type Approval Authority wechseln und nach Prüfung den konkreten Stand bestätigen. Zurück als Calibration Pilot den befundfreien Stand freigeben. Änderungen lösen eine erneute Prüfung aus.
 6. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Die SUMS-Druckansicht befindet sich im **Audit-Log**.
 
-Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weitere xCU anlegen, den aktiven Stand migrieren oder als Administrator ein neues Projekt beginnen. Erst danach HEX oder S-Record auswählen. Bei einer Migration die Klassen ADDED, REMOVED und TYPE_CHANGED kontrollieren. Für reine Wertänderungen gelten die zugewiesenen Parameter- und Gruppenrechte. Pro Browserprofil und Origin ist ein Projekt aktiv. Projektwechsel durch Import ersetzt das gesamte lokale Journal nach Bestätigung.
+Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weitere xCU anlegen, den aktiven Stand migrieren oder als Administrator ein neues Projekt beginnen. Erst danach HEX oder S-Record auswählen. Bei einer Migration die Klassen ADDED, REMOVED und TYPE_CHANGED kontrollieren. Für reine Wertänderungen gelten die zugewiesenen Parameter- und Gruppenrechte. Ein neues A2L-Projekt erhält eine eigene Ablage.
+
+## Lokale Projekte getrennt bearbeiten
+
+**Projekte** im Kopfbereich öffnet das Verzeichnis dieses Browserprofils. Das bisherige Projekt heißt dort **Stammprojekt**. Sein bisheriger Speicherort und sein Journal bleiben beim Update erhalten. In der Projektkarte stehen der Name aus dem Journal, der lokale Name, die Projekt-ID, der Speicher und der aktuelle Stand.
+
+1. Im Stammprojekt unter **Projekte → Kopie anlegen** einen lokalen Namen wie *Winter Nord* eintragen. **Kopie speichern** kopiert alle gespeicherten Varianten und die Historie. Unbestätigte Formulare bleiben im bisherigen Tab.
+2. **In neuem Tab öffnen** und in der Kopie einen Wert ändern. Beide Tabs dürfen eine Variante namens *Basis* haben. **Hier wechseln** startet dagegen den aktuellen Tab neu. Vorher Eingaben speichern. Abbrechen oder Schließen lässt das aktive Projekt unverändert.
+3. **Projekte → Sicherung erstellen** und **Projekt als SQLite** oder **Projekt als JSON** wählen. Die Prüfsumme getrennt verwahren. Der Export enthält den Projektnamen aus dem Journal. Die lokale ID und der Verzeichnisname einer Kopie bleiben im Browser.
+4. Über **Projekte → Projekt importieren** die Datei wählen, einen freien lokalen Namen vergeben und **Import übernehmen**. Nach dem Öffnen denselben Stand im selben Format erneut exportieren und die Prüfsummen vergleichen. Unter **Import** lässt sich auch das aktive Projekt gezielt ersetzen. Dafür **Aktuelles Projekt ersetzen** wählen und den Verlust des bisherigen Verlaufs bestätigen.
+5. Meldet die App einen veralteten Stand, Änderungen im anderen Tab kontrollieren und die Seite neu laden. Bei fehlender Projektdatei eines der angezeigten anderen Projekte ausdrücklich wählen. Die Anwendung erzeugt für einen verlorenen registrierten Stand kein neues Beispiel.
+
+Falls nur die externe Sicherung übrig ist und das Verzeichnis gelesen werden kann, auf dem Fehlerbildschirm **Aus Sicherung wiederherstellen** wählen. Datei und freien lokalen Namen angeben. **Prüfen und als neues Projekt öffnen** liest den Verlauf und legt bei Erfolg eine neue ID an. Die beschädigte Datei bleibt erhalten. Das neue Projekt anschließend über den Projektlink in diesem Browserprofil öffnen. Bei einem beschädigten Verzeichnis kann die Sicherung in einem frischen, zugelassenen Browserprofil importiert werden.
+
+Ein Link auf eine Kopie enthält hinter dem Hashzeichen ihre lokale ID. Das Öffnen setzt denselben Ursprung und dasselbe Browserprofil voraus. Der Link enthält keine Kalibrierdaten. Ohne Projekt-ID öffnet die Werkstatt das Stammprojekt. Für andere Geräte die gesicherte Datei über einen zugelassenen Weg übertragen.
+
+**Sicherungsgrenze.** Lokale Kopien teilen sich das Speicherkontingent. Beim Löschen der Websitedaten können alle Projekte gemeinsam verloren gehen. Jedes benötigte Projekt außerhalb des Browsers sichern. Die Projekttrennung verhindert versehentliche Zuordnungsfehler innerhalb der Anwendung. Alle Projekte desselben Profils bleiben für Anwendungen derselben Origin grundsätzlich zugänglich.
 
 ## Vorlagen erstellen und bis zum Fahrzeug verfolgen
 

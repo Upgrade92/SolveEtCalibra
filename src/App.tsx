@@ -29,6 +29,7 @@ import {
 import { roles, type User, type Command } from './core'
 import {
   Context,
+  ProjectOpenError,
   Dialog,
   describe,
   request,
@@ -44,6 +45,8 @@ import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
 import { Workbench } from './Workbench'
 import { Workflow, Audit } from './Workflow'
+import { ProjectPanel, ProjectRecovery } from './ProjectPanel'
+import { primary, type ProjectEntry } from './projects'
 import { TransferPanel } from './TransferPanel'
 import logo from './mark.svg'
 
@@ -64,6 +67,12 @@ export default function App() {
   const [exampleOnly] = useState(
     () => new URLSearchParams(location.search).get('demo') === 'winter',
   )
+  const [projectId] = useState(() =>
+    exampleOnly
+      ? undefined
+      : (new URLSearchParams(location.hash.slice(1)).get('project') ?? primary.id),
+  )
+  const [alternatives, setAlternatives] = useState<ProjectEntry[]>([])
   const [view, setView] = useState<View>(),
     [page, setPage] = useState<Page>('Kalibrierdaten'),
     [user, setUser] = useState<User>('pilot')
@@ -94,6 +103,7 @@ export default function App() {
         setMsg('Lokal gespeichert · ' + next.tip.slice(0, 8))
       return true
     } catch (e) {
+      if (e instanceof ProjectOpenError) setAlternatives(e.alternatives)
       setError(describe(e))
       return false
     } finally {
@@ -101,7 +111,15 @@ export default function App() {
     }
   }
   useEffect(() => {
-    void run({ op: 'open', example: exampleOnly })
+    void run({ op: 'open', example: exampleOnly, projectId })
+    const original = location.href
+    const guard = () => {
+      if (!exampleOnly && location.href !== original) {
+        history.replaceState(null, '', original)
+        setError('Zum Wechseln bitte Projekte wählen oder den Link in einem neuen Tab öffnen.')
+      }
+    }
+    window.addEventListener('hashchange', guard)
     const warn = () => setOfflineError(true)
     window.addEventListener('offline-error', warn)
     const sw = navigator.serviceWorker
@@ -112,6 +130,7 @@ export default function App() {
     }
     sw?.addEventListener('controllerchange', update)
     return () => {
+      window.removeEventListener('hashchange', guard)
       sw?.removeEventListener('controllerchange', update)
       window.removeEventListener('offline-error', warn)
     }
@@ -130,6 +149,9 @@ export default function App() {
           <>
             <p role="alert">{error}</p>
             <button onClick={() => location.reload()}>Erneut öffnen</button>
+            {projectId !== undefined && alternatives.length > 0 && (
+              <ProjectRecovery entries={alternatives} projectId={projectId} />
+            )}
           </>
         ) : (
           <p>
@@ -254,11 +276,32 @@ export default function App() {
               <button className="icon mobile" onClick={() => setOpen(true)} aria-label="Menü">
                 <Menu />
               </button>
-              <div className="crumb">
+              <button
+                className="project-picker"
+                aria-label="Projekte"
+                aria-describedby="active-project"
+                aria-haspopup="dialog"
+                title={view.project?.label + ' · ' + view.name}
+                onClick={() => {
+                  setError('')
+                  setModal('Projekte')
+                }}
+                disabled={busy}
+              >
                 <Folder />
-                <strong>{view.name}</strong>
-                <ChevronRight />
-              </div>
+                <span id="active-project">
+                  <small>
+                    Projekte
+                    {view.project && view.project.id !== primary.id
+                      ? ' · ' + view.project.id.slice(0, 5)
+                      : ''}
+                  </small>
+                  <strong>
+                    {view.project?.id === primary.id ? view.name : view.project?.label}
+                  </strong>
+                </span>
+                <ChevronDown />
+              </button>
               <div className="selectbox">
                 <GitBranch />
                 <select
@@ -421,8 +464,14 @@ export default function App() {
             </p>
           </Dialog>
         )}
-        {(modal === 'Import' || modal === 'Export') && (
-          <TransferPanel mode={modal} error={error} clear={() => setError('')} />
+        {modal === 'Projekte' && <ProjectPanel error={error} />}
+        {(modal === 'Import' || modal === 'Projektimport' || modal === 'Export') && (
+          <TransferPanel
+            mode={modal === 'Projektimport' ? 'Import' : modal}
+            separate={modal === 'Projektimport'}
+            error={error}
+            clear={() => setError('')}
+          />
         )}
         {msg && (
           <div role="status" className="toast">

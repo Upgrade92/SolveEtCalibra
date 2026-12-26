@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode, useEffect, useRef, useState 
 import { X } from 'lucide-react'
 import type {
   Request,
+  WorkerRequest,
   Result,
   Response,
   View,
@@ -11,10 +12,19 @@ import type {
   PageData,
 } from './protocol'
 import type { User, Command } from './core'
+import type { ProjectEntry } from './projects'
+export class ProjectOpenError extends Error {
+  constructor(
+    message: string,
+    readonly alternatives: ProjectEntry[],
+  ) {
+    super(message)
+  }
+}
 let seq = 0,
   worker: Worker | undefined
 const pending = new Map<number, { ok: (x: Result) => void; fail: (e: Error) => void }>()
-export function request<R extends Request>(request: R): Promise<Replies[R['op']]> {
+export function request<R extends WorkerRequest>(request: R): Promise<Replies[R['op']]> {
   if (!worker) {
     worker = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })
     worker.onmessage = ({ data }: MessageEvent<Response>) => {
@@ -22,6 +32,7 @@ export function request<R extends Request>(request: R): Promise<Replies[R['op']]
       if (!job) return
       pending.delete(data.id)
       if ('result' in data) job.ok(data.result)
+      else if (data.alternatives) job.fail(new ProjectOpenError(data.error, data.alternatives))
       else job.fail(Error(data.error ?? 'WORKER'))
     }
     worker.onerror = (e) => {
@@ -52,7 +63,7 @@ export type Page =
   | 'Prüfung'
   | 'Audit-Log'
   | 'Zugriffsrechte'
-export type Modal = 'Import' | 'Export' | 'Datenschutz' | null
+export type Modal = 'Projekte' | 'Projektimport' | 'Import' | 'Export' | 'Datenschutz' | null
 export type TaskLink = { id: string; group: string; v: string }
 type Workspace = View & {
   user: User
@@ -131,6 +142,11 @@ export const stamp = (at: string) =>
   new Date(at).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' })
 export const short = (hash: string) => hash.slice(0, 8)
 export const messages: Record<string, string> = {
+  PROJECT_MISSING: 'Dieses lokale Projekt ist in diesem Browserprofil nicht verfügbar.',
+  PROJECT_LABEL: 'Gib einen lokalen Namen mit 1 bis 80 Zeichen ohne Steuerzeichen ein.',
+  PROJECT_DIRECTORY: 'Das lokale Projektverzeichnis ist beschädigt. Bitte die Daten sichern.',
+  QUOTA: 'Zu wenig lokaler Speicher. Sichere das Projekt und schaffe freien Speicherplatz.',
+  ABORT: 'Speichervorgang abgebrochen. Der bisherige Stand bleibt erhalten.',
   CONFIRM: 'Bitte das Ersetzen des Projekts bestätigen.',
   FORBIDDEN: 'Für diese Aktion fehlt die Berechtigung.',
   COMMENT: 'Bitte eine Begründung angeben.',
@@ -182,7 +198,15 @@ export function Note({ value, change }: { value: string; change: (n: string) => 
     </label>
   )
 }
-export function Dialog({ title, children }: { title: string; children: ReactNode }) {
+export function Dialog({
+  title,
+  children,
+  locked = false,
+}: {
+  title: string
+  children: ReactNode
+  locked?: boolean
+}) {
   const ref = useRef<HTMLDialogElement>(null),
     { modal } = useWorkspace()
   useEffect(() => {
@@ -191,14 +215,25 @@ export function Dialog({ title, children }: { title: string; children: ReactNode
     return () => d.close()
   }, [])
   return (
-    <dialog ref={ref} onCancel={() => modal(null)} aria-label={title}>
+    <dialog
+      ref={ref}
+      onCancel={(e) => (locked ? e.preventDefault() : modal(null))}
+      aria-label={title}
+    >
       <div className="cardhead">
         <h2>{title}</h2>
-        <button className="icon" aria-label="Schließen" onClick={() => modal(null)}>
+        <button
+          className="icon"
+          aria-label="Schließen"
+          disabled={locked}
+          onClick={() => modal(null)}
+        >
           <X />
         </button>
       </div>
-      <div className="pad stack">{children}</div>
+      <div className="pad stack" inert={locked}>
+        {children}
+      </div>
     </dialog>
   )
 }

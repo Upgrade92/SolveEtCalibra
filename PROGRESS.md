@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.19 tests/projects.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.20 tests/integration-rules.test.ts`
 
 ## Protokoll
 
@@ -125,3 +125,15 @@
 - **E1.4d** Der Aufruf mit ?demo=winter erzeugt nur das synthetische Fahrzeug. Eigener Browserfall mit leerem Profil und Offline-Neustart bestanden. Kein Öffnen der Projektdatenbank, keine globale Projektübertragung. Produktionsbuild und Typprüfung bestanden.
 
 - **E1.5** E1 abgeschlossen. CI für den Fahrzeugnachweis mit 116 Tests und 33 Browserfällen grün. Der zusätzliche Direkteinstieg bestand seinen separaten Offline-Test. Prüfsummen, lokale Zeitüberschreitungen und Einsatzgrenzen im Prüfbericht. E2 beginnt mit P4.19.
+
+- **P4.19a** Fünf neue Tests zuerst rot, jetzt einschließlich Typprüfung grün. 100 abwechselnde Öffnungen mit identischen Zweignamen und echten SQLite-Bytes im Speichermodell. 0 Zuordnungsfehler. Veraltete Schreibvorgänge, ungültige Einträge, Abbruch und Speicherfehler abgefangen.
+
+- **P4.19b** Vier neue Sitzungsfälle zuerst rot, jetzt 28 Speicher-, Worker- und Beispielprüfungen einschließlich Typprüfung bestanden. Kopie, geprüfte Sicherung und neues A2L-Projekt wechseln die laufende Sitzung nicht. Das Beispiel erhält keinen Projektzugriff.
+
+- **P4.19c** Projektmenü, getrennte Ablage, Wiederherstellung und Wechsel im Browser. Alle acht neuen Browserfälle in Einzelläufen bestanden. 100 abwechselnde Offline-Starts des Workers mit korrekter Zuordnung. Transaktionsabbruch und simulierte Speicherknappheit hinterließen keinen halben Eintrag. Bei fehlendem Stammprojekt bleiben weitere Projekte erreichbar.
+
+- **P4.19d** Bedienweg, Datenmodell, Architektur und Testplan aktualisiert. Der Wechsel vom vorherigen Produktionspaket zu E2 erhielt in beiden Speicherarten den bearbeiteten Stammstand bytegleich. Die Prüfung aller acht Invarianten, der Dokumentlinks und der DDL war erfolgreich.
+
+- **P4.19e** Neunter neuer Browserfall zuerst rot, jetzt bestanden. Nach simuliertem Dateischaden wurde die veränderte Sicherung abgewiesen. Die intakte Datei öffnete unter neuer ID und ließ sich bytegleich exportieren. Das beschädigte Stammabbild blieb unverändert.
+
+- **P4.19** E2 lokal umgesetzt. 126 Fach- und Integrationstests, neun neue Browserfälle in Einzelläufen, beide Speicherarten im Versionswechsel, identische Produktionspakete, Format, Typprüfung, SBOM, npm audit und Dokumentabgleich geprüft. Aufrufzeitlimits im lokalen Vorlagentest im Prüfbericht erfasst. Der GitHub-Workflow prüft den vollständigen Stand vor Veröffentlichung. E3 startet mit synthetischen Regeltests.

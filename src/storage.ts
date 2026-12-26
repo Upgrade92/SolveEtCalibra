@@ -1,7 +1,16 @@
 import { check } from './image'
-import { sha } from './core'
+import {
+  directory,
+  registerProject,
+  openProject,
+  primary,
+  type ProjectEntry,
+  type ProjectStore,
+} from './projects'
 
 const key = 'SolveEtCalibra-v1'
+const filename = 'solve-et-calibra-v1.sqlite'
+
 async function indexStore() {
   const db = await new Promise<IDBDatabase>((ok, fail) => {
     const req = indexedDB.open(key, 1)
@@ -9,71 +18,151 @@ async function indexStore() {
     req.onsuccess = () => ok(req.result)
     req.onerror = () => fail(req.error)
   })
-  function access<T>(name: string, value?: T): Promise<T | undefined> {
+  db.onversionchange = () => db.close()
+  function transaction<T>(
+    mode: IDBTransactionMode,
+    work: (store: IDBObjectStore) => IDBRequest<T>,
+  ): Promise<T> {
     return new Promise((ok, fail) => {
-      const tx = db.transaction('state', value === undefined ? 'readonly' : 'readwrite')
-      const store = tx.objectStore('state')
-      const request = value === undefined ? store.get(name) : store.put(value, name)
-      tx.oncomplete = () => ok(value ?? request.result)
-      tx.onabort = () => fail(tx.error)
+      const tx = db.transaction('state', mode)
+      tx.onabort = () => fail(tx.error ?? Error('ABORT'))
+      try {
+        const request = work(tx.objectStore('state'))
+        tx.oncomplete = () => ok(request.result)
+      } catch (e) {
+        // A synchronous error on the second request must roll back the first.
+        try {
+          tx.abort()
+        } catch {
+          /* already aborted */
+        }
+        fail(e)
+      }
     })
   }
-  return access
+  const get = <T>(name: string): Promise<T | undefined> =>
+    transaction('readonly', (s) => s.get(name))
+  async function entries(): Promise<ProjectEntry[]> {
+    const range = IDBKeyRange.bound('entry:', 'entry;', false, true)
+    let keys: IDBRequest<IDBValidKey[]>
+    const records: ProjectEntry[] = await transaction('readonly', (s) => {
+      keys = s.getAllKeys(range)
+      return s.getAll(range)
+    })
+    return records.map((entry, i) => {
+      check(entry && keys.result[i] === 'entry:' + entry.id, 'PROJECT_DIRECTORY')
+      return { id: entry.id, label: entry.label }
+    })
+  }
+  const lock: ProjectStore['lock'] = (work) => navigator.locks.request(key, work)
+  const insert: ProjectStore['insert'] = async (entry, data) => {
+    // Both keys become visible together. A terminated worker can never leave a partial entry.
+    await transaction('readwrite', (s) => {
+      s.add(entry, 'entry:' + entry.id)
+      return s.add(data, 'project:' + entry.id)
+    })
+  }
+  return { transaction, get, entries, lock, insert }
 }
-export function connect(seed: () => Promise<Uint8Array>) {
-  // Choose the backend and create an initial project exactly once across all tabs.
-  return navigator.locks.request(key, async () => {
-    const access = await indexStore()
-    const mode = await access<string>('mode')
-    let dir: FileSystemDirectoryHandle | undefined
-    if (mode !== 'IndexedDB') {
+
+export async function restoreSeparate(label: string, data: Uint8Array) {
+  return registerProject(await indexStore(), label, data)
+}
+
+export async function recoveryProjects() {
+  const index = await indexStore()
+  return directory(index)
+}
+
+async function readFile(dir: FileSystemDirectoryHandle) {
+  try {
+    const handle = await dir.getFileHandle(filename)
+    return new Uint8Array(await (await handle.getFile()).arrayBuffer())
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'NotFoundError') return undefined
+    throw e
+  }
+}
+async function writeFile(dir: FileSystemDirectoryHandle, data: Uint8Array, create = false) {
+  const file = await dir.getFileHandle(filename, { create })
+  const out = await file.createWritable()
+  try {
+    await out.write(Uint8Array.from(data))
+    await out.close()
+  } catch (e) {
+    await out.abort().catch(() => {})
+    throw e
+  }
+}
+
+// The original v1 address stays in place. Never seed on a read of a registered project.
+async function openPrimary(
+  db: Awaited<ReturnType<typeof indexStore>>,
+  seed: () => Promise<Uint8Array>,
+) {
+  const mode = await db.get<string>('mode')
+  check(mode === undefined || mode === 'IndexedDB' || mode === 'OPFS', 'PROJECT_DIRECTORY')
+  let dir: FileSystemDirectoryHandle | undefined
+  if (mode === 'OPFS') dir = await navigator.storage.getDirectory()
+  if (mode !== undefined) return dir
+  const previous = await db.get<Uint8Array>('project')
+  if (previous === undefined) {
+    try {
+      dir = await navigator.storage.getDirectory()
+      const probe = await dir.getFileHandle('solve-et-calibra-probe', { create: true })
+      check(typeof probe.createWritable === 'function', 'OPFS')
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'QuotaExceededError') throw error
+      dir = undefined
+    }
+  }
+  const existing = dir ? await readFile(dir) : previous
+  if (existing === undefined) {
+    check(!(await db.entries()).length, 'PROJECT_MISSING')
+    const data = await seed()
+    if (dir) {
       try {
-        dir = await navigator.storage.getDirectory()
-        // Verify that the implementation supports writable, atomically replaced files.
-        const probe = await dir.getFileHandle('solve-et-calibra-probe', { create: true })
-        check(typeof probe.createWritable === 'function', 'OPFS')
-      } catch (err) {
-        if (mode === 'OPFS') throw err
-        dir = undefined
+        await writeFile(dir, data, true)
+      } catch (error) {
+        // This was an absent file on first use, never a v1 user project.
+        await dir.removeEntry(filename).catch(() => {})
+        throw error
       }
-    }
-    const storage = dir ? 'OPFS' : 'IndexedDB'
-    if (!mode) await access('mode', storage)
-    const filename = 'solve-et-calibra-v1.sqlite'
-    const read = async () => {
-      if (!dir) return access<Uint8Array>('project')
-      try {
-        return new Uint8Array(
-          await (await (await dir.getFileHandle(filename)).getFile()).arrayBuffer(),
-        )
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'NotFoundError') return undefined
-        throw e
-      }
-    }
-    async function write(data: Uint8Array) {
-      if (dir) {
-        const file = await dir.getFileHandle(filename, { create: true })
-        const out = await file.createWritable()
-        await out.write(Uint8Array.from(data))
-        await out.close()
-      } else await access('project', data)
-    }
-    let initial = await read()
-    if (!initial) {
-      initial = await seed()
-      await write(initial)
-    }
-    let hash = await sha(initial)
-    function save(data: Uint8Array) {
-      return navigator.locks.request(key, async () => {
-        const last = await read()
-        check(last && (await sha(last)) === hash, 'STALE')
-        const next = await sha(data)
-        await write(data)
-        hash = next
+    } else {
+      await db.transaction('readwrite', (s) => {
+        s.add(data, 'project')
+        return s.add('IndexedDB', 'mode')
       })
+      return undefined
     }
-    return { initial, storage, save }
-  })
+  }
+  await db.transaction('readwrite', (s) => s.add(dir ? 'OPFS' : 'IndexedDB', 'mode'))
+  return dir
+}
+
+export async function connect(seed: () => Promise<Uint8Array>, id = primary.id) {
+  const db = await indexStore()
+  let dir: FileSystemDirectoryHandle | undefined
+  let initialized = false
+  const store: ProjectStore = {
+    lock: db.lock,
+    insert: db.insert,
+    entries: db.entries,
+    async read(id) {
+      if (id !== primary.id) return db.get<Uint8Array>('project:' + id)
+      if (!initialized) {
+        dir = await openPrimary(db, seed)
+        initialized = true
+      }
+      return dir ? readFile(dir) : db.get<Uint8Array>('project')
+    },
+    async update(id, data) {
+      if (id === primary.id && dir) return writeFile(dir, data)
+      await db.transaction('readwrite', (s) =>
+        s.put(data, id === primary.id ? 'project' : 'project:' + id),
+      )
+    },
+  }
+  const opened = await openProject(store, id)
+  return { ...opened, storage: dir ? 'OPFS' : 'IndexedDB' }
 }

@@ -1,12 +1,13 @@
-import init from 'sql.js'
+import init, { type SqlJsStatic } from 'sql.js'
 import url from 'sql.js/dist/sql-wasm-browser.wasm?url'
 import { merge, type MergeResult } from './core'
-import { fromDB, fromJSON, toDB } from './database'
+import { check } from './image'
+import { fromDB, fromJSON, toDB, MAX_BYTES } from './database'
 import type { Raw } from './formats'
 import { demo, winterExample } from './reports'
-import { connect } from './storage'
+import { connect, recoveryProjects, restoreSeparate } from './storage'
 import { createSession } from './session'
-import type { Request, Response } from './protocol'
+import type { WorkerRequest, Response } from './protocol'
 
 async function parallel(parts: [Raw, Raw, Raw]) {
   const keys = [...new Set(parts.flatMap((x) => Object.keys(x)))].sort()
@@ -43,7 +44,17 @@ async function parallel(parts: [Raw, Raw, Raw]) {
   }
   return out
 }
-async function initialize(exampleOnly: boolean) {
+async function snapshot(SQL: SqlJsStatic, file: File) {
+  check(file.size <= MAX_BYTES, 'SIZE')
+  check(/\.(sqlite|json)$/i.test(file.name), 'FORMAT')
+  const project = file.name.toLowerCase().endsWith('.sqlite')
+    ? await fromDB(SQL, new Uint8Array(await file.arrayBuffer()))
+    : await fromJSON(await file.text())
+  check(Object.keys(project.variants).length, 'SCHEMA')
+  return project
+}
+
+async function initialize(exampleOnly: boolean, projectId?: string) {
   // A shared demo URL must never open the user's workspace or create a project store.
   if (exampleOnly) {
     const deny = (): never => {
@@ -58,31 +69,49 @@ async function initialize(exampleOnly: boolean) {
     })
   }
   const SQL = await init({ locateFile: () => url })
-  const db = await connect(async () => toDB(SQL, await demo()))
+  const db = await connect(async () => toDB(SQL, await demo()), projectId)
   const p = await fromDB(SQL, db.initial)
   return createSession(
     p,
     {
       storage: db.storage,
+      projects: {
+        entry: db.entry,
+        list: db.list,
+        create: (label, next) => db.create(label, toDB(SQL, next)),
+      },
       save: async (next) => {
         await db.save(toDB(SQL, next))
       },
       encode: (next) => toDB(SQL, next),
-      load: async (file) =>
-        file.name.toLowerCase().endsWith('.sqlite')
-          ? fromDB(SQL, new Uint8Array(await file.arrayBuffer()))
-          : fromJSON(await file.text()),
+      load: (file) => snapshot(SQL, file),
     },
     parallel,
   )
 }
 const scope = self as unknown as DedicatedWorkerGlobalScope
 let engine: ReturnType<typeof initialize> | undefined
+let recoveryAvailable = false
 let queue = Promise.resolve()
-self.onmessage = ({ data: { id, request } }: MessageEvent<{ id: number; request: Request }>) => {
+self.onmessage = ({
+  data: { id, request },
+}: MessageEvent<{ id: number; request: WorkerRequest }>) => {
   queue = queue.then(async () => {
+    const opening = !engine && request.op === 'open' && !request.example
     try {
-      engine ??= initialize(request.op === 'open' && request.example === true)
+      if (request.op === 'recoverProject') {
+        check(recoveryAvailable, 'FORBIDDEN')
+        const SQL = await init({ locateFile: () => url })
+        const data = toDB(SQL, await snapshot(SQL, request.file))
+        const result = await restoreSeparate(request.label, data)
+        recoveryAvailable = false
+        scope.postMessage({ id, result } satisfies Response)
+        return
+      }
+      if (!engine) {
+        if (request.op !== 'open') throw Error('STALE')
+        engine = initialize(request.example === true, request.projectId)
+      }
       const result = await (await engine)(request)
       const transfer =
         typeof result === 'object' && result !== null && 'bytes' in result
@@ -90,7 +119,15 @@ self.onmessage = ({ data: { id, request } }: MessageEvent<{ id: number; request:
           : []
       scope.postMessage({ id, result } satisfies Response, transfer)
     } catch (e) {
-      scope.postMessage({ id, error: e instanceof Error ? e.message : 'WORKER' } satisfies Response)
+      const error =
+        e instanceof DOMException && e.name === 'QuotaExceededError'
+          ? 'QUOTA'
+          : e instanceof Error
+            ? e.message
+            : 'WORKER'
+      const alternatives = opening ? await recoveryProjects().catch(() => undefined) : undefined
+      if (alternatives) recoveryAvailable = true
+      scope.postMessage({ id, error, alternatives } satisfies Response)
     }
   })
 }

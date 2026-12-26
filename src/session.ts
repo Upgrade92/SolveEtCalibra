@@ -31,6 +31,7 @@ import {
   serializeA2L,
   type Raw,
 } from './formats'
+import type { ProjectEntry } from './projects'
 import { check } from './image'
 import { audit, winterExample } from './reports'
 import { page, projectView } from './projection'
@@ -47,6 +48,11 @@ import type {
 interface Services {
   storage: string
   exampleOnly?: boolean
+  projects?: {
+    entry: ProjectEntry
+    list: () => Promise<ProjectEntry[]>
+    create: (label: string, project: Project) => Promise<ProjectEntry>
+  }
   save: (p: Project) => Promise<void>
   encode: (p: Project) => Uint8Array
   load: (file: File) => Promise<Project>
@@ -84,6 +90,11 @@ export function createSession(
   let summaries: ReturnType<typeof summarize> | undefined
   let example: Promise<Project> | undefined = services.exampleOnly ? Promise.resolve(p) : undefined
   const source = (simulation = false) => (simulation ? (example ??= winterExample()) : p)
+  const projects = services.exampleOnly ? undefined : services.projects
+  const viewOf = (projection: ReturnType<typeof projectView>) => ({
+    ...projection.view(),
+    project: projects?.entry,
+  })
   let current = Object.keys(p.variants)[0]!
   let active = projectView(p, current, services.storage)
   let serial = 0,
@@ -99,7 +110,7 @@ export function createSession(
         : previous?.v === v
           ? previous.projection
           : projectView(p, v, services.storage)
-    const view = projection.view()
+    const view = viewOf(projection)
     if (v !== current) previous = { v: current, projection: active }
     current = v
     active = projection
@@ -110,7 +121,7 @@ export function createSession(
   }
   async function save(next: Project, v: string) {
     const projection = projectView(next, v, services.storage)
-    const view = projection.view()
+    const view = viewOf(projection)
     await services.save(next)
     trace = undefined
     summaries = undefined
@@ -154,6 +165,31 @@ export function createSession(
     const patch = readImage(active.s, decode(text, ext === 'hex' ? 'hex' : 's19'))
     staged = { kind: 'values', ticket, patch }
     return { kind: 'values', ticket, count: Object.keys(patch).length }
+  }
+  async function createProject(r: Extract<Request, { op: 'createProject' }>) {
+    check(projects, 'FORBIDDEN')
+    if (r.source === 'copy') return projects.create(r.label, p)
+    check(staged && staged.ticket === r.ticket, 'STALE')
+    let next: Project
+    if (r.source === 'snapshot') {
+      check(staged.kind === 'snapshot', 'VALIDATION')
+      next = staged.project
+    } else {
+      check(r.source === 'schema' && staged.kind === 'schema', 'VALIDATION')
+      check(r.user === 'admin', 'FORBIDDEN')
+      const at = new Date().toISOString()
+      const target = await apply(empty(), { kind: 'rename', name: r.label }, r.user, r.note, at)
+      next = await staged.prepared.commit(
+        target,
+        { kind: 'create', v: r.id, xcu: r.xcu },
+        r.user,
+        r.note,
+        at,
+      )
+    }
+    const result = await projects.create(r.label, next)
+    staged = undefined
+    return result
   }
   async function confirm(r: Extract<Request, { op: 'confirm' }>) {
     check(staged && staged.ticket === r.ticket, 'STALE')
@@ -214,7 +250,13 @@ export function createSession(
     if ('expected' in r) check(r.expected === tip(p) && (!('v' in r) || r.v === current), 'STALE')
     switch (r.op) {
       case 'open':
-        return active.view()
+        check(r.projectId === undefined || r.projectId === projects?.entry.id, 'STALE')
+        return viewOf(active)
+      case 'projects':
+        check(projects, 'FORBIDDEN')
+        return projects.list()
+      case 'createProject':
+        return createProject(r)
       case 'select':
         return select(r.v)
       case 'tasks':
