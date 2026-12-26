@@ -61,7 +61,7 @@ const command = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('use'), v: id, id, version: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('approve'), v: id }),
   z.strictObject({ kind: z.literal('release'), v: id }),
-  z.strictObject({ kind: z.literal('vehicle'), id, variants: keys }),
+  z.strictObject({ kind: z.literal('vehicle'), id, variants: keys, baseline: id.optional() }),
   z.strictObject({ kind: z.literal('rename'), name: z.string().trim().min(1).max(80) }),
 ])
 export type Command = z.infer<typeof command>
@@ -265,6 +265,42 @@ export function inspect(p: Project, v: string) {
   }
   return { raw, history, findings }
 }
+// A reference constrains the xCU set, never the current branch name or its revision.
+// Preflight, writes and replay all use this predicate.
+export function composition(p: Project, variants: string[], baseline?: string) {
+  check(Array.isArray(variants) && variants.length <= 100000, 'VEHICLE')
+  check(
+    baseline === undefined || (typeof baseline === 'string' && Object.hasOwn(p.vehicles, baseline)),
+    'VEHICLE',
+  )
+  const target = baseline === undefined ? undefined : p.vehicles[baseline]
+  const members: Record<string, string> = {}
+  const duplicates = new Set<string>()
+  const released = new Set(p.released)
+  let open = 0
+  for (const name of variants) {
+    check(typeof name === 'string' && Object.hasOwn(p.variants, name), 'VEHICLE')
+    const { head, xcu } = p.variants[name]!
+    if (Object.hasOwn(members, xcu)) duplicates.add(xcu)
+    members[xcu] = head
+    if (!released.has(head)) open++
+  }
+  const slots = Object.keys(members)
+  const missing = target
+    ? Object.keys(target)
+        .filter((x) => !Object.hasOwn(members, x))
+        .sort()
+    : []
+  const extra = target ? slots.filter((x) => !Object.hasOwn(target, x)).sort() : []
+  return {
+    members,
+    missing,
+    extra,
+    duplicates: [...duplicates].sort(),
+    ready: slots.length >= 2 && !duplicates.size && !open && !missing.length && !extra.length,
+  }
+}
+
 export function canWrite(p: Project, user: User, def: Param) {
   return (
     user === 'pilot' ||
@@ -511,13 +547,8 @@ async function execute(
     }
     case 'vehicle': {
       check(user === 'pilot', 'FORBIDDEN')
-      check(!p.vehicles[cmd.id] && cmd.variants.length >= 2, 'VEHICLE')
-      const members: Record<string, string> = {}
-      for (const v of cmd.variants) {
-        const variant = p.variants[v]
-        check(variant && p.released.includes(variant.head) && !members[variant.xcu], 'VEHICLE')
-        members[variant.xcu] = variant.head
-      }
+      const { members, ready } = composition(p, cmd.variants, cmd.baseline)
+      check(!p.vehicles[cmd.id] && ready, 'VEHICLE')
       q.vehicles[cmd.id] = members
       break
     }

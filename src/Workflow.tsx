@@ -341,7 +341,6 @@ export function Workflow({ page }: { page: Page }) {
     name: projectName,
   } = useWorkspace()
   const components = useRead(page === 'Komponenten' ? { op: 'components' } : undefined)
-  const vehicles = useRead(page === 'Fahrzeug' ? { op: 'vehicles' } : undefined)
   const grants = useRead(page === 'Zugriffsrechte' ? { op: 'permissions' } : undefined)
   const [id, setId] = useState(''),
     [note, setNote] = useState(''),
@@ -502,43 +501,6 @@ export function Workflow({ page }: { page: Page }) {
           'Version speichern',
           { kind: 'capture', v, id, keys },
           sup && !!id && !!keys.length,
-        )}
-      </>,
-    )
-  } else if (page === 'Fahrzeug') {
-    left = form(
-      'Fahrzeugstände',
-      <>
-        {vehicles?.length === 0 && <p>Noch kein Fahrzeugstand angelegt.</p>}
-        {vehicles?.map(({ id, units }) => (
-          <section className="history" key={id}>
-            <h3>{id}</h3>
-            {units.map(({ xcu: x, rev: h, v: source }) => (
-              <div key={x} className="pair">
-                {x} · {source}
-                <code>{short(h)}</code>
-              </div>
-            ))}
-          </section>
-        ))}
-      </>,
-    )
-    right = form(
-      'Neuer Fahrzeugstand',
-      <>
-        {input('Fahrzeug-ID')}
-        <p>Mindestens zwei freigegebene Varianten verschiedener xCUs wählen.</p>
-        <Multi
-          title="Freigegebene Varianten"
-          options={variants.filter((k) => byName[k]!.released)}
-          selected={keys}
-          set={setKeys}
-        />
-        {reason}
-        {button(
-          'Fahrzeug bündeln',
-          { kind: 'vehicle', id, variants: keys },
-          user === 'pilot' && !!id && keys.length >= 2,
         )}
       </>,
     )

@@ -40,3 +40,9 @@ Git-Änderung, SBOM, Testergebnis und verwendeten Browser je Release zuordnen. D
 ## 10 · Ausführung
 
 Der [Prüfbericht](VALIDATION.md) ordnet die tatsächlich ausgeführten Unit-, Property-, Integrations- und Browserprüfungen den acht Invarianten zu. Er nennt Umgebung, Grenzen und den Veröffentlichungsstatus. Über den Workflow sind SBOM und statischer Build dem jeweiligen Commit zugeordnet.
+
+## Fahrzeugnachweis und Vorführung
+
+Die [Erweiterung E1](PRODUCT_ROADMAP.md) unterstützt INV-01 und INV-07. Die verantwortliche Person bestimmt bei der Bündelung, ob ein eigenständiges Fahrzeug oder ein Folgestand vorliegt. Eine Referenz verlangt die exakte Menge der damaligen xCUs. Für einen vorgeschriebenen Folgestand muss der nachgelagerte Prüfjob die erwartete Referenz separat vorgeben. Die Zeitstempel und Rollen sind lokale Angaben. Die technische Zuordnung ersetzt keine Prüfung von Hardware, tatsächlichem Einbau, sicherem Fahrverhalten oder Rechtskonformität.
+
+Das Beispiel wird isoliert aus synthetischen Befehlen erzeugt. Die Dateiprüfung liest nur lokal. Der vollständige Projektexport enthält das Journal. Der kleinere Fahrzeugnachweis kann ebenfalls vertrauliche Informationen enthalten, darunter Projekt- und Zweignamen sowie frei erfasste Prüfattribute. Beide unterliegen den Schutz- und Löschvorgaben des Betreibers.

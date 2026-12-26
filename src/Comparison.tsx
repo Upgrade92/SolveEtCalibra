@@ -142,7 +142,8 @@ function Reading({ data, side }: { data: Item['a']; side: string }) {
     </div>
   )
 }
-function DiffRow({ row: x }: { row: Item }) {
+export function DiffRow({ row: x, vehicle = false }: { row: Item; vehicle?: boolean }) {
+  const unit = x.b?.unit === '%' ? 'Prozentpunkte' : (x.b?.unit ?? '')
   const details = [
     ...x.fields.map((c) => ({ ...c, name: fields[c.name] ?? c.name })),
     ...x.metadata,
@@ -154,14 +155,12 @@ function DiffRow({ row: x }: { row: Item }) {
         {x.regulated && <ShieldCheck aria-label="Homologation" />}
         <small>{x.b?.title ?? x.a?.title}</small>
       </div>
-      <Reading side="A" data={x.a} />
-      <Reading side="B" data={x.b} />
+      <Reading side={vehicle ? 'Referenz' : 'A'} data={x.a} />
+      <Reading side={vehicle ? 'Stand' : 'B'} data={x.b} />
       <div className="diff-delta">
-        <small className="diff-hint">B − A</small>
+        <small className="diff-hint">{vehicle ? 'Differenz' : 'B − A'}</small>
         <strong className={x.delta ? 'nonzero' : ''}>
-          {x.delta === undefined
-            ? '–'
-            : (x.delta > 0 ? '+' : '') + format(x.delta) + ' ' + (x.b?.unit ?? '')}
+          {x.delta === undefined ? '–' : (x.delta > 0 ? '+' : '') + format(x.delta) + ' ' + unit}
         </strong>
       </div>
       <div className="diff-tags">

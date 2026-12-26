@@ -1,3 +1,5 @@
+import { equalBytes, vehicleFile, vehicleEvidence } from './vehicleEvidence'
+import { vehicleIndex, vehiclePlan } from './vehicles'
 import { taskList, taskDetail, taskOptions } from './tasks'
 import { templateUsage, templateReport } from './templateTrace'
 import { templates, prepareTemplate } from './templates'
@@ -30,7 +32,7 @@ import {
   type Raw,
 } from './formats'
 import { check } from './image'
-import { audit } from './reports'
+import { audit, winterExample } from './reports'
 import { page, projectView } from './projection'
 import type {
   Request,
@@ -79,6 +81,8 @@ export function createSession(
   let group: { key: string; data: ReturnType<typeof buildPeerCheck> } | undefined
   let diff: { key: string; data: ReturnType<typeof buildComparison> } | undefined
   let summaries: ReturnType<typeof summarize> | undefined
+  let example: Promise<Project> | undefined
+  const source = (simulation = false) => (simulation ? (example ??= winterExample()) : p)
   let current = Object.keys(p.variants)[0]!
   let active = projectView(p, current, services.storage)
   let serial = 0,
@@ -290,8 +294,10 @@ export function createSession(
         return revisions(p, r.variant, r.offset)
       case 'compare':
       case 'compareExport': {
-        const key = JSON.stringify([r.a, r.b])
-        if (diff?.key !== key) diff = { key, data: buildComparison(p, r.a, r.b) }
+        const simulation = r.op === 'compare' && r.example === true
+        const key = JSON.stringify([simulation, r.a, r.b])
+        if (diff?.key !== key)
+          diff = { key, data: buildComparison(await source(simulation), r.a, r.b) }
         return r.op === 'compare' ? diff.data.page(r) : diff.data.download(r)
       }
       case 'overview':
@@ -318,8 +324,31 @@ export function createSession(
         return active.keys(r.source, r.search, r.offset)
       case 'components':
         return active.components()
+      case 'exampleProject': {
+        const bytes = new TextEncoder().encode(toJSON(await source(true)))
+        return { name: 'Winterversuch.json', hash: await sha(bytes), bytes }
+      }
+      case 'verifyVehicle': {
+        check(r.file.size <= MAX_BYTES, 'SIZE')
+        const expected = await vehicleFile(await source(r.example), r.id)
+        const actual = new Uint8Array(await r.file.arrayBuffer())
+        return { matches: equalBytes(expected.bytes, actual), hash: await sha(actual) }
+      }
+      case 'vehicleEvidence':
+        return vehicleEvidence(await source(r.example), r.id)
+      case 'vehicleFile':
+        return vehicleFile(await source(r.example), r.id)
       case 'vehicles':
-        return active.vehicles()
+        return vehicleIndex(await source(r.example))
+      case 'vehiclePlan': {
+        const project = await source(r.example)
+        return vehiclePlan(
+          project,
+          r.example ? summarize(project) : (summaries ??= summarize(p)),
+          r.variants,
+          r.baseline,
+        )
+      }
       case 'merge': {
         if (comparison?.other !== r.other) {
           const { patch, conflicts } = await compare(inputs(p, current, r.other))

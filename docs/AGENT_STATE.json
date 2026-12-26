@@ -52,9 +52,16 @@
     "P4.18c",
     "P4.18",
     "P4.18d",
-    "P4.18e"
+    "P4.18e",
+    "E1.0",
+    "E1.1",
+    "E1.2",
+    "E1.3",
+    "E1.4a",
+    "E1.4b",
+    "E1.4c"
   ],
-  "next_task": "P4.19 tests/projects.test.ts",
+  "next_task": "E1.5 docs/VALIDATION.md",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -65,5 +72,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "fix: activate offline updates across open tabs and preserve unsaved drafts"
+  "last_commit_message": "docs: document evidence verification, deployment boundaries and operator workflow"
 }

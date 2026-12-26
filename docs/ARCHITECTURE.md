@@ -177,3 +177,19 @@ stateDiagram-v2
 | INV-06 | Statistik | Rohwerte, Umrechnung und Historie |
 | INV-07 | Freigabe | Warnung, Entscheidung und Hash |
 | INV-08 | Resolver | feste Basis und partielle Patches |
+
+## Fahrzeugvorprüfung und historischer Nachweis
+
+[vehicles.ts](../src/vehicles.ts) kombiniert die Namen aus dem Fahrzeugkommando mit den damaligen xCU-Hashes. Das optionale Feld `baseline` liegt im hashgebundenen Kommando. Eine eigene SQL-Spalte ist entbehrlich, da der Ereigniskörper erhalten bleibt. Das Sicherungsformat bleibt Version 1. Ältere Projekte bleiben lesbar. Für neue Befehle mit Referenz ist der aktualisierte Leser erforderlich.
+
+| Worker-Aufruf | Ergebnis und Begrenzung |
+| --- | --- |
+| `vehicles` und `vehiclePlan` | Historische Auswahl und aktuelle Vorprüfung. Die Suche begrenzt nur die Anzeige. `composition` prüft dieselbe Menge bei Schreiben und Replay. |
+| `vehicleEvidence` | Vorher und nachher pro xCU, höchstens sechs Prüfattribute je Seite eines Mitglieds. Weitere Angaben im vollständigen Export. |
+| `compare` | Beim Öffnen einer Änderung zwei fest gebundene Revisionen. Je Seite bis zu 20 Parameter. Die Datenquelle gehört zum Cache-Schlüssel. |
+| `vehicleFile` und `verifyVehicle` | Kanonisches Manifest und exakter Vergleich gegen die ausgewählte lokale Datei, maximal 64 MiB je Datei. |
+| `exampleProject` | Nur der synthetische Winterversuch. Das normale Projekt bleibt im bestehenden Speicher. |
+
+[vehicleEvidence.ts](../src/vehicleEvidence.ts) verwendet den damaligen Projektnamen, das Fahrzeugereignis, gegebenenfalls das Referenzereignis und nach xCU geordnete Mitglieder. Die Ausgabe `solve-et-calibra/vehicle/1` enthält die Zweignamen, vollständige Ereignis- und Revisionshashes, Schemaereignis, Modulname, A2L-Version des Moduls, Prüfsummen über den importierten A2L-Quelltext und die kanonische effektive Rohwertabbildung, Datum, Rollen und die nicht leeren Attribute RXSWIN, Regulation Number und Homologation. Die Auflösung folgt der Journalreihenfolge. Für jede Revision ist eine Freigabe und bei Prüfpflicht auch ein Review erforderlich. Das JSON enthält weder Rohwertlisten noch Kommentare. Parameter mit mehreren Änderungsarten zählen einmal in der Gesamtsumme und je einmal pro zutreffender Kategorie.
+
+Die App und [der Prüfjob](../src/checkProject.ts) verwenden dieselbe Logik. Der Job lädt das JSON neu und validiert das gesamte Journal. Das ist eine getrennte Ausführung mit gemeinsamer Implementierung. Eine unabhängige fachliche Referenzprüfung bleibt erforderlich.

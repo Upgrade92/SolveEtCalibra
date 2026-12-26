@@ -1,3 +1,5 @@
+import type { vehicleEvidence } from './vehicleEvidence'
+import type { vehicleIndex, vehiclePlan } from './vehicles'
 import type { TaskQuery, TaskDetailQuery, taskList, taskDetail, taskOptions } from './tasks'
 import type { UsageQuery, UsagePage } from './templateTrace'
 import type { TemplateRef, TemplateQuery, TemplatePreview, templates } from './templates'
@@ -103,6 +105,11 @@ export const peerSize = 12
 export const templateSize = 12
 export const taskSize = 12
 export type Read =
+  | { op: 'exampleProject' }
+  | { op: 'verifyVehicle'; example?: boolean; id: string; file: File }
+  | { op: 'vehicles'; example?: boolean }
+  | { op: 'vehicleEvidence' | 'vehicleFile'; id: string; example?: boolean }
+  | { op: 'vehiclePlan'; variants: string[]; baseline?: string; example?: boolean }
   | ({ op: 'tasks' } & TaskQuery)
   | ({ op: 'taskDetail' } & TaskDetailQuery)
   | { op: 'taskOptions'; group: string }
@@ -112,7 +119,7 @@ export type Read =
   | ({ op: 'templatePreview' } & TemplateQuery)
   | ({ op: 'peers' } & PeerQuery)
   | { op: 'peerValues'; peers: string[]; key: string; offset: number }
-  | ({ op: 'compare' } & DiffQuery)
+  | ({ op: 'compare'; example?: boolean } & DiffQuery)
   | ({ op: 'compareExport' } & Omit<DiffQuery, 'offset'>)
   | { op: 'revisions'; variant: string; offset: number }
   | ({ op: 'overview' } & OverviewQuery)
@@ -125,7 +132,7 @@ export type Read =
   | { op: 'review' | 'warnings'; offset: number }
   | { op: 'merge'; other: string; offset: number }
   | { op: 'keys'; source: 'assigned' | 'all'; search: string; offset: number }
-  | { op: 'components' | 'vehicles' | 'permissions' }
+  | { op: 'components' | 'permissions' }
   | { op: 'changes'; ticket: number; offset: number }
 export type Request =
   | StateRequest
@@ -160,7 +167,12 @@ export type Replies = Record<StateRequest['op'], View> & {
   merge: Comparison
   keys: PageData<string>
   components: { id: string; version: number; rev: string; v: string; keys: string[] }[]
-  vehicles: { id: string; units: { xcu: string; rev: string; v: string }[] }[]
+  vehicleEvidence: Awaited<ReturnType<typeof vehicleEvidence>>
+  vehicleFile: Transfer
+  exampleProject: Transfer
+  verifyVehicle: { matches: boolean; hash: string }
+  vehicles: ReturnType<typeof vehicleIndex>
+  vehiclePlan: ReturnType<typeof vehiclePlan>
   permissions: { keys: string[]; groups: string[] }
   changes: PageData<[keyof NonNullable<Event['changes']>, string]>
 }

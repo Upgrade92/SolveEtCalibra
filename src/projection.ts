@@ -252,11 +252,5 @@ export function projectView(p: Project, v: string, storage: string) {
         versions.map(({ rev, keys }, i) => ({ id, version: i + 1, v: p.revs[rev]!.v, rev, keys })),
       )
     },
-    vehicles() {
-      return Object.entries(p.vehicles).map(([id, units]) => ({
-        id,
-        units: Object.entries(units).map(([xcu, rev]) => ({ xcu, rev, v: p.revs[rev]!.v })),
-      }))
-    },
   }
 }

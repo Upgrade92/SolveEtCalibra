@@ -60,3 +60,14 @@ Der [Aktualisierungstest](../e2e/update.spec.ts) erzeugt eine zweite Ausgabe mit
 ## Reproduktion
 
 Mit Node 24 und der Lockdatei arbeiten. npm ci, npm test, npm run build und npm run e2e in dieser Reihenfolge ausführen. Für lokale Browserläufe Chromium über Playwright installieren oder PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH setzen. Fehlerfälle werden mit Seed, Pfad, Commit und Browserstand dokumentiert. CI-Artefakte müssen ohne private Kalibrierungen auskommen.
+
+## E1 · Regressionsnachweise für die Fahrzeugfreigabe
+
+| Kontrollpunkt | Ausführbare Gegenprobe |
+| --- | --- |
+| G01–03 · INV-01, INV-07 | [Zusammenstellung](../tests/vehicles.test.ts) verwendet einen gemeinsam freigegebenen Hash, fremde und doppelte xCUs, unvollständige und gleich große falsche Mengen, einen Rollenwechsel und veraltete Anfragen. Ohne Referenz bleibt die ursprüngliche Semantik erhalten. |
+| G04 · INV-01, INV-07, INV-08 | [Manifest](../tests/vehicle-evidence.test.ts) prüft, dass neue Werte und Entscheidungen den alten Nachweis samt Differenzen über beide Sicherungsformate unverändert lassen. Fehlende Entscheidungen und unbekannte Fahrzeuge müssen scheitern. |
+| G05 | [CLI](../tests/check-project.test.ts) wird als eigener Prozess mit unbekanntem Fahrzeug, unerlaubter Optionskombination, falscher Referenz, verändertem Byte und Änderung in einem anderen Zweig gestartet. |
+| G06 | [Worker](../tests/winter.test.ts) prüft die Trennung von Beispiel- und Arbeitsdaten auch mit gleicher Vergleichsanfrage. [Browser](../e2e/vehicle.spec.ts) prüft Offline-Neustart, sichtbare Sperre trotz aktiver Suche, Freigabe und Folgefahrzeug, geänderte Dateibytes und beide Downloads im echten CLI-Prozess. |
+
+Sollwerte im Winterversuch sind fünf xCUs, zwei geänderte Revisionen, eine Änderung mit Prüfbezug, EgrLimit von 28 % auf 26 % und ShiftUp von 3.200 auf 3.300 rpm. Die Prüfung umfasst keine fachliche Freigabe dieser synthetischen Werte.

@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { toJSON, MAX_BYTES } from '../src/database'
+import { changedFleet } from './fleet'
+import { vehicleFile } from '../src/vehicleEvidence'
 import { demo } from '../src/reports'
 import { empty, tip } from '../src/core'
 import { create, write } from './fixture'
@@ -103,4 +105,43 @@ describe('project checks in CI', () => {
     await truncate(file, MAX_BYTES + 1)
     expect(run(1, 'bad.json').error).toBe('SIZE')
   }, 15000)
+})
+describe('vehicle evidence in CI', () => {
+  it('compares bytes, checks the exact reference and replays all other events', async () => {
+    const p = await changedFleet()
+    const file = await vehicleFile(p, 'R2')
+    await writeFile(join(dir, 'fleet.json'), toJSON(p))
+    await writeFile(join(dir, 'proof.json'), file.bytes)
+    const args = ['fleet.json', '--vehicle', 'R2', '--manifest', 'proof.json']
+    expect(run(0, ...args, '--baseline', 'R1')).toEqual({
+      version: 1,
+      policy: 'vehicle',
+      ok: true,
+      vehicle: tip(p),
+      manifestSha256: file.hash,
+      units: 3,
+      baselineMatches: true,
+      manifestMatches: true,
+    })
+    expect(run(2, ...args, '--baseline', 'R3')).toMatchObject({
+      ok: false,
+      baselineMatches: false,
+      manifestMatches: true,
+    })
+    const bytes = file.bytes.slice()
+    bytes[bytes.length - 1] = 32
+    await writeFile(join(dir, 'proof.json'), bytes)
+    expect(run(2, ...args)).toMatchObject({ ok: false, manifestMatches: false })
+    await writeFile(join(dir, 'fleet.json'), toJSON(p).replace('Light', 'Lights'))
+    expect(run(1, ...args).error).toBe('HASH')
+  }, 30000)
+  it('refuses incomplete or ambiguous vehicle checks and unknown releases', () => {
+    const args = ['sample.json', '--vehicle', 'Ghost']
+    expect(run(1, ...args).error).toBe('USAGE')
+    expect(run(1, ...args, '--manifest', 'sample.json', '--require-released').error).toBe('USAGE')
+    expect(run(1, ...args, '--manifest', 'sample.json', '--variant', 'Basis').error).toBe('USAGE')
+    expect(run(1, 'sample.json', '--baseline', 'R1').error).toBe('USAGE')
+    expect(run(1, ...args, '--manifest', 'absent.json').error).toBe('FILE')
+    expect(run(1, ...args, '--manifest', 'sample.json').error).toBe('UNKNOWN_VEHICLE')
+  }, 30000)
 })

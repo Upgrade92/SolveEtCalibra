@@ -1,0 +1,348 @@
+.vh-desk,
+.vh-grid,
+.vh-members,
+.vh-details,
+.vh-member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vh-desk > select {
+  margin: 0;
+  max-width: 450px;
+}
+.vh-desk button {
+  white-space: normal;
+}
+.vh-grid {
+  grid-template-columns: minmax(0, 1.22fr) minmax(314px, 1fr);
+  align-items: start;
+}
+.vh-proof {
+  grid-template-columns: minmax(0, 1.8fr) minmax(305px, 1fr);
+}
+.vh-line,
+.vh-nav,
+.vh-trial,
+.vh-status,
+.vh-strip,
+.vh-baseline,
+.vh-upload,
+.vh-rev {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.vh-line,
+.vh-nav {
+  flex-wrap: wrap;
+}
+.vh-line {
+  justify-content: space-between;
+}
+.vh-nav button[aria-pressed='true'] {
+  color: #026857;
+  background: var(--light);
+  border-color: #97cec5;
+}
+.vh-nav button:last-child {
+  margin-left: auto;
+  color: #2459a3;
+}
+.vh-nav button:last-child[aria-pressed='true'] {
+  background: #e5efff;
+  border-color: #98b6dc;
+}
+.vh-trial,
+.vh-baseline {
+  gap: 14px;
+  background: #e8f1ff;
+  color: #234f8c;
+  padding: 15px 20px;
+  border-radius: 11px;
+}
+.vh-trial svg,
+.vh-baseline svg {
+  width: 24px;
+  height: 24px;
+}
+.vh-trial button {
+  margin-left: auto;
+}
+.vh-trial p,
+.vh-baseline small {
+  color: #436288;
+  margin-top: 3px;
+}
+.vh-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) max-content;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 22px;
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+.vh-option:hover {
+  background: #f6f9fc;
+}
+.vh-option.selected {
+  background: #f4fbfa;
+}
+.vh-option small {
+  margin-top: 3px;
+}
+.vh-options code {
+  font-size: 11.5px;
+}
+.vh-strip {
+  gap: 4px;
+}
+.vh-strip span {
+  background: #dfe5ed;
+  border-radius: 5px;
+  height: 6px;
+  flex: 1;
+}
+.vh-strip .filled {
+  background: #148c7b;
+}
+.vh-status {
+  align-items: flex-start;
+  color: #52637a;
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 14px;
+  background: #f2f5f9;
+  line-height: 1.55;
+}
+.vh-status > div {
+  min-width: 0;
+}
+.vh-status.ok {
+  color: #066759;
+  background: var(--light);
+}
+.vh-status.warn {
+  background: #fff5e3;
+  color: #844c07;
+}
+.vh-status svg {
+  margin-top: 1px;
+}
+.vh-error {
+  color: #9e3f2a;
+}
+.vh-problem {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.vh-problem button {
+  min-height: 32px;
+}
+.vh-unit {
+  border-top: 1px solid var(--line);
+}
+.vh-expand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 95px 18px;
+  font-size: 13px;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  padding: 15px 20px;
+  gap: 13px;
+  border-radius: 0;
+  text-align: left;
+}
+.vh-expand:focus-visible {
+  outline-offset: -3px;
+}
+.vh-expand[aria-expanded='true'] {
+  background: #f6f9fc;
+}
+.vh-expand[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.vh-expand small {
+  margin-top: 4px;
+}
+.vh-rev {
+  font-variant-numeric: tabular-nums;
+  color: #4e647b;
+  gap: 7px;
+}
+.vh-rev svg {
+  width: 14px;
+}
+.vh-changed,
+.vh-same {
+  font-size: 12px;
+  font-weight: 595;
+  justify-self: end;
+}
+.vh-changed {
+  color: #195fae;
+}
+.vh-same {
+  color: #53677c;
+}
+.vh-members {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 12px;
+}
+.vh-member {
+  align-content: start;
+  background: white;
+  border-radius: 9px;
+  padding: 15px;
+  gap: 7px;
+  border: 1px solid var(--line);
+}
+.vh-member p,
+.vh-member code,
+.vh-status code {
+  font-size: 12px;
+  color: #425870;
+}
+.vh-member summary {
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--green);
+}
+.vh-member details small,
+.vh-status small {
+  margin-top: 8px;
+}
+.vh-details {
+  background: #f6f9fc;
+  padding: 0 20px 19px;
+  gap: 12px;
+}
+.vh-foot {
+  border-top: 1px solid var(--line);
+  padding: 16px 21px;
+  font-size: 12px;
+}
+.vh-upload {
+  position: relative;
+  cursor: pointer;
+  border: 1px dashed #9fadc1;
+  padding: 13px 10px;
+  border-radius: 8px;
+  color: #344e6a;
+  justify-content: center;
+}
+.vh-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vh-upload:hover {
+  background: #f6f9fc;
+}
+.vh-upload:focus-within {
+  outline: 3px solid #38beac80;
+}
+.vh-details .diff-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px;
+  align-items: start;
+  gap: 8px;
+}
+.vh-details .diff-row:first-child {
+  border-top: 0;
+}
+.vh-details .diff-row .diff-key {
+  grid-column: 1/3;
+}
+.vh-details .diff-row .diff-tags {
+  grid-row: 1;
+  grid-column: 3;
+  justify-content: end;
+}
+.vh-details .diff-row .diff-hint {
+  display: block;
+}
+@media (min-width: 1201px) and (max-width: 1270px),
+  (min-width: 900px) and (max-width: 1090px),
+  (max-width: 630px) {
+  .vh-expand {
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    gap: 5px 12px;
+  }
+  .vh-rev {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 960px) {
+  .vh-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .vh-nav {
+    gap: 6px;
+  }
+  .vh-nav button {
+    flex: 1;
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .vh-nav button:last-child {
+    margin-left: 0;
+  }
+  .vh-trial {
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 8px;
+  }
+  .vh-trial button {
+    margin: 0;
+  }
+  .vh-trial svg {
+    width: 20px;
+    height: 20px;
+  }
+  .vh-option {
+    padding: 14px;
+    gap: 10px;
+  }
+  .vh-expand,
+  .vh-foot {
+    padding: 14px;
+  }
+  .vh-details {
+    padding: 0 14px 14px;
+  }
+}
+@media (max-width: 470px) {
+  .vh-nav button:last-child {
+    flex-basis: 100%;
+  }
+  .vh-nav button {
+    white-space: nowrap;
+  }
+  .vh-details .diff-row {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .vh-details .diff-row .diff-tags {
+    grid-column: 1/-1;
+    grid-row: auto;
+    justify-content: start;
+  }
+  .vh-details .diff-row .diff-key {
+    grid-column: 1/-1;
+  }
+}

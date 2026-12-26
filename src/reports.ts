@@ -121,6 +121,69 @@ export async function demo(withTemplate = true) {
     )
   return p
 }
+// No import, persistence or role switch in the user's project. The example is made
+// with real domain commands and can be replayed independently from its JSON file.
+export async function winterExample() {
+  let p = empty()
+  const step = async (cmd: Command, note: string, user: User = 'pilot') => {
+    p = await apply(
+      p,
+      cmd,
+      user,
+      note,
+      new Date(Date.UTC(2026, 1, 1, 9, p.log.length)).toISOString(),
+    )
+  }
+  await step({ kind: 'rename', name: 'Winterversuch' }, 'Synthetische Versuchsreihe', 'admin')
+  const units = [
+    ['Motor', 'ECM_01', sample],
+    ['Getriebe', 'TCM_01', box],
+    ['Bordnetz', 'BCM_01', [['LightTimer', 'Nachlaufzeit', 's', 0, 120, 20, 'Licht']]],
+    ['Thermik', 'THM_01', [['FanTarget', 'Lüfterziel', '%', 0, 100, 35, 'Thermik']]],
+    ['Anzeige', 'DIS_01', [['Brightness', 'Helligkeit', '%', 0, 100, 70, 'Display']]],
+  ] as const
+  const mark = async (code: string) => {
+    await step(
+      {
+        kind: 'metadata',
+        v: 'Motor',
+        key: 'EgrLimit',
+        label: 'critical',
+        attributes: { RXSWIN: code, 'Regulation Number': 'Demo' },
+      },
+      'Beispielkennung dokumentiert',
+    )
+    await step({ kind: 'approve', v: 'Motor' }, 'Prüfung der synthetischen Änderung', 'authority')
+  }
+  const variants = units.map(([v]) => v)
+  for (const [v, xcu, params] of units) {
+    await step({ kind: 'create', v, xcu, source: a2l(xcu, params) }, 'Versuchsmodul anlegen')
+    await step(
+      { kind: 'write', v, patch: Object.fromEntries(params.map((x) => [x[0], x[5]])) },
+      'Referenzwerte laden',
+    )
+    if (v === 'Motor') await mark('SIM-001')
+    await step({ kind: 'release', v }, 'Referenz freigeben')
+  }
+  await step({ kind: 'vehicle', id: 'Serie_01', variants }, 'Versuchsbasis festhalten')
+  await step(
+    { kind: 'write', v: 'Motor', patch: { EgrLimit: 26 } },
+    'Geänderten Beispielwert prüfen',
+  )
+  await mark('SIM-002')
+  await step({ kind: 'release', v: 'Motor' }, 'Geprüften Motorstand übernehmen')
+  await step(
+    { kind: 'write', v: 'Getriebe', patch: { ShiftUp: 3300 } },
+    'Schaltpunkt im Winterversuch',
+  )
+  await step({ kind: 'release', v: 'Getriebe' }, 'Getriebe für Versuch freigeben')
+  await step(
+    { kind: 'vehicle', id: 'Winter_02', baseline: 'Serie_01', variants },
+    'Versuchsstand dokumentieren',
+  )
+  return p
+}
+
 export const actions: Record<Command['kind'], string> = {
   createTask: 'Aufgabe angelegt',
   assignTask: 'Aufgabe neu zugewiesen',

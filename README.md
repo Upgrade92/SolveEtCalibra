@@ -6,6 +6,19 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Winterversuch mit fünf Steuergeräten
+
+[Anwendung öffnen](https://upgrade92.github.io/SolveEtCalibra/) und **Fahrzeug → Winterversuch** wählen. Das Beispiel entsteht isoliert im Worker. Es ersetzt das geöffnete Projekt zu keinem Zeitpunkt.
+
+1. Vier von fünf Steuergeräten sind ausgewählt. **THM_01** fehlt und der Nachweis bleibt gesperrt. **Thermik** ergänzen.
+2. **Nachweis ansehen** öffnet den synthetischen Folgestand Winter_02 zur Referenz Serie_01. Zwei Revisionshashes haben sich geändert.
+3. **ECM_01** öffnen. EgrLimit sinkt von 28 % auf 26 %. Dazu wechselt das Beispielattribut RXSWIN von SIM-001 zu SIM-002. Beide Stände zeigen ihre eigenen Prüfentscheidungen. Unter **TCM_01** steigt ShiftUp von 3.200 auf 3.300 rpm.
+4. Über **Manifest speichern** den Nachweis herunterladen und bei **Manifest prüfen** wieder auswählen. Eine Kopie mit einem zusätzlichen Leerzeichen muss abweichen. Über **Beispielprojekt speichern** gibt es das dazugehörige Journal für den lokalen Prüfjob. Der globale Export gehört weiterhin zum eigenen Projekt.
+
+Für eigene Daten unter **Fahrzeug → Neuer Stand** mindestens zwei freigegebene Varianten verschiedener xCUs wählen. Eine Referenz übernimmt die bisher gewählten Variantennamen mit den heute aktuellen Revisionen. Fehlende, zusätzliche oder doppelte xCUs sperren den Folgestand. Ohne Referenz entsteht eine eigene Linie. Nur der Calibration Pilot kann mit Kommentar bündeln. Unter **Nachweise** bleiben frühere Fahrzeugstände abrufbar.
+
+[Analyse der 18 Lücken](docs/ENTERPRISE_GAP_ANALYSIS.md) · [Produktplan und Abnahme](docs/PRODUCT_ROADMAP.md) · [Prüfprotokoll](docs/VALIDATION.md)
+
 ## In fünf Minuten ausprobieren
 
 1. **Projektübersicht** öffnen. Im unveränderten Beispiel Orion GT fehlen keine Werte. Bei **Basis** ist ein Review offen, **Winter** ist freigabebereit und **Getriebe** ist freigegeben. Die Statuskarten und die Legende filtern die Liste. Über einen Variantennamen lassen sich die Kalibrierdaten direkt öffnen.
@@ -84,6 +97,24 @@ Der Prüfer validiert die gesamte Ereigniskette und spielt auch bei einer Varian
 
 Die Standardausgabe enthält genau ein JSON-Objekt mit `version` und `ok`. Bei gültigen Eingaben folgen `policy`, der Journal-Endhash `head` und `variants` mit Status, Befundzahlen, Reviewpflicht und Ergebnis `passed` je Stand. Andernfalls benennt `error` die Fehlerklasse. Die öffentliche CI testet diese Schnittstelle mit synthetischen Projekten. Interne Varianten- und xCU-Kennungen sowie Hashes gehören in geschützte Protokolle. Ein lokal gespeicherter Freigabevermerk belegt keine Identität.
 
+### Einen früheren Fahrzeugstand unabhängig vom aktuellen Zweig prüfen
+
+Beide Dateien aus dem Winterversuch außerhalb des Repositorys ablegen. Im Repository mit installierten Abhängigkeiten ausführen, die Pfade bei Bedarf anpassen.
+
+```sh
+npm run --silent check:project -- ../Winterversuch.json --vehicle Winter_02 --baseline Serie_01 --manifest ../Fahrzeug-Winter_02.json
+```
+
+Dieser Modus verlangt `--vehicle` und `--manifest` zusammen. `--baseline` fordert optional eine bestimmte Referenz. Für einen verpflichtenden Folgestand diesen Schalter immer setzen. Die aktuellen Variantenfilter sind in diesem Modus unzulässig. Der Prüfer validiert zuerst das gesamte Projekt einschließlich aller späteren Ereignisse und berechnet danach den historischen Nachweis. Das Ergebnis enthält den Hash des Fahrzeugereignisses, die Anzahl der xCUs, die erwartete SHA-256-Prüfsumme, `manifestMatches` und `baselineMatches`. Ohne angeforderte Referenz ist die letzte Bedingung immer erfüllt.
+
+| Exitcode | Fahrzeugprüfung |
+| ---: | --- |
+| 0 | Dateibytes und gegebenenfalls verlangte Referenz stimmen überein |
+| 1 | Aufruf oder Datei unbrauchbar, Fahrzeug unbekannt oder Journal ungültig |
+| 2 | Gültiges Projekt, Nachweis oder angeforderte Referenz weicht ab |
+
+Die Datei enthält Projekt- und Zweignamen, Prüfattribute, Zeitpunkte und Rollen. Vertraulich aufbewahren. Eine Neuspeicherung mit anderer Formatierung ändert die Bytes. Ein Treffer belegt die Übereinstimmung mit dem vorgelegten Projekt. Für Echtheit, tatsächlichen Einbau und technische Kompatibilität braucht es weitere Belege. Ein Manifest allein kann kein Projekt wiederherstellen.
+
 ## Leistung prüfen
 
 Das Projekt und die Umrechnungstabellen bleiben im Worker. Die Parameterliste zeigt acht Zeilen und die Details einer Auswahl. Die Prüfung lädt je 50 Befunde nach. Für den Audit-Druck werden alle Treffer des aktuellen Filters geladen.
@@ -117,7 +148,7 @@ A2L-Dateien vor realer Nutzung unabhängig gegen die [ASAM-Spezifikation](https:
 
 ## Entwurf und Nachweise
 
-- [Produktvergleich und nächste Abnahmekriterien](docs/PRODUCT_ROADMAP.md)
+- [Produktplan und nächste Abnahmekriterien](docs/PRODUCT_ROADMAP.md)
 - [Architektur](docs/ARCHITECTURE.md) und [formale Spezifikation](docs/FORMAL_SPECIFICATION.md)
 - [Teststrategie](docs/TEST_STRATEGY.md), [Gate 0](docs/GATE_0.md) und [Prüfbericht](docs/VALIDATION.md)
 - [EU-Einordnung](docs/EU_COMPLIANCE.md), [technische Dokumentation](docs/TECHNICAL_DOCUMENTATION_EU.md) und [Sicherheitsmeldungen](SECURITY.md)

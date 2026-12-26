@@ -1,5 +1,6 @@
 import { fromJSON } from './database'
-import { tip } from './core'
+import { manifest, encodeManifest, equalBytes } from './vehicleEvidence'
+import { sha, tip } from './core'
 import { summarize } from './overview'
 import { check } from './image'
 
@@ -28,5 +29,23 @@ export async function checkProject(text: string, variant: string | undefined, re
     head: tip(p),
     policy: released ? 'released' : 'ready',
     variants,
+  }
+}
+
+export async function checkVehicle(text: string, id: string, proof: Uint8Array, baseline?: string) {
+  const p = await fromJSON(text)
+  const m = await manifest(p, id)
+  const bytes = encodeManifest(m)
+  const manifestMatches = equalBytes(bytes, proof)
+  const baselineMatches = baseline === undefined || m.baseline?.id === baseline
+  return {
+    version: 1,
+    policy: 'vehicle',
+    ok: baselineMatches && manifestMatches,
+    vehicle: m.vehicle.hash,
+    manifestSha256: await sha(bytes),
+    units: m.units.length,
+    baselineMatches,
+    manifestMatches,
   }
 }

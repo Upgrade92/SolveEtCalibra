@@ -5,7 +5,13 @@ import { runnerImport } from 'vite'
 
 function options() {
   const { values, positionals, tokens } = parseArgs({
-    options: { variant: { type: 'string' }, 'require-released': { type: 'boolean' } },
+    options: {
+      variant: { type: 'string' },
+      'require-released': { type: 'boolean' },
+      vehicle: { type: 'string' },
+      manifest: { type: 'string' },
+      baseline: { type: 'string' },
+    },
     allowPositionals: true,
     tokens: true,
   })
@@ -14,11 +20,17 @@ function options() {
     positionals.length !== 1 ||
     !positionals[0] ||
     new Set(flags).size !== flags.length ||
-    values.variant === ''
+    Object.values(values).includes('') ||
+    !!values.vehicle !== !!values.manifest ||
+    (values.vehicle && (values.variant || values['require-released'])) ||
+    (values.baseline && !values.vehicle)
   )
     throw Error('USAGE')
   return {
     path: positionals[0],
+    vehicle: values.vehicle,
+    manifest: values.manifest,
+    baseline: values.baseline,
     variant: values.variant,
     released: values['require-released'] ?? false,
   }
@@ -47,11 +59,11 @@ async function read(path, limit) {
 
 let error = 'USAGE'
 try {
-  const { path, variant, released } = options()
+  const { path, variant, released, vehicle, manifest, baseline } = options()
   error = 'ENGINE'
   const root = fileURLToPath(new URL('../', import.meta.url))
   const {
-    module: { checkProject, MAX_BYTES },
+    module: { checkProject, checkVehicle, MAX_BYTES },
   } = await runnerImport('./src/checkProject.ts', {
     root,
     configFile: false,
@@ -60,17 +72,18 @@ try {
   })
   error = 'FILE'
   const data = await read(path, MAX_BYTES)
+  const proof = manifest && (await read(manifest, MAX_BYTES))
   error = 'INVALID'
-  const report = await checkProject(
-    new TextDecoder('utf-8', { fatal: true }).decode(data),
-    variant,
-    released,
-  )
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(data)
+  const report = vehicle
+    ? await checkVehicle(text, vehicle, proof, baseline)
+    : await checkProject(text, variant, released)
   process.stdout.write(JSON.stringify(report) + '\n')
   process.exitCode = report.ok ? 0 : 2
 } catch (e) {
   // A failing job should never print paths, stack traces or snippets from a snapshot.
-  if (['UNKNOWN_VARIANT', 'SIZE', 'HASH', 'EMPTY'].includes(e?.message)) error = e.message
+  if (['UNKNOWN_VARIANT', 'UNKNOWN_VEHICLE', 'SIZE', 'HASH', 'EMPTY'].includes(e?.message))
+    error = e.message
   process.stdout.write(JSON.stringify({ version: 1, ok: false, error }) + '\n')
   process.exitCode = 1
 }

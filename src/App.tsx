@@ -38,6 +38,7 @@ import {
 } from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
+import { Vehicle } from './Vehicle'
 import { Tasks } from './TaskBoard'
 import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
@@ -160,7 +161,7 @@ export default function App() {
     Varianten: 'Basisstände verzweigen und Änderungen zusammenführen',
     Vorlagen: 'Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen',
     Komponenten: 'Parametersätze als versionierte Teilmengen verwalten',
-    Fahrzeug: 'Freigegebene Steuergeräte zu einem Fahrzeugstand bündeln',
+    Fahrzeug: 'Steuergeräte zusammenstellen und Freigaben nachvollziehen',
     Aufgaben: 'Arbeit je Funktionsgruppe zuweisen, prüfen und bei Bedarf eskalieren',
     Prüfung: 'Grenzwerte, Auffälligkeiten und Freigabeentscheidungen',
     'Audit-Log': 'Unveränderliche Ereignisfolge im lokalen Projekt',
@@ -349,6 +350,8 @@ export default function App() {
             )}
             {page === 'Projektübersicht' ? (
               <Overview />
+            ) : page === 'Fahrzeug' ? (
+              <Vehicle />
             ) : page === 'Aufgaben' ? (
               <Tasks />
             ) : page === 'Vorlagen' ? (

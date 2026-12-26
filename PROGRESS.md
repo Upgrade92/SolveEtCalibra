@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.19 tests/projects.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `E1.5 docs/VALIDATION.md`
 
 ## Protokoll
 
@@ -107,3 +107,17 @@
 - **P4.18d** Neue Versionen aktivieren sich nach vollständiger Installation für nachfolgende Seitenaufrufe. Der Updatehinweis lädt keine offenen Tabs neu. Der Browserfall mit zwei Ausgaben, altem Entwurf und Offline-Aufruf der neuen Anwendung lief dreimal erfolgreich.
 
 - **P4.18e** Aktualisierung bei offenen Tabs dokumentiert. Sauberer Build und lokale Ausgabe sind bytegleich. Alle 100 Vitest- und 31 Browserfälle, Formatprüfung, Typprüfung, SBOM, npm audit und Dokumentenabgleich bestanden. Die neue Anwendung lässt offene Entwürfe im bisherigen Tab stehen.
+
+- **E1.0** 18 Fehlerbilder und sieben Etappen aus Primärquellen und eigenem Befund. Ausgangsbaum nach Sitzungswechsel aus GitHub wiederhergestellt und geprüft. P4.19 folgt in E2.
+
+- **E1.1** Acht neue Tests zunächst rot, danach 17 von 17 inklusive Integration bestanden. Engine und Vorprüfung verwenden dieselbe Regel. Altstände bleiben lesbar.
+
+- **E1.2** Die zwölf Fahrzeugfälle belegen den Originalnamen, Datenstand und die damalige Freigabe. Bei späterer Änderung, neuem Review, Umbenennung und Wiederherstellung aus JSON oder SQLite bleibt der Nachweis bytegleich.
+
+- **E1.3** Sieben CLI-Fälle und Typprüfung bestanden. Vollständiges Replay, bytegenauer Vergleich, Gegenproben mit anderer Referenz, verändertem Byte und beschädigtem Journal.
+
+- **E1.4a** 14 Fahrzeugfälle und Typprüfung bestanden. Fünf xCUs, zwei geänderte Revisionen, ein Wechsel mit Prüfpflicht. Der Worker trennt Beispiel und Arbeitsprojekt bei Vergleich, Download und Dateiprüfung.
+
+- **E1.4b** Beide neuen Chromium-Fälle bestanden. Der Winterversuch lässt das Arbeitsprojekt bytegleich, die Datei funktioniert offline und im CLI. Der historische Vergleich verwendet die damals gebundenen Revisionen. Prozentdifferenzen sind in Prozentpunkten angegeben. Der Vorlagentest benötigt eine Wiederholung nach einem Startzeitlimit.
+
+- **E1.4c** Wertvergleich, Bedienweg, CLI, Format und Prüfgrenzen dokumentiert. Vorlagentest mit unverändertem Zeitlimit einzeln bestanden. Alle acht Invarianten, Dokumentlinks und DDL geprüft.
