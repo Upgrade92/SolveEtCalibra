@@ -147,3 +147,5 @@
 - **E4.5a** Vier WebM-Filme mit zusammen 50 Kapiteln aus isolierten Playwright-Profilen erzeugt. Fachliche Endzustände und Laufzeiten geprüft. Einstieg, Schrittfolge und Offline-Lesefassung integriert. Sechs neue Browserfälle im Einzellauf bestanden. E3 bleibt das nächste fachliche Arbeitspaket.
 
 - **E4.5b** 128 von 128 Vitest-Fällen mit Standardlimits bei begrenzter lokaler Parallelität. 49 von 50 Playwright-Fällen direkt bestanden, der Vorlagentest im unveränderten Nachlauf. Lokale Zeitüberschreitungen in docs/VALIDATION.md dokumentiert. Frische Installation, bytegleicher Build, SBOM, npm audit, Prettier, Dokumentprüfung und Sichtproben der 50 Kapitel bestanden. Die fachliche Erprobung bleibt offen. Nächster Schritt ist der E3-Regelkorpus.
+
+- **E4.5c** [GitHub Actions 51966359045](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51966359045) bestätigte für 66ecd93 alle 128 Vitest- und 50 Playwright-Fälle auf Anhieb. SBOM geprüft, npm audit ohne gemeldeten Fund. GitHub Pages veröffentlichte die [vier Anleitungen](https://upgrade92.github.io/SolveEtCalibra/?film=01). Die Anwenderabnahme bleibt offen.

@@ -72,7 +72,8 @@
     "P4.19g",
     "P4.19-IP",
     "E4.5a",
-    "E4.5b"
+    "E4.5b",
+    "E4.5c"
   ],
   "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
@@ -85,5 +86,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "test: verify four guided demos and record the pre-E3 release checkpoint"
+  "last_commit_message": "docs: record verified E4.5 tests and GitHub Pages deployment"
 }

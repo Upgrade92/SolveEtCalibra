@@ -2,6 +2,8 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+**Auslieferungsbeleg E4.5** · [GitHub Actions 51966359045](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51966359045) hat den [Implementierungsstand 66ecd93](https://github.com/Upgrade92/SolveEtCalibra/commit/66ecd93ae8e145aa4a3a7e406bf90c030fd1f363) mit unveränderten CI-Vorgaben geprüft und am 26.12.2026 auf [GitHub Pages](https://upgrade92.github.io/SolveEtCalibra/?film=01) veröffentlicht. 128 von 128 Vitest-Fällen und 50 von 50 Playwright-Fällen direkt bestanden. Das Prüfpaket enthält die CycloneDX-SBOM mit 135 Komponenten. npm audit meldete null bekannte Schwachstellen. Das Pages-Artefakt enthält alle vier WebM-Dateien. Die lokalen Nachläufe sind unten getrennt dokumentiert.
+
 ## Durchführung
 
 | Schritt | Beobachtung |
