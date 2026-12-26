@@ -67,7 +67,8 @@
     "P4.19c",
     "P4.19d",
     "P4.19e",
-    "P4.19"
+    "P4.19",
+    "P4.19f"
   ],
   "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
@@ -80,5 +81,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "docs: record E2 acceptance and set versioned integration rules as next step"
+  "last_commit_message": "docs: link the green Pages workflow and complete the E2 verification record"
 }

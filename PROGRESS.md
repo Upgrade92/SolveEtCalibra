@@ -137,3 +137,5 @@
 - **P4.19e** Neunter neuer Browserfall zuerst rot, jetzt bestanden. Nach simuliertem Dateischaden wurde die veränderte Sicherung abgewiesen. Die intakte Datei öffnete unter neuer ID und ließ sich bytegleich exportieren. Das beschädigte Stammabbild blieb unverändert.
 
 - **P4.19** E2 lokal umgesetzt. 126 Fach- und Integrationstests, neun neue Browserfälle in Einzelläufen, beide Speicherarten im Versionswechsel, identische Produktionspakete, Format, Typprüfung, SBOM, npm audit und Dokumentabgleich geprüft. Aufrufzeitlimits im lokalen Vorlagentest im Prüfbericht erfasst. Der GitHub-Workflow prüft den vollständigen Stand vor Veröffentlichung. E3 startet mit synthetischen Regeltests.
+
+- **P4.19f** GitHub Actions 51932269186 bestätigte für 86324d8 alle 126 Vitest- und 43 Browserfälle sowie das Pages-Deployment. Die fünf lokalen Zeitüberschreitungen wurden mit unveränderten Limits am finalen Build erfolgreich nachgeprüft. Der Prüfbericht enthält den Link zum vollständigen Nachweis.
