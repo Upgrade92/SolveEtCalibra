@@ -1,3 +1,4 @@
+import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
 import {
   Layers,
@@ -10,7 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { overviewSize, type StatusFilter, type VariantStatus } from './overview'
-import { useWorkspace, useQuery, short, stamp, type Page } from './workspace'
+import { useWorkspace, useQuery, short, type Page } from './workspace'
 import './overview.css'
 
 export function Pager({
@@ -24,21 +25,23 @@ export function Pager({
   size: number
   change: (n: number) => void
 }) {
+  const { tr } = useI18n()
+
   return (
     <div className="pager">
       <small>
-        {total ? offset + 1 : 0}–{Math.min(offset + size, total)} von {total}
+        {total ? offset + 1 : 0}–{Math.min(offset + size, total)} {tr('von')} {total}
       </small>
       <div className="flex gap-2">
         <button
-          aria-label="Zurück"
+          aria-label={tr('Zurück')}
           disabled={offset === 0}
           onClick={() => change(Math.max(0, offset - size))}
         >
           <ChevronLeft />
         </button>
         <button
-          aria-label="Weiter"
+          aria-label={tr('Weiter')}
           disabled={offset + size >= total}
           onClick={() => change(offset + size)}
         >
@@ -48,12 +51,12 @@ export function Pager({
     </div>
   )
 }
-const states: Record<VariantStatus, string> = {
+const states: Record<VariantStatus, Message> = {
   blocked: 'Gesperrt',
   ready: 'Freigabebereit',
   released: 'Freigegeben',
 }
-const filters: Record<StatusFilter, string> = {
+const filters: Record<StatusFilter, Message> = {
   all: 'Alle Varianten',
   findings: 'Mit Befunden',
   review: 'Review offen',
@@ -66,6 +69,8 @@ const indicators = [
   ['released', CircleCheck, ''],
 ] as const
 export function Overview() {
+  const { tr, stamp, named } = useI18n()
+
   const { variants, v, run, go, busy } = useWorkspace()
   const [search, searchFor] = useState(''),
     [xcu, choose] = useState(''),
@@ -84,11 +89,11 @@ export function Overview() {
   const counts = result?.counts
   return (
     <div className="project-desk">
-      <section aria-label="Statusfilter" className="status-cards">
+      <section aria-label={tr('Statusfilter')} className="status-cards">
         {indicators.map(([s, Icon, color]) => (
           <button
             key={s}
-            aria-label={'Status · ' + filters[s]}
+            aria-label={tr('Status · ') + tr(filters[s])}
             aria-pressed={status === s}
             onClick={() => setStatus(status === s ? 'all' : s)}
           >
@@ -96,19 +101,19 @@ export function Overview() {
               <Icon />
             </i>
             <span>
-              <small>{filters[s]}</small>
+              <small>{tr(filters[s])}</small>
               <strong>{counts?.[s] ?? '…'}</strong>
             </span>
           </button>
         ))}
       </section>
-      <section className="card progress-strip" aria-label="Freigabestatus">
+      <section className="card progress-strip" aria-label={tr('Freigabestatus')}>
         <div>
-          <h2>Freigabestatus</h2>
+          <h2>{tr('Freigabestatus')}</h2>
           <small>
             {counts?.all
-              ? Math.round((counts.released * 100) / counts.all) + ' % freigegeben'
-              : 'Keine Freigaben'}
+              ? Math.round((counts.released * 100) / counts.all) + tr(' % freigegeben')
+              : tr('Keine Freigaben')}
           </small>
         </div>
         <svg
@@ -135,23 +140,23 @@ export function Overview() {
               key={s}
               className={'legend-item ' + s}
               aria-pressed={status === s}
-              aria-label={'Nur ' + states[s]}
+              aria-label={tr('Nur ') + tr(states[s])}
               onClick={() => setStatus(status === s ? 'all' : s)}
             >
               <b>{counts?.[s] ?? '–'}</b>
-              {states[s]}
+              {tr(states[s])}
             </button>
           ))}
         </div>
       </section>
       <section className="card" aria-busy={!value}>
         <div className="board-tools">
-          <h2>Variantenstände</h2>
+          <h2>{tr('Variantenstände')}</h2>
           <div className="search">
             <Search />
             <input
-              aria-label="Varianten suchen"
-              placeholder="Variante, Software, Hash …"
+              aria-label={tr('Varianten suchen')}
+              placeholder={tr('Variante, Software, Hash …')}
               value={search}
               onChange={(e) => {
                 searchFor(e.target.value)
@@ -160,43 +165,43 @@ export function Overview() {
             />
           </div>
           <select
-            aria-label="xCU filtern"
+            aria-label={tr('xCU filtern')}
             value={xcu}
             onChange={(e) => {
               choose(e.target.value)
               move(0)
             }}
           >
-            <option value="">Alle xCUs</option>
+            <option value="">{tr('Alle xCUs')}</option>
             {units.map((x) => (
               <option key={x}>{x}</option>
             ))}
           </select>
           <select
-            aria-label="Status filtern"
+            aria-label={tr('Status filtern')}
             value={status}
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
           >
             {Object.entries(filters).map(([k, label]) => (
               <option key={k} value={k}>
-                {label}
+                {tr(label)}
               </option>
             ))}
           </select>
         </div>
         {!result ? (
           <div className="empty" role="status">
-            Varianten werden geprüft …
+            {tr('Varianten werden geprüft …')}
           </div>
         ) : (
           <>
             <div className="portfolio-labels" aria-hidden="true">
-              <span>Variante · xCU</span>
-              <span>Software · Stand</span>
-              <span>Werte vorhanden</span>
-              <span>Befunde</span>
-              <span>Status</span>
-              <span>Aktion</span>
+              <span>{tr('Variante · xCU')}</span>
+              <span>{tr('Software · Stand')}</span>
+              <span>{tr('Werte vorhanden')}</span>
+              <span>{tr('Befunde')}</span>
+              <span>{tr('Status')}</span>
+              <span>{tr('Aktion')}</span>
             </div>
             <div inert={!value || busy}>
               {result.items.map((row) => (
@@ -204,7 +209,7 @@ export function Overview() {
                   <div>
                     <button
                       className="name-link"
-                      aria-label={row.variant + ' öffnen'}
+                      aria-label={named('{name} öffnen', row.variant)}
                       onClick={() => open(row.variant, 'Kalibrierdaten')}
                     >
                       {row.variant}
@@ -212,7 +217,7 @@ export function Overview() {
                     </button>
                     <small>
                       {row.xcu}
-                      {row.variant === v ? ' · aktiv' : ''}
+                      {row.variant === v ? tr(' · aktiv') : ''}
                     </small>
                   </div>
                   <div>
@@ -229,33 +234,34 @@ export function Overview() {
                       {row.total - row.missing} / {row.total}
                     </strong>
                     <progress
-                      aria-label={'Werte in ' + row.variant}
+                      aria-label={tr('Werte in ') + row.variant}
                       max={row.total}
                       value={row.total - row.missing}
                     />
                   </div>
                   <div>
                     <strong className={row.missing || row.flagged ? 'warn' : 'ok'}>
-                      {row.flagged + row.missing} <span className="mobile-count">Befunde</span>
+                      {row.flagged + row.missing}{' '}
+                      <span className="mobile-count">{tr('Befunde')}</span>
                     </strong>
                     <small>
                       {row.missing
-                        ? row.missing + ' fehlen'
+                        ? row.missing + tr(' fehlen')
                         : row.flagged
-                          ? 'Auffällig'
-                          : 'Vollständig'}
+                          ? tr('Auffällig')
+                          : tr('Vollständig')}
                     </small>
                   </div>
                   <div>
-                    <span className={'state ' + row.status}>{states[row.status]}</span>
-                    {row.review && <small>Review offen</small>}
+                    <span className={'state ' + row.status}>{tr(states[row.status])}</span>
+                    {row.review && <small>{tr('Review offen')}</small>}
                   </div>
                   <div>
                     <button
-                      aria-label={row.variant + ' prüfen'}
+                      aria-label={named('{name} prüfen', row.variant)}
                       onClick={() => open(row.variant, 'Prüfung')}
                     >
-                      Prüfen
+                      {tr('Prüfen')}
                       <ChevronRight />
                     </button>
                   </div>
@@ -264,7 +270,7 @@ export function Overview() {
             </div>
             {!result.total && (
               <div className="empty">
-                Keine passenden Varianten.{' '}
+                {tr('Keine passenden Varianten.')}{' '}
                 <button
                   onClick={() => {
                     choose('')
@@ -272,7 +278,7 @@ export function Overview() {
                     setStatus('all')
                   }}
                 >
-                  Alle zeigen
+                  {tr('Alle zeigen')}
                 </button>
               </div>
             )}
@@ -281,8 +287,9 @@ export function Overview() {
         )}
       </section>
       <p className="board-note">
-        Jede Variante zählt einmal. Ein offenes Review oder ein Befund sperrt die Freigabe. Die
-        Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.
+        {tr(
+          'Jede Variante zählt einmal. Ein offenes Review oder ein Befund sperrt die Freigabe. Die Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.',
+        )}
       </p>
     </div>
   )

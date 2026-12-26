@@ -2,9 +2,26 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## DE und EN vor E3 · I18N.1
+
+| Prüfung | Beobachtung am 26.12.2026 |
+| --- | --- |
+| `npm test` | 133 von 133 Fällen in 22 Dateien bestanden. Lokaler Lauf mit zwei CPU-Kernen und unveränderten Testlimits. |
+| `npm run build` | TypeScript, Vite, Offline-Paket und CycloneDX-Prüfung bestanden. Die SBOM umfasst 135 Komponenten einschließlich SQLite. |
+| `npm run e2e` | 55 unterschiedliche Fälle über die lokalen Läufe hinweg bestanden. Der vollständige Lauf auf dem Veröffentlichungsstand ist in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) separat einsehbar. |
+| Darstellung | Werkstatt, Winterversuch und Videoanleitung in beiden Sprachen an 13 Breiten von 320 bis 1.440 Pixeln geprüft. Kein horizontaler Seitenüberlauf und keine Überschneidung der Kopfzeilen-Bedienelemente in der Messung. |
+
+Die [fünf neuen Unit- und Integrationsfälle](../tests/i18n.test.ts) prüfen unter anderem die Sprachwahl, die Meldungskataloge, die unveränderten Journalinhalte und die Zuordnung aller 50 Kapitel zu den bestehenden vier Filmen. Die 15 mitgelieferten Orion-GT-Notizen werden für die englische Anzeige über ihren jeweiligen vollständigen Ereignishash erkannt. Eigene Kommentare behalten ihren Wortlaut.
+
+Die [fünf neuen Browserfälle](../e2e/i18n.spec.ts) prüfen den Wechsel bei einem ungespeicherten Rohwert und Kommentar, die Rollen- und Variantenauswahl, eine offene Projektkopie, eine bestehende Prüfsummenmeldung, den gefilterten SUMS-Ausdruck und die Wiedergabeposition bei gesperrtem Sprachspeicher. Die JSON-Projektdateien und Winterversuchsmanifeste waren vor und nach dem Sprachwechsel bytegleich. Die angezeigte SHA-256-Prüfsumme der Projektdatei wurde unabhängig nachgerechnet.
+
+Vor der Unterbrechung bestanden 26 Fälle, darunter alle fünf Sprachfälle. Der Vergleichstest überschritt das Vier-Sekunden-Limit beim ersten Klick und bestand im Nachlauf ohne Änderung des Limits. Zusammen mit den 28 noch ausstehenden Fällen ergaben sich in diesem Lauf 27 bestandene Prüfungen und zwei Abweichungen. Der deutsche Kopierhinweis einer Vorlagenversion wurde wiederhergestellt. Der lokalisierte Dokumenttitel erhält nun das vom Host gesetzte Versionspräfix. Beide Fälle bestanden nach erneutem `npm test` und `npm run build` im gezielten Nachlauf. Der Test für offene Eingaben bestand danach auch mit zusätzlicher Prüfung des englischen Dokumenttitels.
+
+Die WebM-Aufnahmen zeigen weiter die deutsche Oberfläche. Die dazugehörigen Schritttexte sind auf Deutsch und Englisch verfügbar. Die Prüfung deckt Chromium und synthetische Daten ab. Eine fachliche Sprachabnahme durch Anwender steht aus.
+
 **Auslieferungsbeleg E4.5** · [GitHub Actions 51966359045](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51966359045) hat den [Implementierungsstand 66ecd93](https://github.com/Upgrade92/SolveEtCalibra/commit/66ecd93ae8e145aa4a3a7e406bf90c030fd1f363) mit unveränderten CI-Vorgaben geprüft und am 26.12.2026 auf [GitHub Pages](https://upgrade92.github.io/SolveEtCalibra/?film=01) veröffentlicht. 128 von 128 Vitest-Fällen und 50 von 50 Playwright-Fällen direkt bestanden. Das Prüfpaket enthält die CycloneDX-SBOM mit 135 Komponenten. npm audit meldete null bekannte Schwachstellen. Das Pages-Artefakt enthält alle vier WebM-Dateien. Die lokalen Nachläufe sind unten getrennt dokumentiert.
 
-## Durchführung
+## Durchführung · vorheriger Stand E4.5
 
 | Schritt | Beobachtung |
 | --- | --- |

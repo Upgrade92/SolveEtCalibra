@@ -1,10 +1,25 @@
 # SolveEtCalibra
 
+**DE** | [EN](README.en.md)
+
 [Anwendung öffnen](https://upgrade92.github.io/SolveEtCalibra/) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
 
 Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt A2L-Struktur und Rohwerte, verwaltet Delta-Varianten und hält Änderungen bis zum Fahrzeugstand in einem SHA-256-Journal fest.
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
+
+## Sprache wechseln
+
+**DE | EN** im Kopfbereich wechselt die Sprache auch im Winterversuch, in Dialogen und in den Videoanleitungen. [Deutsch](https://upgrade92.github.io/SolveEtCalibra/?lang=de) und [English](https://upgrade92.github.io/SolveEtCalibra/?lang=en) lassen sich direkt verlinken. Eine gültige Sprachangabe im Link hat Vorrang vor der im Browser gespeicherten Wahl. Ohne Vorgabe startet die Werkstatt auf Deutsch.
+
+Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfsummen. Bezeichner und eigene Eingaben bleiben im Original. Nur die 15 fest zugeordneten Beispielnotizen von Orion GT erhalten eine englische Lesefassung. Das Journal selbst bleibt unverändert. Alle 50 Kapitel sind in beiden Sprachen lesbar. Die eingeblendete Oberfläche der vier bestehenden Filme ist deutsch.
+
+| Rollenmenü DE | Role menu EN |
+| --- | --- |
+| Administrator | Administrator |
+| Kalibrierpilot | Calibration Pilot |
+| Kalibrieringenieur | Calibration Engineer |
+| Prüfstelle | Type Approval Authority |
 
 ## Vier Kurzvideos mit interaktiver Schrittfolge
 

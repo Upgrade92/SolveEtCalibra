@@ -1,7 +1,9 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
 import { physical, type Param, type Schema } from './formats'
 import { check } from './image'
-import { actions } from './reports'
+import { actions, isExampleSource } from './reports'
+import { sampleLabels, translatedNote } from './i18n/samples'
+import { englishActions } from './i18n/actions'
 import {
   address,
   pageSize,
@@ -24,7 +26,9 @@ class Index {
   readonly groups: string[]
   private search?: Map<Param, string>
   private sorted?: Param[]
+  readonly example: boolean
   constructor(s: Schema) {
+    this.example = isExampleSource(s.source)
     this.rows = Object.values(s.params)
     this.groups = [...new Set(this.rows.map((d) => d.group))]
   }
@@ -34,8 +38,21 @@ class Index {
       : this.rows
     const q = search?.trim().toLowerCase()
     if (!q) return rows
+    const labels = sampleLabels(this.example)
     const index = (this.search ??= new Map(
-      this.rows.map((d) => [d, [d.title, d.key, d.group, address(d)].join(' ').toLowerCase()]),
+      this.rows.map((d) => [
+        d,
+        [
+          d.title,
+          d.key,
+          d.group,
+          address(d),
+          this.example ? labels.parameterTitle(d.key, d.title) : '',
+          this.example ? labels.groupName(d.group) : '',
+        ]
+          .join(' ')
+          .toLowerCase(),
+      ]),
     ))
     return rows.filter((d) => index.get(d)!.includes(q))
   }
@@ -135,7 +152,7 @@ export function projectView(p: Project, v: string, storage: string) {
       v,
       storage,
       hash: r.hash,
-      software: { name: s.name, version: s.version },
+      software: { name: s.name, version: s.version, example: index.example },
       variants: Object.fromEntries(
         Object.entries(p.variants).map(([k, a]) => [
           k,
@@ -165,9 +182,11 @@ export function projectView(p: Project, v: string, storage: string) {
           !q ||
           [
             e.note,
+            translatedNote(e),
             e.user,
             e.hash,
             actions[e.cmd.kind],
+            englishActions[actions[e.cmd.kind]],
             'id' in e.cmd ? e.cmd.id : '',
             e.cmd.kind === 'createTask' ? e.cmd.title + ' ' + e.cmd.group : '',
             e.cmd.kind === 'taskAction' ? e.cmd.action : '',

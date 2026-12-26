@@ -1,3 +1,4 @@
+import { useI18n, type Message } from './i18n'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -11,36 +12,25 @@ import {
   CheckCircle2,
   History,
 } from 'lucide-react'
-import { roles } from './core'
 import { templateSize, type Replies, type Transfer } from './protocol'
 import type { TemplateFilter } from './templates'
 import type { UsageFilter } from './templateTrace'
 import { Keys } from './Workflow'
 import { Pager } from './Overview'
 import { Checksum } from './TransferPanel'
-import {
-  useWorkspace,
-  useRead,
-  Note,
-  format,
-  short,
-  stamp,
-  save,
-  request,
-  describe,
-} from './workspace'
+import { useWorkspace, useRead, Note, short, save, request, describe } from './workspace'
 import './templates.css'
 
 type Entry = Replies['templates']['items'][number]
-const scopes = { schema: 'Identischer A2L-Quelltext', xcu: 'Kompatible Parameter' }
-const filters: Record<TemplateFilter, string> = {
+const scopes = { schema: 'Identischer A2L-Quelltext', xcu: 'Kompatible Parameter' } as const
+const filters: Record<TemplateFilter, Message> = {
   all: 'Alle',
   changed: 'Änderungen',
   same: 'Identisch',
   blocked: 'Gesperrt',
   regulated: 'Prüfpflicht',
 }
-const categories: Record<UsageFilter, string> = {
+const categories: Record<UsageFilter, Message> = {
   applications: 'Übernahmen',
   variants: 'Aktive Varianten',
   vehicles: 'Fahrzeugstände',
@@ -50,9 +40,11 @@ const reasons = {
   TYPE: 'Typ oder Umrechnung',
   UNKNOWN: 'Parameter fehlt',
   LIMIT: 'Grenzwert verletzt',
-}
+} as const
 
 function Editor({ base, finish }: { base?: Entry; finish: (saved: boolean) => void }) {
+  const { tr, templateCopy, parameters } = useI18n()
+
   const { v, variants, hash, tip, user, busy, run, commit } = useWorkspace()
   const [id, setId] = useState(base?.id ?? ''),
     [keys, setKeys] = useState<string[]>([]),
@@ -79,7 +71,7 @@ function Editor({ base, finish }: { base?: Entry; finish: (saved: boolean) => vo
   }
   return (
     <section className="card pad stack template-edit">
-      <h2>{base ? 'Neue Version von ' + base.id : 'Vorlage erstellen'}</h2>
+      <h2>{base ? tr('Neue Version von ') + base.id : tr('Vorlage erstellen')}</h2>
       <div className="template-origin">
         <GitBranch />
         <strong>
@@ -88,51 +80,54 @@ function Editor({ base, finish }: { base?: Entry; finish: (saved: boolean) => vo
         <code title={hash}>{short(hash)}</code>
       </div>
       <p>
-        Die Vorlage bindet die ausgewählten Werte an diese Revision. Spätere Änderungen am
-        Quellstand bleiben getrennt.
+        {tr(
+          'Die Vorlage bindet die ausgewählten Werte an diese Revision. Spätere Änderungen am Quellstand bleiben getrennt.',
+        )}
       </p>
       <div className="columns">
         <label>
-          Vorlagenname
+          {tr('Vorlagenname')}
           <input
             value={id}
             disabled={!!base}
             onChange={(e) => setId(e.target.value)}
             maxLength={128}
-            placeholder="z. B. Thermik_Sommer"
+            placeholder={tr('z. B. Thermik_Sommer')}
           />
         </label>
         <label>
-          Gültigkeitsbereich
+          {tr('Gültigkeitsbereich')}
           <select value={scope} onChange={(e) => setScope(e.target.value as Entry['scope'])}>
-            <option value="schema">Gleiche xCU · identische A2L</option>
-            <option value="xcu">Gleiche xCU · kompatible Parameter</option>
+            <option value="schema">{tr('Gleiche xCU · identische A2L')}</option>
+            <option value="xcu">{tr('Gleiche xCU · kompatible Parameter')}</option>
           </select>
         </label>
       </div>
       {!base && (
         <small>
-          Ein vorhandener Name erzeugt eine weitere Version. Verwende eine ID ohne Leerzeichen.
+          {tr(
+            'Ein vorhandener Name erzeugt eine weitere Version. Verwende eine ID ohne Leerzeichen.',
+          )}
         </small>
       )}
       {base && (
         <label className="template-copy">
           <input type="checkbox" checked={copy} onChange={(e) => setCopy(e.target.checked)} />
-          Die {base.count} Parameter aus v{base.version} mit den Werten von {v} speichern
+          {templateCopy(base.count, base.version, v)}
         </label>
       )}
-      {!copy && <Keys title="Parameter" source="assigned" selected={keys} set={setKeys} />}
+      {!copy && <Keys title={parameters()} source="assigned" selected={keys} set={setKeys} />}
       <Note value={note} change={setNote} />
       <div className="template-actions">
         <button disabled={busy} onClick={() => finish(false)}>
-          Abbrechen
+          {tr('Abbrechen')}
         </button>
         <button
           className="primary"
           onClick={submit}
           disabled={busy || !id.trim() || !note.trim() || (!copy && !keys.length)}
         >
-          {base ? 'Version speichern' : 'Vorlage speichern'}
+          {base ? tr('Version speichern') : tr('Vorlage speichern')}
         </button>
       </div>
     </section>
@@ -140,6 +135,8 @@ function Editor({ base, finish }: { base?: Entry; finish: (saved: boolean) => vo
 }
 
 function Preview({ entry: t }: { entry: Entry }) {
+  const { tr, format } = useI18n()
+
   const { v, tip, user, busy, run } = useWorkspace()
   const [search, find] = useState(''),
     [filter, choose] = useState<TemplateFilter>('all'),
@@ -157,17 +154,19 @@ function Preview({ entry: t }: { entry: Entry }) {
   const c = result?.counts
   const message =
     result?.scopeError === 'XCU'
-      ? 'Die Vorlage ist für eine andere xCU bestimmt. Wähle eine Variante von ' + t.xcu + '.'
+      ? tr('Die Vorlage ist für eine andere xCU bestimmt. Wähle eine Variante von ') + t.xcu + '.'
       : result?.scopeError === 'TEMPLATE_SCOPE'
-        ? 'Diese Version erfordert denselben A2L-Quelltext wie die Quelle.'
+        ? tr('Diese Version erfordert denselben A2L-Quelltext wie die Quelle.')
         : c?.blocked
-          ? 'Mindestens ein Parameter ist gesperrt. Die gesamte Übernahme ist blockiert.'
+          ? tr('Mindestens ein Parameter ist gesperrt. Die gesamte Übernahme ist blockiert.')
           : c?.changed === 0
-            ? 'Alle Werte stimmen bereits überein.'
+            ? tr('Alle Werte stimmen bereits überein.')
             : result?.review
               ? c?.regulated
-                ? 'Die Änderungen an geschützten Parametern erfordern ein Review.'
-                : 'Für das Ziel steht eine Freigabe mit Review aus. Die Prüfpflicht bleibt bestehen.'
+                ? tr('Die Änderungen an geschützten Parametern erfordern ein Review.')
+                : tr(
+                    'Für das Ziel steht eine Freigabe mit Review aus. Die Prüfpflicht bleibt bestehen.',
+                  )
               : ''
   const blocked = !!result?.scopeError || !!c?.blocked
   return (
@@ -176,8 +175,8 @@ function Preview({ entry: t }: { entry: Entry }) {
         <div className="search">
           <Search />
           <input
-            aria-label="Vorlagenparameter suchen"
-            placeholder="Parameter suchen …"
+            aria-label={tr('Vorlagenparameter suchen')}
+            placeholder={tr('Parameter suchen …')}
             value={search}
             onChange={(e) => {
               find(e.target.value)
@@ -189,14 +188,14 @@ function Preview({ entry: t }: { entry: Entry }) {
           {(Object.keys(filters) as TemplateFilter[]).map((k) => (
             <button
               key={k}
-              aria-label={filters[k]}
+              aria-label={tr(filters[k])}
               aria-pressed={filter === k}
               onClick={() => {
                 choose(k)
                 move(0)
               }}
             >
-              {filters[k]} <b>{c?.[k] ?? '…'}</b>
+              {tr(filters[k])} <b>{c?.[k] ?? '…'}</b>
             </button>
           ))}
         </div>
@@ -218,40 +217,40 @@ function Preview({ entry: t }: { entry: Entry }) {
         </div>
       )}
       <div className="template-labels" aria-hidden="true">
-        <span>Parameter</span>
-        <span>Aktuell</span>
-        <span>Vorlage</span>
-        <span>Prüfung</span>
+        <span>{tr('Parameter')}</span>
+        <span>{tr('Aktuell')}</span>
+        <span>{tr('Vorlage')}</span>
+        <span>{tr('Prüfung')}</span>
       </div>
       {result?.items.map((r) => (
         <article key={r.key} className="template-value">
           <div>
             <strong>{r.key}</strong>
-            {r.regulated && <ShieldCheck aria-label="Homologationsrelevant" />}
+            {r.regulated && <ShieldCheck aria-label={tr('Homologationsrelevant')} />}
             <small>
               {r.target
                 ? r.target.min + ' … ' + r.target.max + ' ' + r.target.unit
-                : 'Nicht im Ziel'}
+                : tr('Nicht im Ziel')}
             </small>
           </div>
           <div>
-            <small className="mobile-only">Aktuell</small>
+            <small className="mobile-only">{tr('Aktuell')}</small>
             <strong>{r.before ? format(r.before.value) + ' ' + r.before.unit : '–'}</strong>
             <small>
               {r.before
-                ? 'Roh ' + r.before.raw + ' · ' + r.before.type
+                ? tr('Roh ') + r.before.raw + ' · ' + r.before.type
                 : r.target
-                  ? 'Wert fehlt'
-                  : 'Nicht definiert'}
+                  ? tr('Wert fehlt')
+                  : tr('Nicht definiert')}
             </small>
           </div>
           <div>
-            <small className="mobile-only">Vorlage</small>
+            <small className="mobile-only">{tr('Vorlage')}</small>
             <strong>
               {format(r.value)} {r.unit}
             </strong>
             <small>
-              Roh {r.raw} · {r.type}
+              {tr('Roh')} {r.raw} · {r.type}
             </small>
           </div>
           <span
@@ -260,28 +259,28 @@ function Preview({ entry: t }: { entry: Entry }) {
             }
           >
             {r.error
-              ? reasons[r.error]
+              ? tr(reasons[r.error])
               : result.scopeError
-                ? 'Außerhalb des Bereichs'
+                ? tr('Außerhalb des Bereichs')
                 : r.changed
-                  ? 'Änderung'
-                  : 'Identisch'}
+                  ? tr('Änderung')
+                  : tr('Identisch')}
           </span>
         </article>
       ))}
       {!result ? (
         <div className="empty" role="status">
-          Prüfung läuft …
+          {tr('Prüfung läuft …')}
         </div>
       ) : (
         <>
-          {!result.total && <div className="empty">Keine passenden Parameter.</div>}
+          {!result.total && <div className="empty">{tr('Keine passenden Parameter.')}</div>}
           {result.total > templateSize && (
             <Pager offset={offset} total={result.total} size={templateSize} change={move} />
           )}
           {result.total <= templateSize && (
             <small className="template-total">
-              {result.total ? 1 : 0}–{result.total} von {result.total}
+              {result.total ? 1 : 0}–{result.total} {tr('von')} {result.total}
             </small>
           )}
         </>
@@ -291,9 +290,10 @@ function Preview({ entry: t }: { entry: Entry }) {
           <>
             <p>
               {result.counts.changed === 1
-                ? 'Eine Änderung wird'
-                : 'Alle ' + result.counts.changed + ' Änderungen werden'}{' '}
-              auf <strong>{v}</strong> übernommen. Filter ändern nur die Anzeige.
+                ? tr('Eine Änderung wird')
+                : tr('Alle ') + result.counts.changed + tr(' Änderungen werden')}{' '}
+              {tr('auf')} <strong>{v}</strong>
+              {tr(' übernommen. Filter ändern nur die Anzeige.')}
             </p>
             <Note value={note} change={setNote} />
           </>
@@ -314,7 +314,7 @@ function Preview({ entry: t }: { entry: Entry }) {
             })
           }
         >
-          Vorlage übernehmen <ArrowRight />
+          {tr('Vorlage übernehmen')} <ArrowRight />
         </button>
       </div>
     </div>
@@ -322,6 +322,8 @@ function Preview({ entry: t }: { entry: Entry }) {
 }
 
 function Usage({ entry: t }: { entry: Entry }) {
+  const { tr, stamp, roles, parameters } = useI18n()
+
   const { v, tip, report } = useWorkspace()
   const [filter, choose] = useState<UsageFilter>('applications'),
     [offset, move] = useState(0)
@@ -352,14 +354,14 @@ function Usage({ entry: t }: { entry: Entry }) {
         {(Object.keys(categories) as UsageFilter[]).map((k) => (
           <button
             key={k}
-            aria-label={categories[k]}
+            aria-label={tr(categories[k])}
             aria-pressed={filter === k}
             onClick={() => {
               choose(k)
               move(0)
             }}
           >
-            {categories[k]} <b>{data?.counts[k] ?? '…'}</b>
+            {tr(categories[k])} <b>{data?.counts[k] ?? '…'}</b>
           </button>
         ))}
       </div>
@@ -372,17 +374,19 @@ function Usage({ entry: t }: { entry: Entry }) {
               {stamp(row.at)} · {roles[row.user]}
             </small>
             <small>
-              Revision <code title={row.rev}>{short(row.rev)}</code>
+              {tr('Revision')} <code title={row.rev}>{short(row.rev)}</code>
               {row.vehicle && (
                 <>
                   {' '}
-                  · Fahrzeug <code title={row.hash}>{short(row.hash)}</code>
+                  {tr('· Fahrzeug')} <code title={row.hash}>{short(row.hash)}</code>
                 </>
               )}
             </small>
           </div>
           <div>
-            <strong>{row.count} Parameter</strong>
+            <strong>
+              {row.count} {parameters(row.count)}
+            </strong>
             <p>
               {row.sample.join(', ')}
               {row.count > row.sample.length ? ' …' : ''}
@@ -390,28 +394,30 @@ function Usage({ entry: t }: { entry: Entry }) {
             <small>
               {row.applications === 1 ? (
                 <>
-                  Übernahme <code title={row.first}>{short(row.first)}</code>
+                  {tr('Übernahme')} <code title={row.first}>{short(row.first)}</code>
                 </>
               ) : (
-                row.applications + ' Übernahmen'
+                row.applications + tr(' Übernahmen')
               )}
             </small>
           </div>
         </article>
       ))}
-      {data && !data.total && <div className="empty">Keine Einträge für diese Version.</div>}
+      {data && !data.total && (
+        <div className="empty">{tr('Keine Einträge für diese Version.')}</div>
+      )}
       {data && data.total > templateSize && (
         <Pager offset={offset} total={data.total} size={templateSize} change={move} />
       )}
       <div className="pad stack template-proof">
         <p>
-          Die Historie behält alle Übernahmen. Bei Varianten und Fahrzeugständen zählen nur die dort
-          noch wirksamen Werte. Der Nachweis enthält alle drei Listen mit vollständigen Hashes und
-          Parameterschlüsseln.
+          {tr(
+            'Die Historie behält alle Übernahmen. Bei Varianten und Fahrzeugständen zählen nur die dort noch wirksamen Werte. Der Nachweis enthält alle drei Listen mit vollständigen Hashes und Parameterschlüsseln.',
+          )}
         </p>
         <button onClick={download} disabled={working}>
           <Download />
-          Nachweis als JSON
+          {tr('Nachweis als JSON')}
         </button>
         {exported && <Checksum exported={exported} />}
       </div>
@@ -420,6 +426,8 @@ function Usage({ entry: t }: { entry: Entry }) {
 }
 
 function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
+  const { tr, stamp, roles, parameters, displayNote } = useI18n()
+
   const { v, hash, variants, user, busy } = useWorkspace()
   const [history, open] = useState(false)
   return (
@@ -429,26 +437,30 @@ function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
           <h2>
             {t.id} · v{t.version}
           </h2>
-          <p>{t.note}</p>
+          <p>{displayNote(t)}</p>
         </div>
         <button
           disabled={busy || !['admin', 'pilot'].includes(user) || variants[v]!.xcu !== t.xcu}
           onClick={revise}
         >
           <Plus />
-          Neue Version
+          {tr('Neue Version')}
         </button>
       </div>
       <div className="template-route">
         <div>
-          <small>Quelle · {t.xcu}</small>
+          <small>
+            {tr('Quelle ·')} {t.xcu}
+          </small>
           <strong>
             {t.v} <code title={t.rev}>{short(t.rev)}</code>
           </strong>
         </div>
         <ArrowRight />
         <div>
-          <small>Ziel · {variants[v]!.xcu}</small>
+          <small>
+            {tr('Ziel ·')} {variants[v]!.xcu}
+          </small>
           <strong>
             {v} <code title={hash}>{short(hash)}</code>
           </strong>
@@ -456,33 +468,33 @@ function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
       </div>
       <details className="template-meta">
         <summary>
-          {scopes[t.scope]} · {t.xcu} · {t.count} Parameter
+          {tr(scopes[t.scope])} · {t.xcu} · {t.count} {parameters(t.count)}
         </summary>
         <small>
-          {t.software} {t.softwareVersion} · Quellstand{' '}
-          {t.released ? 'freigegeben' : 'ohne Freigabe'}
+          {t.software} {t.softwareVersion} {tr('· Quellstand')}{' '}
+          {t.released ? 'freigegeben' : tr('ohne Freigabe')}
         </small>
         <small>
-          Erstellt am {stamp(t.at)} · {roles[t.user]}
+          {tr('Erstellt am')} {stamp(t.at)} · {roles[t.user]}
         </small>
         <small>
-          Quellrevision <code>{t.rev}</code>
+          {tr('Quellrevision')} <code>{t.rev}</code>
         </small>
         <small>
-          A2L-Revision <code>{t.schema}</code>
+          {tr('A2L-Revision')} <code>{t.schema}</code>
         </small>
         <small>
-          Vorlagenversion <code>{t.hash}</code>
+          {tr('Vorlagenversion')} <code>{t.hash}</code>
         </small>
       </details>
       <div className="tabs">
         <button aria-pressed={!history} onClick={() => open(false)}>
           <Files />
-          Vorschau
+          {tr('Vorschau')}
         </button>
         <button aria-pressed={history} onClick={() => open(true)}>
           <History />
-          Verwendung
+          {tr('Verwendung')}
         </button>
       </div>
       {history ? <Usage entry={t} /> : <Preview entry={t} />}
@@ -491,6 +503,8 @@ function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
 }
 
 export function TemplateLibrary() {
+  const { tr, parameters } = useI18n()
+
   const { v, user, tip, busy } = useWorkspace()
   const [search, find] = useState(''),
     [selected, pick] = useState(''),
@@ -517,24 +531,24 @@ export function TemplateLibrary() {
   }
   return (
     <div className="template-grid">
-      <section className="card template-list" aria-label="Bibliothek">
+      <section className="card template-list" aria-label={tr('Bibliothek')}>
         <div className="cardhead">
-          <h2>Bibliothek</h2>
+          <h2>{tr('Bibliothek')}</h2>
           <button
             className="primary"
-            aria-label="Neue Vorlage"
+            aria-label={tr('Neue Vorlage')}
             onClick={() => edit({})}
             disabled={!canCreate || busy || !!draft}
           >
             <Plus />
-            Neu
+            {tr('Neu')}
           </button>
         </div>
         <div className="search">
           <Search />
           <input
-            aria-label="Vorlagen suchen"
-            placeholder="Vorlagen suchen …"
+            aria-label={tr('Vorlagen suchen')}
+            placeholder={tr('Vorlagen suchen …')}
             value={search}
             disabled={!!draft}
             onChange={(e) => {
@@ -557,17 +571,19 @@ export function TemplateLibrary() {
                 <b>v{t.version}</b>
               </span>
               <small>
-                {t.v} · {t.xcu} · {t.count} Parameter
+                {t.v} · {t.xcu} · {t.count} {parameters(t.count)}
               </small>
             </button>
           ))}
-          {total === 0 && <p>{search ? 'Keine passenden Versionen.' : 'Noch keine Vorlagen.'}</p>}
+          {total === 0 && (
+            <p>{search ? tr('Keine passenden Versionen.') : tr('Noch keine Vorlagen.')}</p>
+          )}
         </div>
         {total && total > templateSize && !draft ? (
           <Pager offset={offset} total={total} size={templateSize} change={showPage} />
         ) : (
           <small>
-            {total ?? '…'} {total === 1 ? 'Version' : 'Versionen'} · Neueste zuerst
+            {total ?? '…'} {total === 1 ? tr('Version') : tr('Versionen')} {tr('· Neueste zuerst')}
           </small>
         )}
       </section>
@@ -580,24 +596,26 @@ export function TemplateLibrary() {
           <Files />
           <h2>
             {loading
-              ? 'Bibliothek wird geladen …'
+              ? tr('Bibliothek wird geladen …')
               : search
-                ? 'Keine Treffer'
-                : 'Eigene Vorlage anlegen'}
+                ? tr('Keine Treffer')
+                : tr('Eigene Vorlage anlegen')}
           </h2>
           {!loading && (
             <p>
               {search
-                ? 'Ändere die Suche oder zeige alle Vorlagen an.'
+                ? tr('Ändere die Suche oder zeige alle Vorlagen an.')
                 : canCreate
-                  ? 'Wähle die aktive Variante als Quelle und speichere eine Auswahl ihrer Parameter.'
-                  : 'Vorlagen werden von Calibration Pilot und Administrator erstellt.'}
+                  ? tr(
+                      'Wähle die aktive Variante als Quelle und speichere eine Auswahl ihrer Parameter.',
+                    )
+                  : tr('Vorlagen werden von Calibration Pilot und Administrator erstellt.')}
             </p>
           )}
-          {!loading && search && <button onClick={() => find('')}>Alle anzeigen</button>}
+          {!loading && search && <button onClick={() => find('')}>{tr('Alle anzeigen')}</button>}
           {!loading && !search && canCreate && (
             <button className="primary" onClick={() => edit({})}>
-              Vorlage erstellen
+              {tr('Vorlage erstellen')}
             </button>
           )}
         </section>

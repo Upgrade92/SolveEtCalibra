@@ -1,3 +1,4 @@
+import { useI18n, type Message } from './i18n'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -11,15 +12,14 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from 'lucide-react'
-import { roles } from './core'
 import { manager, taskStates, type Action, type Owner, type TaskStatus } from './taskPolicy'
 import { taskSize, type Replies } from './protocol'
 import { Pager } from './Overview'
-import { Note, short, stamp, useRead, useQuery, useWorkspace } from './workspace'
+import { Note, short, useRead, useQuery, useWorkspace, useSampleLabels } from './workspace'
 import './tasks.css'
 
-const filters = { all: 'Alle', ...taskStates }
-const verbs: Record<Action, string> = {
+const filters = { all: 'Alle', ...taskStates } as const
+const verbs: Record<Action, Message> = {
   start: 'Starten',
   submit: 'Zur Prüfung geben',
   accept: 'Aufgabe abschließen',
@@ -37,8 +37,8 @@ const events = {
   escalate: 'Eskaliert',
   assign: 'Neu zugewiesen',
   cancel: 'Abgebrochen',
-}
-const hints: Record<Action, string> = {
+} as const
+const hints: Record<Action, Message> = {
   start: 'Du übernimmst die Bearbeitung dieser Funktionsgruppe.',
   submit:
     'Die Prüfstelle erhält den aktuellen Stand. Spätere Änderungen erfordern eine neue Einreichung.',
@@ -51,9 +51,14 @@ const hints: Record<Action, string> = {
   cancel: 'Der Abbruch ist endgültig. Die Aufgabe bleibt im Verlauf erhalten.',
 }
 function Badge({ status }: { status: TaskStatus }) {
-  return <span className={'task-badge ' + status}>{taskStates[status]}</span>
+  const { tr } = useI18n()
+
+  return <span className={'task-badge ' + status}>{tr(taskStates[status])}</span>
 }
 function Create({ close }: { close: (id?: string) => void }) {
+  const { tr, roles } = useI18n()
+  const { groupName } = useSampleLabels()
+
   const { v, groups, hash, busy, commit } = useWorkspace()
   const [title, setTitle] = useState(''),
     [group, choose] = useState(groups[0] ?? ''),
@@ -68,7 +73,7 @@ function Create({ close }: { close: (id?: string) => void }) {
   return (
     <section className="card pad stack task-create">
       <div className="task-line">
-        <h2>Neue Aufgabe</h2>
+        <h2>{tr('Neue Aufgabe')}</h2>
         <code>{options?.nextId}</code>
       </div>
       <p className="task-inline">
@@ -76,19 +81,19 @@ function Create({ close }: { close: (id?: string) => void }) {
         {v} <code title={hash}>{short(hash)}</code>
       </p>
       <label>
-        Titel
+        {tr('Titel')}
         <input
           maxLength={140}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="z. B. Startdrehzahl prüfen"
+          placeholder={tr('z. B. Startdrehzahl prüfen')}
         />
       </label>
       <div className="columns">
         <label>
-          Funktionsgruppe
+          {tr('Funktionsgruppe')}
           <select
-            aria-label="Funktionsgruppe"
+            aria-label={tr('Funktionsgruppe')}
             value={group}
             onChange={(e) => {
               choose(e.target.value)
@@ -96,14 +101,16 @@ function Create({ close }: { close: (id?: string) => void }) {
             }}
           >
             {groups.map((name) => (
-              <option key={name}>{name}</option>
+              <option key={name} value={name}>
+                {groupName(name)}
+              </option>
             ))}
           </select>
         </label>
         <label>
-          Zuständig
+          {tr('Zuständig')}
           <select
-            aria-label="Zuständig"
+            aria-label={tr('Zuständig')}
             value={owner}
             onChange={(e) => assign(e.target.value as Owner)}
           >
@@ -118,16 +125,18 @@ function Create({ close }: { close: (id?: string) => void }) {
         <p className={options.engineer ? 'info' : 'notice'}>
           <ShieldCheck />
           {options.engineer
-            ? 'Der Engineer hat Schreibrechte für alle ' +
+            ? tr('Der Engineer hat Schreibrechte für alle ') +
               options.count +
-              ' Parameter dieser Gruppe.'
-            : 'Der Engineer benötigt Schreibrechte für die gesamte Funktionsgruppe. Die Zuweisung ändert keine Rechte.'}
+              tr(' Parameter dieser Gruppe.')
+            : tr(
+                'Der Engineer benötigt Schreibrechte für die gesamte Funktionsgruppe. Die Zuweisung ändert keine Rechte.',
+              )}
         </p>
       )}
       <Note value={note} change={edit} />
       <div className="task-buttons">
         <button disabled={busy} onClick={() => close()}>
-          Verwerfen
+          {tr('Verwerfen')}
         </button>
         <button
           className="primary"
@@ -140,7 +149,7 @@ function Create({ close }: { close: (id?: string) => void }) {
             (owner === 'engineer' && !options.engineer)
           }
         >
-          Aufgabe anlegen
+          {tr('Aufgabe anlegen')}
         </button>
       </div>
     </section>
@@ -149,6 +158,8 @@ function Create({ close }: { close: (id?: string) => void }) {
 
 type DetailData = Replies['taskDetail']
 function Decision({ data }: { data: DetailData }) {
+  const { tr, roles } = useI18n()
+
   const { commit, busy } = useWorkspace()
   const { task: t, actions, group } = data
   const [next, setNext] = useState<Action>(actions[0]!),
@@ -166,9 +177,9 @@ function Decision({ data }: { data: DetailData }) {
     <div className="stack task-decision">
       <div className={next === 'assign' ? 'columns' : ''}>
         <label>
-          Nächster Schritt
+          {tr('Nächster Schritt')}
           <select
-            aria-label="Nächster Schritt"
+            aria-label={tr('Nächster Schritt')}
             value={next}
             onChange={(e) => {
               setNext(e.target.value as Action)
@@ -177,16 +188,16 @@ function Decision({ data }: { data: DetailData }) {
           >
             {actions.map((a) => (
               <option key={a} value={a}>
-                {verbs[a]}
+                {tr(verbs[a])}
               </option>
             ))}
           </select>
         </label>
         {next === 'assign' && (
           <label>
-            Zuständig
+            {tr('Zuständig')}
             <select
-              aria-label="Zuständig"
+              aria-label={tr('Zuständig')}
               value={owner}
               onChange={(e) => assign(e.target.value as Owner)}
             >
@@ -203,20 +214,23 @@ function Decision({ data }: { data: DetailData }) {
           </label>
         )}
       </div>
-      <p>{hints[next]}</p>
+      <p>{tr(hints[next])}</p>
       <Note value={note} change={edit} />
       <button
         className={next === 'cancel' ? 'task-cancel' : 'primary'}
         disabled={busy || !note.trim()}
         onClick={submit}
       >
-        {verbs[next]}
+        {tr(verbs[next])}
         <ArrowRight />
       </button>
     </div>
   )
 }
 function Detail({ id }: { id: string }) {
+  const { tr, stamp, roles, named } = useI18n()
+  const { groupName } = useSampleLabels()
+
   const { user, v, switchTo, busy, tip, go } = useWorkspace()
   const [offset, move] = useState(0)
   // Only the history page can change within this keyed detail. Retain the comment while paging.
@@ -225,17 +239,17 @@ function Detail({ id }: { id: string }) {
   if (!data)
     return (
       <div className="card empty" role="status">
-        Aufgabe wird geladen …
+        {tr('Aufgabe wird geladen …')}
       </div>
     )
   const { task: t, group, history, actions } = data
   const ended = t.status === 'done' || t.status === 'cancelled'
   return (
-    <section className="card task-detail" aria-label="Aufgabendetails">
+    <section className="card task-detail" aria-label={tr('Aufgabendetails')}>
       <div className="pad stack">
         <div className="task-line">
           <code>
-            {t.id} · {t.group}
+            {t.id} · {groupName(t.group)}
           </code>
           <Badge status={t.status} />
         </div>
@@ -247,23 +261,23 @@ function Detail({ id }: { id: string }) {
           <div>
             <small>
               <GitBranch />
-              Variante
+              {tr('Variante')}
             </small>
             <strong>{t.v}</strong>
           </div>
           <div>
             <small>
               <UserRound />
-              Zuständig
+              {tr('Zuständig')}
             </small>
             <strong>{roles[t.owner]}</strong>
           </div>
           <div>
-            <small>Ausgangsstand</small>
+            <small>{tr('Ausgangsstand')}</small>
             <code title={t.origin}>{short(t.origin)}</code>
           </div>
           <div>
-            <small>{t.submitted ? 'Eingereicht' : 'Aktueller Stand'}</small>
+            <small>{t.submitted ? tr('Eingereicht') : tr('Aktueller Stand')}</small>
             <code title={t.submitted ?? data.current}>{short(t.submitted ?? data.current)}</code>
           </div>
         </div>
@@ -273,62 +287,65 @@ function Detail({ id }: { id: string }) {
             disabled={busy}
             onClick={() => go('Kalibrierdaten', { v, id, group: t.group })}
           >
-            Parameter der Gruppe {t.group} öffnen <ArrowRight />
+            {named('Parameter der Gruppe {name} öffnen', groupName(t.group))} <ArrowRight />
           </button>
         )}
         {data.stale && (
           <div className="notice">
             <TriangleAlert />
-            Der Stand hat sich seit der Einreichung geändert. Bitte zur Bearbeitung zurückgeben und
-            erneut einreichen.
+            {tr(
+              'Der Stand hat sich seit der Einreichung geändert. Bitte zur Bearbeitung zurückgeben und erneut einreichen.',
+            )}
           </div>
         )}
         {!ended && (!group.count || (!group.engineer && t.owner === 'engineer')) && (
           <div className="notice">
             <TriangleAlert />
             {!group.count
-              ? 'Die Funktionsgruppe fehlt im aktuellen Stand.'
-              : 'Dem Engineer fehlen Schreibrechte für die vollständige Gruppe.'}
+              ? tr('Die Funktionsgruppe fehlt im aktuellen Stand.')
+              : tr('Dem Engineer fehlen Schreibrechte für die vollständige Gruppe.')}
           </div>
         )}
         {v !== t.v ? (
           <button disabled={busy} onClick={() => switchTo(t.v)}>
-            {t.v} aktivieren
+            {named('{name} aktivieren', t.v)}
           </button>
         ) : actions.length ? (
           <Decision key={JSON.stringify([tip, user, id])} data={data} />
         ) : !ended ? (
           <p>
             {t.status === 'review'
-              ? 'Die Aufgabe wartet auf die Prüfstelle.'
+              ? tr('Die Aufgabe wartet auf die Prüfstelle.')
               : t.status === 'escalated'
-                ? 'Pilot oder Administrator müssen die Eskalation bearbeiten.'
-                : 'Die Aufgabe wartet auf ' + roles[t.owner] + '.'}
+                ? tr('Pilot oder Administrator müssen die Eskalation bearbeiten.')
+                : tr('Die Aufgabe wartet auf ') + roles[t.owner] + '.'}
           </p>
         ) : (
           <div className="info">
             <ListChecks />
-            Der Aufgabenverlauf ist abgeschlossen. Die Freigabe des Kalibrierstands bleibt getrennt.
+            {tr(
+              'Der Aufgabenverlauf ist abgeschlossen. Die Freigabe des Kalibrierstands bleibt getrennt.',
+            )}
           </div>
         )}
       </div>
       <div className="task-history" aria-busy={!value}>
         <h3 className="task-inline">
-          <History /> Verlauf · {history.total}
+          <History /> {tr('Verlauf ·')} {history.total}
         </h3>
         {history.items.map((e) => (
           <article key={e.hash}>
             <div className="task-line">
               <strong>
-                {events[e.action]}
-                {e.owner ? ' · Zuständig ist ' + roles[e.owner] : ''}
+                {tr(events[e.action])}
+                {e.owner ? tr(' · Zuständig ist ') + roles[e.owner] : ''}
               </strong>
               <small>{stamp(e.at)}</small>
             </div>
             {e.action !== 'create' && <p>{e.note}</p>}
             <small>
-              {roles[e.user]} · Stand <code title={e.rev}>{short(e.rev)}</code> · Ereignis{' '}
-              <code title={e.hash}>{short(e.hash)}</code>
+              {roles[e.user]} {tr('· Stand')} <code title={e.rev}>{short(e.rev)}</code>{' '}
+              {tr('· Ereignis')} <code title={e.hash}>{short(e.hash)}</code>
             </small>
           </article>
         ))}
@@ -341,6 +358,9 @@ function Detail({ id }: { id: string }) {
 }
 
 export function Tasks() {
+  const { tr, roles } = useI18n()
+  const { groupName } = useSampleLabels()
+
   const { v, user, tip, busy, taskLink } = useWorkspace()
   const [creating, begin] = useState(false),
     [selected, pick] = useState(taskLink?.id ?? '')
@@ -394,8 +414,8 @@ export function Tasks() {
           <div className="search">
             <Search />
             <input
-              aria-label="Aufgaben suchen"
-              placeholder="Titel, ID, Gruppe …"
+              aria-label={tr('Aufgaben suchen')}
+              placeholder={tr('Titel, ID, Gruppe …')}
               value={search}
               onChange={(e) => {
                 reset()
@@ -412,7 +432,7 @@ export function Tasks() {
               }}
             >
               <GitBranch />
-              Gesamtes Projekt
+              {tr('Gesamtes Projekt')}
             </button>
             <button
               aria-pressed={mine}
@@ -422,41 +442,41 @@ export function Tasks() {
               }}
             >
               <UserRound />
-              Bei mir
+              {tr('Bei mir')}
             </button>
           </div>
           <button className="primary" disabled={!canCreate || busy} onClick={() => begin(true)}>
             <Plus />
-            Neue Aufgabe
+            {tr('Neue Aufgabe')}
           </button>
         </div>
         <div className="diff-filters">
           {(Object.keys(filters) as (keyof typeof filters)[]).map((k) => (
             <button
               key={k}
-              aria-label={filters[k]}
+              aria-label={tr(filters[k])}
               aria-pressed={status === k}
               onClick={() => {
                 reset()
                 filter(k)
               }}
             >
-              {filters[k]} <b>{data?.counts[k] ?? '…'}</b>
+              {tr(filters[k])} <b>{data?.counts[k] ?? '…'}</b>
             </button>
           ))}
         </div>
       </section>
       {!data ? (
         <div className="card empty" role="status">
-          Aufgaben werden geladen …
+          {tr('Aufgaben werden geladen …')}
         </div>
       ) : active ? (
         <div className="task-grid">
-          <section className="card task-list" aria-label="Aufgabenliste">
+          <section className="card task-list" aria-label={tr('Aufgabenliste')}>
             <div className="task-line">
-              <h2>{project ? 'Alle Varianten' : v}</h2>
+              <h2>{project ? tr('Alle Varianten') : v}</h2>
               <small>
-                {data.total} {data.total === 1 ? 'Aufgabe' : 'Aufgaben'}
+                {data.total} {data.total === 1 ? tr('Aufgabe') : tr('Aufgaben')}
               </small>
             </div>
             <div key={data.offset} className="task-choices">
@@ -468,9 +488,9 @@ export function Tasks() {
                   </span>
                   <strong>{t.title}</strong>
                   <small>
-                    {t.v} · {t.group} · {roles[t.owner]}
+                    {t.v} · {groupName(t.group)} · {roles[t.owner]}
                   </small>
-                  {t.stale && <small className="task-warning">Stand geändert</small>}
+                  {t.stale && <small className="task-warning">{tr('Stand geändert')}</small>}
                 </button>
               ))}
             </div>
@@ -495,23 +515,23 @@ export function Tasks() {
           </div>
           {search || mine || status !== 'all' ? (
             <>
-              <h2>Keine passenden Aufgaben</h2>
-              <p>Für diese Auswahl gibt es keine Treffer.</p>
-              <button onClick={clear}>Filter zurücksetzen</button>
+              <h2>{tr('Keine passenden Aufgaben')}</h2>
+              <p>{tr('Für diese Auswahl gibt es keine Treffer.')}</p>
+              <button onClick={clear}>{tr('Filter zurücksetzen')}</button>
             </>
           ) : (
             <>
-              <h2>Noch keine Aufgaben.</h2>
+              <h2>{tr('Noch keine Aufgaben.')}</h2>
               <p>
                 {canCreate
-                  ? 'Lege für ' +
+                  ? tr('Lege für ') +
                     v +
-                    ' eine Aufgabe an und wähle die zuständige Rolle für eine Funktionsgruppe.'
-                  : 'Pilot und Administrator legen Aufgaben für deine Variante an.'}
+                    tr(' eine Aufgabe an und wähle die zuständige Rolle für eine Funktionsgruppe.')
+                  : tr('Pilot und Administrator legen Aufgaben für deine Variante an.')}
               </p>
               {canCreate && (
                 <button disabled={busy} onClick={() => begin(true)}>
-                  Erste Aufgabe anlegen
+                  {tr('Erste Aufgabe anlegen')}
                   <ArrowRight />
                 </button>
               )}

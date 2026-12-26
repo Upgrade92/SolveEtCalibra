@@ -1,11 +1,12 @@
+import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
 import { ChevronDown, Search, ListChecks } from 'lucide-react'
 import { Pager } from './Overview'
-import { useRead, useWorkspace, format, short } from './workspace'
+import { useRead, useWorkspace, short } from './workspace'
 import { peerSize } from './protocol'
 import type { PeerPage, PeerFilter } from './peers'
 
-const names: Record<PeerFilter, string> = {
+const names: Record<PeerFilter, Message> = {
   all: 'Alle',
   outlier: 'Auffällig',
   inside: 'Im Vergleichsbereich',
@@ -16,14 +17,16 @@ const skipped = {
   incompatible: 'Definition fehlt oder ist inkompatibel',
   limit: 'Außerhalb der A2L-Grenzen',
   missing: 'Rohwert fehlt',
-}
+} as const
 const reasons = {
   small: 'Weniger als 4 Werte',
   missing: 'Zielwert fehlt',
   overflow: 'Zahlenbereich überschritten',
-}
+} as const
 type Row = PeerPage['items'][number]
 function Band({ row }: { row: Row }) {
+  const { tr, format } = useI18n()
+
   const { q1, q3, median, lower, upper, value, unit } = row
   if (
     q1 === undefined ||
@@ -44,13 +47,13 @@ function Band({ row }: { row: Row }) {
       className="peer-band"
       role="img"
       aria-label={
-        'Ziel ' +
+        tr('Ziel ') +
         format(value) +
-        ' · Median ' +
+        tr(' · Median ') +
         format(median) +
-        ' · Quartile ' +
+        tr(' · Quartile ') +
         format(q1) +
-        ' und ' +
+        tr(' und ') +
         format(q3) +
         ' ' +
         unit
@@ -72,14 +75,16 @@ function Band({ row }: { row: Row }) {
   )
 }
 function Values({ peers, row }: { peers: string[]; row: Row }) {
+  const { tr, format } = useI18n()
+
   const [offset, move] = useState(0)
   const data = useRead({ op: 'peerValues', peers, key: row.key, offset })
   return (
     <div className="peer-evidence">
       {row.median !== undefined && (
         <p>
-          Median {format(row.median)} {row.unit} · Unteres Quartil {format(row.q1!)} · Oberes
-          Quartil {format(row.q3!)}
+          {tr('Median')} {format(row.median)} {row.unit} {tr('· Unteres Quartil')} {format(row.q1!)}{' '}
+          {tr('· Oberes Quartil')} {format(row.q3!)}
         </p>
       )}
       {data?.items.map((r) => (
@@ -87,7 +92,7 @@ function Values({ peers, row }: { peers: string[]; row: Row }) {
           <strong>{r.variant}</strong>
           <code title={r.hash}>{short(r.hash)}</code>
           {r.reason ? (
-            <small>{skipped[r.reason]}</small>
+            <small>{tr(skipped[r.reason])}</small>
           ) : (
             <strong>
               {format(r.value!)} {row.unit}
@@ -102,6 +107,8 @@ function Values({ peers, row }: { peers: string[]; row: Row }) {
   )
 }
 function Results({ peers }: { peers: string[] }) {
+  const { tr, format } = useI18n()
+
   const [offset, move] = useState(0),
     [filter, setFilter] = useState<PeerFilter>('all'),
     [search, find] = useState(''),
@@ -114,13 +121,17 @@ function Results({ peers }: { peers: string[] }) {
   return (
     <section className="card" aria-busy={!result}>
       <div className="diff-tools">
-        <h2>Streuung je Parameter</h2>
-        {result && <small>{result.unique} unterschiedliche Referenzstände</small>}
+        <h2>{tr('Streuung je Parameter')}</h2>
+        {result && (
+          <small>
+            {result.unique} {tr('unterschiedliche Referenzstände')}
+          </small>
+        )}
         <div className="search">
           <Search />
           <input
-            aria-label="Parameter suchen"
-            placeholder="Name oder Beschreibung …"
+            aria-label={tr('Parameter suchen')}
+            placeholder={tr('Name oder Beschreibung …')}
             value={search}
             onChange={(e) => {
               find(e.target.value)
@@ -133,47 +144,47 @@ function Results({ peers }: { peers: string[] }) {
         {(Object.keys(names) as PeerFilter[]).map((k) => (
           <button
             key={k}
-            aria-label={names[k]}
+            aria-label={tr(names[k])}
             aria-pressed={filter === k}
             onClick={() => {
               setFilter(k)
               reset()
             }}
           >
-            {names[k]} <b>{result?.counts[k] ?? '…'}</b>
+            {tr(names[k])} <b>{result?.counts[k] ?? '…'}</b>
           </button>
         ))}
       </div>
       {!result ? (
         <div role="status" className="empty">
-          Referenzen werden ausgewertet …
+          {tr('Referenzen werden ausgewertet …')}
         </div>
       ) : (
         <>
           <div className="peer-head" aria-hidden="true">
-            <span>Parameter · Zielwert</span>
-            <span>Nutzbare Werte</span>
-            <span>Vergleichsbereich</span>
-            <span>Ergebnis</span>
-            <span>Referenzen</span>
+            <span>{tr('Parameter · Zielwert')}</span>
+            <span>{tr('Nutzbare Werte')}</span>
+            <span>{tr('Vergleichsbereich')}</span>
+            <span>{tr('Ergebnis')}</span>
+            <span>{tr('Referenzen')}</span>
           </div>
           {result.items.map((row) => (
             <article key={row.key} className="peer-row">
               <div>
                 <strong>{row.key}</strong>
                 <small>
-                  {row.value === undefined ? 'Wert fehlt' : format(row.value) + ' ' + row.unit}
+                  {row.value === undefined ? tr('Wert fehlt') : format(row.value) + ' ' + row.unit}
                 </small>
               </div>
               <div>
                 <strong>
                   {row.n} / {peers.length}
                 </strong>
-                <small>nutzbar</small>
+                <small>{tr('nutzbar')}</small>
               </div>
               <div>
                 {row.reason ? (
-                  <small>{reasons[row.reason]}</small>
+                  <small>{tr(reasons[row.reason])}</small>
                 ) : (
                   <>
                     <strong>
@@ -189,19 +200,19 @@ function Results({ peers }: { peers: string[] }) {
                   (row.status === 'outlier' ? 'blocked' : row.status === 'inside' ? '' : 'ready')
                 }
               >
-                {names[row.status]}
+                {tr(names[row.status])}
               </span>
               <button
-                aria-label={'Einzelwerte ' + row.key}
+                aria-label={tr('Einzelwerte ') + row.key}
                 aria-expanded={key === row.key}
                 onClick={() => expand(row.key === key ? '' : row.key)}
               >
-                Einzelwerte <ChevronDown />
+                {tr('Einzelwerte')} <ChevronDown />
               </button>
               {key === row.key && <Values row={row} peers={peers} />}
             </article>
           ))}
-          {!result.total && <div className="empty">Keine passenden Parameter.</div>}
+          {!result.total && <div className="empty">{tr('Keine passenden Parameter.')}</div>}
           <Pager
             offset={offset}
             total={result.total}
@@ -218,6 +229,8 @@ function Results({ peers }: { peers: string[] }) {
 }
 
 export function PeerBoard() {
+  const { tr } = useI18n()
+
   const { variants, v, hash } = useWorkspace()
   const [selected, select] = useState<string[]>([]),
     [checked, show] = useState(false),
@@ -238,25 +251,26 @@ export function PeerBoard() {
     <div className="project-desk">
       <section className="card peer-setup">
         <h2>
-          <ListChecks /> Vergleichsgruppe
+          <ListChecks /> {tr('Vergleichsgruppe')}
         </h2>
         <p>
-          Prüfziel ist die aktive Variante{' '}
+          {tr('Prüfziel ist die aktive Variante')}{' '}
           <strong>
             {v} · {xcu}
           </strong>{' '}
-          (<code>{short(hash)}</code>). Wähle nur Varianten mit vergleichbarem Einsatzzweck.
+          (<code>{short(hash)}</code>
+          {tr('). Wähle nur Varianten mit vergleichbarem Einsatzzweck.')}
         </p>
         {!candidates.length ? (
-          <div className="empty">Für diese xCU gibt es noch keine weitere Variante.</div>
+          <div className="empty">{tr('Für diese xCU gibt es noch keine weitere Variante.')}</div>
         ) : (
           <>
             <div className="peer-tools">
               <div className="search">
                 <Search />
                 <input
-                  aria-label="Referenzen suchen"
-                  placeholder="Varianten suchen …"
+                  aria-label={tr('Referenzen suchen')}
+                  placeholder={tr('Varianten suchen …')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -265,10 +279,10 @@ export function PeerBoard() {
                 disabled={!visible.length}
                 onClick={() => update([...new Set([...selected, ...visible])])}
               >
-                Alle Treffer wählen
+                {tr('Alle Treffer wählen')}
               </button>
               <button disabled={!selected.length} onClick={() => update([])}>
-                Auswahl leeren
+                {tr('Auswahl leeren')}
               </button>
             </div>
             <div className="peer-choices">
@@ -276,7 +290,7 @@ export function PeerBoard() {
                 <label key={name}>
                   <input
                     type="checkbox"
-                    aria-label={'Referenz ' + name}
+                    aria-label={tr('Referenz ') + name}
                     checked={chosen.has(name)}
                     onChange={(e) =>
                       update(
@@ -288,28 +302,27 @@ export function PeerBoard() {
                   <code title={variants[name]!.head}>{short(variants[name]!.head)}</code>
                 </label>
               ))}
-              {!visible.length && <small>Keine Treffer.</small>}
+              {!visible.length && <small>{tr('Keine Treffer.')}</small>}
             </div>
             <div className="peer-action">
               <small>
-                {selected.length} von {candidates.length} Varianten ausgewählt
+                {selected.length} {tr('von')} {candidates.length} {tr('Varianten ausgewählt')}
               </small>
               <button
                 className="primary"
                 disabled={!selected.length || checked}
                 onClick={() => show(true)}
               >
-                Gruppe prüfen
+                {tr('Gruppe prüfen')}
               </button>
             </div>
           </>
         )}
       </section>
       <div className="board-note">
-        Ab vier nutzbaren Referenzständen liegt der Vergleichsbereich zwischen Q1 − 1,5 × IQR und Q3
-        + 1,5 × IQR. Das blaue Feld zeigt die mittleren 50 % der Werte, der Punkt den Zielwert.
-        Identische Revisionen zählen nur einmal. Die Prüfung gibt Hinweise und ändert den
-        Freigabestatus nicht.
+        {tr(
+          'Ab vier nutzbaren Referenzständen liegt der Vergleichsbereich zwischen Q1 − 1,5 × IQR und Q3 + 1,5 × IQR. Das blaue Feld zeigt die mittleren 50 % der Werte, der Punkt den Zielwert. Identische Revisionen zählen nur einmal. Die Prüfung gibt Hinweise und ändert den Freigabestatus nicht.',
+        )}
       </div>
       {checked && <Results peers={selected} />}
     </div>

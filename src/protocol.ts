@@ -47,7 +47,7 @@ export type View = {
   storage: string
   tip: string
   hash: string
-  software: { name: string; version: string }
+  software: { name: string; version: string; example: boolean }
   variants: Record<
     string,
     {

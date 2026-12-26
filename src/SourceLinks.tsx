@@ -1,8 +1,11 @@
+import { useI18n } from './i18n'
 export function SourceLinks() {
+  const { tr } = useI18n()
+
   return (
     <footer className="source-links">
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
-        Quellcode
+        {tr('Quellcode')}
       </a>
       <a
         target="_blank"
@@ -13,7 +16,7 @@ export function SourceLinks() {
       </a>
       {import.meta.env.PROD && (
         <a target="_blank" rel="noopener noreferrer" href="./THIRD_PARTY_NOTICES.txt">
-          Drittanbieter
+          {tr('Drittanbieter')}
         </a>
       )}
     </footer>

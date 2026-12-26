@@ -1,3 +1,4 @@
+import { useI18n, LanguageSwitch } from './i18n'
 import { useEffect, useState } from 'react'
 import {
   Activity,
@@ -26,7 +27,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { roles, type User, type Command } from './core'
+import { type User, type Command } from './core'
 import {
   Context,
   ProjectOpenError,
@@ -66,6 +67,8 @@ const nav = {
   Zugriffsrechte: Users,
 }
 export default function App() {
+  const { tr, roles, errorText, linkTo, projectName } = useI18n()
+
   const [exampleOnly] = useState(
     () => new URLSearchParams(location.search).get('demo') === 'winter',
   )
@@ -101,8 +104,7 @@ export default function App() {
       if (req.op === 'select') link(undefined)
       setView(next)
       setModal(null)
-      if (req.op !== 'open' && req.op !== 'select')
-        setMsg('Lokal gespeichert · ' + next.tip.slice(0, 8))
+      if (req.op !== 'open' && req.op !== 'select') setMsg(next.tip.slice(0, 8))
       return true
     } catch (e) {
       if (e instanceof ProjectOpenError) setAlternatives(e.alternatives)
@@ -114,11 +116,11 @@ export default function App() {
   }
   useEffect(() => {
     void run({ op: 'open', example: exampleOnly, projectId })
-    const original = location.href
+    const original = location.hash
     const guard = () => {
-      if (!exampleOnly && location.href !== original) {
-        history.replaceState(null, '', original)
-        setError('Zum Wechseln bitte Projekte wählen oder den Link in einem neuen Tab öffnen.')
+      if (!exampleOnly && location.hash !== original) {
+        history.replaceState(null, '', location.pathname + location.search + original)
+        setError('PROJECT_SWITCH')
       }
     }
     window.addEventListener('hashchange', guard)
@@ -145,21 +147,24 @@ export default function App() {
   if (!view)
     return (
       <main className="splash">
+        <LanguageSwitch />
         <img src={logo} alt="" />
         <h2>SolveEtCalibra</h2>
         {error ? (
           <>
-            <p role="alert">{error}</p>
+            <p role="alert">{errorText(error)}</p>
             <DemoLink />
             <SourceLinks />
-            <button onClick={() => location.reload()}>Erneut öffnen</button>
+            <button onClick={() => location.reload()}>{tr('Erneut öffnen')}</button>
             {projectId !== undefined && alternatives.length > 0 && (
               <ProjectRecovery entries={alternatives} projectId={projectId} />
             )}
           </>
         ) : (
           <p>
-            {exampleOnly ? 'Winterversuch wird vorbereitet …' : 'Lokales Projekt wird geprüft …'}
+            {exampleOnly
+              ? tr('Winterversuch wird vorbereitet …')
+              : tr('Lokales Projekt wird geprüft …')}
           </p>
         )}
       </main>
@@ -192,47 +197,54 @@ export default function App() {
           <div className="vh-brand">
             <img src={logo} alt="" />
             <strong>SolveEtCalibra</strong>
-            <a href="./" target="_blank" rel="noopener noreferrer">
-              Werkstatt öffnen <ChevronRight />
+            <LanguageSwitch />
+            <a href={linkTo('./')} target="_blank" rel="noopener noreferrer">
+              {tr('Werkstatt öffnen')} <ChevronRight />
             </a>
           </div>
           {error && (
             <div role="alert" className="notice">
-              {error}
+              {errorText(error)}
             </div>
           )}
-          {offlineError && <p role="alert">Offline-Cache nicht verfügbar.</p>}
-          {updateReady && <p role="status">Neue Version verfügbar. Zum Aktualisieren neu laden.</p>}
+          {offlineError && <p role="alert">{tr('Offline-Cache nicht verfügbar.')}</p>}
+          {updateReady && (
+            <p role="status">{tr('Neue Version verfügbar. Zum Aktualisieren neu laden.')}</p>
+          )}
           <Trial standalone />
           <SourceLinks />
         </main>
       </Context.Provider>
     )
   const titles: Record<Page, string> = {
-    Projektübersicht: 'Datenqualität und Freigaben für alle xCUs im Projekt',
-    Kalibrierdaten: 'Parameter und Rohwerte des aktiven Steuergeräts',
-    Vergleich: 'Varianten und frühere Revisionen derselben xCU vergleichen',
-    Varianten: 'Basisstände verzweigen und Änderungen zusammenführen',
-    Vorlagen: 'Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen',
-    Komponenten: 'Parametersätze als versionierte Teilmengen verwalten',
-    Fahrzeug: 'Steuergeräte zusammenstellen und Freigaben nachvollziehen',
-    Aufgaben: 'Arbeit je Funktionsgruppe zuweisen, prüfen und bei Bedarf eskalieren',
-    Prüfung: 'Grenzwerte, Auffälligkeiten und Freigabeentscheidungen',
-    'Audit-Log': 'Unveränderliche Ereignisfolge im lokalen Projekt',
-    Zugriffsrechte: 'Lokale Rollen und Verantwortlichkeiten verwalten',
+    Projektübersicht: tr('Datenqualität und Freigaben für alle xCUs im Projekt'),
+    Kalibrierdaten: tr('Parameter und Rohwerte des aktiven Steuergeräts'),
+    Vergleich: tr('Varianten und frühere Revisionen derselben xCU vergleichen'),
+    Varianten: tr('Basisstände verzweigen und Änderungen zusammenführen'),
+    Vorlagen: tr('Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen'),
+    Komponenten: tr('Parametersätze als versionierte Teilmengen verwalten'),
+    Fahrzeug: tr('Steuergeräte zusammenstellen und Freigaben nachvollziehen'),
+    Aufgaben: tr('Arbeit je Funktionsgruppe zuweisen, prüfen und bei Bedarf eskalieren'),
+    Prüfung: tr('Grenzwerte, Auffälligkeiten und Freigabeentscheidungen'),
+    'Audit-Log': tr('Unveränderliche Ereignisfolge im lokalen Projekt'),
+    Zugriffsrechte: tr('Lokale Rollen und Verantwortlichkeiten verwalten'),
   }
   return (
     <Context.Provider value={context}>
       <div className={'shell ' + (open ? 'open' : '')} aria-busy={busy}>
         {open && (
-          <button className="scrim" onClick={() => setOpen(false)} aria-label="Menü schließen" />
+          <button
+            className="scrim"
+            onClick={() => setOpen(false)}
+            aria-label={tr('Menü schließen')}
+          />
         )}
         <aside>
           <div className="brand">
             <img src={logo} alt="" />
             SolveEtCalibra
             <button
-              aria-label="Menü einklappen"
+              aria-label={tr('Menü einklappen')}
               className="icon mobile"
               onClick={() => setOpen(false)}
             >
@@ -245,15 +257,17 @@ export default function App() {
               return (
                 <div key={pg}>
                   {(i === 0 || pg === 'Aufgaben') && (
-                    <div className="eyebrow">{i === 0 ? 'Arbeitsbereich' : 'Verwaltung'}</div>
+                    <div className="eyebrow">
+                      {i === 0 ? tr('Arbeitsbereich') : tr('Verwaltung')}
+                    </div>
                   )}
                   <button
-                    aria-label={pg}
+                    aria-label={tr(pg)}
                     aria-current={page === pg ? 'page' : undefined}
                     onClick={() => go(pg)}
                   >
                     <Icon />
-                    {pg}
+                    {tr(pg)}
                     {pg === 'Prüfung' && flags > 0 && <b>{flags}</b>}
                   </button>
                 </div>
@@ -264,29 +278,29 @@ export default function App() {
             <div className="storage">
               <Database />
               <div>
-                <strong>Lokaler Speicher</strong>
+                <strong>{tr('Lokaler Speicher')}</strong>
                 <small>{storage} · SQLite WASM</small>
               </div>
               <i />
             </div>
             <button onClick={() => setModal('Datenschutz')}>
               <LockKeyhole />
-              Daten & Datenschutz
+              {tr('Daten & Datenschutz')}
             </button>
           </div>
         </aside>
         <div className="body">
           <header>
             <div className="flex items-center gap-3 min-w-0">
-              <button className="icon mobile" onClick={() => setOpen(true)} aria-label="Menü">
+              <button className="icon mobile" onClick={() => setOpen(true)} aria-label={tr('Menü')}>
                 <Menu />
               </button>
               <button
                 className="project-picker"
-                aria-label="Projekte"
+                aria-label={tr('Projekte')}
                 aria-describedby="active-project"
                 aria-haspopup="dialog"
-                title={view.project?.label + ' · ' + view.name}
+                title={projectName(view.project) + ' · ' + view.name}
                 onClick={() => {
                   setError('')
                   setModal('Projekte')
@@ -296,7 +310,7 @@ export default function App() {
                 <Folder />
                 <span id="active-project">
                   <small>
-                    Projekte
+                    {tr('Projekte')}
                     {view.project && view.project.id !== primary.id
                       ? ' · ' + view.project.id.slice(0, 5)
                       : ''}
@@ -310,7 +324,7 @@ export default function App() {
               <div className="selectbox">
                 <GitBranch />
                 <select
-                  aria-label="Aktive Variante"
+                  aria-label={tr('Aktive Variante')}
                   value={v}
                   disabled={busy}
                   onChange={(e) => switchTo(e.target.value)}
@@ -324,6 +338,7 @@ export default function App() {
                 <ChevronDown />
               </div>
             </div>
+            <LanguageSwitch />
             <div className="role selectbox">
               <span className="avatar">
                 {user === 'pilot'
@@ -335,7 +350,7 @@ export default function App() {
                       : 'TA'}
               </span>
               <select
-                aria-label="Rolle"
+                aria-label={tr('Rolle')}
                 value={user}
                 onChange={(e) => {
                   setError('')
@@ -354,7 +369,7 @@ export default function App() {
           <main>
             <div className="titlebar">
               <div>
-                <h1>{page}</h1>
+                <h1>{tr(page)}</h1>
                 {page === 'Kalibrierdaten' ? (
                   <div className="subline">
                     <Cpu />
@@ -364,12 +379,12 @@ export default function App() {
                     {s.version && ' v' + s.version}.a2l<span>·</span>
                     <strong className={'state ' + (pending ? 'amber' : '')}>
                       {pending
-                        ? 'Review offen'
+                        ? tr('Review offen')
                         : view.released
-                          ? 'Freigegeben'
+                          ? tr('Freigegeben')
                           : view.approved
-                            ? 'Geprüft'
-                            : 'Festgeschrieben'}
+                            ? tr('Geprüft')
+                            : tr('Festgeschrieben')}
                     </strong>
                   </div>
                 ) : (
@@ -378,7 +393,7 @@ export default function App() {
               </div>
               {page === 'Vergleich' ? (
                 <span className="state">
-                  <LockKeyhole /> Schreibgeschützt
+                  <LockKeyhole /> {tr('Schreibgeschützt')}
                 </span>
               ) : (
                 <div className="flex gap-2">
@@ -396,10 +411,10 @@ export default function App() {
             </div>
             {updateReady && (
               <div role="status" className="notice">
-                Neue Version verfügbar. Speichere offene Änderungen und lade die Seite neu.
+                {tr('Neue Version verfügbar. Speichere offene Änderungen und lade die Seite neu.')}
                 <button
                   className="icon"
-                  aria-label="Updatehinweis schließen"
+                  aria-label={tr('Updatehinweis schließen')}
                   onClick={() => showUpdate(false)}
                 >
                   <X />
@@ -408,17 +423,17 @@ export default function App() {
             )}
             {offlineError && (
               <div role="alert" className="notice">
-                Offline-Cache nicht verfügbar. Vor dem Schließen sichern.
+                {tr('Offline-Cache nicht verfügbar. Vor dem Schließen sichern.')}
               </div>
             )}
             {error && !modal && (
               <div className="notice" role="alert">
                 <CircleAlert />
-                {error}
+                {errorText(error)}
                 <button
                   className="icon"
                   onClick={() => setError('')}
-                  aria-label="Meldung schließen"
+                  aria-label={tr('Meldung schließen')}
                 >
                   <X />
                 </button>
@@ -448,29 +463,29 @@ export default function App() {
           </main>
         </div>
         {modal === 'Datenschutz' && (
-          <Dialog title="Daten & Datenschutz">
+          <Dialog title={tr('Daten & Datenschutz')}>
             <div className="info">
-              <Activity /> Lokale Verarbeitung · {storage}
+              <Activity /> {tr('Lokale Verarbeitung ·')} {storage}
             </div>
             <p>
-              Kalibrierdaten bleiben in diesem Browserprofil. Die Anwendung setzt keine Cookies,
-              nutzt keine Tracker und sendet keine Telemetrie. Beim Laden der Programmdateien erhält
-              der Host Verbindungsdaten wie die IP-Adresse.
+              {tr(
+                'Kalibrierdaten bleiben in diesem Browserprofil. Die Anwendung setzt keine Cookies, nutzt keine Tracker und sendet keine Telemetrie. Beim Laden der Programmdateien erhält der Host Verbindungsdaten wie die IP-Adresse.',
+              )}
             </p>
             <p>
-              Die vier Rollen simulieren die Zuständigkeiten lokal. Der Rollenwechsel prüft keine
-              Identität. Für verbindliche Freigaben sind unabhängige Prüfung und Signaturen
-              erforderlich.
+              {tr(
+                'Die vier Rollen simulieren die Zuständigkeiten lokal. Der Rollenwechsel prüft keine Identität. Für verbindliche Freigaben sind unabhängige Prüfung und Signaturen erforderlich.',
+              )}
             </p>
             <p>
-              Browserdaten können gelöscht werden. Sichere das Projekt als JSON oder SQLite und
-              verwahre den SHA-256-Wert getrennt. Zum Entfernen die Websitedaten dieses Ursprungs
-              und die Exporte löschen. Andere Anwendungen derselben Origin können davon betroffen
-              sein.
+              {tr(
+                'Browserdaten können gelöscht werden. Sichere das Projekt als JSON oder SQLite und verwahre den SHA-256-Wert getrennt. Zum Entfernen die Websitedaten dieses Ursprungs und die Exporte löschen. Andere Anwendungen derselben Origin können davon betroffen sein.',
+              )}
             </p>
             <p>
-              Das Startprojekt Orion GT enthält synthetische Beispieldaten. Ein eigenes Projekt
-              lässt sich als Administrator mit einer A2L-Datei im Import anlegen.
+              {tr(
+                'Das Startprojekt Orion GT enthält synthetische Beispieldaten. Ein eigenes Projekt lässt sich als Administrator mit einer A2L-Datei im Import anlegen.',
+              )}
             </p>
           </Dialog>
         )}
@@ -486,6 +501,7 @@ export default function App() {
         {msg && (
           <div role="status" className="toast">
             <Check />
+            {tr('Lokal gespeichert · ')}
             {msg}
           </div>
         )}

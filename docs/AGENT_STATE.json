@@ -73,7 +73,8 @@
     "P4.19-IP",
     "E4.5a",
     "E4.5b",
-    "E4.5c"
+    "E4.5c",
+    "I18N.1"
   ],
   "next_task": "P4.20 tests/integration-rules.test.ts",
   "active_invariants_verified": {
@@ -86,5 +87,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "docs: record verified E4.5 tests and GitHub Pages deployment"
+  "last_commit_message": "feat: localize the workbench, Winter Trial and 50 video chapters in German and English"
 }

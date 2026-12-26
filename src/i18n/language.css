@@ -1,0 +1,113 @@
+.language-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #f6f9fb;
+  letter-spacing: normal;
+}
+header .language-switch,
+.cardhead .language-switch,
+.vh-brand .language-switch,
+.demo-mast .language-switch {
+  margin-left: auto;
+}
+.language-switch button[type='button'] {
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  min-height: 28px;
+  border: 0;
+  box-shadow: none;
+  color: #41536a;
+  border-radius: 6px;
+  background: transparent;
+}
+.language-switch button[type='button']:hover {
+  background: #e2edf2;
+}
+.language-switch button[type='button'][aria-pressed='true'] {
+  color: white;
+  background: #00695e;
+}
+.language-switch button:focus-visible {
+  outline: 2px solid #1460bd;
+  outline-offset: 2px;
+}
+.language-switch button + button {
+  position: relative;
+}
+.language-switch button + button::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: #a7bac5;
+}
+.vh-brand .language-switch + a,
+.demo-mast .language-switch + a {
+  margin-left: 10px;
+}
+dialog .cardhead {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+dialog .cardhead h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  header {
+    gap: 6px;
+  }
+  header .role select {
+    max-width: 145px;
+  }
+  .language-switch button[type='button'] {
+    padding: 0 6px;
+  }
+  .vh-brand,
+  .demo-mast {
+    flex-wrap: wrap;
+  }
+  .vh-brand .language-switch + a,
+  .demo-mast .language-switch + a {
+    margin-left: auto;
+  }
+}
+@media (max-width: 420px) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    padding-block: 8px;
+  }
+  header > div:first-child {
+    grid-column: 1/-1;
+  }
+  header .language-switch {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  header .role.selectbox {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  header .role.selectbox select {
+    width: auto;
+    max-width: 100%;
+    color: var(--ink);
+    padding: 0 22px 0 34px;
+  }
+}
+@media print {
+  .language-switch {
+    display: none;
+  }
+}

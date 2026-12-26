@@ -47,6 +47,10 @@ function a2l(
     '/end PROJECT',
   ].join('\n')
 }
+const exampleSources = new Set([a2l('ECM_01', sample), a2l('TCM_01', box)])
+export function isExampleSource(source: string) {
+  return exampleSources.has(source)
+}
 export async function demo(withTemplate = true) {
   let p = empty()
   const step = async (cmd: Command, note: string, user: User = 'pilot') => {
@@ -184,7 +188,7 @@ export async function winterExample() {
   return p
 }
 
-export const actions: Record<Command['kind'], string> = {
+export const actions = {
   createTask: 'Aufgabe angelegt',
   assignTask: 'Aufgabe neu zugewiesen',
   taskAction: 'Aufgabenstatus geändert',
@@ -203,7 +207,7 @@ export const actions: Record<Command['kind'], string> = {
   approve: 'Review bestätigt',
   release: 'Freigegeben',
   vehicle: 'Fahrzeug gebündelt',
-}
+} as const satisfies Record<Command['kind'], string>
 export function audit(p: Project, format: 'csv' | 'md' | 'audit') {
   if (format === 'audit')
     return JSON.stringify(

@@ -1,3 +1,4 @@
+import { useI18n } from './i18n'
 import { useState, useEffect, useRef } from 'react'
 import {
   ArrowDownUp,
@@ -18,9 +19,19 @@ import {
   TriangleAlert,
 } from 'lucide-react'
 import { address, pageSize, type Detail } from './protocol'
-import { format, Note, short, stamp, useWorkspace, useQuery, useRead, usePages } from './workspace'
+import {
+  Note,
+  short,
+  useWorkspace,
+  useSampleLabels,
+  useQuery,
+  useRead,
+  usePages,
+} from './workspace'
 
 function Metrics() {
+  const { tr, parameters } = useI18n()
+
   const { total, findingCount: bad, revisionCount: count, go } = useWorkspace()
   return (
     <section className="metrics card">
@@ -29,7 +40,7 @@ function Metrics() {
           <Layers />
         </i>
         <div>
-          <small>Parameter</small>
+          <small>{parameters()}</small>
           <strong>{total}</strong>
         </div>
       </div>
@@ -38,7 +49,7 @@ function Metrics() {
           <CircleCheck />
         </i>
         <div>
-          <small>Im Bereich</small>
+          <small>{tr('Im Bereich')}</small>
           <strong>{total - bad}</strong>
         </div>
       </div>
@@ -47,7 +58,7 @@ function Metrics() {
           <TriangleAlert />
         </i>
         <div>
-          <small>Prüfbefunde</small>
+          <small>{tr('Prüfbefunde')}</small>
           <strong>{bad}</strong>
         </div>
       </div>
@@ -56,7 +67,7 @@ function Metrics() {
           <GitCommitHorizontal />
         </i>
         <div>
-          <small>Revisionen</small>
+          <small>{tr('Revisionen')}</small>
           <strong>{count}</strong>
         </div>
         <ChevronRight />
@@ -65,6 +76,8 @@ function Metrics() {
   )
 }
 function Trend({ points }: { points: number[] }) {
+  const { tr, format } = useI18n()
+
   if (points.length < 2) return null
   const lo = Math.min(...points),
     range = Math.max(...points) - lo
@@ -81,7 +94,7 @@ function Trend({ points }: { points: number[] }) {
       className="trend"
       viewBox="0 0 132 48"
       role="img"
-      aria-label={'Bisherige Werte ' + points.map(format).join(', ')}
+      aria-label={tr('Bisherige Werte ') + points.map(format).join(', ')}
     >
       <defs>
         <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
@@ -106,6 +119,8 @@ function Trend({ points }: { points: number[] }) {
   )
 }
 function Metadata({ def }: { def: Detail }) {
+  const { tr } = useI18n()
+
   const { v, commit, user, busy } = useWorkspace(),
     meta = def.meta
   const [attrs, setAttrs] = useState(
@@ -122,7 +137,7 @@ function Metadata({ def }: { def: Detail }) {
             key
           ) : (
             <input
-              placeholder="Attributname"
+              placeholder={tr('Attributname')}
               value={key}
               onChange={(e) =>
                 setAttrs(attrs.map((a, j) => (j === i ? [e.target.value, value] : a)))
@@ -130,7 +145,7 @@ function Metadata({ def }: { def: Detail }) {
             />
           )}
           <input
-            placeholder="Wert"
+            placeholder={tr('Wert')}
             value={value}
             disabled={!can}
             onChange={(e) => setAttrs(attrs.map((a, j) => (j === i ? [key, e.target.value] : a)))}
@@ -140,20 +155,20 @@ function Metadata({ def }: { def: Detail }) {
       {can && (
         <button onClick={() => setAttrs([...attrs, ['', '']])}>
           <Plus />
-          Attribut
+          {tr('Attribut')}
         </button>
       )}
       <label>
-        Status
+        {tr('Status')}
         <select
           value={label}
           disabled={!can}
           onChange={(e) => setLabel(e.target.value as typeof label)}
         >
-          <option value="">Ohne Label</option>
-          <option value="critical">Kritisch</option>
-          <option value="checked">Geprüft</option>
-          <option value="draft">Entwurf</option>
+          <option value="">{tr('Ohne Label')}</option>
+          <option value="critical">{tr('Kritisch')}</option>
+          <option value="checked">{tr('Geprüft')}</option>
+          <option value="draft">{tr('Entwurf')}</option>
         </select>
       </label>
       {can && (
@@ -175,7 +190,7 @@ function Metadata({ def }: { def: Detail }) {
               )
             }
           >
-            Attribute speichern
+            {tr('Attribute speichern')}
           </button>
         </>
       )}
@@ -183,10 +198,12 @@ function Metadata({ def }: { def: Detail }) {
   )
 }
 function History({ def }: { def: Detail }) {
-  const { items, more, total } = usePages({ op: 'history', key: def.key }, 'Weitere Änderungen')
+  const { tr, format, stamp, displayNote } = useI18n()
+
+  const { items, more, total } = usePages({ op: 'history', key: def.key }, tr('Weitere Änderungen'))
   return (
     <div className="stack">
-      {total === 0 && <p>Noch keine Änderung in dieser Variante.</p>}
+      {total === 0 && <p>{tr('Noch keine Änderung in dieser Variante.')}</p>}
       {items.map((e) => (
         <div className="history" key={e.hash}>
           <strong>
@@ -195,7 +212,7 @@ function History({ def }: { def: Detail }) {
           <small>
             {stamp(e.at)} · {short(e.hash)}
           </small>
-          <p>{e.note}</p>
+          <p>{displayNote(e)}</p>
         </div>
       ))}
       {more}
@@ -203,6 +220,9 @@ function History({ def }: { def: Detail }) {
   )
 }
 function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
+  const { tr, format, stamp, displayNote } = useI18n()
+  const { parameterTitle } = useSampleLabels()
+
   const { v, user, commit, busy } = useWorkspace()
   const { key, raw: x, value, flags, last } = def
   const [edit, setEdit] = useState(x?.toString() ?? ''),
@@ -237,12 +257,12 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
           <code className="code">{def.key}</code>
           <span className="pill">{def.type}</span>
         </div>
-        <h2>{def.title || def.key}</h2>
+        <h2>{parameterTitle(def.key, def.title) || def.key}</h2>
       </div>
       <div className="tabs">
-        {['Wert', 'Verlauf', 'Attribute'].map((t) => (
+        {(['Wert', 'Verlauf', 'Attribute'] as const).map((t) => (
           <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>
-            {t}
+            {tr(t)}
           </button>
         ))}
       </div>
@@ -256,7 +276,7 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
             <div>
               <div className="readout">
                 <div>
-                  <small>Aktueller Wert</small>
+                  <small>{tr('Aktueller Wert')}</small>
                   <div className="value">
                     {value === undefined ? '–' : format(value)} <span>{def.unit}</span>
                   </div>
@@ -276,15 +296,15 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
             {def.regulated && (
               <div className="notice">
                 <ShieldAlert />
-                Änderungen erfordern ein Review.
+                {tr('Änderungen erfordern ein Review.')}
               </div>
             )}
             <div className="line" />
             <div>
-              <label htmlFor="raw">Rohwert</label>
+              <label htmlFor="raw">{tr('Rohwert')}</label>
               <div className="stepper">
                 <button
-                  aria-label="Verringern"
+                  aria-label={tr('Verringern')}
                   disabled={!can}
                   onClick={() => setEdit(String(Number(edit) - 1))}
                 >
@@ -299,7 +319,7 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                   onChange={(e) => setEdit(e.target.value)}
                 />
                 <button
-                  aria-label="Erhöhen"
+                  aria-label={tr('Erhöhen')}
                   disabled={!can}
                   onClick={() => setEdit(String(Number(edit) + 1))}
                 >
@@ -308,11 +328,11 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
               </div>
               {candidate !== undefined && edited !== x && (
                 <small className={invalid ? 'warn' : ''}>
-                  Vorschau ·{' '}
+                  {tr('Vorschau ·')}{' '}
                   {Number.isFinite(candidate)
                     ? format(candidate) + ' ' + def.unit
-                    : 'Keine Umrechnung'}
-                  {invalid && Number.isFinite(candidate) ? ' · Grenzwert verletzt' : ''}
+                    : tr('Keine Umrechnung')}
+                  {invalid && Number.isFinite(candidate) ? tr(' · Grenzwert verletzt') : ''}
                 </small>
               )}
             </div>
@@ -332,21 +352,23 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                   onClick={() => commit({ kind: 'write', v, patch: { [key]: Number(edit) } }, note)}
                 >
                   <Check />
-                  Änderung speichern
+                  {tr('Änderung speichern')}
                 </button>
               </>
             ) : (
               <div className="info">
                 <LockKeyhole />
-                Nur Leserechte
+                {tr('Nur Leserechte')}
               </div>
             )}
             {last && (
               <div className="last">
                 <FileClock />
                 <div>
-                  <small>Letzte Änderung · {stamp(last.at)}</small>
-                  <p>{last.note}</p>
+                  <small>
+                    {tr('Letzte Änderung ·')} {stamp(last.at)}
+                  </small>
+                  <p>{displayNote(last)}</p>
                 </div>
               </div>
             )}
@@ -357,6 +379,9 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
   )
 }
 export function Workbench() {
+  const { tr, format, parameters } = useI18n()
+  const { parameterTitle, groupName } = useSampleLabels()
+
   const { hash, first, groups, taskLink, go } = useWorkspace()
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState(taskLink?.group ?? ''),
@@ -389,7 +414,7 @@ export function Workbench() {
       {taskLink && (
         <button className="back-task" onClick={() => go('Aufgaben', taskLink)}>
           <ChevronLeft />
-          Zurück zu {taskLink.id}
+          {tr('Zurück zu')} {taskLink.id}
         </button>
       )}
       <Metrics />
@@ -397,13 +422,13 @@ export function Workbench() {
         <section className="card catalogue" aria-busy={waiting}>
           <div className="tools">
             <h2>
-              Parameter <span className="pill">{waiting ? '…' : total}</span>
+              {parameters()} <span className="pill">{waiting ? '…' : total}</span>
             </h2>
             <div className="search">
               <Search />
               <input
-                aria-label="Parameter suchen"
-                placeholder="Suchen …"
+                aria-label={tr('Parameter suchen')}
+                placeholder={tr('Suchen …')}
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
@@ -414,18 +439,20 @@ export function Workbench() {
             <div className={'filter ' + (filter ? 'filtered' : '')}>
               <Filter />
               <select
-                aria-label="Parameter filtern"
+                aria-label={tr('Parameter filtern')}
                 value={filter}
                 onChange={(e) => {
                   setFilter(e.target.value)
                   reset()
                 }}
               >
-                <option value="">Alle Parameter</option>
-                <option value="!">Prüfbefunde</option>
-                <option value="*">Homologation</option>
+                <option value="">{tr('Alle Parameter')}</option>
+                <option value="!">{tr('Prüfbefunde')}</option>
+                <option value="*">{tr('Homologation')}</option>
                 {groups.map((g) => (
-                  <option key={g}>{g}</option>
+                  <option key={g} value={g}>
+                    {groupName(g)}
+                  </option>
                 ))}
               </select>
             </div>
@@ -438,8 +465,13 @@ export function Workbench() {
                 reset()
               }}
             >
-              Filter entfernen ·{' '}
-              {filter === '!' ? 'Befunde' : filter === '*' ? 'Homologation' : filter} ×
+              {tr('Filter entfernen ·')}{' '}
+              {filter === '!'
+                ? tr('Befunde')
+                : filter === '*'
+                  ? tr('Homologation')
+                  : groupName(filter)}{' '}
+              ×
             </button>
           )}
           <div className="paramrow cols">
@@ -449,13 +481,13 @@ export function Workbench() {
                 reset()
               }}
             >
-              Parameter
+              {tr('Parameter')}
               <ArrowDownUp />
             </button>
-            <span>Adresse</span>
-            <span>Wert</span>
-            <span>Einheit</span>
-            <span>Status</span>
+            <span>{tr('Adresse')}</span>
+            <span>{tr('Wert')}</span>
+            <span>{tr('Einheit')}</span>
+            <span>{tr('Status')}</span>
           </div>
           {visible.map((d) => {
             const { value, flags } = d
@@ -472,7 +504,7 @@ export function Workbench() {
               >
                 <div>
                   <strong>
-                    {d.title || d.key}
+                    {parameterTitle(d.key, d.title) || d.key}
                     {d.regulated && <ShieldAlert className="warn" />}
                     {d.label && <i className={'tag ' + d.label} />}
                   </strong>
@@ -481,13 +513,13 @@ export function Workbench() {
                 <code>{address(d)}</code>
                 <strong>{value === undefined ? '–' : format(value)}</strong>
                 <span>{d.unit || '–'}</span>
-                <span title={flags?.join(', ') ?? 'Im Bereich'}>
+                <span title={flags?.join(', ') ?? tr('Im Bereich')}>
                   {value === undefined ? (
-                    <CircleDashed aria-label="Fehlt" />
+                    <CircleDashed aria-label={tr('Fehlt')} />
                   ) : flags ? (
-                    <TriangleAlert className="warn" aria-label="Auffällig" />
+                    <TriangleAlert className="warn" aria-label={tr('Auffällig')} />
                   ) : (
-                    <CircleCheck aria-label="Im Bereich" className="ok" />
+                    <CircleCheck aria-label={tr('Im Bereich')} className="ok" />
                   )}
                 </span>
               </button>
@@ -495,7 +527,7 @@ export function Workbench() {
           })}
           {!waiting && !total && (
             <div className="empty">
-              Keine passenden Parameter.{' '}
+              {tr('Keine passenden Parameter.')}{' '}
               <button
                 onClick={() => {
                   setQuery('')
@@ -503,17 +535,17 @@ export function Workbench() {
                   reset()
                 }}
               >
-                Alle zeigen
+                {tr('Alle zeigen')}
               </button>
             </div>
           )}
           <div className="pager">
             <small>
-              {total ? start + 1 : 0}–{Math.min(start + size, total)} von {total}
+              {total ? start + 1 : 0}–{Math.min(start + size, total)} {tr('von')} {total}
             </small>
             <div className="flex gap-2">
               <button
-                aria-label="Zurück"
+                aria-label={tr('Zurück')}
                 disabled={waiting || !start}
                 onClick={() => {
                   setOffset(start - size)
@@ -523,7 +555,7 @@ export function Workbench() {
                 <ChevronLeft />
               </button>
               <button
-                aria-label="Weiter"
+                aria-label={tr('Weiter')}
                 disabled={waiting || start + size >= total}
                 onClick={() => {
                   setOffset(start + size)

@@ -1,3 +1,4 @@
+import { useI18n } from './i18n'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -14,12 +15,11 @@ import {
   Upload,
 } from 'lucide-react'
 import { safe } from './formats'
-import { roles } from './core'
 import { Pager } from './Overview'
 import { Checksum } from './TransferPanel'
 import { DiffRow } from './Comparison'
 import { diffSize, type Replies, type Transfer } from './protocol'
-import { describe, Note, request, save, short, stamp, useRead, useWorkspace } from './workspace'
+import { describe, Note, request, save, short, useRead, useWorkspace } from './workspace'
 import './vehicle.css'
 
 type Fleet = Replies['vehicles']
@@ -35,6 +35,8 @@ function Selection({
   example: boolean
   onDone: (id: string) => void
 }) {
+  const { tr, named, trialName } = useI18n()
+
   const { user, busy, commit, variants, run, go } = useWorkspace()
   const [id, setId] = useState(''),
     [note, setNote] = useState('')
@@ -69,9 +71,9 @@ function Selection({
   const pending = plan?.selected.filter((row) => row.status !== 'released') ?? []
   const issues = plan
     ? [
-        ...plan.missing.map((x) => 'Fehlt · ' + x),
-        ...plan.extra.map((x) => 'Zusätzlich · ' + x),
-        ...plan.duplicates.map((x) => 'Doppelt · ' + x),
+        ...plan.missing.map((x) => tr('Fehlt · ') + x),
+        ...plan.extra.map((x) => tr('Zusätzlich · ') + x),
+        ...plan.duplicates.map((x) => tr('Doppelt · ') + x),
       ]
     : []
   const count = ref
@@ -105,21 +107,24 @@ function Selection({
           <div className="vh-line">
             <h2>
               <Cpu />
-              {example ? 'Winter_02' : 'Varianten auswählen'}
+              {example ? 'Winter_02' : tr('Varianten auswählen')}
             </h2>
-            <span className="pill">{selection.length} gewählt</span>
+            <span className="pill">
+              {selection.length} {tr('gewählt')}
+            </span>
           </div>
           {example ? (
             <p>
-              Zum Folgestand gehören dieselben fünf Steuergeräte wie zu Serie_01. Ergänze die
-              fehlende Variante und prüfe anschließend die Änderungen.
+              {tr(
+                'Zum Folgestand gehören dieselben fünf Steuergeräte wie zu Serie_01. Ergänze die fehlende Variante und prüfe anschließend die Änderungen.',
+              )}
             </p>
           ) : (
             <>
               <label>
-                Referenzfahrzeug
+                {tr('Referenzfahrzeug')}
                 <select value={base} onChange={(e) => reference(e.target.value)}>
-                  <option value="">Eigenständiger Stand</option>
+                  <option value="">{tr('Eigenständiger Stand')}</option>
                   {fleet.map((row) => (
                     <option key={row.id} value={row.id}>
                       {row.id} · {row.units.length} xCUs
@@ -129,13 +134,17 @@ function Selection({
               </label>
               <p>
                 {ref
-                  ? 'Die Auswahl startet mit den heutigen Revisionen der damaligen Varianten. Die xCU-Menge muss gleich bleiben.'
-                  : 'Ohne Referenz entsteht eine eigene Fahrzeuglinie. Es wird keine Sollmenge aus einem früheren Stand geprüft.'}
+                  ? tr(
+                      'Die Auswahl startet mit den heutigen Revisionen der damaligen Varianten. Die xCU-Menge muss gleich bleiben.',
+                    )
+                  : tr(
+                      'Ohne Referenz entsteht eine eigene Fahrzeuglinie. Es wird keine Sollmenge aus einem früheren Stand geprüft.',
+                    )}
               </p>
               <input
                 type="search"
-                aria-label="Varianten suchen"
-                placeholder="Variante, xCU oder Revision suchen"
+                aria-label={tr('Varianten suchen')}
+                placeholder={tr('Variante, xCU oder Revision suchen')}
                 value={search}
                 onChange={(e) => {
                   find(e.target.value)
@@ -153,7 +162,7 @@ function Selection({
               <label className={checked ? 'vh-option selected' : 'vh-option'} key={row.variant}>
                 <input
                   type="checkbox"
-                  aria-label={row.variant}
+                  aria-label={example ? trialName(row.variant) : row.variant}
                   checked={checked}
                   onChange={() =>
                     choose(
@@ -164,7 +173,7 @@ function Selection({
                   }
                 />
                 <span>
-                  <strong>{row.variant}</strong>
+                  <strong>{example ? trialName(row.variant) : row.variant}</strong>
                   <small>
                     {row.xcu}
                     {!example && (
@@ -177,19 +186,21 @@ function Selection({
                 </span>
                 <span className={'state' + (row.released ? '' : ' amber')}>
                   {!row.released
-                    ? 'Offen'
+                    ? tr('Offen')
                     : example
-                      ? 'Freigegeben'
+                      ? tr('Freigegeben')
                       : previous
                         ? previous.rev === row.head
-                          ? 'Identisch'
-                          : 'Geändert'
-                        : 'Freigegeben'}
+                          ? tr('Identisch')
+                          : tr('Geändert')
+                        : tr('Freigegeben')}
                 </span>
               </label>
             )
           })}
-          {!matches.length && <p className="pad">Keine Treffer. Die Auswahl bleibt erhalten.</p>}
+          {!matches.length && (
+            <p className="pad">{tr('Keine Treffer. Die Auswahl bleibt erhalten.')}</p>
+          )}
         </div>
         {matches.length > 12 && (
           <Pager offset={offset} total={matches.length} size={12} change={move} />
@@ -199,7 +210,7 @@ function Selection({
         <div className="vh-line">
           <h2>
             <ListChecks />
-            Vorprüfung
+            {tr('Vorprüfung')}
           </h2>
           <strong>{count} xCUs</strong>
         </div>
@@ -218,30 +229,32 @@ function Selection({
           <div>
             <strong>
               {!plan
-                ? 'Prüfung läuft …'
+                ? tr('Prüfung läuft …')
                 : plan.ready
-                  ? 'Zusammenstellung vollständig'
+                  ? tr('Zusammenstellung vollständig')
                   : !selection.length
-                    ? 'Noch keine Auswahl'
-                    : 'Bündelung gesperrt'}
+                    ? tr('Noch keine Auswahl')
+                    : tr('Bündelung gesperrt')}
             </strong>
             {issues.map((value) => (
               <div key={value}>{value}</div>
             ))}
-            {!ref && assigned.size < 2 && <div>Mindestens zwei verschiedene xCUs auswählen.</div>}
-            {plan?.ready && <div>Alle ausgewählten Revisionen sind freigegeben.</div>}
+            {!ref && assigned.size < 2 && (
+              <div>{tr('Mindestens zwei verschiedene xCUs auswählen.')}</div>
+            )}
+            {plan?.ready && <div>{tr('Alle ausgewählten Revisionen sind freigegeben.')}</div>}
           </div>
         </div>
         {pending.map((row) => (
           <div key={row.variant} className="vh-line vh-problem">
             <div>
-              <strong>{row.variant}</strong>
+              <strong>{example ? trialName(row.variant) : row.variant}</strong>
               <small>
                 {[
-                  row.review ? 'Review offen' : '',
-                  row.missing ? row.missing + ' fehlend' : '',
-                  row.flagged ? row.flagged + ' auffällig' : '',
-                  row.status === 'ready' ? 'Freigabe fehlt' : '',
+                  row.review ? tr('Review offen') : '',
+                  row.missing ? row.missing + tr(' fehlend') : '',
+                  row.flagged ? row.flagged + tr(' auffällig') : '',
+                  row.status === 'ready' ? tr('Freigabe fehlt') : '',
                 ]
                   .filter(Boolean)
                   .join(' · ')}
@@ -249,21 +262,21 @@ function Selection({
             </div>
             <button
               disabled={busy}
-              aria-label={row.variant + ' prüfen'}
+              aria-label={named('{name} prüfen', row.variant)}
               onClick={async () => {
                 if (await run({ op: 'select', v: row.variant })) go('Prüfung')
               }}
             >
-              Prüfen <ArrowRight />
+              {tr('Prüfen')} <ArrowRight />
             </button>
           </div>
         ))}
         {!example && (
           <>
             <label>
-              Fahrzeug-ID
+              {tr('Fahrzeug-ID')}
               <input
-                placeholder="z. B. Versuch_02"
+                placeholder={tr('z. B. Versuch_02')}
                 maxLength={128}
                 value={id}
                 onChange={(e) => setId(e.target.value)}
@@ -272,62 +285,70 @@ function Selection({
             {id && (!safe(id) || conflict) && (
               <small className="vh-error">
                 {conflict
-                  ? 'ID bereits vergeben.'
-                  : 'Mit einem Buchstaben oder Unterstrich beginnen. Keine Leerzeichen verwenden.'}
+                  ? tr('ID bereits vergeben.')
+                  : tr(
+                      'Mit einem Buchstaben oder Unterstrich beginnen. Keine Leerzeichen verwenden.',
+                    )}
               </small>
             )}
             <Note value={note} change={setNote} />
-            {user !== 'pilot' && <p>Nur der Calibration Pilot kann bündeln.</p>}
+            {user !== 'pilot' && <p>{tr('Nur der Calibration Pilot kann bündeln.')}</p>}
           </>
         )}
         <button className="primary" disabled={example ? !plan?.ready : !allowed} onClick={submit}>
           {example ? (
             <>
               <FileCheck2 />
-              Nachweis ansehen
+              {tr('Nachweis ansehen')}
             </>
           ) : (
             <>
               <CarFront />
-              Fahrzeug bündeln
+              {tr('Fahrzeug bündeln')}
             </>
           )}
         </button>
         <small>
-          Geprüft werden xCU-Zuordnung und lokale Freigaben. Hardware und Softwarekompatibilität
-          sind nicht geprüft.
+          {tr(
+            'Geprüft werden xCU-Zuordnung und lokale Freigaben. Hardware und Softwarekompatibilität sind nicht geprüft.',
+          )}
         </small>
       </section>
     </div>
   )
 }
 
-function Decision({ member, title }: { member: Member; title: string }) {
+function Decision({ member, title, example }: { member: Member; title: string; example: boolean }) {
+  const { tr, stamp, roles, trialName, parameters } = useI18n()
+  const variant = (name: string) => (example ? trialName(name) : name)
+
   const { release, approval } = member
   return (
     <section className="vh-member">
       <h3>
-        {title} · {member.variant}
+        {title} · {variant(member.variant)}
       </h3>
       <p>
-        {member.software} · Version {member.version || 'unbekannt'} · {member.parameters} Parameter
+        {member.software} {tr('· Version')} {member.version || tr('unbekannt')} ·{' '}
+        {member.parameters} {parameters(member.parameters)}
       </p>
       <p>
-        Revision <code title={member.revision}>{short(member.revision)}</code> aus {member.origin}
+        {tr('Revision')} <code title={member.revision}>{short(member.revision)}</code> {tr('aus')}{' '}
+        {variant(member.origin)}
       </p>
       <p>
-        Review{' '}
+        {tr('Review')}{' '}
         {approval ? (
           <>
-            {roles[approval.user]} · {approval.variant} · {stamp(approval.at)} ·{' '}
+            {roles[approval.user]} · {variant(approval.variant)} · {stamp(approval.at)} ·{' '}
             <code title={approval.hash}>{short(approval.hash)}</code>
           </>
         ) : (
-          'nicht erforderlich'
+          tr('nicht erforderlich')
         )}
       </p>
       <p>
-        Freigabe {roles[release.user]} · {release.variant} · {stamp(release.at)} ·{' '}
+        {tr('Freigabe')} {roles[release.user]} · {variant(release.variant)} · {stamp(release.at)} ·{' '}
         <code title={release.hash}>{short(release.hash)}</code>
       </p>
       {member.attributes.map((a) => (
@@ -335,15 +356,17 @@ function Decision({ member, title }: { member: Member; title: string }) {
           {a.key} · {a.name} · <strong>{a.value}</strong>
         </p>
       ))}
-      {!member.attributeCount && <small>Keine Prüfattribute hinterlegt.</small>}
+      {!member.attributeCount && <small>{tr('Keine Prüfattribute hinterlegt.')}</small>}
       {member.attributeCount > member.attributes.length && (
-        <small>Alle {member.attributeCount} Attribute stehen im Manifest.</small>
+        <small>
+          {tr('Alle')} {member.attributeCount} {tr('Attribute stehen im Manifest.')}
+        </small>
       )}
       <details>
-        <summary>SHA-256 anzeigen</summary>
-        <small>A2L-Quelltext</small>
+        <summary>{tr('SHA-256 anzeigen')}</summary>
+        <small>{tr('A2L-Quelltext')}</small>
         <code>{member.sourceSha256}</code>
-        <small>Effektive Rohwerte</small>
+        <small>{tr('Effektive Rohwerte')}</small>
         <code>{member.valuesSha256}</code>
       </details>
     </section>
@@ -359,6 +382,8 @@ function Values({
   current: Member
   example: boolean
 }) {
+  const { tr } = useI18n()
+
   const [offset, move] = useState(0)
   const page = useRead({
     op: 'compare',
@@ -368,11 +393,11 @@ function Values({
     a: { variant: before.variant, hash: before.revision },
     b: { variant: current.variant, hash: current.revision },
   })
-  if (!page) return <small>Werte werden geladen …</small>
+  if (!page) return <small>{tr('Werte werden geladen …')}</small>
   return (
     <div className="card">
       {page.items.map((row) => (
-        <DiffRow key={row.key} row={row} vehicle />
+        <DiffRow key={row.key} row={row} vehicle trial={example} />
       ))}
       {page.total > diffSize && (
         <Pager offset={offset} total={page.total} size={diffSize} change={move} />
@@ -381,6 +406,8 @@ function Values({
   )
 }
 function Unit({ row, example }: { row: Proof['units'][number]; example: boolean }) {
+  const { tr, trialName } = useI18n()
+
   const { xcu, before, current, changes } = row
   const [open, toggle] = useState(false)
   const changed = before && before.revision !== current.revision
@@ -388,15 +415,17 @@ function Unit({ row, example }: { row: Proof['units'][number]; example: boolean 
     <div className="vh-unit">
       <button
         className="vh-expand"
-        aria-label={'Details zu ' + xcu}
+        aria-label={tr('Details zu ') + xcu}
         aria-expanded={open}
         onClick={() => toggle(!open)}
       >
         <span>
           <strong>{xcu}</strong>
           <small>
-            {before && before.variant !== current.variant ? before.variant + ' → ' : ''}
-            {current.variant}
+            {before && before.variant !== current.variant
+              ? (example ? trialName(before.variant) : before.variant) + ' → '
+              : ''}
+            {example ? trialName(current.variant) : current.variant}
           </small>
         </span>
         <span className="vh-rev">
@@ -410,12 +439,12 @@ function Unit({ row, example }: { row: Proof['units'][number]; example: boolean 
         </span>
         <span className={changed ? 'vh-changed' : 'vh-same'}>
           {!before
-            ? 'Freigegeben'
+            ? tr('Freigegeben')
             : changed
-              ? 'Geändert'
+              ? tr('Geändert')
               : before.variant === current.variant
-                ? 'Identisch'
-                : 'Zweigwechsel'}
+                ? tr('Identisch')
+                : tr('Zweigwechsel')}
         </span>
         <ChevronDown />
       </button>
@@ -423,17 +452,18 @@ function Unit({ row, example }: { row: Proof['units'][number]; example: boolean 
         <div className="vh-details">
           {changes && (
             <p>
-              {changes.changed} Parameter geändert · {changes.values} mit Wertänderung ·{' '}
-              {changes.schema} mit Schemaänderung · {changes.metadata} mit Metadatenänderung ·{' '}
-              {changes.regulated} mit Prüfbezug
+              {changes.changed} {tr('Parameter geändert ·')} {changes.values}{' '}
+              {tr('mit Wertänderung ·')} {changes.schema} {tr('mit Schemaänderung ·')}{' '}
+              {changes.metadata} {tr('mit Metadatenänderung ·')} {changes.regulated}{' '}
+              {tr('mit Prüfbezug')}
             </p>
           )}
           {before && !!changes?.changed && (
             <Values before={before} current={current} example={example} />
           )}
           <div className="vh-members">
-            {before && <Decision title="Referenz" member={before} />}
-            <Decision title="Stand" member={current} />
+            {before && <Decision example={example} title={tr('Referenz')} member={before} />}
+            <Decision example={example} title={tr('Stand')} member={current} />
           </div>
         </div>
       )}
@@ -441,6 +471,8 @@ function Unit({ row, example }: { row: Proof['units'][number]; example: boolean 
   )
 }
 function EvidenceFiles({ id, example }: { id: string; example: boolean }) {
+  const { tr, named } = useI18n()
+
   const { v, tip: expected, report } = useWorkspace()
   const [busy, wait] = useState(false)
   const [output, setOutput] = useState<Pick<Transfer, 'name' | 'hash'>>()
@@ -474,28 +506,29 @@ function EvidenceFiles({ id, example }: { id: string; example: boolean }) {
     <section className="card pad stack">
       <h2>
         <FileCheck2 />
-        Nachweisdatei
+        {tr('Nachweisdatei')}
       </h2>
       <p>
-        Das JSON-Manifest enthält Kennungen, Prüfattribute und Prüfsummen. Behandle es wie die
-        Projektdaten.
+        {tr(
+          'Das JSON-Manifest enthält Kennungen, Prüfattribute und Prüfsummen. Behandle es wie die Projektdaten.',
+        )}
       </p>
       <button className="primary" disabled={busy} onClick={() => download()}>
         <Download />
-        Manifest speichern
+        {tr('Manifest speichern')}
       </button>
       {example && (
         <button disabled={busy} onClick={() => download(true)}>
           <Download />
-          Beispielprojekt speichern
+          {tr('Beispielprojekt speichern')}
         </button>
       )}
       {output && <Checksum exported={output} />}
       <label className="vh-upload">
         <Upload />
-        Manifest prüfen
+        {tr('Manifest prüfen')}
         <input
-          aria-label="Manifest prüfen"
+          aria-label={tr('Manifest prüfen')}
           disabled={busy}
           type="file"
           accept=".json,application/json"
@@ -510,23 +543,29 @@ function EvidenceFiles({ id, example }: { id: string; example: boolean }) {
         <div role="status" className={'vh-status ' + (result.matches ? 'ok' : 'warn')}>
           {result.matches ? <CheckCircle2 /> : <CircleAlert />}
           <div>
-            <strong>{result.matches ? 'Manifest stimmt überein' : 'Manifest weicht ab'}</strong>
-            <small>SHA-256 der geprüften Datei</small>
+            <strong>
+              {result.matches ? tr('Manifest stimmt überein') : tr('Manifest weicht ab')}
+            </strong>
+            <small>{tr('SHA-256 der geprüften Datei')}</small>
             <code>{result.hash}</code>
           </div>
         </div>
       )}
       <small>
-        Die Datei wird lokal mit dem Nachweis zu {id} verglichen. Ein Treffer belegt die gleichen
-        Bytes. Identität und Echtheit benötigen eine unabhängige Bestätigung.
+        {named(
+          'Die Datei wird lokal mit dem Nachweis zu {name} verglichen. Ein Treffer belegt die gleichen Bytes. Identität und Echtheit benötigen eine unabhängige Bestätigung.',
+          id,
+        )}
       </small>
     </section>
   )
 }
 
 function Evidence({ id, example }: { id: string; example: boolean }) {
+  const { tr, stamp, roles } = useI18n()
+
   const data = useRead({ op: 'vehicleEvidence', id, example })
-  if (!data) return <p role="status">Nachweis wird erstellt …</p>
+  if (!data) return <p role="status">{tr('Nachweis wird erstellt …')}</p>
   const { vehicle, baseline, units } = data
   const n = units.filter((u) => u.before && u.before.revision !== u.current.revision).length
   return (
@@ -535,34 +574,37 @@ function Evidence({ id, example }: { id: string; example: boolean }) {
         <div className="pad stack">
           <div className="vh-line">
             <h2>{vehicle.id}</h2>
-            <span className="state">Gebündelt</span>
+            <span className="state">{tr('Gebündelt')}</span>
           </div>
           <p>
-            {data.project} · {stamp(vehicle.at)} · {roles[vehicle.user]} ·{' '}
-            <code title={vehicle.hash}>{short(vehicle.hash)}</code>
+            {example ? tr('Winterversuch') : data.project} · {stamp(vehicle.at)} ·{' '}
+            {roles[vehicle.user]} · <code title={vehicle.hash}>{short(vehicle.hash)}</code>
           </p>
           {baseline ? (
             <div className="vh-baseline">
               <GitCompare />
               <div>
                 <strong>
-                  {n} von {units.length} xCUs geändert
+                  {n} {tr('von')} {units.length} {tr('xCUs geändert')}
                 </strong>
                 <small>
-                  {baseline.id} → {vehicle.id} · nach Revisionshash
+                  {baseline.id} → {vehicle.id} {tr('· nach Revisionshash')}
                 </small>
               </div>
             </div>
           ) : (
-            <p>{units.length} xCUs · eigenständiger Fahrzeugstand</p>
+            <p>
+              {units.length} {tr('xCUs · eigenständiger Fahrzeugstand')}
+            </p>
           )}
         </div>
         {units.map((row) => (
           <Unit key={row.xcu} row={row} example={example} />
         ))}
         <p className="vh-foot">
-          Details pro xCU öffnen, um die damals gültigen Revisionen, Attribute und Entscheidungen zu
-          sehen.
+          {tr(
+            'Details pro xCU öffnen, um die damals gültigen Revisionen, Attribute und Entscheidungen zu sehen.',
+          )}
         </p>
       </section>
       <EvidenceFiles id={id} example={example} />
@@ -571,6 +613,8 @@ function Evidence({ id, example }: { id: string; example: boolean }) {
 }
 
 export function Trial({ standalone = false }: { standalone?: boolean }) {
+  const { tr, linkTo } = useI18n()
+
   const fleet = useRead({ op: 'vehicles', example: true })
   const [id, show] = useState('')
   return (
@@ -580,25 +624,33 @@ export function Trial({ standalone = false }: { standalone?: boolean }) {
         <div>
           {standalone ? (
             <>
-              <h1>Winterversuch</h1>
+              <h1>{tr('Winterversuch')}</h1>
               <p>
-                Vergleiche fünf Steuergeräte und prüfe den Fahrzeugnachweis. Dieses Beispiel
-                verwendet ausschließlich synthetische Daten.
+                {tr(
+                  'Vergleiche fünf Steuergeräte und prüfe den Fahrzeugnachweis. Dieses Beispiel verwendet ausschließlich synthetische Daten.',
+                )}
               </p>
             </>
           ) : (
             <>
-              <strong>Winterversuch · 5 xCUs</strong>
+              <strong>{tr('Winterversuch · 5 xCUs')}</strong>
               <p>
-                Das Beispiel läuft im Arbeitsspeicher. Dein geöffnetes Projekt bleibt unverändert.
+                {tr(
+                  'Das Beispiel läuft im Arbeitsspeicher. Dein geöffnetes Projekt bleibt unverändert.',
+                )}
               </p>
-              <a className="vh-open" href="?demo=winter" target="_blank" rel="noopener noreferrer">
-                Separat vorführen <ArrowRight />
+              <a
+                className="vh-open"
+                href={linkTo('?demo=winter')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tr('Separat vorführen')} <ArrowRight />
               </a>
             </>
           )}
         </div>
-        {id && <button onClick={() => show('')}>Erneut versuchen</button>}
+        {id && <button onClick={() => show('')}>{tr('Erneut versuchen')}</button>}
       </div>
       {id ? (
         <Evidence example id={id} />
@@ -609,6 +661,8 @@ export function Trial({ standalone = false }: { standalone?: boolean }) {
   )
 }
 export function Vehicle() {
+  const { tr, stamp } = useI18n()
+
   const { tip, user } = useWorkspace()
   const [mode, change] = useState<'new' | 'proof' | 'example'>('new')
   const [selected, pick] = useState('')
@@ -619,15 +673,15 @@ export function Vehicle() {
       <div className="vh-nav">
         <button aria-pressed={mode === 'new'} onClick={() => change('new')}>
           <CarFront />
-          Neuer Stand
+          {tr('Neuer Stand')}
         </button>
         <button aria-pressed={mode === 'proof'} onClick={() => change('proof')}>
           <FileCheck2 />
-          Nachweise
+          {tr('Nachweise')}
         </button>
         <button aria-pressed={mode === 'example'} onClick={() => change('example')}>
           <Snowflake />
-          Winterversuch
+          {tr('Winterversuch')}
         </button>
       </div>
       <div hidden={mode !== 'new'}>
@@ -649,13 +703,13 @@ export function Vehicle() {
         (id ? (
           <>
             <select
-              aria-label="Gespeicherter Fahrzeugstand"
+              aria-label={tr('Gespeicherter Fahrzeugstand')}
               value={id}
               onChange={(e) => pick(e.target.value)}
             >
               {fleet.map((row) => (
                 <option key={row.id} value={row.id}>
-                  {row.id} · {row.units.length} xCUs · {stamp(row.at)}
+                  {row.id} · {row.units.length} {tr('xCUs ·')} {stamp(row.at)}
                 </option>
               ))}
             </select>
@@ -663,10 +717,11 @@ export function Vehicle() {
           </>
         ) : (
           <section className="card pad stack">
-            <h2>Keine Fahrzeugstände</h2>
+            <h2>{tr('Keine Fahrzeugstände')}</h2>
             <p>
-              Bündele zuerst zwei oder mehr freigegebene xCUs. Im Winterversuch kannst du einen
-              Nachweis mit Beispieldaten prüfen.
+              {tr(
+                'Bündele zuerst zwei oder mehr freigegebene xCUs. Im Winterversuch kannst du einen Nachweis mit Beispieldaten prüfen.',
+              )}
             </p>
           </section>
         ))}

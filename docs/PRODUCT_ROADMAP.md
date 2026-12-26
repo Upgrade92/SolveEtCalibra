@@ -6,6 +6,8 @@
 
 E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Nächster Schritt ist **E3 / P4.20** mit Testfällen für versionierte Sollkonfigurationen. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. E3, E4, E5–E8 und die Abnahme durch Fachanwender sind offen.
 
+Die lokale Werkstatt ist vor P4.20 auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste fachliche Schritt bleibt **P4.20 · E3 Integrationsregeln**.
+
 ## Priorisierung
 
 **Erstes Ziel ist ein nachvollziehbarer Fahrzeugstand.** In einer kurzen Vorführung muss ein zweites Team eine ausgelassene xCU finden, die betroffenen Revisionen samt Prüfentscheidung nachvollziehen und den exportierten Nachweis lokal reproduzieren können. Diese Kette verbindet Kalibrierung, Fahrzeugverantwortung und Build-Pipeline. Sie ist mit der vorhandenen Offline-Architektur prüfbar. P4.19 trennt die benötigten Arbeitsprojekte und Beispielstände im Browser.

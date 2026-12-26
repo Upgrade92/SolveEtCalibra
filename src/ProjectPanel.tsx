@@ -1,3 +1,4 @@
+import { useI18n } from './i18n'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -22,12 +23,14 @@ export function switchProject(id: string) {
 }
 
 export function LocalLabel({ label, change }: { label: string; change: (value: string) => void }) {
+  const { tr } = useI18n()
+
   return (
     <label>
-      Lokaler Projektname
+      {tr('Lokaler Projektname')}
       <input
         value={label}
-        placeholder="z. B. Wintererprobung"
+        placeholder={tr('z. B. Wintererprobung')}
         maxLength={80}
         onChange={(event) => change(event.target.value)}
       />
@@ -42,36 +45,41 @@ export function Destination({
   entry: ProjectEntry
   created?: boolean
 }) {
+  const { tr, linkTo, projectName } = useI18n()
+
   const { project, modal } = useWorkspace()
   return (
     <>
       <div className="project-target">
         {created ? <Check /> : <FolderOpen />}
         <div>
-          <small>{created ? 'Als eigenes Projekt gespeichert' : 'Projekt öffnen'}</small>
-          <strong>{entry.label}</strong>
+          <small>{created ? tr('Als eigenes Projekt gespeichert') : tr('Projekt öffnen')}</small>
+          <strong>{projectName(entry)}</strong>
         </div>
       </div>
       <p>
-        Aktiv bleibt <strong>{project?.label}</strong>. In einem neuen Tab bleiben auch deine
-        offenen Eingaben hier erhalten. Beim Wechsel in diesem Tab gehen ungespeicherte Eingaben
-        verloren.
+        {tr('Aktiv bleibt')} <strong>{projectName(project)}</strong>
+        {tr(
+          '. In einem neuen Tab bleiben auch deine offenen Eingaben hier erhalten. Beim Wechsel in diesem Tab gehen ungespeicherte Eingaben verloren.',
+        )}
       </p>
       <div className="project-actions">
-        <a href={address(entry.id)} rel="noopener noreferrer" target="_blank">
+        <a href={linkTo(address(entry.id))} rel="noopener noreferrer" target="_blank">
           <ExternalLink />
-          In neuem Tab öffnen
+          {tr('In neuem Tab öffnen')}
         </a>
         <button onClick={() => switchProject(entry.id)}>
-          Hier wechseln <ArrowRight />
+          {tr('Hier wechseln')} <ArrowRight />
         </button>
       </div>
-      <button onClick={() => modal(null)}>Im aktuellen Projekt bleiben</button>
+      <button onClick={() => modal(null)}>{tr('Im aktuellen Projekt bleiben')}</button>
     </>
   )
 }
 
 export function ProjectPanel({ error }: { error: string }) {
+  const { tr, errorText, named, projectName } = useI18n()
+
   const { project, name, storage, modal, tip, v, busy } = useWorkspace()
   const entries = useRead({ op: 'projects' })
   const [copy, setCopy] = useState(false),
@@ -94,7 +102,7 @@ export function ProjectPanel({ error }: { error: string }) {
     }
   }
   return (
-    <Dialog title="Lokale Projekte" locked={saving}>
+    <Dialog title={tr('Lokale Projekte')} locked={saving}>
       {selected ? (
         <Destination entry={selected} created={copy} />
       ) : (
@@ -103,23 +111,23 @@ export function ProjectPanel({ error }: { error: string }) {
             <div className="project-target">
               <FolderOpen />
               <div>
-                <small>Aktiv in diesem Tab</small>
-                <strong>{project?.label}</strong>
+                <small>{tr('Aktiv in diesem Tab')}</small>
+                <strong>{projectName(project)}</strong>
               </div>
             </div>
             <div className="project-meta">
-              {name} · {storage} · Stand <code>{short(tip)}</code>
+              {name} · {storage} {tr('· Stand')} <code>{short(tip)}</code>
             </div>
             <small>
-              Projekt-ID · <code>{project?.id}</code>
+              {tr('Projekt-ID ·')} <code>{project?.id}</code>
             </small>
           </div>
           {copy ? (
             <>
               <p>
-                Die Kopie enthält den gespeicherten Stand mit allen Varianten und dem vollständigen
-                Verlauf. Offene Eingaben bleiben hier. Der lokale Name gilt nur in diesem
-                Browserprofil.
+                {tr(
+                  'Die Kopie enthält den gespeicherten Stand mit allen Varianten und dem vollständigen Verlauf. Offene Eingaben bleiben hier. Der lokale Name gilt nur in diesem Browserprofil.',
+                )}
               </p>
               <LocalLabel label={label} change={setLabel} />
               <div className="project-actions">
@@ -130,7 +138,7 @@ export function ProjectPanel({ error }: { error: string }) {
                   }}
                   disabled={saving}
                 >
-                  Zurück
+                  {tr('Zurück')}
                 </button>
                 <button
                   className="primary"
@@ -138,7 +146,7 @@ export function ProjectPanel({ error }: { error: string }) {
                   disabled={busy || saving || !label.trim()}
                 >
                   <Copy />
-                  Kopie speichern
+                  {tr('Kopie speichern')}
                 </button>
               </div>
             </>
@@ -147,40 +155,42 @@ export function ProjectPanel({ error }: { error: string }) {
               <div className="project-actions">
                 <button className="primary" onClick={() => setCopy(true)}>
                   <Copy />
-                  Kopie anlegen
+                  {tr('Kopie anlegen')}
                 </button>
                 <button onClick={() => modal('Export')}>
                   <Download />
-                  Sicherung erstellen
+                  {tr('Sicherung erstellen')}
                 </button>
               </div>
               <div className="project-list">
-                <h3>Weitere Projekte {other && '· ' + other.length}</h3>
+                <h3>
+                  {tr('Weitere Projekte')} {other && '· ' + other.length}
+                </h3>
                 {other && other.length > 5 && (
                   <input
                     type="search"
-                    aria-label="Projekte suchen"
-                    placeholder="Projekt suchen …"
+                    aria-label={tr('Projekte suchen')}
+                    placeholder={tr('Projekt suchen …')}
                     value={search}
                     onChange={(e) => find(e.target.value)}
                   />
                 )}
-                {!rows && !error && <p>Projektliste wird geladen …</p>}
+                {!rows && !error && <p>{tr('Projektliste wird geladen …')}</p>}
                 {rows?.length === 0 && (
                   <p>
                     {other?.length
-                      ? 'Kein Treffer.'
-                      : 'Noch kein weiteres Projekt in diesem Browserprofil.'}
+                      ? tr('Kein Treffer.')
+                      : tr('Noch kein weiteres Projekt in diesem Browserprofil.')}
                   </p>
                 )}
                 {rows?.map((row) => (
                   <button
                     key={row.id}
-                    aria-label={row.label + ' öffnen'}
+                    aria-label={named('{name} öffnen', projectName(row))}
                     onClick={() => select(row)}
                   >
                     <Folder />
-                    <strong>{row.label}</strong>
+                    <strong>{projectName(row)}</strong>
                     <code>{short(row.id)}</code>
                     <ArrowRight />
                   </button>
@@ -188,17 +198,18 @@ export function ProjectPanel({ error }: { error: string }) {
               </div>
               <button onClick={() => modal('Projektimport')}>
                 <Upload />
-                Projekt importieren
+                {tr('Projekt importieren')}
               </button>
               <small>
-                JSON- und SQLite-Sicherungen enthalten das gesamte Projekt. Für ein neues Projekt
-                aus A2L wähle die Rolle Administrator. Lege Sicherungen außerhalb des Browsers ab.
+                {tr(
+                  'JSON- und SQLite-Sicherungen enthalten das gesamte Projekt. Für ein neues Projekt aus A2L wähle die Rolle Administrator. Lege Sicherungen außerhalb des Browsers ab.',
+                )}
               </small>
             </>
           )}
           {(warning || error) && (
             <div role="alert" className="notice">
-              {warning || error}
+              {errorText(warning || error)}
             </div>
           )}
         </>
@@ -214,6 +225,8 @@ export function ProjectRecovery({
   entries: ProjectEntry[]
   projectId: string
 }) {
+  const { tr, errorText, linkTo, named, projectName } = useI18n()
+
   const [active, setActive] = useState<'example' | 'backup'>(),
     [busy, setBusy] = useState(false)
   const [file, setFile] = useState<File>(),
@@ -235,14 +248,14 @@ export function ProjectRecovery({
     }
   }
   return (
-    <section className="project-recovery stack" aria-label="Wiederherstellung">
+    <section className="project-recovery stack" aria-label={tr('Wiederherstellung')}>
       {!active ? (
         <>
           {entries
             .filter((row) => row.id !== projectId)
             .map((row) => (
               <button key={row.id} onClick={() => switchProject(row.id)}>
-                {row.label} öffnen
+                {named('{name} öffnen', projectName(row))}
               </button>
             ))}
           <button
@@ -251,7 +264,7 @@ export function ProjectRecovery({
               setActive('backup')
             }}
           >
-            Aus Sicherung wiederherstellen
+            {tr('Aus Sicherung wiederherstellen')}
           </button>
           <button
             onClick={() => {
@@ -259,27 +272,29 @@ export function ProjectRecovery({
               setActive('example')
             }}
           >
-            Separates Beispiel anlegen
+            {tr('Separates Beispiel anlegen')}
           </button>
-          <a href="./?demo=winter">Winterversuch ohne Projektspeicher öffnen</a>
+          <a href={linkTo('./?demo=winter')}>{tr('Winterversuch ohne Projektspeicher öffnen')}</a>
         </>
       ) : (
         <>
           {active === 'example' ? (
             <p>
-              Das synthetische Beispiel Orion GT erhält eine eigene lokale Projekt-ID. Das bisherige
-              Projekt bleibt unverändert. Dieses Beispiel stellt keine verlorenen Daten wieder her.
+              {tr(
+                'Das synthetische Beispiel Orion GT erhält eine eigene lokale Projekt-ID. Das bisherige Projekt bleibt unverändert. Dieses Beispiel stellt keine verlorenen Daten wieder her.',
+              )}
             </p>
           ) : (
             <p>
-              Wähle die gesicherte Datei. Nach erfolgreicher Prüfung öffnet sich ein eigenes
-              Projekt. Vorhandene Daten bleiben erhalten.
+              {tr(
+                'Wähle die gesicherte Datei. Nach erfolgreicher Prüfung öffnet sich ein eigenes Projekt. Vorhandene Daten bleiben erhalten.',
+              )}
             </p>
           )}
           <fieldset disabled={busy} className="stack">
             {active === 'backup' && (
               <label>
-                Sicherung als JSON oder SQLite
+                {tr('Sicherung als JSON oder SQLite')}
                 <input
                   type="file"
                   accept=".json,.sqlite"
@@ -297,8 +312,8 @@ export function ProjectRecovery({
               onClick={recover}
             >
               {active === 'example'
-                ? 'Beispiel speichern und öffnen'
-                : 'Prüfen und als neues Projekt öffnen'}
+                ? tr('Beispiel speichern und öffnen')
+                : tr('Prüfen und als neues Projekt öffnen')}
             </button>
             <button
               onClick={() => {
@@ -307,11 +322,11 @@ export function ProjectRecovery({
                 report('')
               }}
             >
-              Zurück
+              {tr('Zurück')}
             </button>
           </fieldset>
-          {busy && <p role="status">Projekt wird vorbereitet …</p>}
-          {error && <p role="alert">{error}</p>}
+          {busy && <p role="status">{tr('Projekt wird vorbereitet …')}</p>}
+          {error && <p role="alert">{errorText(error)}</p>}
         </>
       )}
     </section>

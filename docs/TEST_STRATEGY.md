@@ -94,3 +94,9 @@ Für die Versionsübernahme zusätzlich das vorherige Produktionspaket in einem 
 - [Aufnahme](demos/README.md) erzeugt die gezeigten Zustände über Playwright. Pro Film gilt ein neuer Kontext. Vor Übernahme müssen die fachlichen Gegenproben und die VP9-, Auflösungs- und Laufzeitprüfung aller vier Filme bestehen. Nach einem geänderten Arbeitsablauf neu aufnehmen.
 - [Browserfälle](../e2e/demos.spec.ts) prüfen den gebauten Stand unter dem Pages-Unterpfad. Einstieg ohne Vorabdownload, Entwurf im Ursprungstab, zugänglicher Lizenztext, Wiedergabe und Sprung ins letzte Kapitel jedes Films, Tastatur, 390 Pixel Breite, keine Projektdatenbank in der Hilfe sowie Offline-Text bei fehlendem Video. Der [Updatefall](../e2e/update.spec.ts) prüft weiterhin den Wechsel mit offenem Entwurf.
 - Manuell prüfen, ob Fachbegriffe, Zeiger und Werte bei voller Auflösung lesbar sind. Für die Anwenderabnahme gelten die Zielwerte in der [Roadmap](PRODUCT_ROADMAP.md). Eine Browserprüfung allein kann den Lernerfolg nicht belegen.
+
+## I18N.1 · Sprachwechsel vor E3
+
+- [Unit- und Integrationsfälle](../tests/i18n.test.ts) prüfen Vorrang der Sprachwahl, gesperrten Speicher, benannte Platzhalter, Fehlercodes, Rollennamen und die Zuordnung aller 50 Kapitel zu Film und Startsekunde. Die zweisprachige Suche in Orion GT muss denselben Journalinhalt erhalten.
+- [Browserfälle](../e2e/i18n.spec.ts) wechseln DE → EN → DE bei offenem Entwurf und im Dialog. Sie prüfen den gespeicherten Wert nach dem Neuladen, dieselbe Projektadresse, einen bestehenden Importfehler, die Auswahl im Winterversuch und die Wiedergabeposition der Videoanleitung. Die englische Druckansicht wird mit dem aktiven Auditfilter geprüft.
+- Stopp bei abweichenden Bytes im JSON-Projektexport oder Fahrzeugmanifest, Verlust einer Eingabe, einem geänderten Berechtigungszustand oder einer verschobenen Kapitelzuordnung. Die Tests ersetzen keine fachliche Sprachabnahme.

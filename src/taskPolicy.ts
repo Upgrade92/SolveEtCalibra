@@ -28,7 +28,7 @@ export const taskStates = {
   escalated: 'Eskaliert',
   done: 'Erledigt',
   cancelled: 'Abgebrochen',
-}
+} as const
 export type TaskStatus = keyof typeof taskStates
 export type Owner = z.infer<typeof owner>
 export type TaskCommand = z.infer<typeof createTask | typeof assignTask | typeof taskAction>

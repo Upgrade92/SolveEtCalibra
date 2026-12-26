@@ -1,0 +1,80 @@
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
+import { demos } from './demos'
+import { initialLanguage, preference, localLink, translator, type Language } from './locale'
+import { sampleLabels } from './samples'
+export type { Message } from './messages'
+
+function languageTools(language: Language, choose: (next: Language) => void) {
+  return {
+    ...translator(language),
+    choose,
+    demos: demos[language],
+    trialName: sampleLabels(language === 'en').groupName,
+    linkTo: (path: string) =>
+      localLink(path, language, new URLSearchParams(location.search).has('lang')),
+  }
+}
+
+const Context = createContext<ReturnType<typeof languageTools> | null>(null)
+export function useI18n() {
+  const tools = useContext(Context)
+  if (!tools) throw Error('LanguageProvider missing')
+  return tools
+}
+
+// The locale lives above both routes. It is never a workspace key or worker input.
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  // The host can add a release or environment label to the HTML title.
+  const [originalTitle] = useState(() => document.title)
+  const [language, choose] = useState(() =>
+    initialLanguage(location.search, () => localStorage.getItem(preference)),
+  )
+  const tools = useMemo(() => languageTools(language, choose), [language])
+  useLayoutEffect(() => {
+    document.documentElement.lang = language
+    const url = new URL(location.href)
+    const page = url.searchParams.has('film')
+      ? 'Videoanleitungen'
+      : url.searchParams.get('demo') === 'winter'
+        ? 'Winterversuch'
+        : 'Kalibrierdaten'
+    document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
+    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
+      url.searchParams.set('lang', language)
+      history.replaceState(history.state, '', url)
+    }
+    try {
+      localStorage.setItem(preference, language)
+    } catch {
+      // The active tab can still switch languages without browser storage.
+    }
+  }, [language, originalTitle, tools])
+  return <Context.Provider value={tools}>{children}</Context.Provider>
+}
+
+export function LanguageSwitch() {
+  const { tr, language, choose } = useI18n()
+  return (
+    <div className="language-switch" role="group" aria-label={tr('Sprache')}>
+      {(['de', 'en'] as const).map((code) => (
+        <button
+          type="button"
+          key={code}
+          lang={code}
+          title={code === 'de' ? 'Deutsch' : 'English'}
+          aria-pressed={language === code}
+          onClick={() => choose(code)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+}
