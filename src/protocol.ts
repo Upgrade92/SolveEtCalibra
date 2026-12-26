@@ -79,7 +79,7 @@ export type SchemaAction = 'add' | 'new' | 'migrate'
 type Context = { v: string; expected: string }
 type Actor = { user: User; note: string }
 export type StateRequest =
-  | { op: 'open' }
+  | { op: 'open'; example?: boolean }
   | ({
       op: 'reviseTemplate'
       template: string

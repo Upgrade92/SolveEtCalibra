@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `E1.5 docs/VALIDATION.md`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.19 tests/projects.test.ts`
 
 ## Protokoll
 
@@ -121,3 +121,7 @@
 - **E1.4b** Beide neuen Chromium-Fälle bestanden. Der Winterversuch lässt das Arbeitsprojekt bytegleich, die Datei funktioniert offline und im CLI. Der historische Vergleich verwendet die damals gebundenen Revisionen. Prozentdifferenzen sind in Prozentpunkten angegeben. Der Vorlagentest benötigt eine Wiederholung nach einem Startzeitlimit.
 
 - **E1.4c** Wertvergleich, Bedienweg, CLI, Format und Prüfgrenzen dokumentiert. Vorlagentest mit unverändertem Zeitlimit einzeln bestanden. Alle acht Invarianten, Dokumentlinks und DDL geprüft.
+
+- **E1.4d** Der Aufruf mit ?demo=winter erzeugt nur das synthetische Fahrzeug. Eigener Browserfall mit leerem Profil und Offline-Neustart bestanden. Kein Öffnen der Projektdatenbank, keine globale Projektübertragung. Produktionsbuild und Typprüfung bestanden.
+
+- **E1.5** E1 abgeschlossen. CI für den Fahrzeugnachweis mit 116 Tests und 33 Browserfällen grün. Der zusätzliche Direkteinstieg bestand seinen separaten Offline-Test. Prüfsummen, lokale Zeitüberschreitungen und Einsatzgrenzen im Prüfbericht. E2 beginnt mit P4.19.

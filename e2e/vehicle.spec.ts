@@ -125,3 +125,29 @@ test('preflight keeps filtered blockers, enforces reference membership and persi
   await expect(page.getByRole('heading', { name: 'R2', exact: true })).toBeVisible()
   expect(await readFile(await download(page, 'Manifest speichern'), 'utf8')).toBe(first)
 })
+
+test('direct demonstration never opens the workspace, including on an offline reload', async ({
+  page,
+  context,
+}) => {
+  await page.goto('./?demo=winter')
+  const storeNames = () =>
+    page.evaluate(async () => (await indexedDB.databases()).map((x) => x.name))
+  await expect(page.getByRole('heading', { name: 'Winterversuch', exact: true })).toBeVisible()
+  await expect(btn(page, 'Import')).toHaveCount(0)
+  await expect(btn(page, 'Export')).toHaveCount(0)
+  await expect(page.getByText('Orion GT')).toHaveCount(0)
+  await expect(page.getByText('Fehlt · THM_01')).toBeVisible()
+  expect(await storeNames()).not.toContain('SolveEtCalibra-v1')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await context.setOffline(true)
+  await page.reload()
+  await box(page, 'Thermik').check()
+  await btn(page, 'Nachweis ansehen').click()
+  await expect(page.getByText('2 von 5 xCUs geändert')).toBeVisible()
+  await btn(page, 'Details zu TCM_01').click()
+  await expect(page.getByText('3300 rpm', { exact: true })).toBeVisible()
+  expect(await storeNames()).not.toContain('SolveEtCalibra-v1')
+})

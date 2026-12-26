@@ -8,7 +8,9 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 ## Winterversuch mit fünf Steuergeräten
 
-[Anwendung öffnen](https://upgrade92.github.io/SolveEtCalibra/) und **Fahrzeug → Winterversuch** wählen. Das Beispiel entsteht isoliert im Worker. Es ersetzt das geöffnete Projekt zu keinem Zeitpunkt.
+[Winterversuch direkt starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) öffnet nur das Beispiel. Dieser Einstieg benötigt keinen Projektspeicher. Er eignet sich zum Vorführen auf einem geteilten Bildschirm. Die Schaltfläche **Werkstatt öffnen** öffnet die vollständige Anwendung in einem neuen Tab mit den lokalen Projektdaten. Bei einer älteren Offline-Version zunächst den Updatehinweis abwarten und neu laden.
+
+In der [Anwendung](https://upgrade92.github.io/SolveEtCalibra/) ist derselbe Versuch unter **Fahrzeug → Winterversuch** verfügbar. Hier bleibt der Projektkopf der Werkstatt sichtbar. **Separat vorführen** öffnet die isolierte Ansicht.
 
 1. Vier von fünf Steuergeräten sind ausgewählt. **THM_01** fehlt und der Nachweis bleibt gesperrt. **Thermik** ergänzen.
 2. **Nachweis ansehen** öffnet den synthetischen Folgestand Winter_02 zur Referenz Serie_01. Zwei Revisionshashes haben sich geändert.

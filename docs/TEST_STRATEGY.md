@@ -71,3 +71,5 @@ Mit Node 24 und der Lockdatei arbeiten. npm ci, npm test, npm run build und npm 
 | G06 | [Worker](../tests/winter.test.ts) prüft die Trennung von Beispiel- und Arbeitsdaten auch mit gleicher Vergleichsanfrage. [Browser](../e2e/vehicle.spec.ts) prüft Offline-Neustart, sichtbare Sperre trotz aktiver Suche, Freigabe und Folgefahrzeug, geänderte Dateibytes und beide Downloads im echten CLI-Prozess. |
 
 Sollwerte im Winterversuch sind fünf xCUs, zwei geänderte Revisionen, eine Änderung mit Prüfbezug, EgrLimit von 28 % auf 26 % und ShiftUp von 3.200 auf 3.300 rpm. Die Prüfung umfasst keine fachliche Freigabe dieser synthetischen Werte.
+
+Der Direktaufruf über den Vorführlink wird zusätzlich mit leerem Profil und nach Offline-Neustart geprüft. Beide Male muss die IndexedDB-Datenbank des Arbeitsprojekts fehlen. Import, globaler Projektexport und der Name des regulären Beispielprojekts dürfen in der Vorführung nicht auftauchen.

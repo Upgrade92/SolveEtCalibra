@@ -2,6 +2,10 @@
 
 [Belege und 18 Fehlerbilder](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
 
+## Stand am 26.12.2026
+
+E1 ist als lokale Vorführung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–05 sind für das beschriebene lokale Profil abgedeckt. Bei G06 ist das Vorführprojekt getrennt. Nächster Schritt ist **E2 / P4.19** mit Tests für Speicherung, Trennung und Wiederherstellung mehrerer eigener Projekte. Die Etappen E2–E7 und die Erprobung mit Fachanwendern sind offen.
+
 ## Priorisierung
 
 **Erstes Ziel ist ein nachvollziehbarer Fahrzeugstand.** In einer kurzen Vorführung muss ein zweites Team eine ausgelassene xCU finden, die betroffenen Revisionen samt Prüfentscheidung nachvollziehen und den exportierten Nachweis lokal reproduzieren können. Diese Kette verbindet Kalibrierung, Fahrzeugverantwortung und Build-Pipeline. Sie ist mit der vorhandenen Offline-Architektur prüfbar. Die Projektverwaltung P4.19 bleibt direkt danach eingeplant.

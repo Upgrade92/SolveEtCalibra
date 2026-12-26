@@ -38,7 +38,7 @@ import {
 } from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
-import { Vehicle } from './Vehicle'
+import { Vehicle, Trial } from './Vehicle'
 import { Tasks } from './TaskBoard'
 import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
@@ -61,6 +61,9 @@ const nav = {
   Zugriffsrechte: Users,
 }
 export default function App() {
+  const [exampleOnly] = useState(
+    () => new URLSearchParams(location.search).get('demo') === 'winter',
+  )
   const [view, setView] = useState<View>(),
     [page, setPage] = useState<Page>('Kalibrierdaten'),
     [user, setUser] = useState<User>('pilot')
@@ -98,7 +101,7 @@ export default function App() {
     }
   }
   useEffect(() => {
-    void run({ op: 'open' })
+    void run({ op: 'open', example: exampleOnly })
     const warn = () => setOfflineError(true)
     window.addEventListener('offline-error', warn)
     const sw = navigator.serviceWorker
@@ -129,7 +132,9 @@ export default function App() {
             <button onClick={() => location.reload()}>Erneut öffnen</button>
           </>
         ) : (
-          <p>Lokales Projekt wird geprüft …</p>
+          <p>
+            {exampleOnly ? 'Winterversuch wird vorbereitet …' : 'Lokales Projekt wird geprüft …'}
+          </p>
         )}
       </main>
     )
@@ -154,6 +159,28 @@ export default function App() {
     run,
     report: setError,
   }
+  if (exampleOnly)
+    return (
+      <Context.Provider value={context}>
+        <main className="vh-demo vh-desk">
+          <div className="vh-brand">
+            <img src={logo} alt="" />
+            <strong>SolveEtCalibra</strong>
+            <a href="./" target="_blank" rel="noopener noreferrer">
+              Werkstatt öffnen <ChevronRight />
+            </a>
+          </div>
+          {error && (
+            <div role="alert" className="notice">
+              {error}
+            </div>
+          )}
+          {offlineError && <p role="alert">Offline-Cache nicht verfügbar.</p>}
+          {updateReady && <p role="status">Neue Version verfügbar. Zum Aktualisieren neu laden.</p>}
+          <Trial standalone />
+        </main>
+      </Context.Provider>
+    )
   const titles: Record<Page, string> = {
     Projektübersicht: 'Datenqualität und Freigaben für alle xCUs im Projekt',
     Kalibrierdaten: 'Parameter und Rohwerte des aktiven Steuergeräts',

@@ -3,7 +3,7 @@ import url from 'sql.js/dist/sql-wasm-browser.wasm?url'
 import { merge, type MergeResult } from './core'
 import { fromDB, fromJSON, toDB } from './database'
 import type { Raw } from './formats'
-import { demo } from './reports'
+import { demo, winterExample } from './reports'
 import { connect } from './storage'
 import { createSession } from './session'
 import type { Request, Response } from './protocol'
@@ -43,7 +43,20 @@ async function parallel(parts: [Raw, Raw, Raw]) {
   }
   return out
 }
-async function initialize() {
+async function initialize(exampleOnly: boolean) {
+  // A shared demo URL must never open the user's workspace or create a project store.
+  if (exampleOnly) {
+    const deny = (): never => {
+      throw Error('FORBIDDEN')
+    }
+    return createSession(await winterExample(), {
+      exampleOnly: true,
+      storage: 'Arbeitsspeicher',
+      save: deny,
+      load: deny,
+      encode: deny,
+    })
+  }
   const SQL = await init({ locateFile: () => url })
   const db = await connect(async () => toDB(SQL, await demo()))
   const p = await fromDB(SQL, db.initial)
@@ -69,7 +82,7 @@ let queue = Promise.resolve()
 self.onmessage = ({ data: { id, request } }: MessageEvent<{ id: number; request: Request }>) => {
   queue = queue.then(async () => {
     try {
-      engine ??= initialize()
+      engine ??= initialize(request.op === 'open' && request.example === true)
       const result = await (await engine)(request)
       const transfer =
         typeof result === 'object' && result !== null && 'bytes' in result

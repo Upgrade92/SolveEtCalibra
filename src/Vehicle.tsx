@@ -570,7 +570,7 @@ function Evidence({ id, example }: { id: string; example: boolean }) {
   )
 }
 
-function Trial() {
+export function Trial({ standalone = false }: { standalone?: boolean }) {
   const fleet = useRead({ op: 'vehicles', example: true })
   const [id, show] = useState('')
   return (
@@ -578,10 +578,25 @@ function Trial() {
       <div className="vh-trial">
         <Snowflake />
         <div>
-          <strong>Winterversuch · 5 xCUs</strong>
-          <p>
-            Synthetisches Beispiel im Arbeitsspeicher. Dein geöffnetes Projekt bleibt unverändert.
-          </p>
+          {standalone ? (
+            <>
+              <h1>Winterversuch</h1>
+              <p>
+                Vergleiche fünf Steuergeräte und prüfe den Fahrzeugnachweis. Dieses Beispiel
+                verwendet ausschließlich synthetische Daten.
+              </p>
+            </>
+          ) : (
+            <>
+              <strong>Winterversuch · 5 xCUs</strong>
+              <p>
+                Das Beispiel läuft im Arbeitsspeicher. Dein geöffnetes Projekt bleibt unverändert.
+              </p>
+              <a className="vh-open" href="?demo=winter" target="_blank" rel="noopener noreferrer">
+                Separat vorführen <ArrowRight />
+              </a>
+            </>
+          )}
         </div>
         {id && <button onClick={() => show('')}>Erneut versuchen</button>}
       </div>

@@ -1,22 +1,22 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 22.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
 ## Durchführung
 
 | Schritt | Beobachtung |
 | --- | --- |
 | Neuinstallation aus Lockdatei | 71 installierte Pakete, frische Installation in einem separaten Verzeichnis mit deaktivierten Lifecycle-Skripten |
-| Vitest | 100 von 100 Tests in 15 Dateien bestanden |
+| Vitest | 116 von 116 Tests in 18 Dateien bestanden |
 | fast-check | acht enthaltene Eigenschaften, je 60 Fälle mit Seed 1562026, insgesamt 480 generierte Beispiele |
 | Typprüfung und Produktionsbuild | TypeScript strict und noUncheckedIndexedAccess, Vite, Tailwind und Service Worker erfolgreich |
 | SQLite | sql.js 1.17.0 mit SQLite 3.54.1. DDL der Architektur und src/schema.sql identisch |
 | CycloneDX | Version 1.5, 135 Komponenten einschließlich Entwicklungsabhängigkeiten und SQLite. Format- und Inhaltsprüfung, keine externe Zertifizierung |
 | npm audit | 0 gemeldete Schwachstellen im geprüften Paketbaum zum Prüfzeitpunkt |
-| Playwright | 31 von 31 Fällen unter /SolveEtCalibra/ bestanden |
+| Playwright | 33 von 33 Fällen für den Fahrzeugnachweis in der CI bestanden. Der zusätzliche 34. Fall für den Direkteinstieg bestand lokal. Die vollständige Abnahme des jeweiligen Commits ist im verknüpften Workflow ersichtlich. |
 | Sichtprüfung | Desktop mit 1440 × 1000 und Mobilbreite 390 Pixel. Keine horizontale Seitenüberbreite im mobilen Test |
 
-Die 100 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
+Die 116 Vitest-Fälle enthalten die acht generativen Eigenschaften. Die installierte Paketanzahl und die SBOM unterscheiden sich durch die plattformübergreifende Lockdatei und die hinzugenommene SQLite-Laufzeit. Der SHA-256-Wert des getesteten WASM-Moduls ist `6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765`.
 
 ## Invarianten und Belege
 
@@ -189,3 +189,37 @@ Alle Fälle verwenden lokale Rollen und synthetische Daten. Geprüft wurde die �
 Beim Wechsel von P4.17 auf P4.18 erschien in einem Browser mit mehreren offenen Tabs nach erneutem Laden weiterhin die vorherige Navigation. Der neue [Browserfall](../e2e/update.spec.ts) verwendet zwei Ausgaben unter derselben lokalen Adresse. Das HTML ist für zehn Minuten cachebar. Nach Installation der zweiten Ausgabe blieb der ungespeicherte Kommentar im ersten Tab erhalten. Dort erschien der Updatehinweis. Ein zweiter Tab zeigte ohne Netzwerkzugriff das neue HTML mit dem Menüpunkt Aufgaben. Eine Datei aus der vorherigen Ausgabe blieb im ersten Tab verfügbar.
 
 Der Fall bestand in drei Einzelwiederholungen und im vollständigen Durchlauf aus frischer Installation. Die beiden Produktionsbuilds aus lokalem Arbeitsbaum und sauberem Archiv waren bytegleich. Die Prüfung deckt einen Versionswechsel mit Chromium ab. Die letzten zwei älteren Caches sind eine begrenzte Hilfe für laufende Sitzungen. Sie dienen nicht der Sicherung von Projektdaten oder ungespeicherten Eingaben. Wer selbst neu lädt, muss offene Änderungen vorher speichern.
+
+
+## E1 · Freigabe und Nachweis eines Fahrzeugstands
+
+Ausgangsstand [60f6e8a](https://github.com/Upgrade92/SolveEtCalibra/commit/60f6e8ab8e17abc33ba1c931a5ce57e1c14bf803) · Nachprüfung am 26.12.2026 · [Abnahmebedingungen](PRODUCT_ROADMAP.md) · [Testfälle](TEST_STRATEGY.md)
+
+| Risiko | Versuch und Ergebnis |
+| --- | --- |
+| G01 · Verwechslung eines Zweigs | Base wurde freigegeben, danach Winter ohne Wertänderung verzweigt. Am Ausgangsstand meldete die Fahrzeugansicht Base. Die neue Auskunft nennt Winter als Mitglied und Base als Ursprung und freigebenden Zweig. |
+| G02 · Unvollständige Übernahme | Fehlende, zusätzliche, doppelte und bei gleicher Anzahl ersetzte xCUs sperrten die Übernahme mit Referenz. Eine andere Reihenfolge blieb zulässig. Eine neue unabhängige Linie blieb möglich. |
+| G03 · Verdeckter Blocker | Nach Suche nach Getriebe blieb das offene Review der ausgeblendeten Basis sichtbar. Das Bündeln war gesperrt. Der Pilot konnte die Prüfung direkt öffnen. Eine geänderte Auswahl wurde vor dem Schreiben erneut geprüft. |
+| G04 · Historische Evidenz | Ein späterer Wechsel des Testwerts X auf 8 mit erneutem Review und Freigabe sowie die Projektumbenennung änderten weder die historische Differenz von 1 auf 7 noch die Manifestbytes. JSON und SQLite lieferten dasselbe Ergebnis. |
+| G05 · Prüfschnittstelle | Ein verändertes Byte ergab Exitcode 2 mit negativem Dateivergleich. Eine falsche Referenz bei richtiger Datei ergab 2 mit negativem Referenzvergleich. Ein beschädigter Eintrag in einem anderen Zweig ergab 1. Das Original bestand mit 0. |
+| G06 · Isolierte Vorführung | Nach Offline-Neustart fehlte THM_01 in der Auswahl. Die Ergänzung machte den Nachweis zugänglich. Zwei von fünf xCUs hatten geänderte Revisionen, eine davon mit Prüfbezug. Die Projektdatei des Arbeitsbereichs war vorher und nachher bytegleich. |
+| Bedienung | Vorauswahl, Beispiel und aufgeklappte Motoränderung bei 320, 390, 575, 650, 768, 810, 965, 992, 1.024, 1.181, 1.260 und 1.440 Pixeln Breite ohne horizontale Seitenüberbreite. |
+
+### Reproduzierbare Kontrolle
+
+Im [Winterversuch](../README.md) die beiden Dateien speichern. Die folgenden Werte wurden für den synthetischen Datensatz aus 26 Ereignissen erhoben. Die lokale Uhr beeinflusst die Anzeige der Zeiten, die Beispielereignisse selbst haben feste UTC-Zeitpunkte.
+
+| Datei | Byte | SHA-256 |
+| --- | ---: | --- |
+| Winterversuch.json | 15.428 | `914e2fb84b54f41ed3d10b3b990f0d24f96b476415f45d8b87d2e5f57b95c124` |
+| Fahrzeug-Winter_02.json | 8.455 | `acd172f5556acb7f5e0db23a7d07d5b1f9bb3ece1c233fbda0124f0bada356d4` |
+
+Der Auftrag mit `--vehicle Winter_02 --baseline Serie_01` ergab fünf xCUs, zwei positive Vergleiche und den Ereignishash `ae9869d3c00d0071530d3aaaafee818e8e5a72fd192fcb85cd3ebd9ffa729fc4`. Die App und der separat gestartete Prozess nutzen gemeinsame Domänenlogik. Damit sind weder die Identität einer entscheidenden Person noch Größenordnung, Hardwareverträglichkeit oder Serienreife nachgewiesen. Die moderierte Erprobung mit Fachanwendern steht aus.
+
+### Ausführungsumgebung und Abweichungen
+
+Der [GitHub-Lauf zum Fahrzeugnachweis](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/51899849987) bestätigte 116 Tests in 18 Dateien und alle 33 damaligen Chromium-Fälle mit den normalen Zeitlimits. Der Prüfschritt meldete keine Abhängigkeitsschwachstellen. Die CycloneDX-Ausgabe enthielt 135 Komponenten. Die Veröffentlichung war erfolgreich.
+
+Lokal lief dieselbe Quellfassung aus einer neuen Installation. Sämtliche 116 Tests bestanden mit zwei parallelen Testprozessen und einem lokalen Testzeitbudget von 30 Sekunden. In den ersten beiden Durchläufen überschritten einzelne Tests beim Start der CLI das Fünf-Sekunden-Limit. Im lokalen Browser-Gesamtlauf traten ebenfalls Zeitüberschreitungen auf, unter anderem beim Aufruf der Vorlagen. Die Fahrzeugabläufe bestanden separat. Die beiden lokalen Produktionsverzeichnisse für diese Fassung waren bytegleich. Die Zeitgrenzen im Repository blieben unverändert.
+
+Der zusätzliche Direkteinstieg über `?demo=winter` öffnete in einem frischen Chromium-Profil die Auswahl ohne Arbeitsprojekt. Nach Offline-Neustart ließ sich der geänderte Getriebewert aufrufen. Vor und nach diesem Ablauf fehlte die Datenbank des Arbeitsprojekts. Der zugehörige Test ist Bestandteil der [Auslieferungsprüfung](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml).

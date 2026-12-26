@@ -46,6 +46,7 @@ import type {
 
 interface Services {
   storage: string
+  exampleOnly?: boolean
   save: (p: Project) => Promise<void>
   encode: (p: Project) => Uint8Array
   load: (file: File) => Promise<Project>
@@ -81,7 +82,7 @@ export function createSession(
   let group: { key: string; data: ReturnType<typeof buildPeerCheck> } | undefined
   let diff: { key: string; data: ReturnType<typeof buildComparison> } | undefined
   let summaries: ReturnType<typeof summarize> | undefined
-  let example: Promise<Project> | undefined
+  let example: Promise<Project> | undefined = services.exampleOnly ? Promise.resolve(p) : undefined
   const source = (simulation = false) => (simulation ? (example ??= winterExample()) : p)
   let current = Object.keys(p.variants)[0]!
   let active = projectView(p, current, services.storage)
