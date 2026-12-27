@@ -155,16 +155,18 @@ function inspect(
   )
 }
 
-function failure(checked: number, code: IssueCode, field: string): Report {
+function failure(checked: number, code: IssueCode, field: string) {
   return {
-    ok: false,
+    ok: false as const,
     total: plan.length,
     checked,
     issue: { code, field, index: checked + 1, step: plan[checked]?.step ?? 'end' },
   }
 }
 
-export function checkSequence(value: unknown): Report {
+// Recovery also needs the validated responses, without reparsing the input or
+// exposing message bodies in either CLI report.
+export function verifyResponses(value: unknown) {
   const input = envelope.safeParse(value)
   if (!input.success) return failure(0, 'INPUT', 'envelope')
   const history = new Map<string, Reply>()
@@ -180,11 +182,17 @@ export function checkSequence(value: unknown): Report {
     history.set(step.step, parsed.data)
   }
   if (rows.length !== plan.length) return failure(plan.length, 'EXTRA', 'step')
+  return { ok: true as const, replies: Array.from(history.values()) }
+}
+
+export function checkSequence(value: unknown): Report {
+  const result = verifyResponses(value)
+  if (!result.ok) return result
   return { ok: true, total: plan.length, checked: plan.length }
 }
 
-export function readSequence(bytes: Uint8Array): Report {
-  if (!bytes.length || bytes.length > maxBytes) return failure(0, 'INPUT', 'bytes')
+export function decodeDocument(bytes: Uint8Array) {
+  if (!bytes.length || bytes.length > maxBytes) return { error: 'bytes' } as const
   let raw: unknown
   try {
     const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
@@ -203,9 +211,14 @@ export function readSequence(bytes: Uint8Array): Report {
       for (const field of Object.values(value)) count(field, depth + 1)
     }
     count(raw, 0)
-    if (keys !== 0) return failure(0, 'INPUT', 'duplicate')
+    if (keys !== 0) return { error: 'duplicate' } as const
   } catch {
-    return failure(0, 'INPUT', 'json')
+    return { error: 'json' } as const
   }
-  return checkSequence(raw)
+  return { value: raw }
+}
+
+export function readSequence(bytes: Uint8Array): Report {
+  const result = decodeDocument(bytes)
+  return result.error ? failure(0, 'INPUT', result.error) : checkSequence(result.value)
 }

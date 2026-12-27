@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run tests",
-    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts",
+    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts",
+    "check:recovery": "node scripts/check-conformance.mjs --recovery",
     "check:conformance": "node scripts/check-conformance.mjs",
     "check:project": "node scripts/check-project.mjs",
     "check:exchange": "node scripts/check-exchange.mjs",

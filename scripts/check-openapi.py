@@ -1,6 +1,8 @@
 """Optional second reader for the public E6 document. No network resolution."""
 
+import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from fastapi.openapi.models import OpenAPI
@@ -87,3 +89,44 @@ for operation, row in zip(order, transcript["responses"], strict=True):
     message = operations[operation][str(row["status"])]
     validate(message["content"]["application/json"]["schema"], row["body"])
 print(f"{transcript['scenario']} · {len(order)} responses checked against their operation and status")
+
+# Independent bookkeeping for the four published cuts. Compare multisets so
+# duplicate bookings stay visible even when both copies have the same digest.
+states = json.loads(fixture.with_name("orion-recovery.json").read_text(encoding="utf-8"), object_pairs_hook=unique)
+if (states["format"], states["contractVersion"], states["scenario"]) != (
+    "solve-et-calibra/e6-recovery/1", spec["info"]["version"], transcript["scenario"]
+):
+    raise ValueError("Incompatible recovery fixture")
+
+
+def reply_digest(position):
+    row = transcript["responses"][position - 1]
+    payload = {"status": row["status"], "body": row["body"]}
+    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+bound = 0
+for point, cut in zip(states["checkpoints"], [("before", 9), ("restored", 9), ("retried", 11), ("final", 18)], strict=True):
+    if (point["phase"], point["afterStep"]) != cut:
+        raise ValueError("Unexpected checkpoint")
+    final = point["phase"] == "final"
+    expected = {
+        ("tenant-orion", "orion-gt"): (9 if final else 8, {"imports": [1, 12] if final else [1], "decisions": [9], "conflicts": [5]}),
+        ("tenant-lyra", "orion-gt"): (3, {"imports": [2], "decisions": [], "conflicts": []}),
+    }
+    for project in point["projects"]:
+        version, events = expected.pop((project["tenantId"], project["projectId"]))
+        if project["version"] != version:
+            raise ValueError("Incorrect version at checkpoint")
+        for group, positions in events.items():
+            stored = Counter(item["replySha256"] for item in project[group])
+            if stored != Counter(map(reply_digest, positions)):
+                raise ValueError("Wrong set of response digests")
+            bound += len(positions)
+        uses = [dict(challengeId="challenge-042", decisionId="release-042")] if events["decisions"] else []
+        if project["consumed"] != uses:
+            raise ValueError("Wrong consumption record")
+    if expected:
+        raise ValueError("Missing recovery scope")
+print(f"{len(states['checkpoints'])} checkpoints · {bound} response digests verified")

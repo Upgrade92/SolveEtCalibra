@@ -9,6 +9,7 @@ import './demos.css'
 import './i18n/language.css'
 
 const App = lazy(() => import('./App'))
+const RecoveryGuide = lazy(() => import('./RecoveryGuide'))
 const SequenceGuide = lazy(() => import('./SequenceGuide'))
 const ContractGuide = lazy(() => import('./ContractGuide'))
 const params = new URLSearchParams(location.search)
@@ -25,7 +26,9 @@ createRoot(document.getElementById('root')!).render(
       {film !== null ? (
         <DemoGuide id={film} />
       ) : params.get('contract') === 'e6' ? (
-        params.get('trace') === '1' ? (
+        params.get('recovery') === '1' ? (
+          <RecoveryGuide />
+        ) : params.get('trace') === '1' ? (
           <SequenceGuide />
         ) : (
           <ContractGuide />

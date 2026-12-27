@@ -79,9 +79,10 @@
     "P4.21",
     "P4.22",
     "P4.23",
-    "P4.24"
+    "P4.24",
+    "P4.25"
   ],
-  "next_task": "P4.25 tests/enterprise-recovery.test.ts",
+  "next_task": "P4.26 tests/alm-events.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -92,5 +93,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: check E6 response sequences offline with a bilingual guide and local CLI"
+  "last_commit_message": "feat: verify synthetic E6 recovery across four checkpoints with offline guide and CLI"
 }

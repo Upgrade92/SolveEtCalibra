@@ -67,6 +67,10 @@ export default function ContractGuide() {
             {tr('Antwortfolgen prüfen')}
             <ArrowRight />
           </a>
+          <a href={linkTo('./?contract=e6&recovery=1')} className="trace-link">
+            {tr('Wiederanlauf prüfen')}
+            <ArrowRight />
+          </a>
           <a href="./contracts/e6/openapi.json" download="openapi.json">
             <Download />
             {t.download}

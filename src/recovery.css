@@ -1,0 +1,103 @@
+.recovery-panel p {
+  min-height: 0;
+  margin-bottom: 12px;
+}
+.recovery-panel .trace-result span {
+  font-weight: 580;
+  font-size: 13px;
+}
+.recovery-issue {
+  display: block;
+  margin: 0 0 16px;
+  color: #894309;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.recovery-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 18px 2px 0;
+}
+.recovery-stages button {
+  white-space: normal;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  box-shadow: none;
+  font-size: 13px;
+  color: #506580;
+  background: #f3f6fa;
+  border-color: transparent;
+}
+.recovery-stages .good {
+  background: #e4f6ef;
+  color: #006453;
+}
+.recovery-stages button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.recovery-stages button:hover:not(:disabled) {
+  color: white;
+  background: var(--ink);
+}
+.recovery-stages small {
+  color: inherit;
+  font-size: 11px;
+}
+.recovery-compare {
+  table-layout: fixed;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+.recovery-compare th,
+.recovery-compare td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.recovery-compare th {
+  font-weight: 530;
+}
+.recovery-compare th:first-child {
+  width: 48%;
+}
+.recovery-compare thead {
+  color: #486078;
+  background: #f3f6fa;
+}
+.recovery-compare td {
+  font-family: 'IBM Plex Mono', monospace;
+}
+.recovery-compare td.issue {
+  box-shadow: inset 3px 0 #b7560e;
+}
+@media (max-width: 1030px) {
+  .recovery-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .recovery-stages button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .recovery-compare {
+    font-size: 12px;
+  }
+  .recovery-compare th:first-child {
+    width: 42%;
+  }
+  .recovery-compare td,
+  .recovery-compare th {
+    padding: 7px 3px;
+  }
+  .recovery-compare td.issue {
+    padding-left: 7px;
+  }
+}

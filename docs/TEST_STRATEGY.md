@@ -162,4 +162,17 @@ Der [Beispieldatensatz](VARIANT_SERIES.md) prüft viele Zielzweige mit einer kle
 | [Browser](../e2e/enterprise-conformance.spec.ts) | Für alle sieben Fälle die markierte Position, beide Werte und die heruntergeladene Datei vergleichen. Referenzlauf und veränderte Wiederholung aus den Downloads mit der CLI prüfen. Bei 320 Pixeln offline die Sprache wechseln, einen ungeprüften Schritt per Tastatur öffnen und ohne Projektzugriff zum Vertrag zurückkehren. |
 | [Zweiter Leser](../scripts/check-openapi.py) | Unabhängig vom TypeScript-Code den 18 Positionen die erwarteten Operationen zuordnen und die Körper gegen das jeweilige Antwortschema prüfen. |
 
-Der [Prüfplan](../contracts/e6/orion-plan.ts) ist von der Beispieldatei getrennt. `npm run check:contract` enthält beide Testsuiten. Nach dem Build laufen die Browserfälle mit `npm run e2e -- e2e/enterprise-conformance.spec.ts`. Für die operative Abnahme sind Vergleichsdaten aus dem tatsächlichen System erforderlich.
+Der [Prüfplan](../contracts/e6/orion-plan.ts) ist von der Beispieldatei getrennt. `npm run check:contract` enthält die Einzel- und Folgetests sowie die Wiederanlaufprüfung. Nach dem Build laufen die Browserfälle mit `npm run e2e -- e2e/enterprise-conformance.spec.ts`. Für die operative Abnahme sind Vergleichsdaten aus dem tatsächlichen System erforderlich.
+
+## P4.25 · Rücksicherung nach Schritt 9
+
+| Ebene | Abnahmekriterium |
+| --- | --- |
+| [Vergleich](../tests/enterprise-recovery.test.ts) | Alle vier Auszüge für beide Mandanten in fester Reihenfolge nachweisen. Umordnen der Zeilen zulassen. Fehlende oder fremde Bereiche, Doppelbuchungen und zurückgesetzte Zähler abweisen. Auch identische Lücken in allen Aufnahmen erkennen. |
+| Einzeländerungen | Jeden der 107 Werte in den vier Zustandsauszügen einzeln ändern. Jedes der 29 Listenelemente einzeln löschen und einzeln verdoppeln. Für alle 165 Gegenproben muss die erste Abweichung am betroffenen Zeitpunkt liegen. |
+| Bindung | Jede der 17 Antwortprüfsummen einzeln ersetzen. Bei unveränderten Antworten genau am betroffenen Zeitpunkt und Mandanten stoppen. Fremde Entscheidungsbelege, verlorene oder mehrfach verbrauchte Challenges sowie neu datierte Konflikte abweisen. |
+| Datei und CLI | Beide Dateien separat begrenzen und auf Mehrdeutigkeit prüfen. Die Fehlerklasse zwischen ungültiger Eingabe und Abweichung unterscheiden. Eine gültige Antwortfolge aus einem anderen Challenge-Lauf darf nicht zu den vorhandenen Auszügen passen. |
+| [Browser](../e2e/enterprise-recovery.spec.ts) | Für alle sieben Beispiele Referenz und Istwert prüfen. Unveränderte Antworten und die Zustände herunterladen. Referenz und Doppelbuchung über die CLI gegenprüfen. Offline bei 320 Pixeln per Tastatur navigieren, Sprache wechseln und die Auswahl einschließlich offener JSON-Ansicht beibehalten. |
+| [Unabhängiger Leser](../scripts/check-openapi.py) | Mit Python die kanonischen Prüfsummen erneut bilden. Pro Mandant, Zeitpunkt und Vorgangsart die Häufigkeiten sowie Versionszähler und Challenge-Verbrauch prüfen. |
+
+Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebnisse. Der private Nachweis erfordert einen tatsächlichen Ausfall mit getrennt erfassten Belegen aus dem Betrieb.

@@ -37,6 +37,20 @@ Wähle **Veränderte Wiederholung**. Schritt 13 liefert Version 9, obwohl die er
 
 Mit **Protokoll herunterladen** speicherst du den gewählten Fall als JSON. Prüfe ihn lokal mit `npm run --silent check:conformance -- orion-retry.json` im Projektverzeichnis. Für diese Gegenprobe ist Exitcode `2` das erwartete Ergebnis. Das mitgelieferte `examples/e6/orion-responses.json` ergibt `0`. Ausschließlich synthetische Daten verwenden.
 
+### Wiederanlauf nach einem Ausfall prüfen
+
+[Vier Zustände vergleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&recovery=1&lang=de) · [Prüfanleitung](docs/ENTERPRISE_RECOVERY.md) · [Synthetische Zustandsauszüge](examples/e6/orion-recovery.json)
+
+Wähle **Doppelte Freigabe**. Alle 18 Antworten sind korrekt, doch nach dem erneuten Abruf steht `release-042` zweimal im Auszug. Vergleiche **Rücksicherung** mit **Wiederholung**. Die Ansicht zeigt die erste Abweichung und lässt dich die Antworten und Zustände getrennt speichern.
+
+Der folgende Aufruf prüft den fehlerfreien Referenzlauf. Für die Gegenprobe ersetzt du den zweiten Pfad durch den Download `orion-recovery-duplicate.json`. Dann meldet die CLI `DUPLICATE` mit Exitcode `2`.
+
+```sh
+npm run --silent check:recovery -- examples/e6/orion-responses.json examples/e6/orion-recovery.json
+```
+
+Die Beispiele laufen lokal. Ein tatsächlicher Wiederanlauf mit Betreiberjournal und gesicherten Originaldaten steht aus.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

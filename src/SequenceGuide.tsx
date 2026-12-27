@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
   ArrowRight,
-  ChevronRight,
   CircleCheck,
   Download,
   ListChecks,
@@ -14,6 +13,7 @@ import { checkSequence } from '../contracts/e6/conformance'
 import { plan, profile, type Step } from '../contracts/e6/orion-plan'
 import reference from '../examples/e6/orion-responses.json'
 import { save } from './workspace'
+import { CasePicker } from './CasePicker'
 import { SourceLinks } from './SourceLinks'
 import logo from './mark.svg'
 import './contract.css'
@@ -73,7 +73,6 @@ export default function SequenceGuide() {
         : 'code' in original.body
           ? 'code'
           : 'status'
-  const cases = Object.keys(t.cases) as Scenario[]
   function pick(value: Scenario) {
     choose(value)
     select(undefined)
@@ -96,50 +95,27 @@ export default function SequenceGuide() {
           <h1>{tr('Antwortfolgen prüfen')}</h1>
           <p>{t.intro}</p>
         </div>
-        <button
-          className="primary"
-          onClick={() =>
-            save(
-              'orion-' + scenario + '.json',
-              new TextEncoder().encode(JSON.stringify(trace, null, 2) + '\n'),
-            )
-          }
-        >
-          <Download />
-          {t.download}
-        </button>
+        <div className="contract-links">
+          <a className="trace-link" href={linkTo('./?contract=e6&recovery=1')}>
+            {tr('Wiederanlauf prüfen')}
+            <ArrowRight />
+          </a>
+          <button
+            className="primary"
+            onClick={() =>
+              save(
+                'orion-' + scenario + '.json',
+                new TextEncoder().encode(JSON.stringify(trace, null, 2) + '\n'),
+              )
+            }
+          >
+            <Download />
+            {t.download}
+          </button>
+        </div>
       </div>
       <div className="contract-layout">
-        <section className="card contract-list" aria-label={t.scenario}>
-          <h2>
-            <ListChecks />
-            {t.scenario}
-          </h2>
-          <ol>
-            {cases.map((value) => (
-              <li key={value}>
-                <button
-                  onClick={() => pick(value)}
-                  aria-current={scenario === value ? 'true' : undefined}
-                >
-                  {t.cases[value][0]}
-                  <ChevronRight />
-                </button>
-              </li>
-            ))}
-          </ol>
-          <select
-            aria-label={t.scenario}
-            value={scenario}
-            onChange={(e) => pick(e.target.value as Scenario)}
-          >
-            {cases.map((value) => (
-              <option key={value} value={value}>
-                {t.cases[value][0]}
-              </option>
-            ))}
-          </select>
-        </section>
+        <CasePicker label={t.scenario} options={t.cases} scenario={scenario} pick={pick} />
         <div className="card contract-case trace-panel">
           <div className={'trace-result' + (issue ? ' issue' : '')} role="status">
             <h2>

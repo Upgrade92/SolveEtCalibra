@@ -1,0 +1,240 @@
+{
+  "format": "solve-et-calibra/e6-recovery/1",
+  "scenario": "orion-sites/1",
+  "contractVersion": "1.0.0",
+  "checkpoints": [
+    {
+      "phase": "before",
+      "afterStep": 9,
+      "projects": [
+        {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "version": 8,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 8,
+              "replySha256": "81a6a2d131070521c1e33c800f43e6ae078dc7c0e04e2942850a55b27215a302"
+            }
+          ],
+          "conflicts": [
+            {
+              "importId": "imp-042",
+              "expectedVersion": 7,
+              "currentVersion": 8,
+              "replySha256": "b8ba81ae88a1b9855b959194b47b815eaeb73ee67a5a093703dc7f4c3ad4532f"
+            }
+          ],
+          "decisions": [
+            {
+              "decisionId": "release-042",
+              "importId": "imp-041",
+              "version": 8,
+              "challengeId": "challenge-042",
+              "proofId": "proof-042",
+              "replySha256": "c20181c4e3c976a0339dd2c26d54e8ada406900690a0dbf07a3d583ef4a50360"
+            }
+          ],
+          "consumed": [
+            {
+              "challengeId": "challenge-042",
+              "decisionId": "release-042"
+            }
+          ]
+        },
+        {
+          "tenantId": "tenant-lyra",
+          "projectId": "orion-gt",
+          "version": 3,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 3,
+              "replySha256": "3d227208efe533c12c9eede5dab34be90b8f68c1b80b8d1522bee64f568ccd20"
+            }
+          ],
+          "conflicts": [],
+          "decisions": [],
+          "consumed": []
+        }
+      ]
+    },
+    {
+      "phase": "restored",
+      "afterStep": 9,
+      "projects": [
+        {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "version": 8,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 8,
+              "replySha256": "81a6a2d131070521c1e33c800f43e6ae078dc7c0e04e2942850a55b27215a302"
+            }
+          ],
+          "conflicts": [
+            {
+              "importId": "imp-042",
+              "expectedVersion": 7,
+              "currentVersion": 8,
+              "replySha256": "b8ba81ae88a1b9855b959194b47b815eaeb73ee67a5a093703dc7f4c3ad4532f"
+            }
+          ],
+          "decisions": [
+            {
+              "decisionId": "release-042",
+              "importId": "imp-041",
+              "version": 8,
+              "challengeId": "challenge-042",
+              "proofId": "proof-042",
+              "replySha256": "c20181c4e3c976a0339dd2c26d54e8ada406900690a0dbf07a3d583ef4a50360"
+            }
+          ],
+          "consumed": [
+            {
+              "challengeId": "challenge-042",
+              "decisionId": "release-042"
+            }
+          ]
+        },
+        {
+          "tenantId": "tenant-lyra",
+          "projectId": "orion-gt",
+          "version": 3,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 3,
+              "replySha256": "3d227208efe533c12c9eede5dab34be90b8f68c1b80b8d1522bee64f568ccd20"
+            }
+          ],
+          "conflicts": [],
+          "decisions": [],
+          "consumed": []
+        }
+      ]
+    },
+    {
+      "phase": "retried",
+      "afterStep": 11,
+      "projects": [
+        {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "version": 8,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 8,
+              "replySha256": "81a6a2d131070521c1e33c800f43e6ae078dc7c0e04e2942850a55b27215a302"
+            }
+          ],
+          "conflicts": [
+            {
+              "importId": "imp-042",
+              "expectedVersion": 7,
+              "currentVersion": 8,
+              "replySha256": "b8ba81ae88a1b9855b959194b47b815eaeb73ee67a5a093703dc7f4c3ad4532f"
+            }
+          ],
+          "decisions": [
+            {
+              "decisionId": "release-042",
+              "importId": "imp-041",
+              "version": 8,
+              "challengeId": "challenge-042",
+              "proofId": "proof-042",
+              "replySha256": "c20181c4e3c976a0339dd2c26d54e8ada406900690a0dbf07a3d583ef4a50360"
+            }
+          ],
+          "consumed": [
+            {
+              "challengeId": "challenge-042",
+              "decisionId": "release-042"
+            }
+          ]
+        },
+        {
+          "tenantId": "tenant-lyra",
+          "projectId": "orion-gt",
+          "version": 3,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 3,
+              "replySha256": "3d227208efe533c12c9eede5dab34be90b8f68c1b80b8d1522bee64f568ccd20"
+            }
+          ],
+          "conflicts": [],
+          "decisions": [],
+          "consumed": []
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "afterStep": 18,
+      "projects": [
+        {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "version": 9,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 8,
+              "replySha256": "81a6a2d131070521c1e33c800f43e6ae078dc7c0e04e2942850a55b27215a302"
+            },
+            {
+              "importId": "imp-043",
+              "version": 9,
+              "replySha256": "0361169b19fc93b860c4d7c04533fbe226f07c8da544b48cd630365b32448eaf"
+            }
+          ],
+          "conflicts": [
+            {
+              "importId": "imp-042",
+              "expectedVersion": 7,
+              "currentVersion": 8,
+              "replySha256": "b8ba81ae88a1b9855b959194b47b815eaeb73ee67a5a093703dc7f4c3ad4532f"
+            }
+          ],
+          "decisions": [
+            {
+              "decisionId": "release-042",
+              "importId": "imp-041",
+              "version": 8,
+              "challengeId": "challenge-042",
+              "proofId": "proof-042",
+              "replySha256": "c20181c4e3c976a0339dd2c26d54e8ada406900690a0dbf07a3d583ef4a50360"
+            }
+          ],
+          "consumed": [
+            {
+              "challengeId": "challenge-042",
+              "decisionId": "release-042"
+            }
+          ]
+        },
+        {
+          "tenantId": "tenant-lyra",
+          "projectId": "orion-gt",
+          "version": 3,
+          "imports": [
+            {
+              "importId": "imp-041",
+              "version": 3,
+              "replySha256": "3d227208efe533c12c9eede5dab34be90b8f68c1b80b8d1522bee64f568ccd20"
+            }
+          ],
+          "conflicts": [],
+          "decisions": [],
+          "consumed": []
+        }
+      ]
+    }
+  ]
+}

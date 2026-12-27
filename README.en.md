@@ -31,6 +31,18 @@ Choose **Changed retry**. At step 13 the server would return the current version
 
 Select **Download transcript** and run `npm run --silent check:conformance -- orion-retry.json` from the repository root, using the path to your download. This example should exit with code `2`. The included `examples/e6/orion-responses.json` should exit with `0`. Use synthetic data only. This check cannot establish identity or verify a signature.
 
+### Check recovery after an outage
+
+[Compare four checkpoints](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&recovery=1&lang=en) · [Synthetic snapshots](examples/e6/orion-recovery.json) · [Recovery tests](tests/enterprise-recovery.test.ts)
+
+Choose **Duplicate approval**. All 18 responses are valid, yet `release-042` appears twice after a retry. Switch between **Restored** and **Retried** to locate the first mismatch. Save the responses and snapshots separately.
+
+Run the reference check below. Replace the second path with your downloaded `orion-recovery-duplicate.json` to reproduce `DUPLICATE` and exit code `2`. These synthetic checks leave projects untouched. A production restore still requires separate verification.
+
+```sh
+npm run --silent check:recovery -- examples/e6/orion-responses.json examples/e6/orion-recovery.json
+```
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

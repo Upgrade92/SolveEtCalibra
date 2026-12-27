@@ -5,6 +5,7 @@ import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
   'API-Vertrag': 'API contract',
+  'Wiederanlauf prüfen': 'Check recovery',
   'Antwortfolgen prüfen': 'Check response sequences',
   'Komponente, Kriterium oder Ausnahme ungültig.': 'Invalid component, criterion or exception.',
   'Die Serienregel braucht die nächste Version für dieselbe Komponente und xCU.':

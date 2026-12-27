@@ -82,6 +82,8 @@ Die Prüfstelle des Betreibers muss den Urheber von der freigebenden Person tren
 
 [Antwortfolgen prüfen](ENTERPRISE_CONFORMANCE.md) vergleicht 18 Beobachtungen aus zwei Mandanten mit einem getrennt definierten Ablauf. Die acht Nachrichtenpaare der Vertragsansicht bleiben unverändert. Die Nummerierung in der erweiterten Folge ist eigenständig.
 
-`npm run check:contract` führt die Einzel- und Folgetests aus. `npm test` enthält dieselben Fälle. Für die [Browserprüfung](../e2e/enterprise-contract.spec.ts) nach dem Build `npm run e2e -- e2e/enterprise-contract.spec.ts` ausführen. Optional liest `python3 scripts/check-openapi.py` dieselbe Datei mit FastAPI und jsonschema nochmals unabhängig von Zod. Die Python-Pakete gehören nur zu dieser Gegenprobe.
+[Wiederanlauf prüfen](ENTERPRISE_RECOVERY.md) vergleicht dieselben 18 Antworten mit separat vorgelegten Zuständen vor und nach der Unterbrechung. Die zweite Datei ist ein Testformat. Der REST-Vertrag 1.0.0 und seine fünf Pfade bleiben unverändert.
+
+`npm run check:contract` führt die Einzel-, Folge- und Wiederanlauftests aus. `npm test` enthält dieselben Fälle. Für die [Browserprüfung](../e2e/enterprise-contract.spec.ts) nach dem Build `npm run e2e -- e2e/enterprise-contract.spec.ts` ausführen. Optional liest `python3 scripts/check-openapi.py` dieselbe Datei mit FastAPI und jsonschema nochmals unabhängig von Zod. Die Python-Pakete gehören nur zu dieser Gegenprobe.
 
 Die Tests verwenden vorgegebene Identitäts- und Prüfergebnisse. Sie prüfen das erwartete Verhalten anhand synthetischer Nachrichten. Ausstehend sind ein Abgleich mit tatsächlichen Betreiberantworten, echte Belege pro freigegebenem Signaturprofil, dauerhafte Transaktionen unter Ausfall, Mandantentrennung an zwei Standorten und eine Rücksicherung im Betreiberumfeld. Bis dahin bleibt die [E6-Betriebsabnahme](PRODUCT_ROADMAP.md) offen.

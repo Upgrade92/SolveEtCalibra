@@ -2,6 +2,25 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.25 · E6 Wiederanlauf und Rücksicherung
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 107 von 107 Fällen bestanden. Je 36 für Einzelantworten und Antwortfolgen sowie 35 für den [Wiederanlauf](../tests/enterprise-recovery.test.ts). |
+| `npm test` | 335 von 335 Fällen in 31 Dateien bestanden. Nach dem ersten Lauf mit 334 Fällen kam die systematische Gegenprobe über alle Felder und Listenelemente hinzu. |
+| `npm run check:recovery` | [Antwortfolge](../examples/e6/orion-responses.json) und [Zustandsauszüge](../examples/e6/orion-recovery.json) ergaben 18 bestätigte Antworten und vier bestätigte Zustände. |
+| `python3 scripts/check-openapi.py` | Der zweite Leser prüfte die Nachrichtenschemas und bestätigte unabhängig die 17 gespeicherten Prüfsummen, ihre Häufigkeiten, die Versionszähler und die Verbrauchseinträge an allen vier Zeitpunkten. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Die neue Ansicht umfasst 16,02 kB vor Gzip. Die veröffentlichte OpenAPI-Datei bleibt bytegleich. |
+| `npm run e2e` | 66 von 66 Fällen im vollständigen lokalen Lauf bestanden. Im gezielten Vorlauf traf der Test zur aktuellen Version auch die historische Konfliktzeile. Nach Umstellung auf die genaue Zeilenüberschrift bestanden alle sechs E6-Browserfälle. |
+| `npm run check:exchange` | Referenzleser und GNU objcopy bestätigten für HEX und S-Record je 20 Kalibrierbytes sowie je sechs Original- und Patch-Bytes. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Einzeländerungen.** Bei gleichbleibenden 18 Antworten änderte der Test 107 Einzelwerte und entfernte oder verdoppelte je 29 Listeneinträge. Alle 165 Varianten stoppten am betroffenen Zeitpunkt. Auch wenn in allen Auszügen dieselbe Freigabe fehlt, zeigt der Vergleich mit den bestätigten Erstvorgängen den Fehler bereits vor dem Ausfall.
+
+**Offline-Gegenprobe.** Nach einer frischen Installation der Werkstatt wurde die [Prüfansicht](ENTERPRISE_RECOVERY.md) erstmals offline geöffnet. Die heruntergeladene Antwortdatei und der Referenzauszug stimmten byteweise mit den Beispielen überein. Die CLI erkannte alle sechs Fehlerfälle aus den Downloads, darunter die doppelte Entscheidung nach der Wiederholung und den zurückgesetzten Versionszähler bei Lyra. Die Ansicht blieb bei sieben geprüften Breiten zwischen 320 und 1440 Pixeln ohne horizontalen Seitenüberlauf.
+
+**Offen.** Die öffentlichen Tests behandeln einen synthetischen Ausfall nach Schritt 9. Ein unabhängiger Abgleich mit dem tatsächlichen Betreiberjournal, ein realer Rücksicherungsversuch und die Prüfung der Originalsignaturen bleiben für die E6-Betriebsabnahme erforderlich.
+
 ## P4.24 · E6 Abgleich von Antwortfolgen
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

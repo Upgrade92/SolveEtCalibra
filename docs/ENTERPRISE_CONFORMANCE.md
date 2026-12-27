@@ -60,3 +60,7 @@ Der feste Plan liefert Aufträge, Mandanten, Personen, Standorte, Rechte und Anf
 ## Aussagegrenze
 
 Die öffentliche Ansicht verwendet ausschließlich synthetische Antworten und hat keinen Upload. Browser und CLI verwenden denselben Vergleich. [Der zweite Leser](../scripts/check-openapi.py) prüft optional die Nachrichtenschemas in Python. Ein konsistentes Protokoll allein belegt weder seine Herkunft noch die tatsächlich gespeicherten Änderungen. Ein Dienst könnte korrekte Antworten liefern und intern trotzdem doppelt buchen. Betreiberprotokolle, echte Identitäten, Originalsignaturen, Datenbankabgleich und Ausfallversuche bleiben im privaten Betreiberumfeld. Die [Betriebsabnahme](PRODUCT_ROADMAP.md) bleibt offen.
+
+## Anschlussprüfung nach einem Ausfall
+
+Für den [Wiederanlauf](ENTERPRISE_RECOVERY.md) bleibt `orion-sites/1` unverändert. **Wiederanlauf prüfen** führt zu vier Zustandsauszügen. Die [CLI](../scripts/check-conformance.mjs) nimmt mit `npm run --silent check:recovery -- examples/e6/orion-responses.json examples/e6/orion-recovery.json` beide Dateien zusammen entgegen. Die erste Datei muss zunächst den vollständigen Folgetest bestehen.
