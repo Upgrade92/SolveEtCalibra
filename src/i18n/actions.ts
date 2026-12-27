@@ -2,6 +2,11 @@ import type { actions } from '../reports'
 
 // The audit search index supports both languages, independently of the current UI.
 export const englishActions = {
+  'Serienregel aktiviert': 'Series rule activated',
+  'Sammeländerung gebucht': 'Batch change committed',
+  'Prüfbericht verpflichtend': 'Test report required',
+  'Prüfbericht gebunden': 'Test report linked',
+  'Prüfbericht widerrufen': 'Test report revoked',
   'Integrationsmodell aktiviert': 'Integration model activated',
   Freigegeben: 'Released',
   'Review bestätigt': 'Review confirmed',

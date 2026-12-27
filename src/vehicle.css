@@ -484,3 +484,19 @@ main.vh-demo {
   outline: 2px solid #1460bd;
   outline-offset: 2px;
 }
+
+.vh-reports summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
+.vh-reports div {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.vh-reports code {
+  white-space: normal;
+  font-size: 11px;
+}

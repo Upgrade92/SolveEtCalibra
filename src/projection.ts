@@ -1,5 +1,6 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
 import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
+import { benchAllows, benchStatus } from './bench'
 import { check } from './image'
 import { actions, isExampleSource } from './reports'
 import { sampleLabels, translatedNote } from './i18n/samples'
@@ -157,6 +158,8 @@ export function projectView(p: Project, v: string, storage: string) {
     return data
   }
   function view(): View {
+    const day = new Date().toISOString().slice(0, 10)
+    const bench = benchStatus(p, v, day)?.reason
     const released = new Set(p.released)
     return {
       name: p.name,
@@ -172,12 +175,13 @@ export function projectView(p: Project, v: string, storage: string) {
             ...a,
             schema: head(p, k).schema,
             baseVariant: a.base ? p.revs[a.base]?.v : undefined,
-            released: released.has(a.head),
+            released: released.has(a.head) && benchAllows(p, k, day),
           },
         ]),
       ),
       approved: p.approved.includes(r.hash),
-      released: released.has(r.hash),
+      released: released.has(r.hash) && benchAllows(p, v, day),
+      ...(bench && bench !== 'PASS' ? { benchBlocked: bench } : {}),
       pending: r.pending,
       total: index.rows.length,
       groups: index.groups,

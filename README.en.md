@@ -15,6 +15,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.
 
+## Apply one change to 200 variants
+
+1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.
+2. As **Calibration Pilot**, open **Variant series**. Rule `GT_Cold` proposes 850 rpm for `IdleSpeed`. The mandatory check catches 790 rpm. The statistical check misses that violation and flags the permitted 1,100 rpm.
+3. Review all eleven pages, confirm the targets, add a comment and choose **Commit entire batch**. Expect 200 unchanged targets and one excluded reference after the commit. A single blocked target prevents the entire batch.
+
+Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
+
 ## Try the exchange workbench
 
 Open **Import → E4 · Sample files** in a project copy. As **Calibration Pilot**, add [bench.a2l](examples/e4/bench.a2l) as a new variant and import [values.hex](examples/e4/values.hex). Search for `Torque[4]`. The expected value is 300 Nm at 1,500 rpm and 30 °C.

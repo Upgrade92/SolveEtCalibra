@@ -8,6 +8,18 @@ import {
 } from './taskPolicy'
 import { z } from 'zod'
 import {
+  benchPolicy,
+  benchReport,
+  revokeBench,
+  register,
+  benchStatus,
+  benchAllows,
+  type Registry,
+  type Receipt,
+} from './bench'
+import { seriesRule, seriesCommand, type SeriesVersion } from './seriesPolicy'
+import { origin, seriesPlan } from './variantSeries'
+import {
   policySchema,
   observationsSchema,
   validateModel,
@@ -45,6 +57,11 @@ const command = z.discriminatedUnion('kind', [
   createTask,
   assignTask,
   taskAction,
+  seriesRule,
+  seriesCommand,
+  benchPolicy,
+  benchReport,
+  revokeBench,
   z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source }),
   z.strictObject({ kind: z.literal('write'), v: id, patch: z.record(id, z.number()) }),
   z.strictObject({
@@ -85,7 +102,16 @@ const command = z.discriminatedUnion('kind', [
     template: z.string().regex(/^[0-9a-f]{64}$/),
   }),
   z.strictObject({ kind: z.literal('capture'), v: id, id, keys }),
-  z.strictObject({ kind: z.literal('use'), v: id, id, version: z.number().int().positive() }),
+  z.strictObject({
+    kind: z.literal('use'),
+    v: id,
+    id,
+    version: z.number().int().positive(),
+    series: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+  }),
   z.strictObject({ kind: z.literal('approve'), v: id }),
   z.strictObject({ kind: z.literal('release'), v: id }),
   z.strictObject({ kind: z.literal('integration'), policy: policySchema }),
@@ -141,6 +167,9 @@ export interface Project {
   tasks: Record<string, Task>
   templates: Record<string, TemplateVersion[]>
   components: Record<string, Component[]>
+  series?: Record<string, SeriesVersion>
+  bench?: Registry
+  vehicleBench?: Record<string, Record<string, Receipt>>
   integration?: Policy
   vehicleIntegrations?: Record<string, IntegrationDecision>
   vehicles: Record<string, Record<string, string>>
@@ -303,7 +332,12 @@ export function inspect(p: Project, v: string) {
 }
 // A reference constrains the xCU set, never the current branch name or its revision.
 // Preflight, writes and replay all use this predicate.
-export function composition(p: Project, variants: string[], baseline?: string) {
+export function composition(
+  p: Project,
+  variants: string[],
+  baseline?: string,
+  day = new Date().toISOString().slice(0, 10),
+) {
   check(Array.isArray(variants) && variants.length <= 100000, 'VEHICLE')
   check(
     baseline === undefined || (typeof baseline === 'string' && Object.hasOwn(p.vehicles, baseline)),
@@ -319,7 +353,7 @@ export function composition(p: Project, variants: string[], baseline?: string) {
     const { head, xcu } = p.variants[name]!
     if (Object.hasOwn(members, xcu)) duplicates.add(xcu)
     members[xcu] = head
-    if (!released.has(head)) open++
+    if (!released.has(head) || !benchAllows(p, name, day)) open++
   }
   const slots = Object.keys(members)
   const missing = target
@@ -501,6 +535,7 @@ async function execute(
   note: string,
   at: string,
   prepared?: ParsedImport,
+  seriesParent?: string,
 ): Promise<Project> {
   check(typeof note === 'string' && note.trim() && note.length <= 2000, 'COMMENT')
   check(
@@ -534,6 +569,7 @@ async function execute(
     meta = { ...current?.meta }
   let makeRevision = false,
     otherPending = false
+  let batch: ReturnType<typeof seriesPlan> | undefined
   let nextTask: ReturnType<typeof transition> | undefined
   switch (cmd.kind) {
     case 'createTask':
@@ -581,6 +617,29 @@ async function execute(
       ]
       break
     }
+    case 'benchPolicy':
+    case 'benchReport':
+    case 'revokeBench':
+      break
+    case 'seriesRule': {
+      check(user === 'authority', 'FORBIDDEN')
+      const old = p.series?.[cmd.rule.id]
+      const { xcu } = origin(p, cmd.rule)
+      check(
+        cmd.rule.version === (old?.rule.version ?? 0) + 1 &&
+          (!old || (old.rule.component === cmd.rule.component && old.xcu === xcu)),
+        'SERIES_VERSION',
+      )
+      break
+    }
+    case 'series': {
+      check(cmd.expected === tip(p) && p.series?.[cmd.id]?.hash === cmd.rule, 'STALE')
+      batch = seriesPlan(p, cmd.id, user, at.slice(0, 10))
+      check(canonical(batch.cmd) === canonical(cmd), 'STALE')
+      check(batch.ready, 'SERIES_BLOCKED')
+      check(p.log.length + 1 + batch.summary.changed <= 50000, 'SIZE')
+      break
+    }
     case 'integration': {
       check(user === 'authority', 'FORBIDDEN')
       const { model, sha256 } = cmd.policy
@@ -591,7 +650,8 @@ async function execute(
     }
     case 'vehicle': {
       check(user === 'pilot', 'FORBIDDEN')
-      const { members, ready } = composition(p, cmd.variants, cmd.baseline)
+      const day = at.slice(0, 10)
+      const { members, ready } = composition(p, cmd.variants, cmd.baseline, day)
       check(!p.vehicles[cmd.id] && ready, 'VEHICLE')
       const integration = evaluateIntegration(p, members, cmd.observed, at.slice(0, 10))
       if (integration) {
@@ -599,6 +659,12 @@ async function execute(
         check(!failure, 'INTEGRATION:' + failure?.reason + ':' + failure?.rule)
         q.vehicleIntegrations = { ...p.vehicleIntegrations, [cmd.id]: integration }
       }
+      const receipts: Record<string, Receipt> = {}
+      for (const v of cmd.variants) {
+        const status = benchStatus(p, v, day)
+        if (status?.receipt) receipts[status.xcu] = status.receipt
+      }
+      if (Object.keys(receipts).length) q.vehicleBench = { ...p.vehicleBench, [cmd.id]: receipts }
       q.vehicles[cmd.id] = members
       break
     }
@@ -614,6 +680,7 @@ async function execute(
       break
     case 'release': {
       check(user === 'pilot', 'FORBIDDEN')
+      check(benchAllows(p, cmd.v, at.slice(0, 10)), 'BENCH_REQUIRED')
       check(!p.released.includes(current!.hash), 'RELEASED')
       const flags = Object.values(inspect(p, cmd.v).findings)
       check(!flags.some((items) => items.includes('MISSING')), 'INCOMPLETE')
@@ -705,6 +772,7 @@ async function execute(
           if (row.regulated) warning = true
         }
       } else if (cmd.kind === 'use') {
+        check(cmd.series === seriesParent, 'SERIES_INCOMPLETE')
         const c = p.components[cmd.id]?.[cmd.version - 1]
         check(c, 'UNKNOWN')
         const from = p.revs[c.rev]!,
@@ -740,6 +808,40 @@ async function execute(
   const body = { prev: tip(p), parent, at, user, note: note.trim(), cmd, warning, changes }
   const hash = await sha(canonical(body))
   q.log = [...p.log, { ...body, hash }]
+  if (cmd.kind === 'benchPolicy' || cmd.kind === 'benchReport' || cmd.kind === 'revokeBench') {
+    q.bench = await register(p, cmd, user, at.slice(0, 10), hash)
+  }
+  if (cmd.kind === 'seriesRule') {
+    const { xcu, c } = origin(p, cmd.rule)
+    q.series = {
+      ...p.series,
+      [cmd.rule.id]: { rule: cmd.rule, hash, note: body.note, source: c.rev, xcu },
+    }
+  }
+  if (cmd.kind === 'series' && batch) {
+    // One header and one standard revision per changed branch, exposed only together.
+    const rule = p.series![cmd.id]!.rule
+    let next = immutable(q)
+    for (const row of batch.rows)
+      if (row.changed) {
+        next = await execute(
+          next,
+          {
+            kind: 'use',
+            v: row.v,
+            id: rule.component,
+            version: rule.componentVersion,
+            series: hash,
+          },
+          user,
+          note,
+          at,
+          undefined,
+          hash,
+        )
+      }
+    return next
+  }
   if (nextTask) {
     q.tasks = { ...p.tasks, [nextTask.id]: { ...nextTask, hash, user, at, note: body.note } }
   }
@@ -783,12 +885,20 @@ async function execute(
 export async function replay(events: Event[]) {
   check(Array.isArray(events) && events.length <= 50000, 'VALIDATION')
   let p = empty()
-  for (const e of events) {
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i]!
     validateInput(e)
     const { hash, ...body } = e
     check(e.prev === tip(p) && hash === (await sha(canonical(body))), 'HASH')
     p = await apply(p, e.cmd, e.user, e.note, e.at)
-    check(hash === tip(p), 'HASH')
+    check(hash === p.log[i]?.hash, 'HASH')
+    // Regenerate the whole group. Never accept a cut or edited series prefix.
+    while (i + 1 < p.log.length) {
+      i++
+      check(i < events.length, 'SERIES_INCOMPLETE')
+      validateInput(events[i])
+      check(canonical(events[i]) === canonical(p.log[i]), 'SERIES_INCOMPLETE')
+    }
   }
   return p
 }

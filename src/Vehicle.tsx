@@ -1,3 +1,4 @@
+import { benchReasons } from './i18n/series'
 import { useI18n } from './i18n'
 import { useState } from 'react'
 import { IntegrationPanel, IntegrationResult } from './IntegrationPanel'
@@ -280,6 +281,7 @@ function Selection({
                 <small>
                   {[
                     row.review ? tr('Review offen') : '',
+                    row.bench && row.bench !== 'PASS' ? tr(benchReasons[row.bench]) : '',
                     row.missing ? row.missing + tr(' fehlend') : '',
                     row.flagged ? row.flagged + tr(' auffällig') : '',
                     row.status === 'ready' ? tr('Freigabe fehlt') : '',
@@ -611,6 +613,24 @@ function Evidence({ id, example }: { id: string; example: boolean }) {
             {example ? tr('Winterversuch') : data.project} · {stamp(vehicle.at)} ·{' '}
             {roles[vehicle.user]} · <code title={vehicle.hash}>{short(vehicle.hash)}</code>
           </p>
+          {data.bench && Object.keys(data.bench).length > 0 && (
+            <details className="vh-reports">
+              <summary>
+                {tr('Prüfstandsberichte')} · {vehicle.id}
+              </summary>
+              {Object.values(data.bench).map((report) => (
+                <div key={report.id}>
+                  <strong>
+                    {report.xcu} · {report.id} · {report.result}
+                  </strong>
+                  <small>
+                    {report.bench} / {report.setup} · {report.date} – {report.until} UTC
+                  </small>
+                  <code>SHA-256 · {report.digest}</code>
+                </div>
+              ))}
+            </details>
+          )}
           {data.integration && (
             <IntegrationResult decision={data.integration} before={data.baselineIntegration} />
           )}

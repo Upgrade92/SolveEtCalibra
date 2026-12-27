@@ -1,3 +1,6 @@
+import { benchStatus, benchAllows } from './bench'
+import { seriesExample } from './seriesExample'
+import { prepareSeries } from './variantSeries'
 import { patchImage } from './patch'
 import { cdfDocument, readCDF } from './cdf'
 import { equalBytes, vehicleFile, vehicleEvidence } from './vehicleEvidence'
@@ -103,6 +106,7 @@ export function createSession(
     ...projection.view(),
     project: projects?.entry,
   })
+  let series: ReturnType<typeof prepareSeries> | undefined
   let current = Object.keys(p.variants)[0]!
   let active = projectView(p, current, services.storage)
   let serial = 0,
@@ -124,6 +128,7 @@ export function createSession(
     active = projection
     staged = undefined
     preparedTemplate = undefined
+    series = undefined
     comparison = undefined
     return view
   }
@@ -141,6 +146,7 @@ export function createSession(
     active = projection
     staged = undefined
     preparedTemplate = undefined
+    series = undefined
     comparison = undefined
     return view
   }
@@ -195,6 +201,7 @@ export function createSession(
     check(r.user === 'pilot', 'FORBIDDEN')
     const rev = head(p, current)
     check(p.released.includes(rev.hash), 'PATCH_RELEASE')
+    check(benchAllows(p, current, new Date().toISOString().slice(0, 10)), 'BENCH_REQUIRED')
     check(r.unsigned === true, 'PATCH_SCOPE')
     check(r.file.size <= 16000000, 'SIZE')
     const ext = r.file.name.split('.').at(-1)?.toLowerCase()
@@ -329,6 +336,45 @@ export function createSession(
         if (!trace || trace.id !== r.id || trace.version !== r.version)
           trace = { id: r.id, version: r.version, read: templateUsage(p, r) }
         return trace.read(r)
+      case 'seriesExample': {
+        const bytes = new TextEncoder().encode(toJSON(await seriesExample()))
+        return { name: 'GT-200.json', bytes, hash: await sha(bytes) }
+      }
+      case 'seriesField': {
+        const component = p.components[r.id]?.[r.version - 1]
+        check(component && component.keys.includes(r.key), 'SERIES_RULE')
+        const d = p.schemas[p.revs[component.rev]!.schema]!.params[r.key]!
+        return d.table?.mode === 'TAB_VERB' ? null : { unit: d.unit, min: d.min, max: d.max }
+      }
+      case 'benchStatus':
+        return benchStatus(p, current, new Date().toISOString().slice(0, 10)) ?? null
+      case 'attachBench': {
+        check(r.user === 'authority', 'FORBIDDEN')
+        check(r.file.size > 0 && r.file.size <= 65536, 'SIZE')
+        const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+          await r.file.arrayBuffer(),
+        )
+        return commit({ kind: 'benchReport', v: current, text, digest: r.digest }, r.user, r.note)
+      }
+      case 'seriesRules':
+        return Object.values(p.series ?? {})
+      case 'seriesPreview': {
+        const day = new Date().toISOString().slice(0, 10)
+        if (!series || series.id !== r.id || series.user !== r.user || series.day !== day) {
+          series = undefined
+          series = prepareSeries(p, r.id, r.user, day, ++serial)
+        }
+        return series.read(r.offset)
+      }
+      case 'confirmSeries':
+        check(
+          series &&
+            series.ticket === r.ticket &&
+            series.user === r.user &&
+            series.day === new Date().toISOString().slice(0, 10),
+          'STALE',
+        )
+        return commit(series.confirm(), r.user, r.note)
       case 'templates':
         return templates(p, r.offset, r.search)
       case 'templatePreview': {
@@ -367,13 +413,20 @@ export function createSession(
         )
       }
       case 'apply':
-        check(r.cmd.kind !== 'applyTemplate' && r.cmd.kind !== 'cdf', 'CONFIRM')
+        check(
+          r.cmd.kind !== 'applyTemplate' &&
+            r.cmd.kind !== 'cdf' &&
+            r.cmd.kind !== 'series' &&
+            r.cmd.kind !== 'benchReport',
+          'CONFIRM',
+        )
         if ('v' in r.cmd && r.cmd.kind !== 'create') check(r.cmd.v === current, 'STALE')
         return commit(r.cmd, r.user, r.note)
       case 'preparePatch':
         return preparePatch(r)
       case 'patchFile': {
         check(r.user === 'pilot', 'FORBIDDEN')
+        check(benchAllows(p, current, new Date().toISOString().slice(0, 10)), 'BENCH_REQUIRED')
         check(
           staged?.kind === 'patch' && staged.ticket === r.ticket && staged.source === r.source,
           'STALE',
@@ -414,7 +467,7 @@ export function createSession(
         return r.op === 'compare' ? diff.data.page(r) : diff.data.download(r)
       }
       case 'overview':
-        return overview((summaries ??= summarize(p)), r)
+        return overview(p.bench ? summarize(p) : (summaries ??= summarize(p)), r)
       case 'catalogue':
         return active.catalogue(r)
       case 'verbal': {
@@ -470,7 +523,7 @@ export function createSession(
         const project = await source(r.example)
         return vehiclePlan(
           project,
-          r.example ? summarize(project) : (summaries ??= summarize(p)),
+          r.example || p.bench ? summarize(project) : (summaries ??= summarize(p)),
           r.variants,
           r.baseline,
           r.observed,

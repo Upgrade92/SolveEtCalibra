@@ -59,6 +59,7 @@ export type Page =
   | 'Vergleich'
   | 'Varianten'
   | 'Komponenten'
+  | 'Variantenserien'
   | 'Vorlagen'
   | 'Fahrzeug'
   | 'Aufgaben'

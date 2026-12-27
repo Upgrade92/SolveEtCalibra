@@ -1,5 +1,5 @@
 import { useI18n } from './i18n'
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import {
   Check,
   CircleCheck,
@@ -22,6 +22,7 @@ import {
   type Page,
 } from './workspace'
 
+const BenchPanel = lazy(() => import('./BenchPanel'))
 type Selection = { selected: string[]; set: (v: string[]) => void; title: string }
 function Options({
   options,
@@ -388,6 +389,7 @@ export function Workflow({ page }: { page: Page }) {
     user,
     variants: byName,
     hash,
+    benchBlocked,
     pending: requiresReview,
     approved,
     released,
@@ -516,10 +518,13 @@ export function Workflow({ page }: { page: Page }) {
             {button(
               tr('Stand freigeben'),
               { kind: 'release', v },
-              user === 'pilot' && !pending && !findingCount,
+              user === 'pilot' && !pending && !findingCount && !benchBlocked,
             )}
           </>
         )}
+        <Suspense fallback={null}>
+          <BenchPanel />
+        </Suspense>
       </>,
     )
   } else if (page === 'Komponenten') {

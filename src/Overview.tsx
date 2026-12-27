@@ -1,3 +1,4 @@
+import { benchReasons } from './i18n/series'
 import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
 import {
@@ -255,6 +256,9 @@ export function Overview() {
                   <div>
                     <span className={'state ' + row.status}>{tr(states[row.status])}</span>
                     {row.review && <small>{tr('Review offen')}</small>}
+                    {row.bench && row.bench !== 'PASS' && (
+                      <small>{tr(benchReasons[row.bench])}</small>
+                    )}
                   </div>
                   <div>
                     <button

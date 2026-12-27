@@ -4,9 +4,9 @@
 
 ## Stand am 27.12.2026
 
-E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Das [lokale Austauschprofil 1](EXCHANGE_PROFILE.md) ist für den synthetischen Korpus umgesetzt. Ein fachlich freigegebenes E3-Modell, der Gegenimport im vorgesehenen E4-Zielwerkzeug, E5–E8 und die Abnahme durch Fachanwender sind offen.
+E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Das [lokale Austauschprofil 1](EXCHANGE_PROFILE.md) ist für den synthetischen Korpus umgesetzt. Der [lokale E5-Ablauf](VARIANT_SERIES.md) umfasst die 200er-Serie und revisionsgebundene Prüfberichte für G11–13. Ein fachlich freigegebenes E3-Modell, der E4-Gegenimport im Zielwerkzeug, reale Prüfstandsdaten, die Abnahme durch Fachanwender sowie E6–E8 sind offen.
 
-Die lokale Werkstatt einschließlich der Austauschfunktionen ist auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste lokale Entwicklungsschritt ist **P4.22 · E5 Serien von Varianten**.
+Die lokale Werkstatt einschließlich der Austauschfunktionen ist auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste öffentliche Schritt ist **P4.23 · E6 Schnittstellenbeschreibung und synthetische Vertragstests**.
 
 ## Priorisierung
 
@@ -88,9 +88,15 @@ Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 
 
 **Stopp.** Aufnahmen aus Kundenprofilen, fingierte Prüfergebnisse, unlesbare oder überdeckte Ziele, ein gebrochener Pfad, falsche Freigabe oder Verlust einer Eingabe. Nach Änderungen an den gezeigten Abläufen neu aufzeichnen und nachprüfen.
 
-## E5 · Serien von Varianten
+## E5 · Serien von Varianten (P4.22)
 
-**P4.22** beginnt in `tests/variant-series.test.ts` mit einem synthetischen Projekt aus mindestens 200 Varianten. Vor der ersten Sammelbuchung werden die erwartete Zielmenge, ein gesperrtes letztes Ziel und ein zwischenzeitlich geänderter Stand festgelegt.
+[Bedienung und Berichtsschema](VARIANT_SERIES.md) · [Serientests](../tests/variant-series.test.ts) · [Berichtstests](../tests/bench-evidence.test.ts) · [Browserablauf](../e2e/series.spec.ts)
+
+| Teil | Im lokalen Profil umgesetzt | Ausstehender Praxisnachweis |
+| --- | --- | --- |
+| G11 | Regelgebundene Auswahl, Vorschau aller Seiten und eine Speicherung der gesamten Serie. | Laufzeit und Speicher mit repräsentativen Kennfeldern und Verzweigungen auf Zielhardware. |
+| G12 | Fachgrenzen, Ausnahmen und getrennte Auswertung statistischer Hinweise. | Fachlich bestätigte Grenzwerte und Bewertung von Fehlalarmen an unabhängigen Daten. |
+| G13 | Vorgabe je xCU, SHA-256, Revisionsbindung, Gültigkeit und Widerruf. Historie im Fahrzeugmanifest. | Unabhängig verwaltete Messnachweise und verbindliche Berechtigungen. |
 
 **Umfang.** Abhängigkeitsanalyse je xCU, Schema, Regel und Einsatzbereich. Betroffene Varianten und Ausschlüsse vorab auflisten. Sammeländerungen an eine feste Menge von Ausgangsrevisionen binden. Prüfstandsberichte mit ID, Prüfstand, Messkonfiguration, Ergebnis, Dateihash und getesteter Revision verknüpfen.
 
@@ -99,6 +105,8 @@ Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 
 **Stopp.** Unvollständige Vorschau, verdeckte Teilbuchung, ungeklärte Abhängigkeit oder fehlender, veränderter oder falsch zugeordneter Pflichtbericht.
 
 ## E6 · Enterprise-Server und kryptografische Identität
+
+**P4.23** beginnt öffentlich in `tests/enterprise-contract.test.ts`. Synthetische Beispiele legen Import-ID, Mandantenbezug, erwartete Ausgangsversion und Konfliktantwort fest. Die Wiederholung derselben Anfrage muss dieselbe Entscheidung ergeben. Eine abweichende Nutzlast unter gleicher ID muss scheitern. Die öffentliche Prüfung beschreibt den Datenvertrag. Der Dienst und seine Identitätsprüfung bleiben privat.
 
 **Umfang.** Zentrale Mandanten-Datenbank, SSO über OIDC, serverseitige Rechte und Funktionstrennung. Lokale Dropdown-Rollen verlieren im Dienst jede Autorität. Die Freigabe bindet Mandant, Person, Rolle, Entscheidung, Revision, Sollmodell und Nachweishash. Je Betreiberprofil eine verifizierte WebAuthn-/Passkey-Assertion mit einmaliger, an diesen Vorgang gebundener Challenge oder eine HSM-Signatur über den Freigabedatensatz mit getrennt belegter Person und Berechtigung. Ein Login allein genehmigt keinen Stand. Widerruf, Rotation, unabhängige Prüfung und Archivierung vorsehen.
 

@@ -76,9 +76,10 @@
     "E4.5c",
     "I18N.1",
     "P4.20",
-    "P4.21"
+    "P4.21",
+    "P4.22"
   ],
-  "next_task": "P4.22 tests/variant-series.test.ts",
+  "next_task": "P4.23 tests/enterprise-contract.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -89,5 +90,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add E4 calibration axes, verbal tables, CDFX profile and verified image patches"
+  "last_commit_message": "feat: add atomic E5 variant series and revision-bound test bench evidence"
 }

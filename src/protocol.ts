@@ -1,3 +1,6 @@
+import type { benchStatus, BenchReason } from './bench'
+import type { SeriesPage } from './variantSeries'
+import type { SeriesVersion } from './seriesPolicy'
 import type { ProjectEntry } from './projects'
 import type { Observations, Policy } from './integrationRules'
 import type { vehicleEvidence } from './vehicleEvidence'
@@ -65,6 +68,7 @@ export type View = {
   >
   approved: boolean
   released: boolean
+  benchBlocked?: Exclude<BenchReason, 'PASS'>
   pending: boolean
   total: number
   findingCount: number
@@ -93,6 +97,8 @@ export type StateRequest =
     } & TemplateRef &
       Context &
       Actor)
+  | ({ op: 'attachBench'; file: File; digest: string } & Context & Actor)
+  | ({ op: 'confirmSeries'; ticket: number } & Context & Actor)
   | ({ op: 'confirmTemplate'; ticket: number; template: string } & Context & Actor)
   | { op: 'select'; v: string }
   | ({ op: 'apply'; cmd: Command; expected: string } & Actor)
@@ -111,6 +117,11 @@ export const peerSize = 12
 export const templateSize = 12
 export const taskSize = 12
 export type Read =
+  | { op: 'seriesExample' }
+  | { op: 'seriesField'; id: string; version: number; key: string }
+  | { op: 'benchStatus' }
+  | { op: 'seriesRules' }
+  | { op: 'seriesPreview'; id: string; user: User; offset: number }
   | { op: 'projects' }
   | { op: 'exampleProject' }
   | { op: 'verifyVehicle'; example?: boolean; id: string; file: File }
@@ -168,6 +179,11 @@ export type WorkerRequest =
   | { op: 'recoverProject'; label: string; file: File }
   | { op: 'recoverExample'; label: string }
 export type Replies = Record<StateRequest['op'], View> & {
+  seriesExample: Transfer
+  seriesField: Pick<Param, 'unit' | 'min' | 'max'> | null
+  benchStatus: ReturnType<typeof benchStatus> | null
+  seriesRules: SeriesVersion[]
+  seriesPreview: SeriesPage
   projects: ProjectEntry[]
   createProject: ProjectEntry
   recoverProject: ProjectEntry

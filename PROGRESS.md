@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.22 tests/variant-series.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.23 tests/enterprise-contract.test.ts`
 
 ## Protokoll
 
@@ -155,3 +155,5 @@
 - **P4.20** E3 · [Integrationsregeln](docs/INTEGRATION_RULES.md) mit versionierter Sollstückliste, Markt, Hardware, Softwarebeleg, RXSWIN, Abhängigkeiten und Ausschlüssen. Die Prüfstelle bindet das Modell. Vorprüfung, Speichern und Replay prüfen dieselben Regeln. Manifest v2 und CLI mit optional vorgegebenem Modellhash, historische Belege bleiben reproduzierbar. Orion-Beispiel und Bedienung in DE und EN. Lokal 156 Vitest- und 56 unterschiedliche Browserfälle bestanden, davon ein Vergleichstest im Nachlauf. Sechs Browserfälle am aufgeteilten Build erneut bestanden. [Prüfbericht](docs/VALIDATION.md). Als Nächstes folgt E4 mit den Grenzfällen für A2L-Achsen und verbale Umrechnungstabellen.
 
 - **P4.21** E4 · [Austauschprofil 1](docs/EXCHANGE_PROFILE.md) mit festen und gemeinsamen A2L-Achsen, COMPU_VTAB und COMPU_VTAB_RANGE, SEC-CDFX/1 sowie geprüften HEX- und S-Record-Kopien. Beispiele und Bedienung in DE und EN. [Prüfbericht](docs/VALIDATION.md) mit 210 Vitest- und 58 Browserfällen sowie separatem Adressvergleich über GNU Binutils und Python. Der externe Gegenimport im vorgesehenen Zielwerkzeug bleibt offen. P4.22 beginnt mit dem lokalen E5-Testkorpus für mindestens 200 Varianten.
+
+- **P4.22** E5 · [Lokale Variantenserien](docs/VARIANT_SERIES.md) mit versionierten Regeln, Wirkungsanalyse, 200 Zielen, gemeinsamer Buchung und Rückspiel. Pflichtberichte mit SHA-256, Revisionsbindung, Ablauf und Widerruf bis zum historischen Fahrzeugmanifest. DE und EN, 228 Tests, Build, 60 Browserfälle, beide E5-Abläufe nach Korrektur der Regelauswahl erneut bestanden. [Prüfprotokoll](docs/VALIDATION.md). Weiter mit dem öffentlichen E6-Datenvertrag und synthetischen Beispielen. Der Dienst bleibt privat.

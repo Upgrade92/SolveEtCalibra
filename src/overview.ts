@@ -1,4 +1,5 @@
 import { head, inspect, schema, type Project } from './core'
+import { benchStatus, type BenchReason } from './bench'
 import { check } from './image'
 
 export type VariantStatus = 'blocked' | 'ready' | 'released'
@@ -18,6 +19,7 @@ export interface VariantSummary {
   version: string
   status: VariantStatus
   review: boolean
+  bench?: BenchReason
   total: number
   missing: number
   flagged: number
@@ -25,6 +27,7 @@ export interface VariantSummary {
 export type SummaryCounts = Record<StatusFilter, number>
 export const overviewSize = 12
 export function summarize(p: Project): VariantSummary[] {
+  const day = new Date().toISOString().slice(0, 10)
   const byHash = new Map<string, VariantSummary>()
   const times = new Map(p.log.map((e) => [e.hash, e.at]))
   const released = new Set(p.released),
@@ -42,7 +45,9 @@ export function summarize(p: Project): VariantSummary[] {
       else flagged++
     }
     const review = r.pending && !approved.has(r.hash)
+    const bench = benchStatus(p, variant, day)?.reason
     const row: VariantSummary = {
+      ...(bench ? { bench } : {}),
       variant,
       xcu,
       head: r.hash,
@@ -54,7 +59,11 @@ export function summarize(p: Project): VariantSummary[] {
       flagged,
       review,
       status:
-        missing || flagged || review ? 'blocked' : released.has(r.hash) ? 'released' : 'ready',
+        missing || flagged || review || (bench && bench !== 'PASS')
+          ? 'blocked'
+          : released.has(r.hash)
+            ? 'released'
+            : 'ready',
     }
     byHash.set(r.hash, row)
     return row

@@ -2,6 +2,22 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.22 · E5 Lokale Variantenserien und Prüfstandsberichte
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm test` | 228 von 228 Fällen in 28 Dateien bestanden. Hinzu kamen sieben [Serienfälle](../tests/variant-series.test.ts) und elf [Berichtsfälle](../tests/bench-evidence.test.ts). |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Hauptskript im Abschlussbuild 483,40 kB vor Gzip. |
+| `npm run e2e` | 60 von 60 Fällen im vollständigen lokalen Lauf bestanden, darunter zwei [E5-Browserabläufe](../e2e/series.spec.ts). Nach der Korrektur der Regelauswahl wurden beide E5-Abläufe mit der erweiterten Prüfung erneut erfolgreich ausgeführt. |
+| `npm run check:exchange` | Referenzleser und GNU objcopy bestätigten für HEX und S-Record jeweils 20 Kalibrierbytes sowie je sechs Bytes von Original und Patch-Kopie an den erwarteten Adressen. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL mit Fremdschlüsselprüfung und `git diff --check` bestanden. |
+
+**Serie.** 200 Zielvarianten und eine Referenz, elf Vorschauseiten und eine gemeinsame Speicherung. Alle 200 Ausgangsrevisionen und Werte wurden nach JSON- und SQLite-Rückspiel geprüft. Eine falsche Einheit, eine zu enge A2L-Grenze oder ein fehlendes Gruppenrecht nur am letzten Ziel stoppten jeweils die gesamte Übernahme. Auch ein veralteter Stand, eine abgelaufene Regel und eine unvollständige Vorschau führten zu keiner Teilbuchung. Die [synthetische Beispielserie](VARIANT_SERIES.md) zeigte acht verschiedene Ausgangsrevisionen, einen erkannten Pflichtverstoß, einen statistisch übersehenen Fall und einen Fehlalarm.
+
+**Browser.** Der Offline-Neustart nach der Sammelbuchung zeigte 200 unveränderte Ziele. Die englische Ansicht blieb bei 390 Pixel Breite ohne seitlichen Seitenüberlauf. Im ersten Build sprang die Auswahl nach dem Anlegen der zweiten Regel oder dem Rollenwechsel von `Cold` zu `Warm` zurück. Im korrigierten Build bleibt `Cold` ausgewählt, während die Vorschau für die neue Rolle neu berechnet wird.
+
+**Prüfstand.** Falsche Sollprüfsumme, andere Revision, doppelte Felder, Widerruf, Ablauf und Wechsel der Vorgabe wurden getrennt geprüft. Nach Widerruf blieb das ursprüngliche Fahrzeugmanifest reproduzierbar. Neue Bündelungen und die aktuelle Projektprüfung blieben gesperrt. Die Belege und Rollen sind synthetisch. Der Versuch mit einem Parameter pro Ziel belegt weder die Lastgrenze mit großen Kennfeldern noch die Authentizität realer Messberichte.
+
 ## P4.21 · E4 Datenaustausch und Patch-Kopien
 
 | Prüfung | Lokaler Befund am 26. und 27.12.2026 |

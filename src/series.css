@@ -1,0 +1,136 @@
+.series-desk,
+.bench-box,
+.series-entry,
+.series-heading,
+.series-rule {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.series-heading,
+.series-heading h2,
+.bench-box h3,
+.series-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.series-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.series-fields,
+.series-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.series-fields > * {
+  min-width: 0;
+}
+.series-numbers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.series-numbers .card {
+  padding: 16px 20px;
+}
+.series-numbers strong {
+  display: block;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.series-entry summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 14px 18px;
+}
+.series-entry summary:hover,
+.series-entry[open] summary {
+  background: #f4f8fa;
+}
+.series-entry summary small,
+.bench-box code {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.series-entry summary span:first-child b:before {
+  content: '+';
+  display: inline-block;
+  width: 17px;
+  color: var(--green);
+}
+.series-entry[open] summary span:first-child b:before {
+  content: '−';
+}
+.series-entry summary strong {
+  text-align: right;
+}
+.series-values {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  padding: 14px 18px;
+  background: #f4f8fa;
+}
+.series-values code {
+  font-size: 11px;
+}
+.series-desk summary,
+.bench-box summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.series-confirm input {
+  flex-shrink: 0;
+  margin: 0;
+}
+.series-rule > div,
+.bench-edit > div {
+  margin-top: 16px;
+}
+.bench-box {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.bench-box summary,
+.series-rule summary {
+  color: var(--green);
+}
+.bench-box input,
+.bench-box button,
+.series-desk button {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  .series-fields,
+  .series-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .series-numbers .card {
+    padding: 12px;
+  }
+  .series-entry summary {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+  .series-entry summary strong {
+    grid-column: span 2;
+    text-align: left;
+  }
+  .series-entry summary span:nth-child(2) {
+    text-align: right;
+  }
+}
+@media (max-width: 500px) {
+  .series-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

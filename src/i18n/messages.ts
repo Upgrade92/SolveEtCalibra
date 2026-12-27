@@ -1,8 +1,30 @@
+import { seriesMessages } from './series'
 import { exchangeMessages } from './exchange'
 import { integrationMessages } from './integration'
 import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
+  'Komponente, Kriterium oder Ausnahme ungültig.': 'Invalid component, criterion or exception.',
+  'Die Serienregel braucht die nächste Version für dieselbe Komponente und xCU.':
+    'Use the next rule version for the same component and xCU.',
+  'Vor der Buchung alle Seiten der Vorschau prüfen.': 'Review all preview pages before committing.',
+  'Serie gesperrt oder ohne Wertänderungen.': 'Batch blocked or no values would change.',
+  'Die Sammeländerung ist unvollständig oder verändert.':
+    'The batch change is incomplete or modified.',
+  'Ein gültiger, bestandener Prüfbericht fehlt.': 'A valid passing test report is required.',
+  'Bericht passt nicht zu Stand, Vorgabe oder Zeitraum.':
+    'Report does not match the revision, policy or validity period.',
+  'Die nächste Prüfstandsversion ist erforderlich.':
+    'The next test bench policy version is required.',
+  'Die Datei weicht von der vorgegebenen SHA-256-Prüfsumme ab.':
+    'The file differs from the expected SHA-256 checksum.',
+  'Ungültiges Prüfberichtsformat. Vorlage und Pflichtfelder prüfen.':
+    'Invalid report format. Check the template and required fields.',
+  Variantenserien: 'Variant series',
+  'Auswirkungen prüfen und Komponenten gemeinsam übernehmen':
+    'Review impact and apply components across variants',
+  Prüfstandsberichte: 'Test bench reports',
+  ...seriesMessages,
   ...englishActions,
   ...integrationMessages,
   ...exchangeMessages,

@@ -126,3 +126,15 @@ Die [Sollmatrix](EXCHANGE_PROFILE.md) bindet vorab Speicherreihenfolge, Achsenzu
 | [Separate Referenzprüfung](../scripts/check-exchange.mjs) | `npm run check:exchange` wandelt Originale, Kopien und neu erzeugte Abbilder mit GNU `objcopy` in die jeweils andere Satzfamilie um und prüft alle adressierten Bytes unabhängig. |
 
 Ein bestandener lokaler Lauf belegt die Übereinstimmung innerhalb von Profil 1. Für ein konkretes Werkzeugpaar die Schema- und Werkzeugversionen, das Referenzabbild sowie den unabhängigen Rücklesebericht zusätzlich freigeben.
+
+## P4.22 · G11 bis G13
+
+| Aufbau | Erwartung | Nachweis |
+| --- | --- | --- |
+| 200 Zielzweige, eine Referenz, eine Komponentenversion | Alle Seiten vor Bestätigung, genau ein Speicherversuch, 200 korrekte Eltern und Werte nach JSON und SQLite. Manipulierte oder gekürzte Gruppen scheitern. | [Serien](../tests/variant-series.test.ts) |
+| Einheit, Grenzwert oder fehlendes Gruppenrecht nur am letzten Ziel | Die ganze Serie stoppt. Geänderte Reihenfolge, ausgelassene Variante, veralteter Stand, Ablauf und abgelehnte Speicherung hinterlassen ebenfalls keinen Teilstand. | [Serien](../tests/variant-series.test.ts) |
+| Verzweigung, Zusammenführung, Fremd-xCU, begründete Ausnahme, regulierte Quelle | Zielmenge und Reviewpflicht explizit prüfen. Für bekannte Verletzungen, Fehlalarme, übersehene Fälle und zu kleine Stichproben getrennte Sollwerte festlegen. | [Serien](../tests/variant-series.test.ts) |
+| Testlauf mit Sollhash, falschem Bezug, unzulässigen Feldern, Fehllauf, Ablösung, Widerruf oder Ablauf | Gültigkeit an der richtigen Revision erzwingen. Nach Änderung keine Übernahme. Alte Fahrzeugbelege bleiben reproduzierbar. | [Berichte](../tests/bench-evidence.test.ts) |
+| Browser mit eigenem GT-Projekt und mit Orion GT | Elf Seiten, ausdrückliche Bestätigung, Offline-Neustart, mobile englische Ansicht, Regelanlage, Dateihash, Freigabe und Widerruf. | [Playwright](../e2e/series.spec.ts) |
+
+Der [Beispieldatensatz](VARIANT_SERIES.md) prüft viele Zielzweige mit einer kleinen Komponente. Die Anzahl ist keine Lastzusage für Vollprojekte, viele gleichzeitige Bearbeiter oder das Betreiberumfeld.

@@ -1,6 +1,6 @@
 # Was muss eine Fahrzeugfreigabe nachweisen?
 
-Analyse vom 22.12.2026 · fortgeschrieben am 26.12.2026 · [Ausgangsstand 60f6e8a](https://github.com/Upgrade92/SolveEtCalibra/tree/60f6e8ab8e17abc33ba1c931a5ce57e1c14bf803) · [Umsetzungsplan](PRODUCT_ROADMAP.md) · [Prüfprotokoll](VALIDATION.md)
+Analyse vom 22.12.2026 · fortgeschrieben am 27.12.2026 · [Ausgangsstand 60f6e8a](https://github.com/Upgrade92/SolveEtCalibra/tree/60f6e8ab8e17abc33ba1c931a5ce57e1c14bf803) · [Umsetzungsplan](PRODUCT_ROADMAP.md) · [Prüfprotokoll](VALIDATION.md)
 
 Ein Kalibrierverantwortlicher muss bei der Übergabe eines Winterversuchs erklären können, welche Steuergeräte zum vereinbarten Fahrzeug gehören, welche Kalibrierungen sich geändert haben und auf welchen Revisionen die Prüfentscheidungen beruhen. Ein zweites Team soll dieselbe Zuordnung nach weiteren Änderungen selbst reproduzieren können. Diese Produkthypothese prüfen wir zuerst an künstlichen Daten.
 
@@ -55,7 +55,9 @@ Der Befund bezieht sich jeweils auf den Ausgangsstand. Die Etappen mit Zuständi
 | G17 · A, BM | Kleine Varianten und große Einzelstände lassen sich nicht auf kombinierte Last hochrechnen. | Referenzhardware, kalte und warme Läufe, Antwortperzentile, Spitzenspeicher einschließlich WASM, Quoten und Wiederanlauf. Gleicher Export vor und nach Neustart. | E2, E7, E8 |
 | G18 · Q, CM | CI, SBOM, Tests und lokale Dokumentation existieren. Unabhängige Eignungsbewertung und Betriebsnachweise fehlen. | Fehlermöglichkeitsanalyse pro Nutzungsfall, Rückverfolgbarkeit, unabhängige Sicherheits- und Fachprüfung, Wiederherstellung und Rücknahme einer fehlerhaften Version üben. | E7, E8 |
 
-## Stand nach E4 und dem vorgezogenen Video-Onboarding
+## Stand nach dem lokalen E5-Ablauf
+
+G11–13 haben einen [lokalen Prüfpfad](VARIANT_SERIES.md). Die [Sammelbuchung](../tests/variant-series.test.ts) umfasst 200 Zielzweige und stoppt auch bei einem isolierten Fehler am letzten Ziel. Die Beispielserie enthält einen absichtlich übersehenen Regelverstoß und einen Fehlalarm der statistischen Auswertung. Die [Berichtspflicht](../tests/bench-evidence.test.ts) sperrt neue Verwendungen bei unpassenden, abgelaufenen oder widerrufenen Belegen. Der [Browserablauf](../e2e/series.spec.ts) prüft den Neustart offline. Reale Messdaten, verifizierte Identitäten und Laufzeiten auf Zielhardware stehen aus.
 
 Für G09 und G10 gibt es jetzt ein [abgegrenztes Profil mit synthetischen Eingaben](EXCHANGE_PROFILE.md). Der [Referenzleser](../scripts/read-exchange.py) und [GNU-Binutils-Vergleich](../scripts/check-exchange.mjs) prüfen die erwarteten Adressen, Zellwerte und Datensatzgrenzen. Die XML-Übernahme setzt die eigene Profilerweiterung voraus. Für die Pilotabnahme fehlen ein repräsentativer Korpus aus dem Zielwerkzeug, dessen Gegenimport sowie eine unabhängig bestätigte Abdeckung zusätzlicher Integritätsprüfungen. Die lokale Bestätigung ersetzt diesen Nachweis nicht.
 

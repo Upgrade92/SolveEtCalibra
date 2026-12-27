@@ -21,7 +21,15 @@ Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfs
 | Kalibrieringenieur | Calibration Engineer |
 | Prüfstelle | Type Approval Authority |
 
-## Neu · A2L, CDFX und Patch-Kopien
+## 200 Varianten gemeinsam ändern
+
+1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.
+2. Als **Kalibrierpilot** die **Variantenserien** öffnen. `GT_Cold` schlägt für `IdleSpeed` 850 rpm vor. Vorher liegen 790 rpm unter der Pflichtgrenze. Der statistische Hinweis trifft dagegen die zulässigen 1.100 rpm.
+3. Alle elf Seiten prüfen, die Zielmenge bestätigen, kommentieren und **Serie gemeinsam buchen** wählen. Danach zeigt die Übersicht 200 unveränderte Ziele und eine ausgeschlossene Referenz. Eine Sperre verhindert die gesamte Buchung.
+
+Unter **Prüfung** kann die **Prüfstelle** für eine xCU Prüfstandsberichte vorschreiben. Die Dateiprüfsumme, Vorgabe und getestete Revision müssen übereinstimmen. Änderungen erzeugen neue Revisionen, für die ein eigener Bericht nötig ist. [Serienregeln, Berichtsvorlage und Grenzen](docs/VARIANT_SERIES.md)
+
+## A2L, CDFX und Patch-Kopien
 
 Unter **Import → E4 · Beispieldateien** stehen vier synthetische Dateien bereit. Den Versuch in einer Projektkopie durchführen.
 
@@ -158,7 +166,7 @@ npm run --silent check:project -- ../projekt.json --variant Winter
 npm run --silent check:project -- ../projekt.json --variant Getriebe --require-released
 ```
 
-Der Prüfer validiert die gesamte Ereigniskette und spielt auch bei einer Variantenauswahl alle Befehle nach. Standardmäßig müssen alle ausgewählten Varianten vollständig, befundfrei und ohne offenes Review sein. Mit `--require-released` zählt ausschließlich eine für den aktuellen Revisionshash protokollierte Freigabe.
+Der Prüfer validiert die gesamte Ereigniskette und spielt auch bei einer Variantenauswahl alle Befehle nach. Standardmäßig müssen alle ausgewählten Varianten vollständig, befundfrei und ohne offenes Review sein. Mit `--require-released` zählt ausschließlich eine für den aktuellen Revisionshash protokollierte Freigabe. Bei aktiver Berichtspflicht verlangen beide Modi zusätzlich einen aktuell gültigen bestandenen Bericht. Das optionale Feld `bench` gibt je Variante `PASS`, `MISSING`, `FAIL`, `EXPIRED`, `POLICY` oder `REVOKED` aus.
 
 | Exitcode | Bedeutung |
 | ---: | --- |

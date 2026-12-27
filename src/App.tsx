@@ -1,3 +1,4 @@
+import { benchReasons } from './i18n/series'
 import { useI18n, LanguageSwitch } from './i18n'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
@@ -7,6 +8,7 @@ import {
   LayoutDashboard,
   Files,
   Archive,
+  Layers,
   CarFront,
   Check,
   ChevronDown,
@@ -40,8 +42,6 @@ import {
 } from './workspace'
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
-import { Tasks } from './TaskBoard'
-import { TemplateLibrary } from './TemplateLibrary'
 import { Overview } from './Overview'
 import { Workbench } from './Workbench'
 import { Workflow, Audit } from './Workflow'
@@ -55,12 +55,18 @@ import { DemoIndex, DemoLink } from './DemoGuide'
 const Vehicle = lazy(() => import('./Vehicle').then((m) => ({ default: m.Vehicle })))
 const Trial = lazy(() => import('./Vehicle').then((m) => ({ default: m.Trial })))
 
+const SeriesDesk = lazy(() => import('./SeriesDesk'))
+const Tasks = lazy(() => import('./TaskBoard').then((m) => ({ default: m.Tasks })))
+const TemplateLibrary = lazy(() =>
+  import('./TemplateLibrary').then((m) => ({ default: m.TemplateLibrary })),
+)
 const nav = {
   Projektübersicht: LayoutDashboard,
   Kalibrierdaten: SlidersHorizontal,
   Vergleich: ArrowLeftRight,
   Varianten: GitBranch,
   Komponenten: Archive,
+  Variantenserien: Layers,
   Vorlagen: Files,
   Fahrzeug: CarFront,
   Aufgaben: ListChecks,
@@ -174,7 +180,7 @@ export default function App() {
   const { v, storage, variants, software: s } = view,
     a = variants[v]!
   const pending = view.pending && !view.approved,
-    flags = view.findingCount + Number(pending)
+    flags = view.findingCount + Number(pending) + Number(!!view.benchBlocked)
   const commit = (cmd: Command, note: string) =>
     run({ op: 'apply', cmd, note, user, expected: view.tip })
   const switchTo = (v: string) => {
@@ -226,6 +232,7 @@ export default function App() {
     Vergleich: tr('Varianten und frühere Revisionen derselben xCU vergleichen'),
     Varianten: tr('Basisstände verzweigen und Änderungen zusammenführen'),
     Vorlagen: tr('Kalibrierwerte versionieren und ihre Verwendung bis zum Fahrzeug verfolgen'),
+    Variantenserien: tr('Auswirkungen prüfen und Komponenten gemeinsam übernehmen'),
     Komponenten: tr('Parametersätze als versionierte Teilmengen verwalten'),
     Fahrzeug: tr('Steuergeräte zusammenstellen und Freigaben nachvollziehen'),
     Aufgaben: tr('Arbeit je Funktionsgruppe zuweisen, prüfen und bei Bedarf eskalieren'),
@@ -381,14 +388,16 @@ export default function App() {
                     <span>·</span>
                     {s.name}
                     {s.version && ' v' + s.version}.a2l<span>·</span>
-                    <strong className={'state ' + (pending ? 'amber' : '')}>
-                      {pending
-                        ? tr('Review offen')
-                        : view.released
-                          ? tr('Freigegeben')
-                          : view.approved
-                            ? tr('Geprüft')
-                            : tr('Festgeschrieben')}
+                    <strong className={'state ' + (pending || view.benchBlocked ? 'amber' : '')}>
+                      {view.benchBlocked
+                        ? tr(benchReasons[view.benchBlocked])
+                        : pending
+                          ? tr('Review offen')
+                          : view.released
+                            ? tr('Freigegeben')
+                            : view.approved
+                              ? tr('Geprüft')
+                              : tr('Festgeschrieben')}
                     </strong>
                   </div>
                 ) : (
@@ -449,10 +458,16 @@ export default function App() {
               <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
                 <Vehicle />
               </Suspense>
-            ) : page === 'Aufgaben' ? (
-              <Tasks />
-            ) : page === 'Vorlagen' ? (
-              <TemplateLibrary />
+            ) : page === 'Variantenserien' || page === 'Aufgaben' || page === 'Vorlagen' ? (
+              <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                {page === 'Variantenserien' ? (
+                  <SeriesDesk key={v} />
+                ) : page === 'Aufgaben' ? (
+                  <Tasks />
+                ) : (
+                  <TemplateLibrary />
+                )}
+              </Suspense>
             ) : page === 'Vergleich' ? (
               <Comparison key={v + view.tip} />
             ) : page === 'Kalibrierdaten' ? (

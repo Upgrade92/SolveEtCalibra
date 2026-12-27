@@ -70,3 +70,9 @@ CDFX enthält Werte und potenziell vertrauliche Attribute. Die Anwendung lädt d
 Die [Videoanleitung](demos/README.md) verwendet synthetische Beispiele. Der Produktionsbuild enthält vier optionale WebM-Dateien. Die browserseitige Anleitung liest den lokalen Kapiteldatensatz ohne Projektsitzung. FFmpeg und ffprobe sind externe Werkzeuge zur Neuerstellung der Filme und gehören nicht zur Laufzeit des Produkts oder zur npm-SBOM. Ein erneuter Schnitt kann andere Zeitstempel, UUIDs und Prüfsummen enthalten.
 
 Die [Community-Lizenz](../LICENSE) und [kommerziellen Voraussetzungen](../COMMERCIAL.md) gelten im jeweils beschriebenen Umfang. Die proprietären Dienste E6–E8 sind geplant und fehlen in der öffentlichen Fassung. Die Schulung illustriert lokal simulierte Rollen. Die Erprobung mit Fachanwendern sowie die projektbezogene Bewertung der Werkzeugeignung bleiben offen.
+
+## E5 · Aufsicht über Serienänderungen
+
+Die Prüfstelle legt Zuständigkeit, physikalische Grenzen, Geltungsbereich, Ausnahmen und Gültigkeit fest. Vor einer Sammeländerung prüft die schreibberechtigte Person alle Seiten, bestätigt die Ziele und begründet den Schritt. Der Abruf der Seiten belegt keine inhaltliche Prüfung. Eine einzelne Sperre stoppt die Buchung. Die statistischen Hinweise im [Beispiel mit 200 Varianten](VARIANT_SERIES.md) zeigen absichtlich einen Fehlalarm und einen übersehenen Verstoß. Das Quartilsverfahren lernt kein Modell und erteilt keine Freigabe.
+
+Bei aktivierter Berichtspflicht ist ein passender bestandener Lauf nötig. Die lokale Uhr, die Auswahl einer Rolle und eine separat eingegebene Prüfsumme sind keine unabhängig belegte Identität oder Zeitquelle. Das Projekt enthält den vollständigen Bericht, das Fahrzeugmanifest unter anderem die Zusammenfassung. Vor Weitergabe sind Inhalt, Zugriffsrechte und Aufbewahrung zu prüfen. Die lokale Erprobung deckt weder die Qualifikation des Prüfstands noch die fachliche Zulassung einer Fahrzeugserie ab.

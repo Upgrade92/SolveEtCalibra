@@ -169,3 +169,15 @@ Die Speicherabbildung S ordnet einer lokalen ID d genau ein SQLite-Abbild zu. De
 - **Abbruch** vor dem Commit lässt S unverändert. Bei Abbruch der Rückmeldung nach dem Commit kann das neue vollständige Projekt bereits sichtbar sein. Ein Neustart muss deshalb das Verzeichnis neu lesen. Ein Benutzer kann anschließend den Stand prüfen.
 
 INV-01 gilt innerhalb jedes übernommenen Journals. Die lokale Zuordnung ist kein übertragbarer Herkunftsnachweis.
+
+## Gebundene Serien und Prüfbelege
+
+**Serienregel.** Die Prüfstelle versioniert je ID beginnend mit 1 in Einzelschritten. Komponente und xCU bleiben fest. Quelle, Schlüssel, Einheit, numerisches Intervall, Einsatzbereich, Ausnahmen, Zuständigkeit und letzter UTC-Tag sind durch das Regelereignis gebunden. Die Zielmenge T entsteht durch Schnitt mit xCU, wörtlichem Namenspräfix und gegebenenfalls Komponentenabhängigkeit, gefolgt vom Abzug begründeter Ausnahmen. Ihre kanonische Darstellung enthält alle Paare (Name, Kopfhash) in aufsteigender Namensfolge.
+
+**Vorbedingung.** Der Serienkopf nennt den aktuellen Journal-Endhash, die gültige Regel und exakt T. Für jedes Ziel gelten die Kompatibilitäts- und Schreibregeln aus INV-03 für sämtliche Schlüssel. Die physischen Zielwerte liegen innerhalb der jeweiligen A2L-Grenzen, die numerische Prüfgröße zusätzlich im geschlossenen Regelintervall. Betroffene Achsen müssen geordnet sein. Mindestens ein Ziel ändert sich. Der Worker verlangt vor der Bestätigung den Abruf aller Vorschauseiten.
+
+**Nachbedingung.** Für D als geordnete Teilfolge der tatsächlich geänderten Ziele enthält das Journal genau 1 + |D| weitere Ereignisse. Jede neue Revision hat den vorherigen Kopf ihres Zweigs als Elternteil. Der Gruppenverweis ist der Hash des Serienkopfs. Alle anderen Köpfe bleiben erhalten. Die Speichertransaktion veröffentlicht den ganzen Folgestand oder keinen Teil davon. Beim Replay nach INV-01 muss die regenerierte Folge vollständig und kanonisch gleich vorliegen.
+
+**Serienstichprobe.** Die Quartile gemäß INV-06 verwenden die kompatiblen, vorhandenen, innerhalb der A2L-Grenzen liegenden Ausgangswerte der Prüfgröße, je Revisionshash einmal. Ab vier Werten entsteht ein Hinweisband. Für bewertbare Zielzweige sind Fehlalarme Hinweise innerhalb der Fachgrenzen und übersehene Verstöße fehlende Hinweise außerhalb dieser Grenzen. Ohne Wertung entsteht weder ein Fehlalarm noch ein übersehener Verstoß. Die fachliche Zielprüfung bleibt unabhängig davon aktiv.
+
+**Pflichtbeleg.** Ohne Vorgabe gilt die bisherige Bedingung. Andernfalls muss der zuletzt zur aktuellen Revision gebundene Bericht zur aktiven Vorgabe, xCU, Prüfstand und Konfiguration passen. Zusätzlich gelten `result = pass`, kein Widerruf und `date ≤ UTC-Tag ≤ until`. Beim Binden ist der SHA-256 der unveränderten UTF-8-Datei mit dem separat angegebenen Wert zu vergleichen. Ein Verstoß sperrt die Bindung. Ein fehlender gültiger Erfolg sperrt Freigabe, neue Bündelung und Patch-Kopie. Ein historischer Fahrzeugbeleg behält die zum damaligen Ereignis gültigen Laufdaten.

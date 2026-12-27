@@ -92,8 +92,16 @@ export async function manifest(p: Project, id: string) {
   // Replay derives this snapshot at the vehicle event, before any later policy change.
   const integration = p.vehicleIntegrations?.[id]
   const before = reference ? p.vehicleIntegrations?.[reference.id] : undefined
+  const bench = p.vehicleBench?.[id],
+    baselineBench = reference ? p.vehicleBench?.[reference.id] : undefined
   return {
-    format: integration ? 'solve-et-calibra/vehicle/2' : 'solve-et-calibra/vehicle/1',
+    format:
+      bench || baselineBench
+        ? 'solve-et-calibra/vehicle/3'
+        : integration
+          ? 'solve-et-calibra/vehicle/2'
+          : 'solve-et-calibra/vehicle/1',
+    ...(bench || baselineBench ? { bench: bench ?? {}, baselineBench: baselineBench ?? {} } : {}),
     project,
     vehicle,
     baseline,

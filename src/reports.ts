@@ -189,6 +189,11 @@ export async function winterExample() {
 }
 
 export const actions = {
+  seriesRule: 'Serienregel aktiviert',
+  series: 'Sammeländerung gebucht',
+  benchPolicy: 'Prüfbericht verpflichtend',
+  benchReport: 'Prüfbericht gebunden',
+  revokeBench: 'Prüfbericht widerrufen',
   createTask: 'Aufgabe angelegt',
   assignTask: 'Aufgabe neu zugewiesen',
   taskAction: 'Aufgabenstatus geändert',

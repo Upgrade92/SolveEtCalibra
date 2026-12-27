@@ -251,3 +251,15 @@ Die [A2L-Auflösung](../src/formats.ts) liest gemeinsame Achsen vor ihren Verbra
 [Patch-Kopien](../src/patch.ts) verwenden denselben flüchtigen Vorschauplatz. `preparePatch` prüft Pilotrolle, freigegebenen Kopf, bestätigte Abdeckung, Dateigrenzen und Parameterliste. Die UI erhält die SHA-256-Werte beider Dateien und Änderungszahlen. `patchFile` verlangt den aktuellen Projektstand, dieselbe Variante, die Vorschau-ID, Pilotrolle und den Hash des Originals. Erst dann überträgt der Worker einmalig die Kopie. Alternativ verwirft `discard` den Auftrag. Eine neue Vorschau, ein Variantenwechsel oder ein gespeicherter Projektstand entwertet die vorherige Vorschau. Die Bilder sind kein Teil des Journals oder Offline-Caches der Benutzerprojekte. Die vier öffentlichen Beispieldateien gehören zum statischen Build.
 
 [Profil, Bedienung und fachliche Grenzen](EXCHANGE_PROFILE.md)
+
+## E5 · Lokale Serien und Prüfstandsberichte
+
+Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.
+
+`confirmSeries` verlangt das aktuelle Ticket, dieselbe Rolle, denselben UTC-Tag und alle Seiten. Der allgemeine Schreibpfad akzeptiert keine direkte Serienbuchung. [Der Kern](../src/core.ts) berechnet die Zielmenge erneut. Ein `series`-Ereignis bindet den Regelhash, den Journal-Endhash und die geordneten Paare aus Variante und Ausgangshash. Nur geänderte Ziele erhalten ein `use`-Ereignis mit dem Hash des Serienkopfs. Die vorhandenen Einzelprüfungen einschließlich INV-03 und INV-07 bleiben aktiv. Es erfolgt ein Speicherversuch für das gesamte Ergebnis. Scheitert er, wechselt die Sitzung nicht zum Folgestand.
+
+Beim Replay rekonstruiert der Kern nach dem Serienkopf die gesamte Folge und vergleicht jedes Mitglied mit dem Journal. Eine gekürzte Gruppe oder ein einzelnes vorgebliches Mitglied scheitert. Das bestehende JSON- und SQLite-Journal trägt die neuen Kommandos ohne zusätzliche Tabellen. Ältere Anwendungen kennen diese Kommandos noch nicht.
+
+[Die Berichtsvorgabe](../src/bench.ts) gilt je xCU. Aktivierung, Dateitext mit Sollhash und Widerruf sind Ereignisse. Eine abgeleitete Zuordnung führt von Revisionshash zu letzter Lauf-ID. Freigabe und Fahrzeugbuchung verwenden beim Replay den UTC-Tag des Ereignisses. Für neue Entscheidungen zählt der aktuelle Tag. Serienzweige erben keinen Bericht für eine geänderte Revision. [Manifestformat 3](../src/vehicleEvidence.ts) enthält die historischen Belege für Fahrzeug und Basis. Ohne Belege bleiben die Formate 1 und 2 unverändert.
+
+[Bedienung, Datenprofil und Vertrauensgrenzen](VARIANT_SERIES.md)

@@ -12,7 +12,7 @@ export async function checkProject(text: string, variant: string | undefined, re
   check(variant === undefined || Object.hasOwn(p.variants, variant), 'UNKNOWN_VARIANT')
   const variants = summarize(p)
     .filter((row) => variant === undefined || row.variant === variant)
-    .map(({ variant, xcu, head, status, review, total, missing, flagged }) => ({
+    .map(({ variant, xcu, head, status, review, total, missing, flagged, bench }) => ({
       variant,
       xcu,
       head,
@@ -21,6 +21,7 @@ export async function checkProject(text: string, variant: string | undefined, re
       total,
       missing,
       flagged,
+      ...(bench ? { bench } : {}),
       passed: released ? status === 'released' : status !== 'blocked',
     }))
   return {
