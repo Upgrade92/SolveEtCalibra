@@ -2,7 +2,7 @@
 
 | | Community Edition | Enterprise und Pilot |
 | --- | --- | --- |
-| Umfang | Lokale Browser-Werkstatt, CLI, Tests, Beispiele und Schulungsmaterial in diesem Repository | Geplante eigenständige Dienste für Mandanten, Identität, Freigaben, Integration und Betrieb in privaten Repositories |
+| Umfang | Lokale Browser-Werkstatt, CLI, Tests, Beispiele, Schulungsmaterial und [öffentlicher API-Vertrag](docs/ENTERPRISE_CONTRACT.md) in diesem Repository | Geplante eigenständige Dienste für Mandanten, Identität, Freigaben, Integration und Betrieb in privaten Repositories |
 | Lizenz | [GNU AGPL Version 3](LICENSE) (`AGPL-3.0-only`) für die eigenen Inhalte ab diesem Lizenzstand | Gesonderter schriftlicher Vertrag. Eine alternative kommerzielle Lizenz für den Kern kann bei vollständiger Rechtekette vereinbart werden. |
 | Betrieb | Eigener statischer Host oder GitHub Pages, lokale Datenhaltung. Keine zugesicherte Verfügbarkeit oder Pilotabnahme | Zielbild für E6–E8 mit vereinbartem Einsatzbereich, On-Premise-Paket, Support, Wiederanlaufzielen und gemeinsamer Abnahme |
 

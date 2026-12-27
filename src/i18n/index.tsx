@@ -29,7 +29,7 @@ export function useI18n() {
   return tools
 }
 
-// The locale lives above both routes. It is never a workspace key or worker input.
+// The locale lives above all routes. It is never a workspace key or worker input.
 export function LanguageProvider({ children }: { children: ReactNode }) {
   // The host can add a release or environment label to the HTML title.
   const [originalTitle] = useState(() => document.title)
@@ -42,9 +42,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const url = new URL(location.href)
     const page = url.searchParams.has('film')
       ? 'Videoanleitungen'
-      : url.searchParams.get('demo') === 'winter'
-        ? 'Winterversuch'
-        : 'Kalibrierdaten'
+      : url.searchParams.get('contract') === 'e6'
+        ? 'API-Vertrag'
+        : url.searchParams.get('demo') === 'winter'
+          ? 'Winterversuch'
+          : 'Kalibrierdaten'
     document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
     if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
       url.searchParams.set('lang', language)

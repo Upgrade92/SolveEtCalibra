@@ -263,3 +263,11 @@ Beim Replay rekonstruiert der Kern nach dem Serienkopf die gesamte Folge und ver
 [Die Berichtsvorgabe](../src/bench.ts) gilt je xCU. Aktivierung, Dateitext mit Sollhash und Widerruf sind Ereignisse. Eine abgeleitete Zuordnung führt von Revisionshash zu letzter Lauf-ID. Freigabe und Fahrzeugbuchung verwenden beim Replay den UTC-Tag des Ereignisses. Für neue Entscheidungen zählt der aktuelle Tag. Serienzweige erben keinen Bericht für eine geänderte Revision. [Manifestformat 3](../src/vehicleEvidence.ts) enthält die historischen Belege für Fahrzeug und Basis. Ohne Belege bleiben die Formate 1 und 2 unverändert.
 
 [Bedienung, Datenprofil und Vertrauensgrenzen](VARIANT_SERIES.md)
+
+## E6 · Öffentlicher API-Vertrag und statische Ansicht
+
+[OpenAPI 3.1](../contracts/e6/openapi.json) ist die gemeinsame Quelle für Nachrichten, Pfade, Rechte und Beispielwerte. Die [synthetischen Tests](../tests/enterprise-contract.test.ts) lösen ausschließlich lokale Referenzen auf. Sie prüfen das Dokument mit Zod und erzeugen die Orion-Prüfsummen aus einem wieder eingelesenen E3-Projekt. Die erwarteten Entscheidungen über Wiederholung, Konflikt und Freigabe liegen ausschließlich im Testverzeichnis. Der Browser enthält keinen dieser Entscheidungsabläufe.
+
+[Die Ansicht](../src/ContractGuide.tsx) wird erst unter `?contract=e6` geladen. Die Werkstatt öffnet sie in einem separaten Tab. Die Sprachwahl übersetzt die Erläuterungen und erhält den ausgewählten Schritt. Die Ansicht sendet keine Beispielanfragen und startet keinen Projekt-Worker. [Der Offline-Build](../scripts/offline.mjs) legt zusätzlich das unveränderte Dokument im Installationscache ab. Der direkte Aufruf von `contracts/e6/openapi.json` liefert auch nach Übernahme durch den Service Worker die JSON-Datei.
+
+Der [Datenvertrag](ENTERPRISE_CONTRACT.md) trennt die exakten Hashes der Artefakte von der fortlaufenden Projektversion des Betreibers. Ein lokaler Fahrzeugstand liefert die Referenzen. Der Betreiber muss Identität, Autorisierung, Artefakte und Belege eigenständig prüfen. Transport und Archiv der Originale, Netzgrenzen, Schlüssel und Mehrbenutzerbetrieb liegen außerhalb der öffentlichen Anwendung.

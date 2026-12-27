@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { LanguageProvider } from './i18n'
@@ -8,9 +9,27 @@ import './style.css'
 import './demos.css'
 import './i18n/language.css'
 
-const film = new URLSearchParams(location.search).get('film')
+const ContractGuide = lazy(() => import('./ContractGuide'))
+const params = new URLSearchParams(location.search)
+const film = params.get('film')
 createRoot(document.getElementById('root')!).render(
-  <LanguageProvider>{film === null ? <App /> : <DemoGuide id={film} />}</LanguageProvider>,
+  <LanguageProvider>
+    {film !== null ? (
+      <DemoGuide id={film} />
+    ) : params.get('contract') === 'e6' ? (
+      <Suspense
+        fallback={
+          <main className="splash" role="status">
+            OpenAPI …
+          </main>
+        }
+      >
+        <ContractGuide />
+      </Suspense>
+    ) : (
+      <App />
+    )}
+  </LanguageProvider>,
 )
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
   navigator.serviceWorker

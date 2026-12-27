@@ -15,6 +15,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.
 
+## Explore the API contract across two sites
+
+[Open the interactive contract](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&lang=en) · [OpenAPI document](contracts/e6/openapi.json) · [Contract tests](tests/enterprise-contract.test.ts)
+
+Graz imports a revision based on version 7. The response is lost. Compare **Request** and **Response** to see how a retry returns version 8, why reusing the import ID with a different build fails and how Ingolstadt detects a stale offline revision. Follow the remaining steps through rule checks and release evidence.
+
+The guide displays synthetic messages without reading projects or calling an API. Run `npm run check:contract` locally. Identity verification, signing and the service belong to a separate private deployment.
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

@@ -4,6 +4,7 @@ import { integrationMessages } from './integration'
 import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
+  'API-Vertrag': 'API contract',
   'Komponente, Kriterium oder Ausnahme ungültig.': 'Invalid component, criterion or exception.',
   'Die Serienregel braucht die nächste Version für dieselbe Komponente und xCU.':
     'Use the next rule version for the same component and xCU.',

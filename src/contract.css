@@ -1,0 +1,262 @@
+main.contract-guide {
+  max-width: 1220px;
+  padding-top: 22px;
+}
+.contract-guide .demo-mast {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.contract-intro,
+.contract-intro span,
+.contract-intro a,
+.contract-head,
+.contract-head > div,
+.contract-route,
+.contract-code > div,
+.contract-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contract-intro,
+.contract-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.contract-intro {
+  margin: 28px 0 24px;
+  gap: 18px;
+}
+.contract-intro span {
+  color: #00695e;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+.contract-intro h1 {
+  margin: 8px 0 5px;
+}
+.contract-intro p,
+.contract-case p {
+  font-size: 14px;
+  color: #51627a;
+}
+.contract-intro a {
+  font-size: 13px;
+  font-weight: 630;
+  color: white;
+  background: #006e62;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.contract-intro a:hover {
+  background: #005a51;
+}
+.contract-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 30%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.contract-list {
+  padding: 10px;
+}
+.contract-list h2 {
+  padding: 10px 12px 16px;
+}
+.contract-list select {
+  display: none;
+}
+.contract-list li + li {
+  margin-top: 4px;
+}
+.contract-list button {
+  justify-content: start;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  gap: 11px;
+  min-height: 51px;
+  line-height: 1.35;
+  font-weight: 560;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  white-space: normal;
+}
+.contract-list button span {
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  color: #65758a;
+}
+.contract-list button svg {
+  margin-left: auto;
+  color: #77879a;
+  width: 16px;
+}
+.contract-list button[aria-current],
+.contract-list button[aria-current]:hover {
+  background: var(--light);
+  color: #006156;
+  border-color: #95d8cb;
+}
+.contract-list button[aria-current] :is(span, svg) {
+  color: inherit;
+}
+.contract-case {
+  padding: 22px;
+}
+.contract-head h2 {
+  font-size: 20px;
+}
+.contract-head > div {
+  color: #536579;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.contract-head button.icon {
+  width: 32px;
+  min-height: 32px;
+}
+.contract-case p {
+  margin: 10px 0 18px;
+  min-height: 3.2em;
+}
+.contract-route {
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: #f4f7fa;
+  border-radius: 8px;
+  gap: 10px;
+}
+.contract-route b {
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  color: #006458;
+}
+.contract-route code {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.contract-route strong {
+  border-radius: 5px;
+  color: #006052;
+  background: #d7f4e9;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.contract-route strong.conflict {
+  color: #874400;
+  background: #ffe8c8;
+}
+.contract-code {
+  background: #132740;
+  color: #edf6ff;
+  border-radius: 9px;
+  margin-top: 16px;
+}
+.contract-code > div {
+  border-bottom: 1px solid #35485f;
+  gap: 0;
+  padding: 0 10px;
+}
+.contract-code button,
+.contract-code button:hover:not(:disabled) {
+  color: #c3d1e4;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 13px;
+}
+.contract-code button[aria-pressed='true'],
+.contract-code button:hover:not(:disabled) {
+  border-color: #58d4c2;
+  color: white;
+}
+.contract-code span {
+  margin-left: auto;
+  color: #adbed2;
+  padding: 0 8px;
+  font-size: 11px;
+}
+.contract-code pre {
+  background: transparent;
+  color: inherit;
+  line-height: 1.7;
+  min-height: 260px;
+  max-height: 340px;
+  padding: 15px 19px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.contract-code :focus-visible {
+  outline: 2px solid #8aebdc;
+  outline-offset: -3px;
+}
+.contract-note {
+  justify-content: center;
+  text-align: center;
+  margin-top: 20px;
+  color: #485873;
+  font-size: 13px;
+}
+.contract-note svg {
+  color: #007163;
+}
+@media (max-width: 860px) {
+  .contract-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .contract-list ol,
+  .contract-list h2 {
+    display: none;
+  }
+  .contract-list select {
+    display: block;
+    width: 100%;
+  }
+  .contract-intro {
+    margin: 16px 0;
+  }
+  .contract-head h2 {
+    font-size: 18px;
+  }
+  .contract-case {
+    padding: 15px;
+  }
+  .contract-code pre {
+    padding: 12px;
+    min-height: initial;
+  }
+  .contract-head > div {
+    margin-left: auto;
+  }
+}
+@media (max-width: 550px) {
+  .contract-guide .demo-mast {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .contract-route code {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .contract-route strong {
+    margin-left: auto;
+  }
+  .contract-code button {
+    padding: 0 9px;
+  }
+  .contract-head h2 {
+    width: 100%;
+  }
+  .contract-intro h1 {
+    font-size: 24px;
+  }
+}

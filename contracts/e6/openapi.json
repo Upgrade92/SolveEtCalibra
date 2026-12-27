@@ -1,0 +1,1402 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SolveEtCalibra · Enterprise contract",
+    "version": "1.0.0",
+    "description": "P4.23 public interface proposal with synthetic examples. No live endpoint, credentials, signing service or data upload. Artifact and proof transfer stays within the operator environment."
+  },
+  "servers": [
+    {
+      "url": "https://calibration.example.invalid",
+      "description": "Reserved placeholder only"
+    }
+  ],
+  "paths": {
+    "/v1/tenants/{tenantId}/projects/{projectId}/imports": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tenantId"
+        },
+        {
+          "$ref": "#/components/parameters/projectId"
+        }
+      ],
+      "post": {
+        "operationId": "importProject",
+        "summary": "Commit a digest-pinned, pre-staged project once",
+        "security": [
+          {
+            "operator": [
+              "imports:write"
+            ]
+          }
+        ],
+        "x-idempotency": {
+          "key": [
+            "tenantId",
+            "projectId",
+            "importId"
+          ],
+          "bind": [
+            "actorId",
+            "siteId",
+            "request"
+          ],
+          "replay": "original-response",
+          "different": "ID_REUSE"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Import"
+              },
+              "examples": {
+                "Import": {
+                  "$ref": "#/components/examples/Import"
+                },
+                "Changed": {
+                  "$ref": "#/components/examples/Changed"
+                },
+                "Offline": {
+                  "$ref": "#/components/examples/Offline"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Synthetic example for importProject.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Imported"
+                },
+                "examples": {
+                  "Imported": {
+                    "$ref": "#/components/examples/Imported"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/Artifact"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "Verify current tenant, project, site and permissions first. Replay an identical recorded request before comparing versions. Compare and advance the project version in one transaction. Zero means an empty project. An import never grants approval. Store definitive version conflicts for the same key. Resolve projectSha256 and evidenceSha256 to immutable UTF-8 project and manifest bytes in this tenant, replay the journal and verify vehicleId, revision and modelSha256 before committing."
+      }
+    },
+    "/v1/tenants/{tenantId}/projects/{projectId}/imports/{importId}/check": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tenantId"
+        },
+        {
+          "$ref": "#/components/parameters/projectId"
+        },
+        {
+          "$ref": "#/components/parameters/importId"
+        }
+      ],
+      "get": {
+        "operationId": "checkImport",
+        "summary": "Read the rule decisions for an exact imported revision",
+        "security": [
+          {
+            "operator": [
+              "checks:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic example for checkImport.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Check"
+                },
+                "examples": {
+                  "Checked": {
+                    "$ref": "#/components/examples/Checked"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/tenants/{tenantId}/projects/{projectId}/release-challenges": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tenantId"
+        },
+        {
+          "$ref": "#/components/parameters/projectId"
+        }
+      ],
+      "post": {
+        "operationId": "requestChallenge",
+        "summary": "Request a short-lived, single-use binding for a decision",
+        "security": [
+          {
+            "operator": [
+              "releases:sign"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRequest"
+              },
+              "examples": {
+                "ChallengeRequest": {
+                  "$ref": "#/components/examples/ChallengeRequest"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Synthetic example for requestChallenge.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenge"
+                },
+                "examples": {
+                  "Challenge": {
+                    "$ref": "#/components/examples/Challenge"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/Blocked"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "Resolve the signer from the verified operator identity. Never accept local roles. The operator binds all returned fields to a challenge in its own verification system. Re-evaluate the current checks and separation of duties."
+      }
+    },
+    "/v1/tenants/{tenantId}/projects/{projectId}/releases": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tenantId"
+        },
+        {
+          "$ref": "#/components/parameters/projectId"
+        }
+      ],
+      "post": {
+        "operationId": "decideRelease",
+        "summary": "Record a decision with an independently verified, detached proof",
+        "security": [
+          {
+            "operator": [
+              "releases:sign"
+            ]
+          }
+        ],
+        "x-idempotency": {
+          "key": [
+            "tenantId",
+            "projectId",
+            "decisionId"
+          ],
+          "bind": [
+            "actorId",
+            "siteId",
+            "request"
+          ],
+          "replay": "original-response",
+          "different": "ID_REUSE"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Release"
+              },
+              "examples": {
+                "Release": {
+                  "$ref": "#/components/examples/Release"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Synthetic example for decideRelease.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                },
+                "examples": {
+                  "Receipt": {
+                    "$ref": "#/components/examples/Receipt"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/Blocked"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "The proofId addresses immutable operator evidence. A login or a reference alone is insufficient. Verify the actor, role, current version, checks, binding, expiry and proof. Consume the challenge and record the receipt together. A permitted identical retry only reads the original receipt.",
+        "x-decision-binding": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "revision",
+          "modelSha256",
+          "evidenceSha256",
+          "signerSiteId",
+          "actorId",
+          "role",
+          "decision",
+          "profile",
+          "decisionId",
+          "challengeId",
+          "expiresAt"
+        ]
+      }
+    },
+    "/v1/tenants/{tenantId}/projects/{projectId}/releases/{decisionId}/export": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/tenantId"
+        },
+        {
+          "$ref": "#/components/parameters/projectId"
+        },
+        {
+          "$ref": "#/components/parameters/decisionId"
+        }
+      ],
+      "get": {
+        "operationId": "exportRelease",
+        "summary": "Retrieve the immutable digest index of an approved decision",
+        "security": [
+          {
+            "operator": [
+              "exports:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic example for exportRelease.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Export"
+                },
+                "examples": {
+                  "Export": {
+                    "$ref": "#/components/examples/Export"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "422": {
+            "$ref": "#/components/responses/Blocked"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "The index refers to archived artifacts. It does not assert current approval. Deny release exports for rejected decisions."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "operator": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.example.invalid/.well-known/openid-configuration"
+      }
+    },
+    "parameters": {
+      "tenantId": {
+        "name": "tenantId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identifier"
+        },
+        "example": "tenant-orion"
+      },
+      "projectId": {
+        "name": "projectId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identifier"
+        },
+        "example": "orion-gt"
+      },
+      "importId": {
+        "name": "importId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identifier"
+        },
+        "example": "imp-041"
+      },
+      "decisionId": {
+        "name": "decisionId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identifier"
+        },
+        "example": "release-042"
+      }
+    },
+    "schemas": {
+      "Identifier": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 96,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+      },
+      "Sha256": {
+        "type": "string",
+        "minLength": 64,
+        "maxLength": 64,
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "BaseVersion": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740990
+      },
+      "Import": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "importId",
+          "siteId",
+          "buildId",
+          "expectedVersion",
+          "vehicleId",
+          "projectSha256",
+          "revision",
+          "modelSha256",
+          "evidenceSha256"
+        ],
+        "properties": {
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "siteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "buildId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expectedVersion": {
+            "$ref": "#/components/schemas/BaseVersion"
+          },
+          "vehicleId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "Imported": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "siteId",
+          "buildId",
+          "vehicleId",
+          "projectSha256",
+          "revision",
+          "modelSha256",
+          "evidenceSha256"
+        ],
+        "properties": {
+          "tenantId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "siteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "buildId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "vehicleId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "Check": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "revision",
+          "modelSha256",
+          "evidenceSha256",
+          "passed",
+          "rules"
+        ],
+        "properties": {
+          "tenantId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 512,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ruleId",
+                "status"
+              ],
+              "properties": {
+                "ruleId": {
+                  "$ref": "#/components/schemas/Identifier"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "blocked"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ChallengeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decisionId",
+          "importId",
+          "expectedVersion",
+          "decision",
+          "profile"
+        ],
+        "properties": {
+          "decisionId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expectedVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "webauthn",
+              "hsm"
+            ]
+          }
+        }
+      },
+      "Challenge": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "revision",
+          "modelSha256",
+          "evidenceSha256",
+          "signerSiteId",
+          "actorId",
+          "role",
+          "decision",
+          "profile",
+          "decisionId",
+          "challengeId",
+          "expiresAt"
+        ],
+        "properties": {
+          "tenantId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "signerSiteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "actorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "calibration-pilot"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "webauthn",
+              "hsm"
+            ]
+          },
+          "decisionId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "challengeId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        }
+      },
+      "Release": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "decisionId",
+          "challengeId",
+          "proofId",
+          "importId",
+          "expectedVersion",
+          "decision",
+          "profile"
+        ],
+        "properties": {
+          "decisionId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "challengeId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "proofId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expectedVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "webauthn",
+              "hsm"
+            ]
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "revision",
+          "modelSha256",
+          "evidenceSha256",
+          "signerSiteId",
+          "actorId",
+          "role",
+          "decision",
+          "profile",
+          "decisionId",
+          "challengeId",
+          "proofId"
+        ],
+        "properties": {
+          "tenantId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "signerSiteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "actorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "calibration-pilot"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "webauthn",
+              "hsm"
+            ]
+          },
+          "decisionId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "challengeId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "proofId": {
+            "$ref": "#/components/schemas/Identifier"
+          }
+        }
+      },
+      "Export": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenantId",
+          "projectId",
+          "importId",
+          "version",
+          "revision",
+          "modelSha256",
+          "evidenceSha256",
+          "signerSiteId",
+          "actorId",
+          "role",
+          "decision",
+          "profile",
+          "decisionId",
+          "challengeId",
+          "proofId",
+          "siteId",
+          "buildId",
+          "vehicleId",
+          "projectSha256"
+        ],
+        "properties": {
+          "tenantId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "importId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "modelSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "evidenceSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "signerSiteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "actorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "calibration-pilot"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "webauthn",
+              "hsm"
+            ]
+          },
+          "decisionId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "challengeId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "proofId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "siteId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "buildId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "vehicleId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "projectSha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "Invalid": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_REQUEST"
+            ]
+          }
+        }
+      },
+      "Unauthenticated": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "UNAUTHENTICATED"
+            ]
+          }
+        }
+      },
+      "Forbidden": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "FORBIDDEN"
+            ]
+          }
+        }
+      },
+      "Missing": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "NOT_FOUND"
+            ]
+          }
+        }
+      },
+      "Conflict": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "ID_REUSE"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "expectedVersion",
+              "currentVersion"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "VERSION_CONFLICT"
+                ]
+              },
+              "expectedVersion": {
+                "$ref": "#/components/schemas/BaseVersion"
+              },
+              "currentVersion": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        ]
+      },
+      "Artifact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "ARTIFACT_MISMATCH"
+            ]
+          }
+        }
+      },
+      "Blocked": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "CHECK_FAILED",
+              "CHALLENGE_INVALID",
+              "PROOF_INVALID"
+            ]
+          }
+        }
+      },
+      "Unavailable": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "VERIFICATION_UNAVAILABLE"
+            ]
+          }
+        }
+      }
+    },
+    "responses": {
+      "Invalid": {
+        "description": "Malformed JSON, duplicate properties, invalid identifiers or unrecognized fields.",
+        "x-status": 400,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Invalid"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "A verified operator identity is required.",
+        "x-status": 401,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Unauthenticated"
+            }
+          }
+        },
+        "headers": {
+          "WWW-Authenticate": {
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer"
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Tenant, site, role, access or separation of duties check failed. Do not disclose state.",
+        "x-status": 403,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Forbidden"
+            }
+          }
+        }
+      },
+      "Missing": {
+        "description": "No such record in the authorized project.",
+        "x-status": 404,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Missing"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The original identifier is bound to another command, or the expected project version is stale.",
+        "x-status": 409,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Conflict"
+            },
+            "examples": {
+              "Reused": {
+                "$ref": "#/components/examples/Reused"
+              },
+              "VersionConflict": {
+                "$ref": "#/components/examples/VersionConflict"
+              }
+            }
+          }
+        }
+      },
+      "Artifact": {
+        "description": "The staged project, model, revision or evidence does not match.",
+        "x-status": 422,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Artifact"
+            }
+          }
+        }
+      },
+      "Blocked": {
+        "description": "The check failed or the release proof is invalid, expired, revoked or already consumed.",
+        "x-status": 422,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Blocked"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "An identity, evidence or signature dependency is unavailable. No approval. Retry the identical command.",
+        "x-status": 503,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Unavailable"
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "Import": {
+        "value": {
+          "importId": "imp-041",
+          "siteId": "Graz",
+          "buildId": "GT.2026.041",
+          "expectedVersion": 7,
+          "vehicleId": "GT_EU",
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+        }
+      },
+      "Changed": {
+        "value": {
+          "importId": "imp-041",
+          "siteId": "Graz",
+          "buildId": "GT.2026.042",
+          "expectedVersion": 7,
+          "vehicleId": "GT_EU",
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+        }
+      },
+      "Offline": {
+        "value": {
+          "importId": "imp-042",
+          "siteId": "Ingolstadt",
+          "buildId": "GT.2026.042",
+          "expectedVersion": 7,
+          "vehicleId": "GT_EU",
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+        }
+      },
+      "Imported": {
+        "value": {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "importId": "imp-041",
+          "version": 8,
+          "siteId": "Graz",
+          "buildId": "GT.2026.041",
+          "vehicleId": "GT_EU",
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+        }
+      },
+      "VersionConflict": {
+        "value": {
+          "code": "VERSION_CONFLICT",
+          "expectedVersion": 7,
+          "currentVersion": 8
+        }
+      },
+      "Reused": {
+        "value": {
+          "code": "ID_REUSE"
+        }
+      },
+      "Checked": {
+        "value": {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "importId": "imp-041",
+          "version": 8,
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+          "passed": true,
+          "rules": [
+            {
+              "ruleId": "GT-01",
+              "status": "pass"
+            },
+            {
+              "ruleId": "GT-02",
+              "status": "pass"
+            }
+          ]
+        }
+      },
+      "ChallengeRequest": {
+        "value": {
+          "decisionId": "release-042",
+          "importId": "imp-041",
+          "expectedVersion": 8,
+          "decision": "approve",
+          "profile": "webauthn"
+        }
+      },
+      "Challenge": {
+        "value": {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "importId": "imp-041",
+          "version": 8,
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+          "decisionId": "release-042",
+          "signerSiteId": "Ingolstadt",
+          "actorId": "pilot-02",
+          "role": "calibration-pilot",
+          "decision": "approve",
+          "profile": "webauthn",
+          "challengeId": "challenge-042",
+          "expiresAt": "2026-03-01T10:05:00Z"
+        }
+      },
+      "Release": {
+        "value": {
+          "decisionId": "release-042",
+          "importId": "imp-041",
+          "expectedVersion": 8,
+          "decision": "approve",
+          "profile": "webauthn",
+          "challengeId": "challenge-042",
+          "proofId": "proof-042"
+        }
+      },
+      "Receipt": {
+        "value": {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "importId": "imp-041",
+          "version": 8,
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+          "decisionId": "release-042",
+          "signerSiteId": "Ingolstadt",
+          "actorId": "pilot-02",
+          "role": "calibration-pilot",
+          "decision": "approve",
+          "profile": "webauthn",
+          "challengeId": "challenge-042",
+          "proofId": "proof-042"
+        }
+      },
+      "Export": {
+        "value": {
+          "tenantId": "tenant-orion",
+          "projectId": "orion-gt",
+          "importId": "imp-041",
+          "version": 8,
+          "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+          "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+          "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+          "decisionId": "release-042",
+          "signerSiteId": "Ingolstadt",
+          "actorId": "pilot-02",
+          "role": "calibration-pilot",
+          "decision": "approve",
+          "profile": "webauthn",
+          "challengeId": "challenge-042",
+          "proofId": "proof-042",
+          "vehicleId": "GT_EU",
+          "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+          "siteId": "Graz",
+          "buildId": "GT.2026.041"
+        }
+      }
+    }
+  }
+}

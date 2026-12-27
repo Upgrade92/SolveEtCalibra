@@ -77,9 +77,10 @@
     "I18N.1",
     "P4.20",
     "P4.21",
-    "P4.22"
+    "P4.22",
+    "P4.23"
   ],
-  "next_task": "P4.23 tests/enterprise-contract.test.ts",
+  "next_task": "P4.24 tests/enterprise-conformance.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -90,5 +91,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add atomic E5 variant series and revision-bound test bench evidence"
+  "last_commit_message": "feat: publish the E6 OpenAPI contract, synthetic checks and bilingual offline guide"
 }

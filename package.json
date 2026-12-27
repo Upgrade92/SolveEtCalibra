@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run tests",
+    "check:contract": "vitest run tests/enterprise-contract.test.ts",
     "check:project": "node scripts/check-project.mjs",
     "check:exchange": "node scripts/check-exchange.mjs",
     "typecheck": "tsc --noEmit",

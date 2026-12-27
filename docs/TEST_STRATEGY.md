@@ -138,3 +138,16 @@ Ein bestandener lokaler Lauf belegt die Übereinstimmung innerhalb von Profil 1.
 | Browser mit eigenem GT-Projekt und mit Orion GT | Elf Seiten, ausdrückliche Bestätigung, Offline-Neustart, mobile englische Ansicht, Regelanlage, Dateihash, Freigabe und Widerruf. | [Playwright](../e2e/series.spec.ts) |
 
 Der [Beispieldatensatz](VARIANT_SERIES.md) prüft viele Zielzweige mit einer kleinen Komponente. Die Anzahl ist keine Lastzusage für Vollprojekte, viele gleichzeitige Bearbeiter oder das Betreiberumfeld.
+
+## P4.23 · G14 bis G16
+
+| Gegenstand | Aufbau und Soll |
+| --- | --- |
+| [Schnittstelle](../contracts/e6/openapi.json) | Fünf Pfade mit Operationen, Rechten, Pfadparametern und Antworttypen. Die zwölf Nachrichtenbeispiele gegen die Schemas lesen, jedes Pflichtfeld einzeln entfernen und unzulässige Felder ergänzen. |
+| [Orion GT](../tests/enterprise-contract.test.ts) | E3-Projekt mit festem Zeitpunkt erzeugen und erneut einlesen. Projekt-, Modell- und Manifestprüfsumme, Ereignishash und beide Regelentscheidungen gegen die veröffentlichten Werte vergleichen. |
+| G14 und G16 | Identische Wiederholung nach Antwortverlust und nach weiterer Version. Bei geänderter Nutzlast, Standortwechsel oder zweitem Urheber unter derselben ID keine neue Buchung. Gleich benannte IDs in zwei Mandanten und zwei Projekten getrennt betrachten. Beide Reihenfolgen konkurrierender Standorte prüfen. |
+| G15 | Fehlende Identität, Selbstfreigabe, entzogenes Recht, unpassender Standort, abgelaufene oder verbrauchte Challenge, fehlender Prüfdienst, anderer Stand und abweichende Belegbindung sperren. Der Test setzt den kryptografischen Befund von außen voraus. |
+| [Browser](../e2e/enterprise-contract.spec.ts) | Alle acht Schritte mit beiden Nachrichtenseiten, DE und EN, schmale Ansicht, kein Projekt-Worker, keine fachlichen Netzaufrufe, Offline-Download mit Bytevergleich und Erhalt einer offenen Eingabe im ersten Tab. |
+| [Zweiter Leser](../scripts/check-openapi.py) | Optional das OpenAPI-Modell mit FastAPI lesen, doppelte Felder, externe oder zyklische Referenzen ablehnen und die Beispiele mit jsonschema gegen die jeweils referenzierten Schemas prüfen. |
+
+`npm run check:contract` isoliert den Vertragslauf. Die öffentliche CI prüft die Definition und die statische Darstellung. Die Betreiberabnahme erfordert zusätzlich erfasste Antworten, echte Signaturen und Ausfallversuche am privaten System.

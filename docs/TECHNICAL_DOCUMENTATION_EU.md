@@ -76,3 +76,9 @@ Die [Community-Lizenz](../LICENSE) und [kommerziellen Voraussetzungen](../COMMER
 Die Prüfstelle legt Zuständigkeit, physikalische Grenzen, Geltungsbereich, Ausnahmen und Gültigkeit fest. Vor einer Sammeländerung prüft die schreibberechtigte Person alle Seiten, bestätigt die Ziele und begründet den Schritt. Der Abruf der Seiten belegt keine inhaltliche Prüfung. Eine einzelne Sperre stoppt die Buchung. Die statistischen Hinweise im [Beispiel mit 200 Varianten](VARIANT_SERIES.md) zeigen absichtlich einen Fehlalarm und einen übersehenen Verstoß. Das Quartilsverfahren lernt kein Modell und erteilt keine Freigabe.
 
 Bei aktivierter Berichtspflicht ist ein passender bestandener Lauf nötig. Die lokale Uhr, die Auswahl einer Rolle und eine separat eingegebene Prüfsumme sind keine unabhängig belegte Identität oder Zeitquelle. Das Projekt enthält den vollständigen Bericht, das Fahrzeugmanifest unter anderem die Zusammenfassung. Vor Weitergabe sind Inhalt, Zugriffsrechte und Aufbewahrung zu prüfen. Die lokale Erprobung deckt weder die Qualifikation des Prüfstands noch die fachliche Zulassung einer Fahrzeugserie ab.
+
+## E6 · Beispielnachrichten und Betreiberverantwortung
+
+Die [zweisprachige Referenz](ENTERPRISE_CONTRACT.md) stellt festgelegte synthetische Nachrichten dar. Sie nimmt keine Zugangsdaten entgegen und greift auf keine Arbeitsprojekte zu. Die Einstellung der Oberflächensprache wird wie in der Werkstatt im Browser gespeichert. Für den Download steht das öffentliche OpenAPI-Dokument ohne Kundendaten bereit.
+
+Die erfolgreiche Beispielantwort setzt ein positives externes Prüfergebnis voraus. In der öffentlichen Anwendung existiert keine verifizierte Identität und keine Signaturausstellung. Im Betreiberumfeld sind Zuständigkeit für Originalbelege, Zugriff, Widerruf, Aufbewahrung, Löschung und Wiederherstellung festzulegen. Auch Prüfprotokolle mit Identitäts-, Projekt- oder Build-Kennungen bleiben in diesem geschützten Bereich.

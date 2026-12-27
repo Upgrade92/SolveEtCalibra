@@ -21,6 +21,14 @@ Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfs
 | Kalibrieringenieur | Calibration Engineer |
 | Prüfstelle | Type Approval Authority |
 
+## API-Vertrag mit zwei Standorten ausprobieren
+
+[Interaktives Beispiel öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&lang=de) · [OpenAPI-Datei](contracts/e6/openapi.json) · [Felder und Fehlerfälle](docs/ENTERPRISE_CONTRACT.md)
+
+Graz liefert einen Stand auf Basis von Version 7. Die Antwort geht verloren. In der Ansicht **API-Vertrag** zeigen die ersten vier Schritte, warum die Wiederholung weiterhin Version 8 liefert, eine geänderte Build-ID unter derselben Import-ID scheitert und der Offline-Stand aus Ingolstadt einen Konflikt meldet. Zwischen **Anfrage** und **Antwort** wechseln, um die Daten zu vergleichen.
+
+Die Schritte fünf bis acht führen von den Orion-Regeln bis zum historischen Freigabeindex. Die Ansicht zeigt synthetische Nachrichten und öffnet kein Arbeitsprojekt. Der öffentliche Build enthält keinen Enterprise-Dienst. `npm run check:contract` prüft die Beispiele lokal.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

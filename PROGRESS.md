@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.23 tests/enterprise-contract.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.24 tests/enterprise-conformance.test.ts`
 
 ## Protokoll
 
@@ -157,3 +157,5 @@
 - **P4.21** E4 · [Austauschprofil 1](docs/EXCHANGE_PROFILE.md) mit festen und gemeinsamen A2L-Achsen, COMPU_VTAB und COMPU_VTAB_RANGE, SEC-CDFX/1 sowie geprüften HEX- und S-Record-Kopien. Beispiele und Bedienung in DE und EN. [Prüfbericht](docs/VALIDATION.md) mit 210 Vitest- und 58 Browserfällen sowie separatem Adressvergleich über GNU Binutils und Python. Der externe Gegenimport im vorgesehenen Zielwerkzeug bleibt offen. P4.22 beginnt mit dem lokalen E5-Testkorpus für mindestens 200 Varianten.
 
 - **P4.22** E5 · [Lokale Variantenserien](docs/VARIANT_SERIES.md) mit versionierten Regeln, Wirkungsanalyse, 200 Zielen, gemeinsamer Buchung und Rückspiel. Pflichtberichte mit SHA-256, Revisionsbindung, Ablauf und Widerruf bis zum historischen Fahrzeugmanifest. DE und EN, 228 Tests, Build, 60 Browserfälle, beide E5-Abläufe nach Korrektur der Regelauswahl erneut bestanden. [Prüfprotokoll](docs/VALIDATION.md). Weiter mit dem öffentlichen E6-Datenvertrag und synthetischen Beispielen. Der Dienst bleibt privat.
+
+- **P4.23** E6 · [Öffentlicher API-Vertrag 1.0.0](docs/ENTERPRISE_CONTRACT.md) mit fünf REST-Pfaden, zwölf synthetischen Beispielen und acht interaktiven Schritten auf Deutsch und Englisch. Die Prüfungen decken Antwortverlust, ID-Kollision, Versionskonflikt, Mandantenbezug und Bindung der Freigabe ab. 264 Tests einschließlich 36 Vertragsfällen, Build, zweiter Leser und 62 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Weiter mit dem Abgleich synthetischer Antwortfolgen. Der private Betreiberbetrieb und echte Signaturprüfungen stehen aus.

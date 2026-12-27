@@ -17,6 +17,12 @@ const notices = packages.map(
 )
 copyFileSync(new URL('../LICENSE', import.meta.url), 'dist/LICENSE.txt')
 writeFileSync('dist/THIRD_PARTY_NOTICES.txt', notices.join('\n\n'))
+// Serve the same read-only interface document that the contract tests validate.
+mkdirSync('dist/contracts/e6', { recursive: true })
+copyFileSync(
+  new URL('../contracts/e6/openapi.json', import.meta.url),
+  'dist/contracts/e6/openapi.json',
+)
 const files = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((x) => x.isFile() && x.name !== 'sw.js' && !x.name.endsWith('.webm'))
   .map((x) => x.parentPath.slice(5).replaceAll('\\', '/') + '/' + x.name)
@@ -50,7 +56,7 @@ self.addEventListener('fetch', event => {
   if(path.endsWith('.webm')) return
   event.respondWith((async () => {
     const store=await caches.open(cache)
-    const navigation=req.mode==='navigate' && !path.endsWith('.txt')
+    const navigation=req.mode==='navigate' && !path.endsWith('.txt') && !path.endsWith('/contracts/e6/openapi.json')
     const hit=await store.match(navigation?'./index.html':req,{ignoreVary:true})
     if(hit) return hit
     // Older bundles can still request their own versioned assets. Never serve old HTML.

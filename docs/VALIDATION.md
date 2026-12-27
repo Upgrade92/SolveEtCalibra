@@ -2,6 +2,24 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.23 · E6 Öffentlicher API-Vertrag
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 36 von 36 [Vertragsfällen](../tests/enterprise-contract.test.ts) bestanden. Die Tests erzeugen den E3-Fahrzeugstand neu und gleichen Ereignis, Sollmodell, Projekt, Manifest und Regelentscheidungen mit den veröffentlichten Beispielen ab. |
+| `npm test` | 264 von 264 Fällen in 29 Dateien bestanden, einschließlich der 36 Vertragsfälle. |
+| `python3 scripts/check-openapi.py` | FastAPI 0.141.1 und jsonschema 4.26.0 lasen fünf Pfade, 20 Schemas und zwölf Beispiele. Die unabhängige Prüfung lief lokal. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Die gesondert geladene Vertragsansicht umfasst 30,19 kB vor Gzip. |
+| `npm run e2e` | 62 von 62 Fällen im vollständigen ersten lokalen Lauf bestanden. Zusätzlich gelang nach einer frischen Werkstattinstallation der direkte Offline-Aufruf von Vertragsansicht und JSON-Adresse mit Bytevergleich. |
+| `npm run check:exchange` | HEX und S-Record stimmten pro Format an 20 Kalibrierbytes sowie je sechs Original- und Patch-Bytes mit dem Referenzleser und GNU objcopy überein. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Zwei Standorte.** In den Sollfolgen für Graz und Ingolstadt steigt der Versionszähler von 7 auf 8. Bei identischer Wiederholung bleibt er unverändert. Eine andere Build-ID unter derselben Import-ID liefert `ID_REUSE`. Der konkurrierende Offline-Stand liefert `VERSION_CONFLICT`. Die Gegenprobe kehrt die Reihenfolge der beiden Standorte um. Die Prüfungen unterscheiden außerdem zwei Mandanten und zwei Projekte mit gleichlautenden Vorgangskennungen.
+
+**Statische Ausgabe.** Der [Browserlauf](../e2e/enterprise-contract.spec.ts) vergleicht Anfragen und Antworten aller acht Schritte, wechselt DE und EN und prüft das Layout bei 320 Pixel Breite. Die Ansicht benötigt keinen Projekt-Worker. Ein unveröffentlichter Kommentar bleibt im Werkstatttab erhalten. Der Offline-Download entspricht der [Datei im Repository](../contracts/e6/openapi.json) mit SHA-256 `7e8f25f2458080a95f3d769c33b7ca69187281a273bdd5b2e9b9fa9864b1350c`.
+
+**Grenze.** Geprüft sind die [öffentliche Schnittstelle](ENTERPRISE_CONTRACT.md), die Beispielwerte und das erwartete Entscheidungsverhalten. Die Fälle zu Berechtigungen und Signaturen verwenden synthetische Eingaben. Ein privater Dienst, reale Identitäten, WebAuthn- oder HSM-Belege, Netzunterbrechungen zwischen Standorten und eine Rücksicherung im Betreiberumfeld waren nicht Gegenstand dieses Laufs.
+
 ## P4.22 · E5 Lokale Variantenserien und Prüfstandsberichte
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

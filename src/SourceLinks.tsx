@@ -1,9 +1,14 @@
 import { useI18n } from './i18n'
-export function SourceLinks() {
-  const { tr } = useI18n()
+export function SourceLinks({ contract = true }: { contract?: boolean }) {
+  const { tr, linkTo } = useI18n()
 
   return (
     <footer className="source-links">
+      {contract && (
+        <a target="_blank" rel="noopener noreferrer" href={linkTo('./?contract=e6')}>
+          {tr('API-Vertrag')}
+        </a>
+      )}
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>
