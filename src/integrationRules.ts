@@ -44,7 +44,7 @@ type Rule = IntegrationModel['rules'][number]
 type Slot = IntegrationModel['slots'][number]
 type Software = Map<string, string | null>
 
-function violates(rule: Rule, selection: Software) {
+export function violates(rule: Rule, selection: Software) {
   const { when, target, kind } = rule
   if (selection.get(when.xcu) !== when.software || !selection.has(target.xcu)) return false
   const matches = selection.get(target.xcu) === target.software

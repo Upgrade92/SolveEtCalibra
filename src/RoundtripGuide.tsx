@@ -245,6 +245,9 @@ export default function RoundtripGuide() {
           <p>{t.intro}</p>
         </div>
         <div className="contract-links">
+          <a className="trace-link" href={linkTo('./?contract=e7&evidence=1')}>
+            {tr('Nachweisindex')} <ArrowRight />
+          </a>
           <button onClick={() => save('bench-map.json', encode(profile))}>
             <FileJson />
             {t.mapping}

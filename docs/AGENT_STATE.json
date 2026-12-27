@@ -82,9 +82,10 @@
     "P4.24",
     "P4.25",
     "P4.26",
-    "P4.27"
+    "P4.27",
+    "P4.28"
   ],
-  "next_task": "P4.28 tests/qualification-evidence.test.ts",
+  "next_task": "P4.29 tests/change-trace.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -95,5 +96,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "docs: plan the OEM pilot from change request to independently verified vehicle configuration"
+  "last_commit_message": "feat: trace E7 qualification and SUMS evidence before and after revocation"
 }

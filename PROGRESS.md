@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.28 tests/qualification-evidence.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.29 tests/change-trace.test.ts`
 
-**Planung nach P4.27** · [OEM-Vergleich](docs/ENTERPRISE_GAP_ANALYSIS.md#oem-vergleich-nach-p427) und [Produktplan](docs/PRODUCT_ROADMAP.md) um sechs Arbeitsbereiche ergänzt. Der [erste Pilotversuch](docs/OEM_PILOT.md) verfolgt einen Auftrag bis zum unabhängig geprüften Fahrzeugstand. P4.28 bleibt offen. Der durchgängige Referenzfall P4.29 ist vorgeschlagen. Die Messziele sind noch nicht erhoben.
+**Planung nach P4.28** · Der [Nachweisindex](docs/QUALIFICATION_EVIDENCE.md) prüft fünf Pflichtverweise. Für den [ersten Pilotversuch](docs/OEM_PILOT.md) folgt ein Auftrag mit zwei Fahrzeugständen, der sich in beide Richtungen prüfen lässt. Reale Messwerte und die unabhängige Abnahme stehen aus.
 
 ## Protokoll
 
@@ -169,3 +169,5 @@
 - **P4.26** E7 · [Ereignisvertrag für ALM-Brücken](docs/ALM_EVENTS.md) für Orion GT. Die deutsch- und englischsprachige Offline-Ansicht und die CLI prüfen sieben synthetische Zustellungen, vier Statuswechsel und drei Wiederholungen. Alle acht Fehlerfälle stoppten an der erwarteten Meldung. Der gemeinsame E6- und E7-Dateileser erkennt auf Ganzzahlen gerundete Bruchteile. 378 Tests einschließlich 150 Vertragsfällen, Build, zweiter Leser und 69 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Reale Webhooks und die Abnahme mit Jira und Codebeamer bleiben privat. Weiter mit dem Rundlauf für Kalibrierdaten.
 
 - **P4.27** E7 · [Rundlauf für Kalibrierdaten](docs/EXCHANGE_ROUNDTRIP.md) mit der tatsächlichen CDFX-Übergabe der Werkstatt, versionierter Zuordnung und separatem synthetischem Rückimport. Alle elf Zellen und 20 Speicherbytes geprüft. Die DE/EN-Ansicht und die CLI erkennen auch eine Änderung des Rohwerts bei gleichem Tabellentext. 409 Tests einschließlich 181 Vertragsfällen, Build, zweiter Leser und 72 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Reale Gegenimporte in INCA und CANape bleiben offen. Weiter mit dem Nachweisindex für Tool-Qualifizierung und SUMS.
+
+- **P4.28** E7 · [Nachweisindex für Tool-Qualifizierung und SUMS](docs/QUALIFICATION_EVIDENCE.md) mit fünf Pflichtverweisen. Die zweisprachige Offline-Ansicht und die CLI zeigen bei einem simulierten Widerruf, welche Folgebelege betroffen sind. Für zehn Fälle stimmten alle 20 Berichte überein. 434 Tests einschließlich 206 Vertragsfällen, Build, zweiter Leser und 76 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Die Prüfung bestätigt ausschließlich die Vollständigkeit des synthetischen Index. Weiter mit einem Auftrag und zwei Fahrzeugständen.

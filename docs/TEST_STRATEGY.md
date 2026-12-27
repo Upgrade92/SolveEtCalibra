@@ -204,3 +204,15 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Zweiter Leser](../scripts/check-roundtrip.py) | CDFX und HEX unabhängig von TypeScript lesen. Aus den Rückwerten alle 20 Speicherbytes an den Originaladressen rekonstruieren. Koordinaten, physikalische Werte und Tabellenbeschriftungen mit dem XML vergleichen. |
 
 `npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).
+
+## P4.28 · Vollständigkeit und Widerruf im Nachweisindex
+
+| Versuch | Sollbefund |
+| --- | --- |
+| [Pflichtmenge](../tests/qualification-evidence.test.ts) | Alle 31 unvollständigen Teilmengen scheitern. Die vollständige Menge in anderer Reihenfolge ist gültig. Doppelte und fremde Verweise sperren. |
+| Getrennte Geltung | Ein gültiger Rückimport von ECU_02 kann TQ-01 belegen. Als Fahrzeugmanifest für GT_EU sperrt er SUMS-02 und seine Nachfolger. |
+| Änderung am Iststand | Bei gleicher RXSWIN und neuer Software die geänderte Prüfsumme und die verletzte Abhängigkeit GT-02 erkennen. Den Werkzeugtest getrennt bewerten. |
+| Historischer Import | Version 9 statt 8 auch bei gleichem Hash erkennen. Nach Widerruf von proof-042 genau SUMS-03 und SUMS-04 sperren. Die vorherige Auswertung bleibt reproduzierbar. |
+| [Browser und CLI](../e2e/qualification-evidence.spec.ts) | Die beiden Berichte mit den CLI-Ergebnissen vergleichen. Bei 320 Pixeln offline die Sprache wechseln. Prüffall, Zeitpunkt, Auswahl und offene Details bleiben erhalten. Keine Zugriffe auf Arbeitsprojekte. |
+
+Der [zweite Leser](../scripts/check-qualification.py) prüft die fünf Originaldateien anhand einer eigenen Erwartung für Geltung und Abhängigkeiten. Browser und CLI teilen einen Prüfpfad. Die Erprobung durch eine unabhängige Fachstelle mit echten Betriebsdaten bleibt offen.

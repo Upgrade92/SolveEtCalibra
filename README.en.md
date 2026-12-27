@@ -71,6 +71,19 @@ npm run --silent check:roundtrip -- examples/e7/bench.cdfx examples/e7/bench-ret
 
 Replace the second path with your downloaded `bench-return-raw.json` to reproduce `RAW` and exit code `2`. All eleven cases use synthetic data. Validation with specific INCA and CANape versions remains open.
 
+## Evidence index for tool qualification and SUMS
+
+[Inspect the evidence](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&evidence=1&lang=en) · [Test plan](contracts/e7/orion-evidence-plan.json) · [Example index](examples/e7/orion-evidence.json) · [Contract tests](tests/qualification-evidence.test.ts)
+
+In the **Reference run**, switch from **As recorded** to **After revocation**. Three of five references remain valid. Choose **Work items** to trace the link to the revoked proof. Expand **Files and checksums** to save the report.
+
+```sh
+npm run --silent check:qualification -- examples/e7/orion-evidence.json
+npm run --silent check:qualification -- --after-revocation examples/e7/orion-evidence.json
+```
+
+The second command deliberately returns exit code `2` with `REVOKED`. Both runs use identical index bytes. This synthetic check covers completeness only. It grants no tool qualification or vehicle approval.
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

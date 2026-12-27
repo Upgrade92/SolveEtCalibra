@@ -79,6 +79,19 @@ npm run --silent check:roundtrip -- examples/e7/bench.cdfx examples/e7/bench-ret
 
 Für die Gegenprobe ersetze den zweiten Pfad durch den Download `bench-return-raw.json`. Erwartet werden `RAW` und Exitcode `2`. Alle elf Fälle nutzen synthetische Daten. Der Gegenimport in INCA und CANape steht aus.
 
+## Nachweisindex für Tool-Qualifizierung und SUMS
+
+[Verweise prüfen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&evidence=1&lang=de) · [Prüfanleitung](docs/QUALIFICATION_EVIDENCE.md) · [Prüfplan](contracts/e7/orion-evidence-plan.json) · [Beispielindex](examples/e7/orion-evidence.json)
+
+Im **Referenzlauf** von **Bei Erfassung** auf **Nach Widerruf** wechseln. Drei von fünf Verweisen bleiben gültig. Wähle **Aufträge**, um die Abhängigkeit von der Entscheidung zu sehen. Unter **Dateien und Prüfsummen** kannst du den Prüfbericht speichern.
+
+```sh
+npm run --silent check:qualification -- examples/e7/orion-evidence.json
+npm run --silent check:qualification -- --after-revocation examples/e7/orion-evidence.json
+```
+
+Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die Indexdatei bleibt unverändert. Der lokale Vergleich mit synthetischen Daten prüft die Vollständigkeit. Er erteilt keine Tool-Qualifikation oder Fahrzeugfreigabe.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

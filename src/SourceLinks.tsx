@@ -19,6 +19,11 @@ export function SourceLinks({ contract = true }: { contract?: boolean }) {
           {tr('Kalibrierdaten im Rundlauf')}
         </a>
       )}
+      {contract && (
+        <a target="_blank" rel="noopener noreferrer" href={linkTo('./?contract=e7&evidence=1')}>
+          {tr('Nachweisindex')}
+        </a>
+      )}
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>

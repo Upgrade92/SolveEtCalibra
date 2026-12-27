@@ -117,3 +117,7 @@ Die [E4-Texttabelle](EXCHANGE_PROFILE.md) bildet alle Codes von 21 bis 30 auf �
 Für ein Erstgespräch je eine konkrete Entscheidung vorführen. In einem domänenübergreifenden Integrationsgespräch (AU) fällt ein fehlendes Steuergerät auf. Im Gespräch zur Build-Automatisierung (BM) scheitert ein ausgetauschtes Manifest. Bei einer Versuchsübergabe (VW) wird der Stand vor den letzten Änderungen reproduziert. Vor einem Pilotversuch sind die reale Topologie, führenden Identifikatoren, genehmigten Werkzeuge, Pflichtberichte und erlaubten Datenflüsse mit dem Betreiber zu klären.
 
 Ein Vergleich braucht dieselben zugelassenen Eingaben und Sollentscheidungen, dokumentierte Werkzeugversionen, gleichwertig eingewiesene Nutzer und abwechselnde Reihenfolge. Je Aufgabe Erstversuch, Zeit bis zur korrekten Entscheidung, Fehlfreigaben, Rückfragen und verlorene Metadaten protokollieren. Abbrüche separat zählen. Ergebnisse erst nach Gegenprüfung und Freigabe veröffentlichen.
+
+## E7 · Reichweite des Nachweisindex
+
+Für G08 und G18 trennt [P4.28](QUALIFICATION_EVIDENCE.md) den Werkzeugtest von den Fahrzeugnachweisen. Bei einem simulierten Widerruf von `proof-042` bleiben der Werkzeugtest, der beobachtete Iststand und das historische Manifest zugeordnet. Die Entscheidung und die darauf verweisenden Aufträge müssen erneut geprüft werden. Der [Pilotversuch](OEM_PILOT.md) verlangt darüber hinaus eine gemeinsame Datenquelle für den Änderungsauftrag und die betroffenen Fahrzeugstände sowie eine unabhängige Prüfung der Originale.

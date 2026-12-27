@@ -221,3 +221,11 @@ Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../c
 4. Eine strukturelle Abweichung stoppt vor dem Zellvergleich. Bei gültiger Struktur zählt `checked` die lückenlos bestätigten Zellen in aufsteigender Adressfolge bis zur ersten Abweichung. Erfolg erfordert alle elf Übereinstimmungen.
 
 Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.
+
+## E7 · Profil `orion-evidence/1`
+
+Für den [Nachweisindex](QUALIFICATION_EVIDENCE.md) sei R die geordnete Pflichtmenge aus dem separat gelieferten Prüfplan. Jedes Element r aus R verlangt genau einen Verweis mit passender Einsatzgrenze, Fehlwirkung, Erkennung, Testkennung, Ergebnis `pass`, Artefaktkennung und Prüfsumme. Die Prüfsumme muss zugleich dem Digest der fest gebundenen Originaldatei entsprechen. Zusätzliche Einträge sind unzulässig. Die Reihenfolge der eingereichten Zeilen ist unerheblich.
+
+Sei D die Menge direkt verletzter Anforderungen zum gewählten Zeitpunkt. Eine globale Verletzung setzt D auf ganz R. Im Zeitpunkt `revoked` gehört SUMS-03 zu D. Sei A die kleinste Obermenge von D, die mit jedem Vorgänger auch alle von ihm abhängigen Anforderungen enthält. Die Ausgabe nennt A in Planreihenfolge, `matched = |R| − |A|`. Im Referenzfall ist A bei Erfassung leer und nach Widerruf gleich {SUMS-03, SUMS-04}. TQ-01 ist unabhängig von der SUMS-Kette.
+
+`ok` erfordert einen gültigen Auftrag und eine leere Befundliste. Die Auswertung ist auf die Vollständigkeit des synthetischen Profils begrenzt. Es entsteht weder ein Projektzustand noch ein Freigabeereignis.

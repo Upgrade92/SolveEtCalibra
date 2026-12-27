@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.28 · E7 Nachweisindex für Tool-Qualifizierung und SUMS
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 206 von 206 Vertragsfällen bestanden, darunter 25 neue [Tests des Nachweisindex](../tests/qualification-evidence.test.ts). |
+| `npm test` | 434 von 434 Fällen in 34 Dateien im vollständigen Wiederholungslauf mit `--maxWorkers=1` bestanden. Im ersten Lauf überschritt ein bestehender CLI-Test in `check-project.test.ts` bei drei Programmstarts das Zeitlimit von fünf Sekunden. Er bestand einzeln und im Wiederholungslauf bei unverändertem Limit. |
+| `npm run check:qualification` | Bei Erfassung 5/5 mit Exitcode 0. Nach simuliertem Widerruf 3/5 mit Exitcode 2 und `REVOKED` an `SUMS-03`. Ungültige Eingaben liefern Exitcode 1. |
+| `python3 scripts/check-qualification.py` | Der zweite Leser bestätigte das JSON-Schema, fünf Originaldateien und ihre SHA-256-Werte, zwei xCUs im Fahrzeugmanifest, die historische E6-Entscheidung und die Verweise beider ALM-Aufträge. |
+| Frühere Profile | `npm run check:exchange` und die Python-Leser für E6, ALM und den Kalibrierdaten-Rundlauf bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 76 von 76 Browserfällen auf dem Produktionsbuild in einem Durchlauf bestanden. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, Markdown-Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Widerruf.** Der [Referenzindex](../examples/e7/orion-evidence.json) behielt an beiden Prüfzeitpunkten den SHA-256-Wert `ba77e60f766e8966518657da96794c5475785877462e0f8c339edf3d87d481d5`. Der Widerruf von `proof-042` sperrte die Entscheidung und betraf beide Aufträge in `SUMS-04`. Der Werkzeugtest, der beobachtete Iststand und das Manifest blieben zugeordnet.
+
+**Browser und CLI.** Für alle zehn Prüffälle wurden die Indexdateien und die Berichte für beide Zeitpunkte heruntergeladen. Alle 20 Berichte stimmten inhaltlich mit der CLI überein. Die separat berechneten SHA-256-Werte der Downloads und die Exitcodes passten. Die [vier neuen Browserfälle](../e2e/qualification-evidence.spec.ts) prüfen außerdem die Offline-Verfügbarkeit, den DE/EN-Wechsel mit erhaltener Auswahl und den unveränderten Werkstattentwurf. Bei elf Fensterbreiten von 320 bis 1.440 Pixeln trat im Fall der geänderten Software kein horizontaler Überlauf auf.
+
+**Vollständigkeit.** Alle 31 unvollständigen Teilmengen der fünf Pflichtverweise scheiterten. Bei einer zusätzlichen Einzeländerung jedes der 67 skalaren Werte im Index wurde jede Abweichung erkannt. Der gültige Werkzeugbeleg für `ECU_02` konnte kein Fahrzeugmanifest für `GT_EU` ersetzen. Die geänderte Software bei unveränderter RXSWIN löste außerdem die Integrationsregel `GT-02` aus.
+
+**Offen.** Der [Prüfplan](QUALIFICATION_EVIDENCE.md) gilt für synthetische Dateien. Die beiden Zeitpunkte bilden einen vorgegebenen Widerruf ab. Eine unabhängige Prüfung im Zielwerkzeug, eine Bewertung der Werkzeugeignung und die Abnahme des Herstellerprozesses stehen aus.
+
 ## P4.27 · E7 Rundlauf für Kalibrierdaten
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

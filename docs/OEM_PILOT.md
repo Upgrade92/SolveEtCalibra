@@ -8,7 +8,9 @@ Der erste Versuch begleitet den laufenden Prozess lesend. Der Betreiber stellt d
 
 ## Drei Gegenproben mit heutigen Beispielen
 
-| Plausibler, aber falscher Schluss | Was sich bereits kontrollieren lässt | Erwartung an P4.28 |
+Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. Das gemeinsame Projekt und die Rückwärtssuche über mehrere Fahrzeugstände folgen in P4.29.
+
+| Plausibler, aber falscher Schluss | Was sich bereits kontrollieren lässt | Geprüfte Sperre in P4.28 |
 | --- | --- | --- |
 | „Die RXSWIN ist gleich, also gilt die alte Prüfung.“ | Im [Orion-Modell](../examples/e3/orion-model.json) haben `ECM_01-SW1` und `ECM_01-SW2` beide `OR-GT-001`. Nur SW2 verlangt über `GT-02` zusätzlich `THM_01-SW1`. | Geändertes Softwareartefakt und betroffene Nachweise melden. Fehlende Pflicht-xCU sperrt den neuen Stand. Die frühere Entscheidung bleibt rekonstruierbar. |
 | „Revision und Prüfsumme passen, also gehört der Beleg zum jüngsten Import.“ | Der [E6-Export](../examples/e6/orion-responses.json) gehört zu `imp-041`, Version 8. `imp-043`, Version 9 hat dieselbe Revision und dieselbe Nachweisprüfsumme. | Der [ALM-Verweis](ALM_EVENTS.md) bleibt an den historischen Auftrag gebunden. Die falsche Importversion sperrt auch bei gleichem Hash. |
@@ -16,7 +18,7 @@ Der erste Versuch begleitet den laufenden Prozess lesend. Der Betreiber stellt d
 
 ## Versuch mit einem gemeinsamen Datenstand
 
-Für den vorgeschlagenen Schritt P4.29 einen **neuen synthetischen Datensatz** anlegen. Den Ablauf danach in einer benannten Zielwerkzeugversion mit freigegebenem Material unabhängig wiederholen. Die Tabelle definiert die benötigten Verknüpfungen. Welche Stelle die Daten liefert, wird vor dem Versuch bestätigt.
+Für P4.29 einen **neuen synthetischen Datensatz** anlegen. Den Ablauf danach in einer benannten Zielwerkzeugversion mit freigegebenem Material unabhängig wiederholen. Die Tabelle definiert die benötigten Verknüpfungen. Welche Stelle die Daten liefert, wird vor dem Versuch bestätigt.
 
 | Führende Stelle | Eingabe und Bindung | Prüfentscheidung |
 | --- | --- | --- |

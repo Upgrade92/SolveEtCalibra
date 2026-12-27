@@ -1,0 +1,80 @@
+{
+  "profile": "orion-evidence/1",
+  "useCase": "offline-vehicle-review",
+  "subject": {
+    "tenantId": "tenant-orion",
+    "projectId": "orion-gt",
+    "vehicleId": "GT_EU",
+    "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+    "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+    "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+    "buildId": "GT.2026.041",
+    "importId": "imp-041",
+    "version": 8,
+    "decisionId": "release-042",
+    "proofId": "proof-042",
+    "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+  },
+  "withdrawal": {
+    "proofId": "proof-042",
+    "requirement": "SUMS-03"
+  },
+  "requirements": [
+    {
+      "id": "TQ-01",
+      "scope": "ECU_02",
+      "failure": "HIDDEN_RAW_CHANGE",
+      "detection": "COMPARE_RAW",
+      "test": "bench-ecu/1",
+      "artifact": "examples/e7/bench-return.json",
+      "sha256": "a2a16e278ad27e6e32b348e07c19a4dc54fb9a9b030fcbc1e246c0a2ac86f4af",
+      "dependsOn": []
+    },
+    {
+      "id": "SUMS-01",
+      "scope": "GT_EU",
+      "failure": "WRONG_CONFIGURATION",
+      "detection": "CHECK_UNITS",
+      "test": "orion-units/1",
+      "artifact": "examples/e3/orion-pass.json",
+      "sha256": "8ad9d5408d7499604c0c4700ce80c583429a7e68fc6c823678305e1e1e3022c9",
+      "dependsOn": []
+    },
+    {
+      "id": "SUMS-02",
+      "scope": "GT_EU",
+      "failure": "MISSING_DEPENDENCY",
+      "detection": "REPLAY_MODEL",
+      "test": "GT-02",
+      "artifact": "examples/e7/orion-vehicle.json",
+      "sha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+      "dependsOn": [
+        "SUMS-01"
+      ]
+    },
+    {
+      "id": "SUMS-03",
+      "scope": "GT_EU",
+      "failure": "STALE_PROOF",
+      "detection": "MATCH_EXPORT",
+      "test": "orion-sites/1",
+      "artifact": "examples/e6/orion-responses.json",
+      "sha256": "d44e2ed499c65488b713bf1d9047f0a8b91b495bafc5247976403fb49e548e65",
+      "dependsOn": [
+        "SUMS-02"
+      ]
+    },
+    {
+      "id": "SUMS-04",
+      "scope": "GT_EU",
+      "failure": "WRONG_TICKET",
+      "detection": "TRACE_TICKETS",
+      "test": "orion-alm/1",
+      "artifact": "examples/e7/orion-events.json",
+      "sha256": "14edb6a373212f2d7d41b4fe1d959b00da51e61a6c3dec298f3d7f856dfd2ff4",
+      "dependsOn": [
+        "SUMS-03"
+      ]
+    }
+  ]
+}

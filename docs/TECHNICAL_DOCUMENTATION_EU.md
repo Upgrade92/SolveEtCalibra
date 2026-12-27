@@ -98,3 +98,9 @@ Der Browser bietet den gewählten Verlauf und sein Schema zum Download an. Die C
 Die [zweisprachige Kennfeldansicht](EXCHANGE_ROUNDTRIP.md) stellt eine CDFX-Übergabe einem separat beschriebenen synthetischen Rückimport gegenüber. Fachanwender können elf Zellen mit ihrem Rohwert, ihrer Skalierung und der zugehörigen Bedeutung vergleichen. Zuordnung, CDFX und Rückmeldung lassen sich getrennt speichern. Die beiden angezeigten SHA-256-Werte dienen dem späteren Abgleich der übergebenen und zurückgemeldeten Dateien.
 
 Die lokalen Gegenproben behandeln unter anderem vertauschte Achsen, geänderte Texttabellen und einen geänderten Code bei gleichem Anzeigetext. Die Dateiprüfung bestätigt weder die Herkunft einer Beobachtung noch den Betrieb in einem konkreten Zielsystem. Die produktive Übernahme erfordert eine freigegebene Werkzeug- und Versionszuordnung, eine unabhängige Erfassung der Rückwerte und die Bewertung festgestellter Abweichungen. Die Beispiele enthalten keine Betreiber- oder Fahrzeugdaten.
+
+## E7 · Prüfung eines synthetischen Nachweisindex
+
+Der [Index](QUALIFICATION_EVIDENCE.md) bindet im Profil `orion-evidence/1` einen Werkzeugtest und vier fahrzeugbezogene Nachweise. Die Ansicht zeigt die Folgen eines nachträglichen Widerrufs bei unveränderten Indexbytes. Sie prüft keine externen Signaturen und fragt keinen Widerrufsdienst ab. Das Ergebnis bewertet weder einen realen Fahrzeugeinsatz noch die Eignung des Werkzeugs für einen sicherheitsrelevanten Prozess.
+
+Für den [Pilotversuch](OEM_PILOT.md) sind Originale, freigegebene Konfiguration, projektspezifische Fehlerwirkungsanalyse und die unabhängige Bewertung getrennt zu dokumentieren. Eine vollständige Zuordnung im Beispiel ersetzt diese Schritte nicht.
