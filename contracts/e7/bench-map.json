@@ -1,0 +1,19 @@
+{
+  "version": "bench-ecu/1",
+  "xcu": "ECU_02",
+  "a2lSha256": "865aec0c41b9ea961166dbb08079897baf6ff6072037e8064b2321088d59f6f0",
+  "handoffSha256": "ba9f514f472806599c0e2693da43f0fb73b4e64bf751ace9132587b81d7b02d1",
+  "targets": {
+    "Torque[0]": "TQ[0,0]",
+    "Torque[1]": "TQ[1,0]",
+    "Torque[2]": "TQ[2,0]",
+    "Torque[3]": "TQ[0,1]",
+    "Torque[4]": "TQ[1,1]",
+    "Torque[5]": "TQ[2,1]",
+    "Speed[0]": "N[0]",
+    "Speed[1]": "N[1]",
+    "Speed[2]": "N[2]",
+    "Mode": "MODE",
+    "Band": "BAND"
+  }
+}

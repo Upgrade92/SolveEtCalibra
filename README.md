@@ -65,6 +65,20 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
 
+## Kalibrierdaten im Rundlauf
+
+[Kennfeld vergleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&roundtrip=1&lang=de) · [Prüfanleitung](docs/EXCHANGE_ROUNDTRIP.md) · [Zuordnung](contracts/e7/bench-map.json) · [JSON-Schema](contracts/e7/bench-return.schema.json)
+
+Wähle die **300 Nm** im Kennfeld. Bei 1.500 rpm und 30 °C muss `Torque[4]` als `TQ[1,1]` ankommen. Vergleiche Rohwert, Typ, Adresse und Achsen. Wähle anschließend **Gleicher Text, anderer Rohwert**. Beide Seiten zeigen „Hot“, doch der Wechsel von 22 auf 23 bei `Band` stoppt die Prüfung.
+
+Speichere **Übergabe · CDFX** und **Rückimport · JSON**. Unter **Dateien und Prüfsummen** stehen die SHA-256-Werte beider Dateien. Der folgende Aufruf prüft die mitgelieferte Referenz.
+
+```sh
+npm run --silent check:roundtrip -- examples/e7/bench.cdfx examples/e7/bench-return.json
+```
+
+Für die Gegenprobe ersetze den zweiten Pfad durch den Download `bench-return-raw.json`. Erwartet werden `RAW` und Exitcode `2`. Alle elf Fälle nutzen synthetische Daten. Der Gegenimport in INCA und CANape steht aus.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

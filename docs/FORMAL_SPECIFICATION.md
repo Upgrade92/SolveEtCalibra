@@ -210,3 +210,14 @@ Für den [synthetischen Ereignisvertrag](ALM_EVENTS.md) gilt eine feste Zuordnun
 4. Die erste Verletzung beendet den Lauf. Nur die davor bestätigten Meldungen zählen. Es gilt `checked = applied + replays`. Ein erfolgreicher Lauf umfasst alle Eingaben, beide Endzustände und genau vier Erstbuchungen. Wiederholungen sind optional.
 
 Kein Ergebnis dieses Profils kann eine Entscheidung im Projektjournal oder eine Fahrzeugfreigabe erzeugen.
+
+## E7 · Profil `bench-ecu/1`
+
+Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../contracts/e7/bench-map.json) von Quell- auf Zielkennungen. Die Vorbedingung lautet `dom(M) = K`. Ferner müssen alle Zielkennungen verschieden sein. Für den [Rundlauf](EXCHANGE_ROUNDTRIP.md) gelten folgende Bedingungen.
+
+1. Übergabe, A2L und Zuordnung müssen zusammenpassen. Die ursprünglichen Dateibytes von Übergabe und Rückmeldung erhalten jeweils eine eigene SHA-256-Prüfsumme. Die Rückmeldung muss auf die festgelegte xCU, Zuordnungsversion, A2L und Übergabe verweisen.
+2. In der Rückmeldung muss für jedes `k ∈ K` genau ein Eintrag mit Quellkennung `k` vorliegen. Jede Zielkennung darf nur einmal auftreten. Unbekannte oder zusätzliche Einträge sperren den Vergleich. Die Reihenfolge der Einträge ist unerheblich.
+3. Für jede Zelle muss `target = M(k)` gelten. Objektart, Typ, Bytefolge, Adresse, Rohwert, Einheit, Faktor, Offset und Anzeigewert müssen exakt übereinstimmen. Speicherfolge, Dimensionen, Indizes, Achsen und Texttabellen werden in deklarierter Reihenfolge einschließlich ihrer Grenzen, Stützpunkte, Einheiten und Ersatzwerte verglichen.
+4. Eine strukturelle Abweichung stoppt vor dem Zellvergleich. Bei gültiger Struktur zählt `checked` die lückenlos bestätigten Zellen in aufsteigender Adressfolge bis zur ersten Abweichung. Erfolg erfordert alle elf Übereinstimmungen.
+
+Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.

@@ -1,0 +1,162 @@
+.trip-panel .trace-result span,
+.trip-panel .trace-result code {
+  font-size: 13px;
+  font-weight: 600;
+}
+.trip-panel p {
+  min-height: 0;
+}
+.trip-map h2,
+.trip-panel .trace-detail h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.trip-map h2 code {
+  font-size: 13px;
+  color: #526682;
+  margin-left: auto;
+}
+.trip-grid,
+.trip-values {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  grid-template-columns: minmax(70px, 0.65fr) repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.trip-values {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 9px 0;
+}
+.trip-row {
+  display: contents;
+}
+.trip-grid > span,
+.trip-row strong {
+  align-self: center;
+  font-size: 12px;
+  font-weight: 580;
+  color: #475e77;
+  padding-left: 6px;
+}
+.trip-map button {
+  min-height: 41px;
+  padding: 5px;
+  background: #f0f4f9;
+  color: #344963;
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.trip-row button {
+  background: #e1f4ef;
+  color: #00655a;
+  font:
+    600 15px 'IBM Plex Mono',
+    monospace;
+}
+.trip-map button:hover:not(:disabled) {
+  background: #d5ede9;
+  border-color: #4b9d92;
+}
+.trip-map button[aria-pressed='true'] {
+  color: white;
+  background: #006f62;
+}
+.trip-map button.issue {
+  border-color: #b95814;
+}
+.trip-map button.issue[aria-pressed='true'] {
+  background: #a74806;
+  color: white;
+}
+.trip-map small {
+  display: block;
+  color: #546782;
+  line-height: 1.55;
+}
+.trip-properties {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 12px 0 5px;
+}
+.trip-properties th,
+.trip-properties td {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 7px 10px;
+  white-space: normal;
+}
+.trip-properties th {
+  font-weight: 550;
+  color: #506480;
+}
+.trip-properties th:first-child {
+  width: 26%;
+}
+.trip-properties thead {
+  background: #f3f6fa;
+}
+.trip-properties .issue {
+  font-weight: 650;
+}
+.trip-panel details {
+  padding: 14px 10px;
+}
+.trip-hashes summary {
+  color: #006458;
+  font-size: 13px;
+  font-weight: 600;
+}
+.trip-hashes small,
+.trip-hashes code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.trip-hashes small {
+  margin: 12px 0 4px;
+  color: #51627a;
+}
+.trip-hashes code {
+  font-size: 13px;
+}
+@media (max-width: 510px) {
+  .trip-grid {
+    grid-template-columns: 52px repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .trip-map button {
+    font-size: 12px;
+    white-space: normal;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+  .trip-row button {
+    font-size: 14px;
+  }
+  .trip-grid > span,
+  .trip-row strong {
+    font-size: 11px;
+    padding-left: 0;
+  }
+  .trip-properties th,
+  .trip-properties td {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+  .trip-properties th:first-child {
+    width: 29%;
+  }
+  .trip-map h2 code {
+    margin-left: 0;
+  }
+  .trip-panel details {
+    padding: 14px 2px;
+  }
+}

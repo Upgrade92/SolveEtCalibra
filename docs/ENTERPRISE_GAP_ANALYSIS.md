@@ -77,6 +77,10 @@ Die [vier Videoanleitungen](demos/README.md) machen diese Abläufe mit synthetis
 
 Ein bestätigter Import kann mehrere spätere Statusmeldungen auslösen. In der [E7-Gegenprobe](ALM_EVENTS.md) würde eine erneute Anwendung der fünften Zustellung den bereits geprüften Vorgang auf „In Prüfung“ zurücksetzen. Die [Tests](../tests/alm-events.test.ts) trennen daher die wiederholte Antwort zum alten Vorgangsschritt vom aktuell gültigen Stand. Eine neue ID für dieselbe alte Version stoppt den Lauf. Die Entscheidung bleibt an den historischen Import gebunden, selbst wenn ein späterer Import dieselbe Revision und denselben Nachweishash trägt. Echte Zustellung, dauerhafte Zuordnung und Wiederanlauf mit den Zielsystemen sind weiterhin offen.
 
+## E7 · Wenn derselbe Text zwei Rohwerte verdeckt
+
+Die [E4-Texttabelle](EXCHANGE_PROFILE.md) bildet alle Codes von 21 bis 30 auf „Hot“ ab. Eine rein visuelle Abnahme würde beim Wechsel von 22 auf 23 keinen Unterschied erkennen. Der [E7-Vergleich](EXCHANGE_ROUNDTRIP.md) prüft deshalb zusätzlich den konkreten Code, sämtliche Intervalle und den Ersatztext. Bei einem Kennfeld bleibt selbst ein identischer Zellwert unzureichend, wenn die Achsen vertauscht sind. Der getrennte [Python-Leser](../scripts/check-roundtrip.py) prüft die physischen Koordinaten und rekonstruiert das Speicherabbild aus den Rückwerten. Zu G18 fehlen weiterhin unabhängig erhobene Beobachtungen aus den vereinbarten Zielwerkzeugen und die Bewertung durch die Qualitätssicherung.
+
 ## Pilotgespräche und fairer Vergleich
 
 Für ein Erstgespräch je eine konkrete Entscheidung vorführen. In einem domänenübergreifenden Integrationsgespräch (AU) fällt ein fehlendes Steuergerät auf. Im Gespräch zur Build-Automatisierung (BM) scheitert ein ausgetauschtes Manifest. Bei einer Versuchsübergabe (VW) wird der Stand vor den letzten Änderungen reproduziert. Vor einem Pilotversuch sind die reale Topologie, führenden Identifikatoren, genehmigten Werkzeuge, Pflichtberichte und erlaubten Datenflüsse mit dem Betreiber zu klären.

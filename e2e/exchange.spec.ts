@@ -41,6 +41,8 @@ test('E4 · axes, unambiguous verbal editing and a CDFX round trip', async ({ pa
   await btn(page, 'Export').click()
   const xml = await download(page, 'CDFX · Profil 1')
   expect(xml.toString()).toContain('<VT>Drive</VT>')
+  // E7 must accept the unmodified export with the default xCU, including its exact bytes.
+  expect(xml).toEqual(await readFile('examples/e7/bench.cdfx'))
   await btn(page, 'Schließen').click()
   await search.fill('Band')
   await field(page, 'Tabellentext').fill('Hot')

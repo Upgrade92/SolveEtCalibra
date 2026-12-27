@@ -190,3 +190,17 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Zweiter Leser](../scripts/check-alm.py) | Mit Python und JSON Schema 2020-12 die sieben Meldungen gegen das Schema, den E6-Export und die separat aufgeschriebenen vier Übergänge prüfen. |
 
 `npm run check:contract` enthält die E6- und E7-Fälle. Für den gezielten Browserlauf nach dem Build `npm run e2e -- e2e/alm-events.spec.ts` verwenden. [Betriebsgrenzen](ALM_EVENTS.md).
+
+## P4.27 · Rundlauf für Kalibrierdaten
+
+| Ebene | Abnahmekriterium |
+| --- | --- |
+| [E4-Eingaben](../tests/exchange-roundtrip.test.ts) | Aus A2L und HEX die übergebene CDFX bytegleich erzeugen. Auch den [Download aus der Werkstatt](../e2e/exchange.spec.ts) mit der voreingestellten xCU `ECU_02` byteweise vergleichen. Aus den Rückwerten erneut CDFX bilden und mit dem E4-Importer auf dieselben Rohwerte und dieselbe Prüfsumme zurückführen. |
+| Zuordnung | Elf eindeutige Schlüssel und Ziele. Geänderte Reihenfolge oder JSON-Formatierung akzeptieren und den neuen Dateihash ausweisen. Auch eine gemeinsam umgeschriebene Übergabe und Rückmeldung stoppen. |
+| Einzeländerungen | Jeden der 251 skalaren Einträge in den Zellen einschließlich verschachtelter Achsen, Tabellen und Nullwerte einzeln verändern. Alle Änderungen erkennen. Jede der elf Zellen zusätzlich einzeln entfernen, verdoppeln und mit geändertem Rohwert prüfen. |
+| Fachliche Gegenproben | `Band` mit gleichem Text und anderem Code, `Mode` mit verändertem ungenutztem Eintrag und `Torque[4]` mit vertauschten Achsen abweisen. Veränderte Typen, Adressen, Einheiten, Bytefolgen und Skalierungen erkennen. |
+| Dateiprüfung | Begrenzung, eindeutige Schlüssel, Zahlendarstellung und Exitcodes 0, 1 und 2 prüfen. Keine Pfade oder unbekannten Rückwerte ausgeben. Das [veröffentlichte Schema](../contracts/e7/bench-return.schema.json) mit dem vom Prüfer verwendeten Datentyp abgleichen. |
+| [Browser](../e2e/exchange-roundtrip.spec.ts) | Alle elf Elemente auswählen. Beide Dateiprüfsummen mit den Downloadbytes vergleichen. Referenz und geänderten Rohwert in der CLI prüfen. Alle zehn Fehlerfälle in der Ansicht bestätigen. Nach Offline-Einstieg Auswahl, Prüfsummen und JSON beim Sprachwechsel auf 320 Pixeln erhalten. |
+| [Zweiter Leser](../scripts/check-roundtrip.py) | CDFX und HEX unabhängig von TypeScript lesen. Aus den Rückwerten alle 20 Speicherbytes an den Originaladressen rekonstruieren. Koordinaten, physikalische Werte und Tabellenbeschriftungen mit dem XML vergleichen. |
+
+`npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).

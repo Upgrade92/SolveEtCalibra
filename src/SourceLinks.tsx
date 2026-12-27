@@ -14,6 +14,11 @@ export function SourceLinks({ contract = true }: { contract?: boolean }) {
           {tr('ALM-Ereignisse prüfen')}
         </a>
       )}
+      {contract && (
+        <a target="_blank" rel="noopener noreferrer" href={linkTo('./?contract=e7&roundtrip=1')}>
+          {tr('Kalibrierdaten im Rundlauf')}
+        </a>
+      )}
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>

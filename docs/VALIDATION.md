@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.27 · E7 Rundlauf für Kalibrierdaten
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 181 von 181 Fällen bestanden. 108 E6-Fälle, 42 ALM-Fälle und 31 [Rundlauftests](../tests/exchange-roundtrip.test.ts). |
+| `npm test` | 409 von 409 Fällen in 33 Dateien bestanden. |
+| `npm run check:roundtrip` | Die [CDFX-Übergabe](../examples/e7/bench.cdfx) und die [separat erfasste Rückmeldung](../examples/e7/bench-return.json) stimmen in allen elf Zellen überein. Beide SHA-256-Werte stehen im [Prüfprofil](EXCHANGE_ROUNDTRIP.md). |
+| `python3 scripts/check-roundtrip.py` | Der zweite Leser bestätigte das JSON-Schema, den Bezug zur A2L, die Zuordnung und die physikalischen Werte. Die Rekonstruktion aus dem Rückimport ergab alle 20 Kalibrierbytes an ihren ursprünglichen Adressen. |
+| E4, E6 und ALM | `npm run check:exchange` bestätigte HEX und S-Record einschließlich der Patch-Kopien. Die Python-Leser für E6 und ALM bestätigten 18 Antworten, 17 Antwortprüfsummen und sieben ALM-Zustellungen mit vier Statuswechseln. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Das OpenAPI-Dokument blieb bytegleich. |
+| `npm run e2e` | 72 von 72 Browserfällen bestanden. Der lokale Lauf nach der Korrektur der xCU-Kennung wurde nach 65 bestandenen Fällen unterbrochen. Die sieben ausstehenden Fälle liefen anschließend auf demselben Build erfolgreich. Beide Protokolle zusammen decken die vollständige Playwright-Testliste in 20 Dateien ab. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, Markdown-Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Abgleich mit der Werkstatt.** Der erste Entwurf der Übergabe verwendete den A2L-Modulnamen `ECU` auch als xCU-Kennung. Ein zusätzlicher Browserexport mit den Werkstattvorgaben ergab `ECU_02`. Das Beispiel und die Zuordnung verwenden jetzt die tatsächlich exportierte xCU. Der [E4-Browserfall](../e2e/exchange.spec.ts) fordert zusätzlich Bytegleichheit des 2.045 Byte langen Downloads mit der E7-Übergabe. Die A2L und das Verhalten der Werkstatt blieben unverändert.
+
+**Einzeländerungen.** Der Vergleich erkannte Änderungen an jedem der 251 skalaren Einträge in den elf Zellen, darunter alle Bestandteile der beiden Achsen, ungenutzte Tabelleneinträge und explizite Nullwerte. Auch das Entfernen und Verdoppeln jeder Zelle wurde erkannt. Eine gemeinsame Änderung der CDFX und des Rückverweises scheiterte am festgelegten Übergabehash. Eine andere Reihenfolge vollständiger Zeilen war mit neuer Dateiprüfsumme zulässig.
+
+**Offline-Gegenprobe.** Die Werkstatt installierte das Offline-Paket vor dem ersten Aufruf des Rundlaufs. Der Entwurf im Werkstatt-Tab blieb erhalten. Übergabe, Zuordnung und Referenzrückmeldung stimmten byteweise mit den Vorlagen überein. Alle elf JSON-Downloads bestanden die Strukturprüfung. Die CLI erkannte die zehn fachlichen Abweichungen mit den erwarteten Fehlercodes und Zählerständen. Beide SHA-256-Werte je Paar stimmten mit der unabhängigen Berechnung überein.
+
+**Offen.** Das Ergebnis gilt für den synthetischen E4-Korpus und `bench-ecu/1`. Die Beobachtung stammt aus keinem Herstellerwerkzeug. Gegenimporte in konkreten INCA- und CANape-Versionen sowie die unabhängige Abnahme im Betreiberumfeld bleiben erforderlich.
+
 ## P4.26 · E7 Ereignisvertrag für ALM-Brücken
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

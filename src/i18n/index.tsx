@@ -43,7 +43,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const page = url.searchParams.has('film')
       ? 'Videoanleitungen'
       : url.searchParams.get('contract') === 'e7'
-        ? 'ALM-Ereignisse prüfen'
+        ? url.searchParams.get('roundtrip') === '1'
+          ? 'Kalibrierdaten im Rundlauf'
+          : 'ALM-Ereignisse prüfen'
         : url.searchParams.get('contract') === 'e6'
           ? url.searchParams.get('recovery') === '1'
             ? 'Wiederanlauf prüfen'

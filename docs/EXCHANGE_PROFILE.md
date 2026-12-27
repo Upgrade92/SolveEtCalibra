@@ -4,6 +4,8 @@
 
 Alle vier Dateien sind synthetisch und in der Werkstatt unter **Import → E4 · Beispieldateien** verfügbar. Die Werkstatt liest ausschließlich lokale Dateien. Die Beispiele enthalten keine lauffähige Firmware. Für die Erprobung eine Projektkopie verwenden.
 
+Der [E7-Rundlauf](EXCHANGE_ROUNDTRIP.md) verwendet dieselben Eingangsdaten. Er vergleicht die CDFX-Übergabe mit einer getrennten synthetischen Rückmeldung und zeigt, wie ein identischer Anzeigetext einen geänderten Rohwert verdecken kann.
+
 ## Rundlauf in der Werkstatt
 
 1. Als **Kalibrierpilot** zuerst `bench.a2l` als neue xCU-Variante importieren. Die voreingestellte Varianten-ID muss frei sein. Anschließend `values.hex` in diese Variante importieren. Beide Schritte benötigen einen Kommentar.

@@ -92,3 +92,9 @@ Die [Wiederanlaufprüfung](ENTERPRISE_RECOVERY.md) arbeitet mit getrennten synth
 Der [Ereignisvertrag](ALM_EVENTS.md) dient der lokalen Erprobung von Wiederholungen, Quellversionen und Rückverweisen mit synthetischen Vorgängen. Browser und CLI unterscheiden die ursprüngliche Bestätigung vom aktuellen Bearbeitungsstand. Die Beispielentscheidung bleibt an den historischen Import gebunden. Der Status „Geprüft“ bezeichnet nur den ALM-Vorgang. Kein Benutzer erhält durch die Ansicht Rechte in einem Projekt oder Zielsystem.
 
 Der Browser bietet den gewählten Verlauf und sein Schema zum Download an. Die CLI liest eine lokale Beispieldatei und meldet Zähler, erste Fehlerposition und festgelegte Diagnosefelder. Die Herkunft der Ereignisse, ihre Speicherung über Systemausfälle hinweg und die Eignung realer Adapter erfordern eigene Nachweise im Betreiberumfeld. Zugangsdaten und Produktionsereignisse gehören nicht in die öffentliche Prüfung.
+
+## E7 · Austausch von Kalibrierdaten
+
+Die [zweisprachige Kennfeldansicht](EXCHANGE_ROUNDTRIP.md) stellt eine CDFX-Übergabe einem separat beschriebenen synthetischen Rückimport gegenüber. Fachanwender können elf Zellen mit ihrem Rohwert, ihrer Skalierung und der zugehörigen Bedeutung vergleichen. Zuordnung, CDFX und Rückmeldung lassen sich getrennt speichern. Die beiden angezeigten SHA-256-Werte dienen dem späteren Abgleich der übergebenen und zurückgemeldeten Dateien.
+
+Die lokalen Gegenproben behandeln unter anderem vertauschte Achsen, geänderte Texttabellen und einen geänderten Code bei gleichem Anzeigetext. Die Dateiprüfung bestätigt weder die Herkunft einer Beobachtung noch den Betrieb in einem konkreten Zielsystem. Die produktive Übernahme erfordert eine freigegebene Werkzeug- und Versionszuordnung, eine unabhängige Erfassung der Rückwerte und die Bewertung festgestellter Abweichungen. Die Beispiele enthalten keine Betreiber- oder Fahrzeugdaten.

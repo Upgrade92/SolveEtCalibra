@@ -1,0 +1,383 @@
+{
+  "format": "solve-et-calibra/bench-return/1",
+  "mapping": "bench-ecu/1",
+  "xcu": "ECU_02",
+  "a2lSha256": "865aec0c41b9ea961166dbb08079897baf6ff6072037e8064b2321088d59f6f0",
+  "handoffSha256": "ba9f514f472806599c0e2693da43f0fb73b4e64bf751ace9132587b81d7b02d1",
+  "elements": [
+    {
+      "key": "Mode",
+      "target": "MODE",
+      "kind": "VALUE",
+      "type": "SBYTE",
+      "byteOrder": "BYTE",
+      "address": 65568,
+      "raw": 1,
+      "unit": "",
+      "physical": "Drive",
+      "factor": 1,
+      "offset": 0,
+      "layout": "SCALAR",
+      "dimensions": [],
+      "indices": [],
+      "axes": [],
+      "table": {
+        "ranges": [
+          [
+            -1,
+            -1,
+            "Cold"
+          ],
+          [
+            0,
+            0,
+            "Off & idle"
+          ],
+          [
+            1,
+            1,
+            "Drive"
+          ]
+        ],
+        "fallback": null
+      }
+    },
+    {
+      "key": "Band",
+      "target": "BAND",
+      "kind": "VALUE",
+      "type": "SBYTE",
+      "byteOrder": "BYTE",
+      "address": 65569,
+      "raw": 22,
+      "unit": "",
+      "physical": "Hot",
+      "factor": 1,
+      "offset": 0,
+      "layout": "SCALAR",
+      "dimensions": [],
+      "indices": [],
+      "axes": [],
+      "table": {
+        "ranges": [
+          [
+            0,
+            0,
+            "Stop"
+          ],
+          [
+            10,
+            19,
+            "Warm"
+          ],
+          [
+            21,
+            30,
+            "Hot"
+          ]
+        ],
+        "fallback": "Other"
+      }
+    },
+    {
+      "key": "Speed[0]",
+      "target": "N[0]",
+      "kind": "AXIS_PTS",
+      "type": "UWORD",
+      "byteOrder": "LE",
+      "address": 65552,
+      "raw": 100,
+      "unit": "rpm",
+      "physical": 1000,
+      "factor": 10,
+      "offset": 0,
+      "layout": "INDEX_INCR",
+      "dimensions": [
+        3
+      ],
+      "indices": [
+        0
+      ],
+      "axes": [],
+      "table": null
+    },
+    {
+      "key": "Speed[1]",
+      "target": "N[1]",
+      "kind": "AXIS_PTS",
+      "type": "UWORD",
+      "byteOrder": "LE",
+      "address": 65554,
+      "raw": 150,
+      "unit": "rpm",
+      "physical": 1500,
+      "factor": 10,
+      "offset": 0,
+      "layout": "INDEX_INCR",
+      "dimensions": [
+        3
+      ],
+      "indices": [
+        1
+      ],
+      "axes": [],
+      "table": null
+    },
+    {
+      "key": "Speed[2]",
+      "target": "N[2]",
+      "kind": "AXIS_PTS",
+      "type": "UWORD",
+      "byteOrder": "LE",
+      "address": 65556,
+      "raw": 200,
+      "unit": "rpm",
+      "physical": 2000,
+      "factor": 10,
+      "offset": 0,
+      "layout": "INDEX_INCR",
+      "dimensions": [
+        3
+      ],
+      "indices": [
+        2
+      ],
+      "axes": [],
+      "table": null
+    },
+    {
+      "key": "Torque[0]",
+      "target": "TQ[0,0]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65534,
+      "raw": 10,
+      "unit": "Nm",
+      "physical": 10,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        0,
+        0
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 1000
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 10
+        }
+      ],
+      "table": null
+    },
+    {
+      "key": "Torque[1]",
+      "target": "TQ[1,0]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65536,
+      "raw": 20,
+      "unit": "Nm",
+      "physical": 20,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        1,
+        0
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 1500
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 10
+        }
+      ],
+      "table": null
+    },
+    {
+      "key": "Torque[2]",
+      "target": "TQ[2,0]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65538,
+      "raw": 30,
+      "unit": "Nm",
+      "physical": 30,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        2,
+        0
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 2000
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 10
+        }
+      ],
+      "table": null
+    },
+    {
+      "key": "Torque[3]",
+      "target": "TQ[0,1]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65540,
+      "raw": 40,
+      "unit": "Nm",
+      "physical": 40,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        0,
+        1
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 1000
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 30
+        }
+      ],
+      "table": null
+    },
+    {
+      "key": "Torque[4]",
+      "target": "TQ[1,1]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65542,
+      "raw": 300,
+      "unit": "Nm",
+      "physical": 300,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        1,
+        1
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 1500
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 30
+        }
+      ],
+      "table": null
+    },
+    {
+      "key": "Torque[5]",
+      "target": "TQ[2,1]",
+      "kind": "MAP",
+      "type": "UWORD",
+      "byteOrder": "BE",
+      "address": 65544,
+      "raw": 60,
+      "unit": "Nm",
+      "physical": 60,
+      "factor": 1,
+      "offset": 0,
+      "layout": "ROW_DIR",
+      "dimensions": [
+        3,
+        2
+      ],
+      "indices": [
+        2,
+        1
+      ],
+      "axes": [
+        {
+          "kind": "COM_AXIS",
+          "input": "Engine",
+          "ref": "Speed",
+          "unit": "rpm",
+          "value": 2000
+        },
+        {
+          "kind": "FIX_AXIS",
+          "input": "Air",
+          "ref": null,
+          "unit": "°C",
+          "value": 30
+        }
+      ],
+      "table": null
+    }
+  ]
+}

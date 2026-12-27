@@ -57,6 +57,20 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
 
+## Calibration round trip
+
+[Compare the map](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&roundtrip=1&lang=en) · [Mapping](contracts/e7/bench-map.json) · [Return schema](contracts/e7/bench-return.schema.json) · [Contract tests](tests/exchange-roundtrip.test.ts)
+
+Select **300 Nm** at 1,500 rpm and 30 °C. Follow `Torque[4]` to `TQ[1,1]` and compare the raw value, type, address and axes. Then choose **Same text, different raw value**. Both sides display “Hot” for `Band`. The change from 22 to 23 still stops the comparison.
+
+Download **Handoff · CDFX** and **Return · JSON**. Expand **Files and checksums** for both SHA-256 values. Run the command below for the reference pair.
+
+```sh
+npm run --silent check:roundtrip -- examples/e7/bench.cdfx examples/e7/bench-return.json
+```
+
+Replace the second path with your downloaded `bench-return-raw.json` to reproduce `RAW` and exit code `2`. All eleven cases use synthetic data. Validation with specific INCA and CANape versions remains open.
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

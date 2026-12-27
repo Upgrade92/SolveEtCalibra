@@ -101,6 +101,9 @@ export default function AlmGuide() {
           <p>{t.intro}</p>
         </div>
         <div className="contract-links">
+          <a className="trace-link" href={linkTo('./?contract=e7&roundtrip=1')}>
+            {tr('Kalibrierdaten im Rundlauf')} <ArrowRight />
+          </a>
           <button onClick={() => download('alm-events.schema.json', schema)}>
             <FileJson />
             {t.schema}
