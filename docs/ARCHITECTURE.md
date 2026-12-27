@@ -11,6 +11,12 @@ Geplanter Übergang sind versionierte Datenverträge und eine dokumentierte REST
 
 Vor Integration prüfen die Verantwortlichen die Rechte an der konkreten Kombination und die Herkunft aller Beiträge. Bei ungeklärten Rechten bleibt die geschlossene Auslieferung gesperrt. [Lizenzmodell](../COMMERCIAL.md) · [Abnahmebedingungen](PRODUCT_ROADMAP.md)
 
+### Geplante Grenzen für den OEM-Piloten
+
+Der [erste Versuch](OEM_PILOT.md) verarbeitet lesend bereitgestellte Exporte in der Betreiberumgebung. Auftragssystem, PLM, Build-System, Applikationswerkzeug und Prüfstand bleiben für ihre Originale verantwortlich. Der Index referenziert deren konkrete Versionen. Eine separat festgelegte Sollmenge und eine unabhängige Prüfung der Originale begrenzen die Aussage des Index. Echte Belege bleiben privat.
+
+Für den späteren Mehrpersonenbetrieb entscheidet der private Dienst über Berechtigungen und Buchungen. Der Browser hält Entwürfe. Die private Freigabestelle bestätigt den fachlichen Stand, das getrennt verwaltete Archiv belegt die Entscheidung. Der OEM-Signaturdienst verarbeitet nur autorisierte Abbilder. Ein lokal gekoppelter Prüfstandsdienst bekommt eigene Rechte je Gerät und Funktion. Keine dieser Befugnisse folgt aus einem Ticketstatus, einer lokalen Rolle oder einem bestandenen Dateivergleich.
+
 ## C4 · Systemkontext
 
 ```mermaid

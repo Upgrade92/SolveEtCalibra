@@ -1,0 +1,71 @@
+# OEM-Pilot · Eine Änderung bis zum Fahrzeugstand verfolgen
+
+Plan vom 27.12.2026 · [Roadmap](PRODUCT_ROADMAP.md) · [Quellen und offene Fragen](ENTERPRISE_GAP_ANALYSIS.md#oem-vergleich-nach-p427) · [Bisherige Tests](VALIDATION.md)
+
+**Was kann ein zweites Team ohne Hilfe des Autors entscheiden?** Es erhält einen Änderungsauftrag und zwei Fahrzeugstände. Es muss den betroffenen Parameter am richtigen Betriebspunkt finden, den tatsächlich geprüften Stand benennen und erklären, welche erneuten Prüfungen ein widerrufener Bericht auslöst.
+
+Der erste Versuch begleitet den laufenden Prozess lesend. Der Betreiber stellt die zugelassenen Exporte in seiner Umgebung bereit. Das Kundensystem bleibt führend. Keine Rückbuchung, Fahrzeugfreigabe oder Programmierung. Ein positives Ergebnis bedeutet nur, dass die vereinbarten Nachweise für diesen Fall vollständig und widerspruchsfrei sind.
+
+## Drei Gegenproben mit heutigen Beispielen
+
+| Plausibler, aber falscher Schluss | Was sich bereits kontrollieren lässt | Erwartung an P4.28 |
+| --- | --- | --- |
+| „Die RXSWIN ist gleich, also gilt die alte Prüfung.“ | Im [Orion-Modell](../examples/e3/orion-model.json) haben `ECM_01-SW1` und `ECM_01-SW2` beide `OR-GT-001`. Nur SW2 verlangt über `GT-02` zusätzlich `THM_01-SW1`. | Geändertes Softwareartefakt und betroffene Nachweise melden. Fehlende Pflicht-xCU sperrt den neuen Stand. Die frühere Entscheidung bleibt rekonstruierbar. |
+| „Revision und Prüfsumme passen, also gehört der Beleg zum jüngsten Import.“ | Der [E6-Export](../examples/e6/orion-responses.json) gehört zu `imp-041`, Version 8. `imp-043`, Version 9 hat dieselbe Revision und dieselbe Nachweisprüfsumme. | Der [ALM-Verweis](ALM_EVENTS.md) bleibt an den historischen Auftrag gebunden. Die falsche Importversion sperrt auch bei gleichem Hash. |
+| „Beide Einzelprüfungen sind grün, also gehören sie zusammen.“ | Der [E7-Rundlauf](EXCHANGE_ROUNDTRIP.md) prüft elf Elemente von `ECU_02`. Der [E3-Iststand](../examples/e3/orion-pass.json) enthält `ECM_01` und `TCM_01`. | Der Rundlauf darf die Funktion des Werkzeugs belegen. Als Fahrzeugbeleg für diesen Stand ist er unzulässig. Keine Umbenennung oder stillschweigende Zuordnung. |
+
+## Versuch mit einem gemeinsamen Datenstand
+
+Für den vorgeschlagenen Schritt P4.29 einen **neuen synthetischen Datensatz** anlegen. Den Ablauf danach in einer benannten Zielwerkzeugversion mit freigegebenem Material unabhängig wiederholen. Die Tabelle definiert die benötigten Verknüpfungen. Welche Stelle die Daten liefert, wird vor dem Versuch bestätigt.
+
+| Führende Stelle | Eingabe und Bindung | Prüfentscheidung |
+| --- | --- | --- |
+| Änderungsmanagement | Ein ALM-Auftrag mit Version, Begründung, erlaubter Parameterliste, verantwortlicher Person und Abnahmekriterien | Liegt jede Änderung innerhalb des Auftrags? |
+| Fahrzeugarchitektur | PLM-Stücklistenrevision, Markt, Gültigkeit, HW/SW, RXSWIN soweit anwendbar, Sollregelversion und Fahrzeugmenge vor und nach der Änderung | Welche Stände sind betroffen, welche ausdrücklich ausgenommen? |
+| Build und Kalibrierung | Git-Commit, Build-ID, Hashes von Software, A2L und Datensatz, xCU-Revision, Rohwert, Einheit, Achsen und Betriebspunkt | Ist die richtige Zelle am richtigen Softwarestand geändert? |
+| Zielwerkzeug | Version, Konfiguration, Originalübergabe und separat ausgelesener Rückimport mit eigener Prüfsumme | Stimmen Rohwert, Bedeutung, Reifegrad und Pflichtmetadaten überein? Bei fehlender Information bleibt das Ergebnis offen. |
+| Prüfstand | Lauf-ID, Konfiguration, gemessener Stand, Bericht, Gültigkeit, Widerruf, gegebenenfalls MDF4 mit Kanälen und Zeitbasis | Deckt der Bericht genau diese Revision und den geforderten Versuch ab? |
+| Unabhängige Prüfung | Historische Entscheidung, prüfende Stelle, Zeitpunkt, Beleg-ID, Version des Prüfplans und archivierte Eingaben | Lässt sich die Entscheidung mit dem damaligen Kenntnisstand wiederholen? Darf derselbe Beleg heute noch verwendet werden? |
+
+Jeder Verweis führt innerhalb desselben Mandanten und Projekts zum Original und zurück. Eine Stelle außerhalb des erzeugenden Systems legt die erwarteten Zuordnungen, betroffenen Stände und Sperrgründe vorab fest. Sie prüft Originale und Ergebnisse mit einem getrennten Verfahren. Browser und CLI mit demselben Prüfcode zählen für die Unabhängigkeit als eine Implementierung.
+
+**Beispiel für die Rückwärtssuche.** A und B verwenden denselben Pflichtbericht für dieselbe xCU-Revision. C nutzt bereits eine andere Revision mit eigenem Bericht. Nach Widerruf müssen genau A und B als erneut zu prüfen erscheinen. C bleibt unberührt. Die historische Sicht behält die ursprüngliche Entscheidung samt Zeitbezug. Die aktuelle Sicht sperrt die Wiederverwendung des Belegs und nennt Auftrag und Verantwortliche.
+
+## Abnahmebogen für den lesenden Pilotversuch
+
+**Vorab festlegen.** Fachbereich und unabhängige Qualitätssicherung vereinbaren Zielwerkzeug, Versionen, Datenrechte, Referenzverfahren und Messziele. Der Betreiber bestimmt Aufbewahrung, Zugriff, Rückgabe und Löschung. Ohne nutzbares Zielwerkzeug oder unabhängige Sollbefunde bleibt es bei der synthetischen Erprobung.
+
+**Versuchsaufbau.** Sechs gültige Fälle und sechs jeweils einzeln veränderte Gegenfälle. Für jeden Gegenfall gibt es eine passende gültige Kontrolle. Die drei obigen Fehlermuster in das gemeinsame Projekt übertragen. Hinzu kommen vertauschte Kennfeldachsen bei gleichem Zahlenwert, geänderter Rohwert bei gleichem Anzeigetext und ein widerrufener Pflichtbericht. Eine absichtlich fehlende Information muss als offen oder gesperrt erkennbar sein.
+
+Zwei eingewiesene Teams bearbeiten je zwölf Fälle. Pro Fall testet ein Team den heutigen Kundenablauf und das andere SolveEtCalibra. Für die Hälfte der Fälle die Zuordnung tauschen, gültige und fehlerhafte Fälle ausgleichen und die Reihenfolge variieren. Die Prüfer kennen die Sollbefunde vorher nicht. Die Zeit läuft vom Öffnen des Auftrags bis zur dokumentierten Entscheidung einschließlich Rückwärtssuche. Einrichtungsaufwand, Wartezeiten, Rückfragen, manuelle Übertragungen und Abbrüche getrennt erfassen.
+
+| Messgröße | Vorläufiges internes Ziel | Befund vor dem ersten Versuch |
+| --- | --- | --- |
+| Richtige Zuordnung und Entscheidung | 12 von 12 einschließlich aller betroffenen und ausgenommenen Stände. Keine fälschliche Bestätigung und keine pauschale Sperre gültiger Kontrollen. | Offen |
+| Nachvollziehbarkeit | Alle Pflichtverweise in beide Richtungen auflösbar. Identischer historischer Befund nach neuem Build und erneutem Öffnen. | Offen |
+| Nutzen gegenüber dem Kundenablauf | Bei vollständiger und korrekter Auswertung beider Verfahren mindestens 30 % kürzere Medianzeit und keine zusätzlichen manuellen Übertragungen. | Ungemessen |
+| Unabhängigkeit | Fachliche Gegenprüfung der Originale durch ein zweites Team ohne Erläuterung durch den Autor. Werkzeugversionen, Grenzen und Abweichungen protokolliert. | Offen |
+
+Zeitgewinn = 1 − Medianzeit mit SolveEtCalibra / Medianzeit im bisherigen Verfahren. Fehler und Abbrüche nie aus der Bilanz streichen. Bei unvollständigem oder fehlerhaftem Vergleich keinen Geschwindigkeitsvorteil ausweisen. Die Stichprobe entscheidet über einen Folgeversuch. Eine allgemeine Markt- oder Leistungsaussage lässt sich daraus nicht ableiten.
+
+**Entscheidung.** Schon eine falsche Bestätigung, ein unerklärter Datenverlust oder ein unberechtigter Zugriff stoppt den Versuch. Bei korrekter Prüfung ohne Zeitgewinn zuerst den größten manuellen Aufwand untersuchen. Für eine Ausweitung dokumentieren Fachbereich und unabhängige Prüfung die Ergebnisse, offenen Befunde und den ausdrücklich zugelassenen Umfang.
+
+### Protokoll zum Ausfüllen
+
+| Eintrag | Vom Betreiber festzuhalten |
+| --- | --- |
+| Versuch | Datum, Fall-ID, Team, Verfahren, Versionen, Rechte, Ablage der Originale und des vorab fixierten Sollbefunds |
+| Fachliches Ergebnis | Auftrag, Ausgangs- und Zielstand, erwartete und ermittelte Menge, Entscheidung, Sperrgrund, Nachweis-ID |
+| Aufwand | Dauer, Rückfragen, manuelle Übertragungen, Wartezeiten, ggf. Abbruchgrund |
+| Abschluss | Abweichungen, Wiederholungsbedarf, Urteil der unabhängigen Prüfung, Verantwortliche und Umfang des nächsten Versuchs |
+
+Die ausgefüllte Fassung bleibt in der Betreiberumgebung.
+
+## Getrennte Lastprobe vor dem Mehrpersonenbetrieb
+
+Vorgeschlagenes E6-Profil für den privaten Dienst. Zwei Standorte mit je 30 gleichzeitigen Sitzungen im selben Projekt. Ein zweiter Mandant führt parallel Kontrollzugriffe mit identischen fachlichen Kennungen aus. Automatisierte Sitzungen und tatsächlich beteiligte Fachpersonen getrennt ausweisen.
+
+1. Über 30 Minuten bearbeiten die 60 Sitzungen jeweils mindestens zehn Aufträge. Eine Standortverbindung für fünf Minuten unterbrechen. Unabhängige Änderungen und konkurrierende Entwürfe auf derselben Basis gezielt mischen.
+2. Einer Person während der Trennung das Schreibrecht auf eine Kennlinie entziehen. Einen Auftrag nach erfolgter Buchung ohne Empfangsbestätigung wiederholen. Einen Konflikt und einen Freigabebeleg über eine echte Rücksicherung hinweg nachprüfen.
+3. Für jede Auftrags-ID Endzustand, Anzahl dauerhafter Buchungen und Belegzuordnung rekonstruieren. Keine verlorene bestätigte Änderung, keine doppelte Wirkung, keine Fremdauskunft, keine stille Konfliktauflösung. Zugriffe mit entzogenen Rechten bleiben gesperrt.
+4. Latenz bis zur Bestätigung und Zeit bis zum vollständigen Abgleich nach Rückkehr des Netzes getrennt messen. p50, p95, Fehlerrate, Datenvolumen und Spitzenlast festhalten. Betreiber und Fachbereich vereinbaren Grenzen vor dem Lauf. Für die Betriebsabnahme gelten zusätzlich die Lastwiederholungen und Wiederanlaufziele aus [E1 und E8](PRODUCT_ROADMAP.md).

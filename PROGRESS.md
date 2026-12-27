@@ -2,6 +2,8 @@
 
 **PHASE_4_HARDENING** · Nächster Schritt `P4.28 tests/qualification-evidence.test.ts`
 
+**Planung nach P4.27** · [OEM-Vergleich](docs/ENTERPRISE_GAP_ANALYSIS.md#oem-vergleich-nach-p427) und [Produktplan](docs/PRODUCT_ROADMAP.md) um sechs Arbeitsbereiche ergänzt. Der [erste Pilotversuch](docs/OEM_PILOT.md) verfolgt einen Auftrag bis zum unabhängig geprüften Fahrzeugstand. P4.28 bleibt offen. Der durchgängige Referenzfall P4.29 ist vorgeschlagen. Die Messziele sind noch nicht erhoben.
+
 ## Protokoll
 
 - **P0.1** Systemkontext, Worker-Verträge, SQLite-DDL und Zustandsautomaten erfasst.

@@ -6,7 +6,7 @@ Ein Kalibrierverantwortlicher muss bei der Übergabe eines Winterversuchs erklä
 
 ## Evidenz und Grenzen
 
-Primärquellen aus der Recherche vom 22.12.2026. **Herstellerangaben** beschreiben angebotene Funktionen. **Praxisberichte** dokumentieren öffentlich beschriebene Arbeitsweisen. **Referenzen** liefern Begriffe und Prüffragen. **Messungen** betreffen den verlinkten Entwicklungsstand. Alle Zielwerte und Prioritäten im Plan sind eigene Vorschläge.
+Recherche vom 22.12.2026 mit Ergänzungen vom 27.12.2026. **Herstellerangaben** beschreiben angebotene Funktionen. **Praxisberichte** dokumentieren öffentlich beschriebene Arbeitsweisen. **Referenzen** liefern Begriffe und Prüffragen. **Messungen** betreffen den verlinkten Entwicklungsstand. Alle Zielwerte und Prioritäten im Plan sind eigene Vorschläge.
 
 | ID | Quelle und Fundstelle | Öffentliche Beobachtung | Grenze der Ableitung |
 | --- | --- | --- | --- |
@@ -80,6 +80,37 @@ Ein bestätigter Import kann mehrere spätere Statusmeldungen auslösen. In der 
 ## E7 · Wenn derselbe Text zwei Rohwerte verdeckt
 
 Die [E4-Texttabelle](EXCHANGE_PROFILE.md) bildet alle Codes von 21 bis 30 auf „Hot“ ab. Eine rein visuelle Abnahme würde beim Wechsel von 22 auf 23 keinen Unterschied erkennen. Der [E7-Vergleich](EXCHANGE_ROUNDTRIP.md) prüft deshalb zusätzlich den konkreten Code, sämtliche Intervalle und den Ersatztext. Bei einem Kennfeld bleibt selbst ein identischer Zellwert unzureichend, wenn die Achsen vertauscht sind. Der getrennte [Python-Leser](../scripts/check-roundtrip.py) prüft die physischen Koordinaten und rekonstruiert das Speicherabbild aus den Rückwerten. Zu G18 fehlen weiterhin unabhängig erhobene Beobachtungen aus den vereinbarten Zielwerkzeugen und die Bewertung durch die Qualitätssicherung.
+
+## OEM-Vergleich nach P4.27
+
+[Geprüfte Ausgangsversion](https://github.com/Upgrade92/SolveEtCalibra/tree/7d243e78792cf7ac1d1fc142c26130a76db06dec) · [Produktplan](PRODUCT_ROADMAP.md) · [Pilotversuch](OEM_PILOT.md)
+
+**Welche Arbeit würde ein Team tatsächlich anders machen?** Eine Kalibrierung entsteht im Applikationswerkzeug. Bei der Übergabe muss ein anderes Team erklären können, welche Fahrzeugstände von einer Änderung betroffen sind und welcher Nachweis noch gilt. Dafür vergleichen wir die folgenden Aufgaben getrennt. Die Quellen belegen den angebotenen Umfang, keine gemessenen Unterschiede zu SolveEtCalibra.
+
+| Aufgabe und Herstellerbeleg | Konsequenz für den Pilotversuch |
+| --- | --- |
+| [AVL CRETA](https://www.avl.com/en-at/testing-solutions/all-testing-products-and-software/connected-development-software-tools/avl-creta) beschreibt die Zuordnung zur Fahrzeugrevision, Variantenprüfung und Einbindung in CI/CD. | Eine Revision mit unveränderter RXSWIN ändern. Im automatischen Prüflauf und bei der zweiten Person müssen dieselben zusätzlich betroffenen Steuergeräte erscheinen. |
+| [Vector vCDM](https://www.vector.com/de/product/vcdm/) beschreibt verteilte Teams, Arbeitspakete, Parameterberechtigungen und die Migration auf eine neue A2L. | Bei einer A2L-Änderung dürfen frühere Rechte und Prüfungen nicht unbesehen auf gleichnamige neue Parameter übergehen. Zwei Standorte, Rechteentzug und Rücksicherung im selben Versuch prüfen. |
+| [ETAS INCA](https://www.etas.com/en/products-services/data-acquisition-processing-tools/software-products/inca-software-products/) umfasst Messung, Applikation und Flashen. [EHANDBOOK](https://ehandbook.etas.com/docs/ehandbook/12.2/tutorials-nav/interoperability_with_ETAS_INCA.html) zeigt INCA-Werte im Funktionsmodell. | Den Anwender vom geänderten Parameter zur passenden Funktionsdokumentation, zum Messkanal und zum Prüfbericht führen. Bei anderer Modellversion den Verweis als ungeklärt ausweisen. |
+| ETAS beschreibt [INCA eCDM](https://www.etas.com/de/produkte-und-dienstleistungen/tools-zur-datenerfassung-und-verarbeitung/software-products/inca-software-produkte/ecdm/) als Schnittstelle zu zentralen Speichern. [INCA-QM-BASIC](https://docs.etas.com/inca/docs/V7.6/EN/Subsystems/qmbasic/Content/Topics/KON_Uebersicht_PaCo.htm) und [CANape, S. 18](https://www.vector.com/dam/jcr%3A67ae5dbf-fe3c-4ea5-8008-d285fa47eeb2/CANape_ProductInformation_EN.2026-06-29-07-00-35.pdf#page=18) beschreiben Metadaten beim Dateiaustausch. | Zuerst den Dateirundlauf mit Reifegrad und Kommentaren abnehmen. Parallel API-Zugang, unterstützte Versionen, Rechte und Lizenz für eCDM klären. Die öffentliche Beschreibung belegt keine Kompatibilität mit unserem Profil. |
+
+### Sechs offene Entscheidungen
+
+| Bereich | Beobachtung im Repository | Was den Befund widerlegen oder schließen würde |
+| --- | --- | --- |
+| [Synchronisation](PRODUCT_ROADMAP.md#offline-entwürfe-und-verbindliche-synchronisation) · G14, G16, G17 | [SQLite im Browser](../src/storage.ts) nutzt OPFS oder IndexedDB. Der [E6-Vertrag](ENTERPRISE_CONTRACT.md) beschreibt fünf Pfade für bereits hinterlegte Artefakte. Transport der Dateien und Abgleich lokaler Entwürfe sind offen. | Echte parallele Sitzungen mit getrennten Mandanten. Auftrag, Datenbank, Bestand der Dateien und Journal nach Ausfall und Wiederholung unabhängig abgleichen. |
+| [Identität](PRODUCT_ROADMAP.md#identität-und-unabhängig-prüfbares-journal) · G15 | [Lokale Rollen](../src/core.ts) und [synthetische Entscheidungen](../contracts/e6/orion-plan.ts) belegen keine Identität. Eine neu geschriebene, in sich konsistente Historie braucht eine unabhängige Vergleichsquelle. | Rechteentzug vor der Buchung, ausgetauschter Beleg und verkürztes Journal nach Rücksicherung werden auch bei plausiblen API-Antworten erkannt. |
+| [A2L und Abbilder](PRODUCT_ROADMAP.md#seriendaten-aus-a2l-und-vollständigen-abbildern) · G09–10 | [parseA2L und readImage](../src/formats.ts) verlangen direkte Ablagen und beim Werteimport vollständige Zuordnung aller gelieferten Bytes. Der [Decoder](../src/image.ts) begrenzt das Bild auf 2.000.000 Bytes. [SEC-CDFX/1](EXCHANGE_PROFILE.md) braucht die eigene Erweiterung `sec-data`. | Ein unabhängiger Leser bestätigt Adressen, Achsen, Rohwerte und Qualitätsdaten eines vereinbarten Zielprofils. Nicht rekonstruierbare Werte bleiben ausdrücklich ungeklärt. |
+| [OEM-Signatur](PRODUCT_ROADMAP.md#integritätsprüfung-und-oem-signatur-für-hex-und-s19) · G09, G15 | [patchImage](../src/patch.ts) prüft `unsigned === true`. Das ist eine Erklärung des Bedieners. Die Kontrolle der Satzprüfsummen erkennt keine OEM-Signatur oder deren Abdeckung. | Nur eine autorisierte Herstellerkette darf ein geschütztes Zielabbild erzeugen. Ein zweiter Prüfer kontrolliert das Endprodukt einschließlich aller erlaubten Änderungen. |
+| [Prüfstand](PRODUCT_ROADMAP.md#messung-und-gerätezugriff-in-getrennten-stufen) · G13 | [Prüfberichte](VARIANT_SERIES.md) sind an Revisionen gebunden. Der Hash einer Messdatei allein zeigt weder die angeschlossene ECU noch die aktive Speicherseite oder den Messzeitpunkt. | Ein unabhängiger Prüfstandsversuch erkennt die falsche ECU, einen Seitenwechsel und alte Messwerte trotz korrekter Dateiprüfsumme. |
+| [Integration und Qualifizierung](PRODUCT_ROADMAP.md#live-anbindungen-und-qualifizierungspaket) · G08, G10, G18 | [ALM](ALM_EVENTS.md) prüft synthetische Zustellungen. [E7](../contracts/e7/bench-map.json) beschreibt `ECU_02`. Im [Orion-Iststand](../examples/e3/orion-pass.json) kommen nur `ECM_01` und `TCM_01` vor. | Zwei gültige, sachlich getrennte Nachweise als Paar zurückweisen. Ein gemeinsames Referenzprojekt von Auftrag bis Fahrzeug beidseitig auflösen und anschließend am Zielsystem unabhängig wiederholen. |
+
+### Bezugspunkte für die Abnahme
+
+- [ASAM MCD-2 MC, Syntax und Schlüsselwörter](https://www.asam.net/standards/detail/mcd-2-mc/wiki/) beschreibt `/include`, Achsen, Masken und Umrechnungen. [ASAM CDF](https://www.asam.net/standards/detail/cdf/) berücksichtigt auch Qualitäts- und Prozessdaten. Version und unterstützte Teilmenge vorab festlegen.
+- [ASAM XCP](https://www.asam.net/standards/detail/mcd-1-xcp/), [UDS-Sitzung und Transport](https://www.iso.org/standard/77322.html) und [ASAM MDF](https://www.asam.net/standards/detail/mdf/) betreffen getrennte Teile des Prüfstands. Ein lesbares Messarchiv belegt keinen funktionierenden Gerätezugriff.
+- [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [WebAuthn](https://www.w3.org/TR/webauthn-3/) und [NIST SP 800-53 Rev. 5, AU-9](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) dienen als Entwurfsreferenzen für Anmeldung, vorgangsgebundene Bestätigung und geschützte Protokollierung. Die Freigabepolitik legt der Betreiber fest.
+- [UN R156, 7.1.1–7.1.2 in der EU-Veröffentlichung 2021/388](https://eur-lex.europa.eu/eli/reg/2021/388/oj/eng/pdf#page=5) betrifft das Änderungsmanagement des Herstellers. [ISO 26262-8:2018](https://www.iso.org/standard/68390.html) behandelt unter anderem Vertrauen in den Werkzeugeinsatz. [Automotive SPICE 4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) liefert Prüffragen zu Änderungsanträgen (SUP.10), Konfigurationen (SUP.8) und Auslieferung (SPL.2). Die projektspezifische Bewertung erfordert die maßgeblichen Ausgaben und die zuständigen Fachstellen.
 
 ## Pilotgespräche und fairer Vergleich
 

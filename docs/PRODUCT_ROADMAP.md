@@ -1,6 +1,6 @@
 # Produktplan · Von der Vorführung zum belastbaren Pilotbetrieb
 
-[Belege und 18 Fehlerbilder](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
+[OEM-Pilot und Abnahmebogen](OEM_PILOT.md) · [18 Ausgangsbefunde und OEM-Vergleich](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
 
 ## Stand am 27.12.2026
 
@@ -10,7 +10,17 @@ Die lokale Werkstatt einschließlich der Austauschfunktionen ist auf Deutsch und
 
 ## Priorisierung
 
-**Erstes Ziel ist ein nachvollziehbarer Fahrzeugstand.** In einer kurzen Vorführung muss ein zweites Team eine ausgelassene xCU finden, die betroffenen Revisionen samt Prüfentscheidung nachvollziehen und den exportierten Nachweis lokal reproduzieren können. Diese Kette verbindet Kalibrierung, Fahrzeugverantwortung und Build-Pipeline. Sie ist mit der vorhandenen Offline-Architektur prüfbar. P4.19 trennt die benötigten Arbeitsprojekte und Beispielstände im Browser.
+**Erster OEM-Pilot · Eine Änderung vom Auftrag bis zum unabhängig geprüften Fahrzeugstand nachweisen.** Ein zweites Team soll ohne Rückfrage beim Autor bestimmen, was sich geändert hat, welche Fahrzeuge betroffen sind und welcher Prüfbericht für welchen Stand gilt. Auch nach einem neuen Build muss die frühere Entscheidung reproduzierbar bleiben. Die Gegenprobe beginnt beim widerrufenen Bericht und führt zurück zum Auftrag.
+
+Der geplante [Pilotversuch](OEM_PILOT.md) läuft zunächst lesend neben dem führenden Kundenprozess. INCA oder CANape bleiben am Arbeitsplatz im Einsatz. Wir messen Zeit bis zur richtigen Entscheidung, Fehlentscheidungen und manuelle Übertragungen. Verbindliche Freigaben, Rückmeldungen an Kundensysteme und Hardwarezugriff erfordern jeweils eine eigene Abnahme. Die [Herstellerquellen und sechs offenen Entscheidungen](ENTERPRISE_GAP_ANALYSIS.md#oem-vergleich-nach-p427) begründen die Auswahl.
+
+| Reihenfolge | Öffentliche Entwicklung | Privater Praxisnachweis | Entscheidungsgrenze |
+| --- | --- | --- | --- |
+| 1 · P0 · Belegkette | P4.28 Nachweisindex, danach P4.29 ein durchgängiger Referenzfall | Fachbereich und unabhängige Prüfung legen einen Auftrag, zwei Stände, Quellversionen, Sollbefunde und Datenrechte fest. | Ein vollständiger, aber fremder Beleg muss scheitern. |
+| 2 · P0 · Erster Gegenimport | E4 gezielt um die im Korpus fehlenden Konstruktionen erweitern. | Eine benannte Version von INCA **oder** CANape, ein führendes Auftragssystem und eine PLM-Baseline im Lesebetrieb prüfen. E6 mit zwei Mandanten parallel aufbauen. | Ohne originale Rückmeldung bleibt der Werkzeugvergleich offen. Der zweite Werkzeugpfad braucht eine eigene Abnahme. |
+| 3 · P0 vor Mehrpersonenbetrieb | E6-Vertrag und Gegenproben mit den benötigten Rechten und Entwürfen fortschreiben. | Identität, Synchronisation mit mindestens 50 Personen, Archiv und Rücksicherung nachweisen. Erst danach die freigegebenen Rückmeldungen ins Auftragssystem aktivieren. | Kein Berechtigungsverlust, Konflikt oder Ausfall darf zu einer stillen Buchung führen. |
+| 4 · Profilabhängig | Synthetische Mess- und Integritätsbelege prüfen. | Messdatei, lesender Prüfstand, autorisierte Image-Erstellung und Programmierung einzeln abnehmen. | Der Dateipilot benötigt keinen Schreibzugriff auf eine ECU. Ein Pilot mit Gerätezugriff braucht alle dafür einschlägigen Nachweise. |
+| 5 · P0 vor Übergabe | Freigegebene Schnittstellen und Negativfälle reproduzierbar halten. | Unabhängige Bewertung für den Einsatzfall und E8-Betriebsübung im vereinbarten Umfang. | Ausschlüsse bleiben im Abnahmebericht und in den tatsächlich verfügbaren Funktionen sichtbar. |
 
 Ein belegter falscher Stand oder drohender Datenverlust hat Vorrang. Dann folgen Voraussetzungen für den nächsten Versuch. Bei gleichem Risiko hat der kürzere unabhängig prüfbare Weg Vorrang. Alle Grenzwerte sind interne Abnahmeziele.
 
@@ -80,6 +90,19 @@ Für jede Etappe dokumentiert die zuständige Stelle den geprüften Commit, Eing
 
 Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 100 % der vereinbarten Rohwerte und Adressen exakt. Ein unveränderter Durchlauf muss bytegleich sein. Originaldatei erhalten. Der gewöhnliche Export erzeugt ein neues Parameterabbild. Die optionale Patch-Kopie ist ein getrennter Vorgang und verlangt einen freigegebenen Stand sowie explizit geklärte Signaturabdeckung. Ein Fahrzeugzugriff ist außerhalb des Umfangs.
 
+### Seriendaten aus A2L und vollständigen Abbildern
+
+**Geplant nach dem gemeinsamen Referenzfall.** Formatverantwortliche und Referenzlabor inventarisieren je Zielversion den freigegebenen Korpus. Sie zählen vollständig lesbare, eindeutig schreibbare und abgewiesene Parameter getrennt, einschließlich der Gründe und der Gesamtmenge. Zuerst die Konstruktionen bearbeiten, die den ersten Gegenimport blockieren. Für jedes neue Profil gelten die obigen Gegenproben. Profil 1 bleibt reproduzierbar.
+
+| Erweiterung | Nachweis | Stopp |
+| --- | --- | --- |
+| A2L aus mehreren Dateien | `/include` ausschließlich innerhalb eines explizit gelieferten Dateisatzes auflösen. Dateihashes, Reihenfolge, Modul und Quellort erhalten. `#include` nur als gesondert belegten Lieferantendialekt zulassen. | Fehlende oder doppeldeutige Quelle, Pfad außerhalb des Pakets, Zyklus, überschrittenes Größen- oder Tiefenlimit. Kein Netzabruf. |
+| Partial-Image-Import | HEX/S19 und später Binärdateien mit bestätigter Basis und Segmentkarte zunächst schreibgeschützt lesen. Pro Segment Parameter, fremde Bereiche und Lücken ausweisen. Codebytes bleiben außerhalb des Projekts. Große Bilder mit Speicherbudget prüfen. | Falsches Ziel, Überlappung oder Lücke in einem benötigten Wert. Kein Auffüllen mit Nullen, keine Lockerung von `readImage` für normale Werteimporte. |
+| `STD_AXIS` und `RECORD_LAYOUT` | Zuerst direkte eingebettete Achsen, dann variable Anzahlen, Ausrichtung, Reserven und indirekte Adressierung. Aufgelöste Positionen, Grenzen und beide Bytefolgen gegen unabhängig ermittelte Speicherpläne prüfen. | Ein Zähler verschiebt Werte über das Segmentende, ein Zeiger ist unklar oder eine Achse vertauscht. Keine Speicherung auf Verdacht. |
+| `BIT_MASK` und `FORMULA` | Gemeinsam genutzte Bytes mit disjunkten Masken prüfen. Nachbarbits müssen erhalten bleiben. Formeln mit begrenzter Grammatik ohne Codeausführung auswerten. Nur bei eindeutiger geprüfter Rückrichtung schreiben. | Überlappende Bitrechte, unzulässiger Ausdruck, ungültiger Zahlenbereich oder mehrdeutige Inverse. Bei fehlender Rückrichtung höchstens lesend anzeigen. |
+
+Der Gegenimport prüft zusätzlich die Übertragung von Reifegrad, Kommentaren und Prozessdaten. Ein gesondertes Austauschprofil für Fremdwerkzeuge muss die tatsächlich gelesenen Daten auch ohne `sec-data` belegen können. Ein fehlender Rohwert bei mehrdeutigem Text darf nicht aus der ursprünglichen Übergabe ergänzt werden. Der [bisherige Rundlauf](EXCHANGE_ROUNDTRIP.md) bleibt eine synthetische Kontrolle.
+
 ## E4.5 · Automatisiertes Video-Onboarding und Guided Tour
 
 **Umfang.** Interaktive Schritt-für-Schritt-Hilfe mit einzeln anwählbaren Kapiteln in der UI. Playwright führt Winterversuch, Delta-Merge, lokale SUMS-Freigabe und Wiederherstellung in frischen Profilen aus. Aufnahme, Text und Kapitelmarken verwenden denselben Ablauf. Einstieg über README und Werkstatt, ohne automatische Videodownloads.
@@ -120,6 +143,24 @@ Die versionierte REST-API mit OpenAPI, Fehlerkatalog, Autorisierung, Idempotenz,
 
 **Stopp.** Fremdzugriff, ungeprüfte Identität, ersetzbare Entscheidung, fehlende Nachprüfung oder stiller Konflikt. Bei Ausfall des Identitäts- oder Signaturdienstes keine Freigabe.
 
+### Offline-Entwürfe und verbindliche Synchronisation
+
+**Privater Dienst · Betreiber und Plattformteam.** Entwurf für den Pilotbetrieb ist eine transaktionale Datenbank, vorzugsweise PostgreSQL, mit versioniertem Artefaktspeicher. Die Sprache des Dienstes bleibt offen. Der [Vertrag 1.0.0](ENTERPRISE_CONTRACT.md) setzt vorhandene Artefakte voraus. Übergabe, Empfangsbestätigung, Rechte und Abruf von Änderungen seit einem bestätigten Stand benötigen eine versionierte Ergänzung.
+
+1. Der Client hält Offline-Entwürfe mit Ausgangsrevision, Auftrags-ID, Schema und Änderungsliste lokal. Bei Wiederverbindung zuerst den aktuellen Stand abrufen. Eine unveränderte Wiederholung muss denselben Ausgang liefern, sofern die Person noch berechtigt ist.
+2. Der Dienst prüft rollenbasierte Rechte (RBAC) und Geltungsbereich für Lesen, Ändern, Prüfen, Freigeben und Exportieren bis zu Mandant, Projekt, Fahrzeug, xCU, Funktionsgruppe und Kennlinie. Gemeinsame Achsen und abhängige Parameter einbeziehen. Fehlende Rechte sperren die gesamte Sammeländerung.
+3. Der Dienst bestätigt erst nach dauerhafter Speicherung von Stand, Wiederholungsschutz und Journalverweis. Veraltete Basis führt zum expliziten Konflikt. Beide Entwürfe erhalten und den Dreiwegevergleich mit neuer Auftrags-ID erneut einreichen. Eine Änderung am Schema verlangt eine neue Zuordnung.
+
+**Abnahme.** Zwei Standorte, zwei Mandanten, mindestens 50 gleichzeitig aktive Personen. Lastprofil, Netzwerkunterbrechung und Antwortverlust nach Buchung gemäß [Pilotversuch](OEM_PILOT.md) prüfen. Die bestehende [Folge mit 18 Antworten](ENTERPRISE_CONFORMANCE.md) und die [vier Wiederanlaufzustände](ENTERPRISE_RECOVERY.md) zusätzlich aus echter Betreiberbeobachtung rekonstruieren. Jede Doppelbuchung, verlorene bestätigte Änderung oder mandantenfremde Information stoppt die Abnahme.
+
+### Identität und unabhängig prüfbares Journal
+
+**Privater Dienst · Identitätsbetrieb und unabhängige Prüfung.** OIDC zuerst, SAML über eine vom Betreiber freigegebene Föderation bei Bedarf. Stabile Personenkennung und aktuelle Rechte am Entscheidungszeitpunkt prüfen. Personenbestätigung über WebAuthn und ein betreiberseitiger Signaturdienst mit Smartcard oder HSM, etwa über PKCS#11, sind getrennt zu bewertende Profile. Ein geforderter Hardwarebezug braucht einen eigenen Nachweis. Die lokale Rolle „Type Approval Authority“ bleibt eine Simulation.
+
+Entscheidungen nur an ein fortlaufendes Serverjournal anhängen (Append-only). Korrekturen und Widerrufe ergänzen die Historie. Unabhängig verwaltete unveränderliche Archivkopien, signierte Prüfpunkte, getrennte Administration, Aufbewahrungsregeln und einen extern ausführbaren Prüfer vorsehen. Nach Rücksicherung die letzte bekannte Folge einschließlich offener Vorgänge mit dem Archiv abgleichen.
+
+**Abnahme und Stopp.** Eine Person verliert während der Offline-Phase ihre Rechte. Ein Administrator ersetzt einen Eintrag, kürzt das Journal oder spielt eine ältere Sicherung ein. Der Prüfer muss jede Abweichung erkennen. Bei fehlender unabhängiger Bestätigung bleibt die betroffene Freigabe gesperrt. Schlüsselwechsel darf die historische Nachprüfung nicht verhindern. Die Signatur einer Entscheidung und die Signatur eines Firmwareabbilds haben verschiedene Zwecke und Berechtigungen.
+
 ## E7 · Ökosystem-Brücken und Tool-Qualifizierung
 
 **P4.26 · Öffentlicher Ereignisvertrag.** Die [Vertragstests](../tests/alm-events.test.ts) binden beide synthetischen Vorgänge an Mandant, Projekt, Revision, Quellversion und den historischen E6-Nachweis. [Browser](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&lang=de) und [CLI](ALM_EVENTS.md) bestätigen sieben Zustellungen mit genau vier Statuswechseln. Dieselbe Meldung erhält auch nach einem weiteren Wechsel ihre ursprüngliche Bestätigung. Neue IDs für veraltete oder belegte Versionen, Lücken, fehlende Zuordnung, veränderte Wiederholungen und falsche Nachweise stoppen die Prüfung. Keine Meldung kann eine Fahrzeugfreigabe erteilen. Jira- und Codebeamer-Anbindung, Zugangsdaten, Webhook-Betrieb und Zielsystemabnahme bleiben privat.
@@ -127,6 +168,10 @@ Die versionierte REST-API mit OpenAPI, Fehlerkatalog, Autorisierung, Idempotenz,
 **P4.27 · Rundlauf für Kalibrierdaten.** Die [Tests](../tests/exchange-roundtrip.test.ts) erzeugen aus dem [E4-Korpus](EXCHANGE_PROFILE.md) die CDFX-Übergabe und vergleichen sie mit einem separat erfassten synthetischen Rückimport. [Kennfeldansicht](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&roundtrip=1&lang=de) und [CLI](EXCHANGE_ROUNDTRIP.md) prüfen elf Zuordnungen einschließlich Typ, Rohwert, Einheit, Achsen und Texttabellen. Ein optionaler zweiter Leser rekonstruiert alle 20 Speicherbytes. Die Ausgabe hält beide Dateiprüfsummen fest. Unbekannte Versionen, falsche Bindungen, fehlende, zusätzliche oder doppelte Einträge und Bedeutungsänderungen stoppen den Lauf. Die privaten Adapter und reale Gegenimporte in vereinbarten INCA- und CANape-Versionen sind separat abzunehmen.
 
 **P4.28 · Nachweisindex für Tool-Qualifizierung und SUMS.** In `tests/qualification-evidence.test.ts` mit einem rein synthetischen Einsatzfall beginnen. Eine versionierte Zuordnung soll Einsatzgrenze, Anforderung, Fehlwirkung, Erkennungsmaßnahme, Test, Ergebnis und Artefaktprüfsumme verknüpfen. Änderungen an RXSWIN, Softwarestand und Prüfnachweis müssen die betroffenen Verweise sichtbar machen. Fehlende, mehrdeutige, veraltete oder widersprüchliche Belege sperren die Vollständigkeitsbestätigung. Auch ein vollständiger Index erteilt keine Qualifikation oder Freigabe. Projektspezifische Bewertungen, Originalbelege und die unabhängige Abnahme bleiben privat.
+
+Erster Gegenfall für P4.28 ist der gültige [Rundlauf für ECU_02](../contracts/e7/bench-map.json) als unzulässiger Nachweis für [GT_EU](../examples/e3/orion-pass.json). Weitere Gegenproben betreffen dieselbe RXSWIN bei anderer Software, einen falschen Import trotz gleichen Revisionshashs und einen nachträglichen Widerruf. Die Sollmenge kommt aus einer getrennt kontrollierten Vorgabe. Ein fehlender Pflichtbeleg darf nicht durch Kürzen des Index verschwinden.
+
+**Vorschlag für P4.29 · Ein Auftrag, zwei Fahrzeugstände.** Nach P4.28 mit `tests/change-trace.test.ts` beginnen. Einen neuen, durchgängig passenden synthetischen Fall für Auftrag, Software-Build, PLM-Stückliste, A2L, Parameteränderung, Rückimport, Prüfbericht und Entscheidung anlegen. Vorwärts und rückwärts gegen die [Sollfälle des Pilotversuchs](OEM_PILOT.md) prüfen. Bisherige Referenzdateien unverändert lassen. Der unabhängige Gegenimport im Zielwerkzeug bleibt ein separater privater Nachweis.
 
 **Umfang.** Pro Zielversion dokumentierte Import-/Export-Adapter für vereinbarte INCA- und CANape-Austauschformate. Jira- und Codebeamer-Webhooks mit Ereignis-ID, Rückverweis, Wiederholungs- und Fehlerbehandlung. Versions-, Feld- und Einheitenzuordnungen sowie erlaubte Datenflüsse vorab freigeben.
 
@@ -136,12 +181,39 @@ Das Vorlagenpaket umfasst Einsatzgrenzen, Fehlerwirkungsanalyse, Begründung von
 
 **Stopp.** Stiller Datenverlust, unkontrollierter Statuswechsel, offene kritische Abweichung, fehlende unabhängige Bewertung oder unbelegte Qualifikationsbehauptung.
 
+### Live-Anbindungen und Qualifizierungspaket
+
+| Arbeitspaket | Abnahme im Betreiberumfeld | Stopp |
+| --- | --- | --- |
+| ALM, Git und PLM | Ein führendes System je Feld festlegen. Zuerst einen Auftrag aus Jira, Codebeamer oder Polarion und den Git-Commit samt Build-Artefakt lesen. Stücklistenrevision und Gültigkeit aus dem vereinbarten PLM-System binden. Rückverweise funktionieren in beide Richtungen. | Unbekannter Mandant, beweglicher Branch als einziger Beleg, ersetzte Stückliste oder mehrdeutiger Auftrag. |
+| Bidirektionale Adapter | Erst nach E6 je Zielversion einzeln Schreibrechte für Status und Prüfverweise freigeben. Dauerhafte Versandliste, Empfangsbestätigung, Wiederholung und Abgleich nach Ausfall prüfen. Eine Rückmeldung darf keine Endlosschleife erzeugen. | Die [sieben Referenzzustellungen](ALM_EVENTS.md) erzeugen mehr oder weniger als vier Wechsel, ein veraltetes Ereignis überschreibt den Stand oder ein Ticket erteilt eine Freigabe. |
+| Werkzeug und Funktionskontext | INCA und CANape getrennt prüfen. Zugriff auf INCA eCDM vor einer Adapterentscheidung klären. Parameter auf die freigegebene Fassung der Funktionsbeschreibung, etwa in EHANDBOOK, und den passenden Messkanal zurückführen. | Verlorene Pflichtfelder, nur aus der Ursprungsdatei ergänzte Werte oder Verweis auf eine andere Funktionsversion. |
+| ISO 26262 | Für die konkrete Werkzeugversion, Konfiguration und Verwendung die oben genannten Vorlagen mit Fehlerfällen und unabhängigen Sollwerten ausfüllen. Je nach Bewertung Qualifizierungsmaßnahmen für TCL2 oder TCL3 begründen und nach Änderungen wiederholen. | Pauschaler TCL für das Gesamtprodukt, fehlender Prüfer, ungeklärte Fehlwirkung oder ungetestete Änderung im Einsatzbereich. |
+| Automotive SPICE und UN R156 | Getrennte Sichten auf denselben Belegbestand. Für SUP.10, SUP.8 und SPL.2 Änderungsauftrag, Baseline und Auslieferung verknüpfen. Für das Hersteller-SUMS vor und nach der Änderung u. a. Hardware, Software, Integritätsdaten, RXSWIN soweit anwendbar, Zielmenge, Verträglichkeit und Validierung zuordnen. | Widersprüchliche Historie, fehlende Auswirkungsbewertung oder Gleichsetzung des Index mit Prozessfähigkeit, Typgenehmigung oder Rechtskonformität. |
+
+### Integritätsprüfung und OEM-Signatur für HEX und S19
+
+**Privat · Hersteller und Schlüsselverantwortliche.** Die lokale [Patch-Kopie](EXCHANGE_PROFILE.md) behält ihre Sperre. Nur für ein freigegebenes Zielprofil darf ein separater Dienst die autorisierte Änderung an einem authentisierten Original verarbeiten. Das Profil legt Basisstand, Zielhardware, erlaubte Parameterbits, geschützte Bereiche, Reihenfolge und zugelassene Prüfer fest. Versionierte Plugins für Blockprüfsummen wie CRC32 getrennt vom Herstellerdienst für MACs oder Signaturen, etwa HMAC, RSA oder ECDSA, verwalten. Schlüssel bleiben beim Betreiber.
+
+**Abnahme und Stopp.** Original, Änderungsauftrag, Endabbild, Profilversion und Beleg zusammenhalten. Eine unabhängige Herstellerprüfung bestätigt Integrität und zulässige Differenzmenge einschließlich Prüffeldern. Unbekannte Abdeckung, falsche Zielversion, geändertes Fremdbyte, Dienstabbruch oder ungültiger Endbeleg sperren die Ausgabe. Kein Rückfall auf ungeschützte Dateien. Die Freigabe des Abbilds erlaubt noch keinen Geräteschreibzugriff.
+
+### Messung und Gerätezugriff in getrennten Stufen
+
+| Stufe · privater Prüfstand | Abnahme | Stopp |
+| --- | --- | --- |
+| Messdatei | MDF4 mit Hash, Testlauf, ECU-Kennung, Zeitbasis, Kanal, Einheit, Messkonfiguration und geprüfter Revision an den E5-Bericht binden. Eine zweite Auswertung reproduziert den vereinbarten Befund. | Fehlende Pflichtkanäle, Zeitversatz außerhalb der vereinbarten Toleranz, falsche Revision oder widerrufener Bericht. |
+| Nur lesen | Gekoppelter lokaler Dienst mit bestätigter Sitzung, erlaubten Ursprüngen und begrenzten Funktionen. Erst Simulator, dann isolierter Prüfstand. XCP über CAN oder Ethernet für freigegebene RAM-Werte, UDS über CAN oder DoIP für die vereinbarte Diagnose. Aktive Seite und Messalter anzeigen. | Falsche ECU, unpassende A2L, Seitenwechsel, Verbindungsabbruch oder veralteter Messwert. Keine Anzeige als aktueller Iststand. |
+| Programmierung als eigene Option | Nur nach unabhängiger Sicherheitsprüfung, Herstellerfreigabe, passendem Image-Beleg und geprobter Wiederherstellung. Web-App übergibt einen gebundenen Auftrag an den zugelassenen Programmierdienst. Zielstand anschließend unabhängig zurücklesen. | Unklarer Gerätezustand, fehlende Verriegelung oder Rücklesefehler. Nach Unterbrechung keine automatische Wiederholung. Erst Zielzustand klären und sicheren Wiederanlauf nachweisen. |
+
+Die öffentliche Pages-App erhält weder eine Gerätebrücke noch Schlüssel oder eine frei adressierbare Schreibschnittstelle.
+
 ## E8 · Pilot- und Lizenzpaket
 
 **Lieferumfang.** Versionierte Docker-/On-Premise-Referenz mit fixierten Images, SBOM, Konfigurationsvorlage ohne Geheimnisse, Migrations- und Rücknahmeweg. Betriebshandbuch mit Rollen, Überwachung, Störungsmeldung und Updates. SLA- und Backup-Runbook mit Verantwortlichen, Eskalationsfristen, Aufbewahrung, Wiederanlaufzeit (RTO) und maximalem Datenverlust (RPO). Vertrag nennt Nutzungsumfang, Laufzeit, Support, Datenrückgabe und Löschung.
 
 **Abnahme-Checkliste für Entwicklungsdienstleister und Tier-1-Zulieferer**
 
+- [ ] Der ausgefüllte [Abnahmebogen](OEM_PILOT.md) dokumentiert den geprüften Auftrag, die zugelassenen Zielversionen, das Vergleichsergebnis und die Einschränkungen. Der lesende Vorversuch allein erlaubt keinen produktiven Mehrpersonenbetrieb.
 - [ ] Einsatzgrenze, Lizenzkette, Ansprechpartner, Datenfreigaben, SLA, RTO und RPO vorab schriftlich vereinbart.
 - [ ] Betreiber installiert in leerer Zielumgebung anhand des Handbuchs und prüft Mandantentrennung, Rollen, Adapter und einen vollständigen Freigabenachweis.
 - [ ] Betreiber übt Ausfall, Eskalation, Rücknahme und Wiederherstellung aus externer Sicherung. Gemessene Zeiten und Datenverlust halten die vereinbarten Grenzen ein. Nachweise bleiben überprüfbar.
