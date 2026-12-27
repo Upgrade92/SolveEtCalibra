@@ -1,0 +1,5 @@
+Synthetic build artifact for offline trace validation. Non-executable.
+Project OrionCold
+Build BLD-291
+ECM_01 ECM-HW-3 ECM-SW-7 OR-COLD-001
+Calibration segment 0x2100..0x210B

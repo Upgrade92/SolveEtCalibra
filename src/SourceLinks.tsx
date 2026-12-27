@@ -24,6 +24,11 @@ export function SourceLinks({ contract = true }: { contract?: boolean }) {
           {tr('Nachweisindex')}
         </a>
       )}
+      {contract && (
+        <a target="_blank" rel="noopener noreferrer" href={linkTo('./?contract=e7&trace=1')}>
+          {tr('Ein Auftrag, zwei Fahrzeugstände')}
+        </a>
+      )}
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>

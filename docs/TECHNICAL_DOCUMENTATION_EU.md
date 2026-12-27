@@ -104,3 +104,9 @@ Die lokalen Gegenproben behandeln unter anderem vertauschte Achsen, geänderte T
 Der [Index](QUALIFICATION_EVIDENCE.md) bindet im Profil `orion-evidence/1` einen Werkzeugtest und vier fahrzeugbezogene Nachweise. Die Ansicht zeigt die Folgen eines nachträglichen Widerrufs bei unveränderten Indexbytes. Sie prüft keine externen Signaturen und fragt keinen Widerrufsdienst ab. Das Ergebnis bewertet weder einen realen Fahrzeugeinsatz noch die Eignung des Werkzeugs für einen sicherheitsrelevanten Prozess.
 
 Für den [Pilotversuch](OEM_PILOT.md) sind Originale, freigegebene Konfiguration, projektspezifische Fehlerwirkungsanalyse und die unabhängige Bewertung getrennt zu dokumentieren. Eine vollständige Zuordnung im Beispiel ersetzt diese Schritte nicht.
+
+## E7 · Änderungsauftrag und Fahrzeugstände
+
+Der [Referenzfall OrionCold](CHANGE_TRACE.md) verbindet einen synthetischen Auftrag mit zwei Kalibrierständen und drei Fahrzeugzuordnungen. Die Auswertung zeigt die auftragsgebundene Differenz, die historische Prüfentscheidung und den Umfang einer erneuten Prüfung nach Widerruf eines Berichts. Die getrennte Vorgabe legt den Widerruf fest. Es gibt keine laufende Überwachung externer Belege.
+
+Der Build verweist auf ein nicht ausführbares Textbeispiel. Werkzeugaustausch, Prüfstand, Personen und Entscheidung sind synthetisch. Die gemeinsame Datenbasis gestattet eine fachliche Gegenprobe der Zuordnung. Herkunft, Berechtigung und tatsächliche Ausführung im Zielsystem sind durch den Betreiber gesondert nachzuweisen. Das Beispiel berechtigt zu keiner Fahrzeugaktion.

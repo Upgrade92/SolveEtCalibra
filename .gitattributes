@@ -5,4 +5,5 @@
 /examples/e4/values.hex text eol=lf
 /examples/e7/*.cdfx text eol=lf
 /examples/e7/*.json text eol=lf
+/examples/e7/cold/* text eol=lf
 /contracts/e7/*.json text eol=lf

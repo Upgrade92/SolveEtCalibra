@@ -216,3 +216,14 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Browser und CLI](../e2e/qualification-evidence.spec.ts) | Die beiden Berichte mit den CLI-Ergebnissen vergleichen. Bei 320 Pixeln offline die Sprache wechseln. Prüffall, Zeitpunkt, Auswahl und offene Details bleiben erhalten. Keine Zugriffe auf Arbeitsprojekte. |
 
 Der [zweite Leser](../scripts/check-qualification.py) prüft die fünf Originaldateien anhand einer eigenen Erwartung für Geltung und Abhängigkeiten. Browser und CLI teilen einen Prüfpfad. Die Erprobung durch eine unabhängige Fachstelle mit echten Betriebsdaten bleibt offen.
+
+## P4.29 · Ein Auftrag, zwei Fahrzeugstände
+
+| Prüfung | Abnahmekriterium |
+| --- | --- |
+| [Auftrag und Delta](../tests/change-trace.test.ts) | Alle sieben Rohwerte vergleichen. 750 und 1.100 rpm gehören zum zulässigen Bereich. 749,5 und 1.100,5 rpm stoppen. Eine zusätzliche Änderung von EgrLimit und der benachbarte Betriebspunkt stoppen vor der Fahrzeugzuordnung. |
+| Archiv und Rückimport | Alle skalaren Einträge einzeln verändern. Auch neu berechnete interne Hashes dürfen den getrennt festgelegten Entscheidungsbeleg nicht ersetzen. Beide CDFX-Dateien lesen. Fehlende Metadaten, gleiche Bezeichnung bei anderem Rohwert und vertauschte Achsen erkennen. |
+| Rückwärtssuche | Die Tripel aus Berichts-ID, Hash und ECM-Revision einzeln verfälschen. Nur das richtige Tripel liefert Treffer. A bleibt auf dem Serienstand. Beim Widerruf von BENCH-02 werden B und C erneut geprüft. Die ursprüngliche Entscheidung bleibt auch nach erneutem Einlesen reproduzierbar. |
+| [Browser](../e2e/change-trace.spec.ts) | Vorwärts- und Rückwärtssuche, elf Gegenproben, beide Zeitpunkte und Dateigleichheit mit der CLI prüfen. Bei 320 Pixeln offline die Sprache wechseln. Fahrzeug, Zeitpunkt und geöffnete Details erhalten. Kein Arbeitsprojekt verändern. |
+
+Der [zweite Leser](../scripts/check-trace.py) prüft XML, Prüfsummen, Rohwertänderungen und betroffene Fahrzeuge gegen eigene Erwartungen für OrionCold. Die [Abnahme mit zwei Teams](OEM_PILOT.md) bleibt eine gesonderte Prüfung mit freigegebenen Originalen und einem realen Werkzeug.

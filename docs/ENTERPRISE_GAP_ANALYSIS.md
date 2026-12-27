@@ -121,3 +121,7 @@ Ein Vergleich braucht dieselben zugelassenen Eingaben und Sollentscheidungen, do
 ## E7 · Reichweite des Nachweisindex
 
 Für G08 und G18 trennt [P4.28](QUALIFICATION_EVIDENCE.md) den Werkzeugtest von den Fahrzeugnachweisen. Bei einem simulierten Widerruf von `proof-042` bleiben der Werkzeugtest, der beobachtete Iststand und das historische Manifest zugeordnet. Die Entscheidung und die darauf verweisenden Aufträge müssen erneut geprüft werden. Der [Pilotversuch](OEM_PILOT.md) verlangt darüber hinaus eine gemeinsame Datenquelle für den Änderungsauftrag und die betroffenen Fahrzeugstände sowie eine unabhängige Prüfung der Originale.
+
+## E7 · Reichweite des gemeinsamen Projektfalls
+
+[P4.29](CHANGE_TRACE.md) deckt die Zuordnung innerhalb eines synthetischen Projekts ab. Die Prüfung trennt eine A2L-konforme Änderung außerhalb des Auftrags von einem zulässigen Delta. Der Rückweg vom widerrufenen Bericht findet zwei Fahrzeuge trotz unterschiedlicher Begleitsteuergeräte. Die frühere Entscheidung bleibt erhalten. Offen bleiben der Vergleich gegen Originale aus den führenden Systemen, die tatsächliche Unabhängigkeit der Prüfer und die Messung des Aufwands für den [ersten Pilotversuch](OEM_PILOT.md).

@@ -9,6 +9,7 @@ import './demos.css'
 import './i18n/language.css'
 
 const App = lazy(() => import('./App'))
+const ChangeGuide = lazy(() => import('./ChangeGuide'))
 const QualificationGuide = lazy(() => import('./QualificationGuide'))
 const RoundtripGuide = lazy(() => import('./RoundtripGuide'))
 const AlmGuide = lazy(() => import('./AlmGuide'))
@@ -29,7 +30,9 @@ createRoot(document.getElementById('root')!).render(
       {film !== null ? (
         <DemoGuide id={film} />
       ) : params.get('contract') === 'e7' ? (
-        params.get('evidence') === '1' ? (
+        params.get('trace') === '1' ? (
+          <ChangeGuide />
+        ) : params.get('evidence') === '1' ? (
           <QualificationGuide />
         ) : params.get('roundtrip') === '1' ? (
           <RoundtripGuide />

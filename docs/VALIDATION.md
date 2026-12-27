@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.29 · E7 Ein Auftrag, zwei Fahrzeugstände
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 243 von 243 Fällen in sieben Dateien bestanden. Die [37 neuen Tests](../tests/change-trace.test.ts) umfassen auch 199 einzelne Änderungen an skalaren Feldern. Jede verhinderte eine Bestätigung des Archivs. |
+| `npm test` | 471 von 471 Fällen in 35 Dateien bestanden. |
+| `npm run check:trace` | Die Freigabesicht liefert Exitcode 0. Der spätere Widerruf von BENCH-02 liefert Exitcode 2 mit genau B und C in `recheck`. Die Historie und der vollständige Pfad für A bleiben gleich. Ungültige Eingaben liefern Exitcode 1. |
+| `python3 scripts/check-trace.py` | Der zweite Leser bestätigte beide CDFX-Dokumente, die Änderung von zwei der sieben Zellen, die Archivbindung, die zwei Berichte und die drei Fahrzeugzuordnungen. |
+| Frühere Profile | E4 mit HEX und S-Record sowie die Python-Leser für E6, ALM, den Kalibrierdaten-Rundlauf und den Nachweisindex bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 81 von 81 Browserfällen auf dem Produktionsbuild in einem Durchlauf bestanden. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, Markdown-Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Auftragsgrenze.** Die Rohwerte 1500 und 2200 entsprachen 750 und 1.100 rpm. Die benachbarten Rohwerte 1499 und 2201 stoppten mit `RANGE`. Die laut A2L zulässige Änderung von EgrLimit auf 36 % stoppte mit `SCOPE`. Dasselbe galt für die zusätzliche Änderung von StartSpeed bei 20 °C und 10 V. Der Rückimport erkannte sowohl vertauschte Achsen als auch Mode 11 statt 10 bei identischer Anzeige „Cold“.
+
+**Zeitbezug.** Die [Eingabe](../examples/e7/cold/trace.json) behielt den SHA-256-Wert `84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be`. Der archivierte Entscheidungsbeleg blieb beim Wechsel der Sicht und nach erneutem Einlesen identisch. Jede einzelne Abweichung im Tripel aus Bericht, Prüfsumme und ECM-Revision lieferte bei der Rückwärtssuche keine Treffer.
+
+**Browser und CLI.** Im ersten gezielten Lauf erfasste ein Test sowohl die Fahrzeugkarte C als auch den Prüffall „Fahrzeug C fehlt“. Die Eingrenzung auf die Fahrzeugübersicht beseitigte die Mehrdeutigkeit. Alle [fünf Browserfälle](../e2e/change-trace.spec.ts) bestanden danach einschließlich erstem Offline-Aufruf bei 320 Pixeln, Sprachwechsel mit erhaltener Auswahl und unverändertem Werkstattentwurf. Die vier Originaldownloads stimmten byteweise mit den Vorlagen überein. Für beide Zeitpunkte und die elf Gegenproben stimmten alle 13 Berichte mit der CLI und den separat berechneten Dateihashes überein. Bei 13 Fensterbreiten von 320 bis 1.440 Pixeln trat in beiden Sprachen kein horizontaler Überlauf auf.
+
+**Offen.** Der [Referenzfall](CHANGE_TRACE.md) ist eine lokale synthetische Prüfung. Die beiden CDFX-Dateien wurden mit dem lokalen Schreiber erstellt. Reale Quellversionen, eine unabhängige Rückerfassung im Zielwerkzeug und die Auswertung durch zwei Teams im [Pilotversuch](OEM_PILOT.md) stehen aus.
+
 ## P4.28 · E7 Nachweisindex für Tool-Qualifizierung und SUMS
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

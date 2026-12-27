@@ -19,7 +19,7 @@ export const benchReport = z.strictObject({
   digest: hash,
 })
 export const revokeBench = z.strictObject({ kind: z.literal('revokeBench'), v: id, id })
-const report = z.strictObject({
+export const benchDocument = z.strictObject({
   format: z.literal('solve-et-calibra/bench/1'),
   id,
   xcu: id,
@@ -35,7 +35,11 @@ const report = z.strictObject({
 type BenchCommand =
   z.infer<typeof benchPolicy> | z.infer<typeof benchReport> | z.infer<typeof revokeBench>
 type Policy = { bench: string; setup: string; version: number; hash: string }
-export type Receipt = z.infer<typeof report> & { digest: string; event: string; revoked?: string }
+export type Receipt = z.infer<typeof benchDocument> & {
+  digest: string
+  event: string
+  revoked?: string
+}
 export type Registry = {
   policies: Record<string, Policy>
   reports: Record<string, Receipt>
@@ -91,9 +95,9 @@ export async function register(
   }
   check(new TextEncoder().encode(cmd.text).length <= 65536, 'SIZE')
   check((await sha(cmd.text)) === cmd.digest, 'BENCH_HASH')
-  let data: z.infer<typeof report>
+  let data: z.infer<typeof benchDocument>
   try {
-    data = report.parse(JSON.parse(cmd.text))
+    data = benchDocument.parse(JSON.parse(cmd.text))
     // The strict profile is flat and all values are strings. Each property
     // must account for exactly two string tokens. A duplicate (including an
     // escaped key) contributes at least one extra token before JSON.parse.

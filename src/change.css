@@ -1,0 +1,326 @@
+.ct-guide .contract-list button {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.ct-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-guide .ct-panel p {
+  min-height: 0;
+  line-height: 1.55;
+  margin: 10px 0 16px;
+}
+.ct-clock,
+.ct-cars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.ct-clock {
+  padding: 5px;
+  border-radius: 11px;
+  background: #f0f4f8;
+  margin-bottom: 15px;
+}
+.ct-clock button {
+  background: transparent;
+  color: #4a5e76;
+  box-shadow: none;
+  border-color: transparent;
+  white-space: normal;
+  text-align: left;
+  justify-content: start;
+  padding: 8px 11px;
+}
+.ct-clock button[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  border-color: #cfdae5;
+  box-shadow: 0 2px 3px #2943651a;
+}
+.ct-clock small {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-status,
+.ct-head,
+.ct-head h2,
+.ct-head label,
+.ct-cars span,
+.ct-chain div,
+.ct-chain span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ct-status,
+.ct-head,
+.ct-head label,
+.ct-chain div {
+  flex-wrap: wrap;
+}
+.ct-status {
+  background: #e2f5ee;
+  color: #006051;
+  padding: 14px;
+  border-radius: 9px;
+}
+.ct-warn {
+  background: #ffefdb;
+  color: #873809;
+}
+.ct-status h2 {
+  color: inherit;
+}
+.ct-status code {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ct-status + h2 {
+  margin-top: 20px;
+}
+.ct-head {
+  justify-content: space-between;
+  margin: 18px 0 10px;
+}
+.ct-head label,
+.ct-head code {
+  color: #42596e;
+  font-size: 13px;
+}
+.ct-head select {
+  width: auto;
+  margin: 0;
+  min-height: 35px;
+  font-weight: 550;
+  padding: 6px 10px;
+}
+.ct-cars {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ct-cars button {
+  display: grid;
+  justify-content: stretch;
+  gap: 3px;
+  padding: 13px;
+  text-align: left;
+  white-space: normal;
+  color: var(--ink);
+  box-shadow: none;
+}
+.ct-cars button[data-match='true'] {
+  border-color: #007f73;
+  box-shadow: inset 0 0 0 1px #007f73;
+}
+.ct-cars span:first-child {
+  justify-content: space-between;
+  color: #43566d;
+}
+.ct-cars strong {
+  font-size: 17px;
+  font-weight: 640;
+  margin: 4px 0;
+}
+.ct-cars code {
+  font-size: 12px;
+  color: #42596e;
+}
+.ct-cars .ct-badge {
+  background: #e2f5ee;
+  color: #006051;
+  font-size: 12px;
+  gap: 6px;
+  font-weight: 620;
+  padding: 6px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.ct-badge svg {
+  width: 15px;
+}
+.ct-cars [data-state='unaffected'] .ct-badge {
+  background: #edf1f6;
+  color: #41566e;
+}
+.ct-cars [data-state='recheck'] .ct-badge {
+  background: #ffefdb;
+  color: #873809;
+}
+.ct-chain {
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 13px 15px;
+  margin-top: 12px;
+}
+.ct-chain h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+  font-weight: 660;
+  color: #405971;
+}
+.ct-chain div {
+  font-weight: 600;
+  font-size: 13px;
+}
+.ct-chain svg {
+  color: #007165;
+  width: 15px;
+}
+.ct-guide .ct-chain p {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.ct-chain button {
+  min-height: 28px;
+  padding: 0 7px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #006458;
+}
+.ct-delta {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.ct-delta th,
+.ct-delta td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 540;
+}
+.ct-delta th:first-child {
+  width: 38%;
+}
+.ct-delta thead {
+  color: #53677f;
+  background: #f4f7fa;
+}
+.ct-delta td:last-child {
+  color: #006458;
+  font-weight: 640;
+}
+.ct-delta small {
+  display: block;
+  color: #54657b;
+  font-size: 12px;
+  font-weight: 460;
+}
+.ct-history dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 25%) 1fr;
+  font-size: 13px;
+}
+.ct-history dt,
+.ct-history dd {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.ct-history dt {
+  font-weight: 570;
+}
+.ct-history dd,
+.ct-files code {
+  font:
+    12px/1.6 'IBM Plex Mono',
+    monospace;
+}
+.ct-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ct-files .contract-links {
+  margin-top: 12px;
+  gap: 7px;
+}
+.ct-files p {
+  margin-bottom: 3px;
+}
+@media (min-width: 861px) and (max-width: 1070px), (max-width: 730px) {
+  .ct-cars button {
+    padding: 9px;
+  }
+  .ct-cars code {
+    font-size: 11px;
+  }
+  .ct-clock small {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .ct-panel {
+    padding: 12px;
+  }
+  .ct-clock {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .ct-clock small {
+    display: inline;
+  }
+  .ct-clock button {
+    padding: 6px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .ct-cars {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .ct-cars button {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 3px;
+  }
+  .ct-cars span:first-child svg {
+    display: none;
+  }
+  .ct-cars strong {
+    font-size: 14px;
+    margin: 0;
+  }
+  .ct-cars .ct-badge {
+    margin: 3px 0 0;
+    grid-column: 1/-1;
+    padding: 3px 6px;
+  }
+  .ct-cars code {
+    font-size: 11px;
+  }
+  .ct-status {
+    padding: 10px;
+  }
+  .ct-status h2 {
+    font-size: 15px;
+  }
+  .ct-status code {
+    margin: 0;
+  }
+  .ct-head select {
+    max-width: 100%;
+  }
+  .ct-guide .contract-links {
+    gap: 7px;
+  }
+  .ct-delta th,
+  .ct-delta td {
+    padding: 7px 3px;
+  }
+  .ct-delta,
+  .ct-delta small {
+    font-size: 11px;
+  }
+  .ct-history dl {
+    grid-template-columns: 1fr;
+  }
+  .ct-history dd {
+    border: 0;
+    padding-top: 0;
+  }
+}

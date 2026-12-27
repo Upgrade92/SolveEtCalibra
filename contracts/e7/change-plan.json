@@ -1,0 +1,65 @@
+{
+  "profile": "orion-cold/1",
+  "tenantId": "DEMO-EU",
+  "projectId": "OrionCold",
+  "order": {
+    "id": "CR-291",
+    "version": 3,
+    "reason": "Cold start at low battery voltage",
+    "owner": "Engineer-12",
+    "from": "Serie_01",
+    "to": "Winter_02",
+    "parameters": [
+      "IdleSpeed",
+      "StartSpeed"
+    ],
+    "point": [
+      {
+        "input": "Coolant",
+        "value": -20,
+        "unit": "°C"
+      },
+      {
+        "input": "Battery",
+        "value": 10,
+        "unit": "V"
+      }
+    ],
+    "min": 750,
+    "max": 1100,
+    "unit": "rpm",
+    "criterion": "COLD-20V10"
+  },
+  "build": {
+    "id": "BLD-291",
+    "commit": "3c0b8f714aca1fc3bb4f6e4bc8dbccf8579f73a3",
+    "xcu": "ECM_01",
+    "hardware": "ECM-HW-3",
+    "software": "ECM-SW-7",
+    "rxswin": "OR-COLD-001",
+    "softwareSha256": "33d1055a6ccd828afc7eeb6c4af8ef457234307b804ebb160fac127ea366d204",
+    "a2lSha256": "816b5b6f45e465d22fa9e558d3eaa30ee8949f6fccf6288f34a015da9f787b02"
+  },
+  "tool": {
+    "tool": "Synthetic CDF reader",
+    "version": "1.0",
+    "configuration": "COLD-ECM/1",
+    "importId": "IMP-291",
+    "importVersion": 2
+  },
+  "bench": {
+    "version": 1,
+    "bench": "RIG-07",
+    "setup": "COLD-20V10"
+  },
+  "baseRevision": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+  "targetRevision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+  "plmSha256": "0aae1dd50072527a3f3f35a89fe0ba3e636fe8da1c03b9cb3ae08381e0b1d7b5",
+  "decisionSha256": "2990d4097c9a96fe6d4eb68cee4ac69f9c989da61e7fc414682891879a7951df",
+  "withdrawal": {
+    "at": "2026-12-19T10:00:00Z",
+    "reportId": "BENCH-02",
+    "reportSha256": "05e590eb813a0cb4d56bcd1513dae6b9fc4f246ac698a2a198e36c708ea532e2",
+    "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3"
+  }
+}

@@ -8,6 +8,21 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
+## One order, two vehicle configurations
+
+[Open the pilot case](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=en) · [Sample archive](examples/e7/cold/trace.json) · [Plan](contracts/e7/change-plan.json) · [Tests](tests/change-trace.test.ts)
+
+Select **After revocation**, then **Vehicle C**. Vehicles B and C share the new ECM revision and bench report `BENCH-02`. A keeps its production baseline. Use **Trace from** to look up either report. The **Historical decision** stays unchanged.
+
+Select **EgrLimit outside scope** to see a valid calibration rejected because order `CR-291` only allows IdleSpeed and one StartSpeed operating point. The offline case uses synthetic data and leaves your project untouched.
+
+```sh
+npm run --silent check:trace -- examples/e7/cold/trace.json
+npm run --silent check:trace -- --after-revocation examples/e7/cold/trace.json
+```
+
+The second command deliberately returns exit code `2` with `REVOKED`. The optional second reader `python3 scripts/check-trace.py` needs `jsonschema`. The exercise grants no real vehicle approval.
+
 ## Try Orion GT
 
 1. Open **Calibration data** with **Basis** selected. Check `IdleSpeed` and its raw value of 800 rpm in the fresh example.

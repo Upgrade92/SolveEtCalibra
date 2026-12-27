@@ -229,3 +229,13 @@ Für den [Nachweisindex](QUALIFICATION_EVIDENCE.md) sei R die geordnete Pflichtm
 Sei D die Menge direkt verletzter Anforderungen zum gewählten Zeitpunkt. Eine globale Verletzung setzt D auf ganz R. Im Zeitpunkt `revoked` gehört SUMS-03 zu D. Sei A die kleinste Obermenge von D, die mit jedem Vorgänger auch alle von ihm abhängigen Anforderungen enthält. Die Ausgabe nennt A in Planreihenfolge, `matched = |R| − |A|`. Im Referenzfall ist A bei Erfassung leer und nach Widerruf gleich {SUMS-03, SUMS-04}. TQ-01 ist unabhängig von der SUMS-Kette.
 
 `ok` erfordert einen gültigen Auftrag und eine leere Befundliste. Die Auswertung ist auf die Vollständigkeit des synthetischen Profils begrenzt. Es entsteht weder ein Projektzustand noch ein Freigabeereignis.
+
+## E7 · Profil `orion-cold/1`
+
+Die [Vorgabe](../contracts/e7/change-plan.json) fixiert den Kontext, Auftrag und Build, die beiden ECM-Revisionen, die gültige Stückliste, das Werkzeugprofil, die Prüfstandskonfiguration, die historische Entscheidung und ein späteres Ereignis.
+
+**Differenz.** Die Schlüsselmengen beider Datensätze müssen mit allen sieben Adressen der A2L übereinstimmen. Für jeden geänderten Rohwert gilt die genaue Parameteridentität. Bei StartSpeed muss zusätzlich das geordnete Paar aus Kühlmitteltemperatur −20 °C und Batteriespannung 10 V stimmen. Der physikalische Zielwert liegt im abgeschlossenen Intervall [750, 1100] rpm. Ein Verstoß stoppt die Zuordnung vor der Ausgabe eines Fahrzeugpfads.
+
+**Bindung.** H ist SHA-256 über die UTF-8-Bytes der kanonischen JSON-Darstellung. Die Datensatzkennung ist H über die Rohwerttabelle. Die Revision ist H über `{tenantId, projectId, build, datasetSha256}`. Der Archivhash bindet das gesamte Fallobjekt ohne `decision`. Der Prüfplan enthält H über das Entscheidungsobjekt einschließlich Archivhash. Für A2L, Software, beide CDFX-Dateien und den Dateihash der Eingabe gelten die tatsächlichen Bytes.
+
+**Rückwärtssuche.** Jeder Fahrzeugpfad besitzt ein Tripel aus ECM-Revision, Berichtskennung und Berichtshash. Die Treffermenge eines Berichts enthält genau die Fahrzeuge mit demselben Tripel. Aus der PLM-Änderungsmenge und dem Tripel der Freigabe müssen dieselben Ziele folgen. Zur Freigabe ist die Menge der erneut zu prüfenden Fahrzeuge leer. Beim späteren Ereignis ist sie die Treffermenge des widerrufenen Berichts. Im [Referenzfall](CHANGE_TRACE.md) gilt für BENCH-01 die Menge {A}, für BENCH-02 die Menge {B, C}. In beiden Sichten ist `history` gleich. Ein unvollständiges oder widersprüchliches Archiv erzeugt keinen positiven Zuordnungsbefund.

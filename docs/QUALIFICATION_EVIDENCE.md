@@ -59,4 +59,4 @@ Die optionale Gegenprüfung mit `python3 scripts/check-qualification.py` benöti
 
 ## Offene Praxisnachweise
 
-Der Prüfer führt keinen Online-Abruf von Widerrufen, keine Signaturprüfung und keinen Gerätezugriff aus. Im [nächsten Referenzfall](PRODUCT_ROADMAP.md) sollen Auftrag, zwei Fahrzeugstände, Kalibrierdaten und Prüfbericht erstmals von Anfang an zum selben Projekt gehören. Die produktive Prüfung braucht separat verwahrte Originale, unabhängige Sollbefunde und eine fachliche Abnahme im Betreiberumfeld.
+Der Prüfer führt keinen Online-Abruf von Widerrufen, keine Signaturprüfung und keinen Gerätezugriff aus. Im [Referenzfall P4.29](CHANGE_TRACE.md) gehören Auftrag, zwei Fahrzeugstände, Kalibrierdaten und Prüfbericht zum selben synthetischen Projekt. Der dortige Widerruf betrifft den Prüfstandsbericht BENCH-02. Die produktive Prüfung braucht separat verwahrte Originale, unabhängige Sollbefunde und eine fachliche Abnahme im Betreiberumfeld.

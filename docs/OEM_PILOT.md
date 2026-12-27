@@ -8,7 +8,7 @@ Der erste Versuch begleitet den laufenden Prozess lesend. Der Betreiber stellt d
 
 ## Drei Gegenproben mit heutigen Beispielen
 
-Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. Das gemeinsame Projekt und die Rückwärtssuche über mehrere Fahrzeugstände folgen in P4.29.
+Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.
 
 | Plausibler, aber falscher Schluss | Was sich bereits kontrollieren lässt | Geprüfte Sperre in P4.28 |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und ein
 
 ## Versuch mit einem gemeinsamen Datenstand
 
-Für P4.29 einen **neuen synthetischen Datensatz** anlegen. Den Ablauf danach in einer benannten Zielwerkzeugversion mit freigegebenem Material unabhängig wiederholen. Die Tabelle definiert die benötigten Verknüpfungen. Welche Stelle die Daten liefert, wird vor dem Versuch bestätigt.
+Der [synthetische Datensatz](../examples/e7/cold/trace.json) bindet Auftrag, beide ECM-Revisionen und die folgenden Quellen. Im Betreiberpilot den Ablauf in einer benannten Zielwerkzeugversion mit freigegebenem Material unabhängig wiederholen. Welche Stelle die Daten liefert, wird vor dem Versuch bestätigt.
 
 | Führende Stelle | Eingabe und Bindung | Prüfentscheidung |
 | --- | --- | --- |
@@ -31,11 +31,13 @@ Für P4.29 einen **neuen synthetischen Datensatz** anlegen. Den Ablauf danach in
 
 Jeder Verweis führt innerhalb desselben Mandanten und Projekts zum Original und zurück. Eine Stelle außerhalb des erzeugenden Systems legt die erwarteten Zuordnungen, betroffenen Stände und Sperrgründe vorab fest. Sie prüft Originale und Ergebnisse mit einem getrennten Verfahren. Browser und CLI mit demselben Prüfcode zählen für die Unabhängigkeit als eine Implementierung.
 
-**Beispiel für die Rückwärtssuche.** A und B verwenden denselben Pflichtbericht für dieselbe xCU-Revision. C nutzt bereits eine andere Revision mit eigenem Bericht. Nach Widerruf müssen genau A und B als erneut zu prüfen erscheinen. C bleibt unberührt. Die historische Sicht behält die ursprüngliche Entscheidung samt Zeitbezug. Die aktuelle Sicht sperrt die Wiederverwendung des Belegs und nennt Auftrag und Verantwortliche.
+**Verbindliche Zuordnung für P4.29.** A bleibt auf `Serie_01` mit der alten ECM-Revision und `BENCH-01`. B und C verwenden die neue ECM-Revision aus `Winter_02` mit TCM_01 bzw. THM_01. Nach Widerruf von `BENCH-02` müssen genau B und C als erneut zu prüfen erscheinen. Die historische Sicht behält die ursprüngliche Entscheidung samt Zeitbezug. Die aktuelle Sicht sperrt die Wiederverwendung des Belegs und nennt Auftrag und Verantwortliche.
+
+**Auftragsgrenze.** Für `CR-291` die vollständigen Rohdatensätze vergleichen. Zulässig sind IdleSpeed und StartSpeed bei −20 °C und 10 V mit Zielwerten von 750 bis 1.100 rpm einschließlich. Schon eine zusätzliche Änderung von EgrLimit um einen Prozentpunkt muss den Nachweis stoppen. [Referenzlauf und Gegenproben](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=de)
 
 ## Abnahmebogen für den lesenden Pilotversuch
 
-**Vorab festlegen.** Fachbereich und unabhängige Qualitätssicherung vereinbaren Zielwerkzeug, Versionen, Datenrechte, Referenzverfahren und Messziele. Der Betreiber bestimmt Aufbewahrung, Zugriff, Rückgabe und Löschung. Ohne nutzbares Zielwerkzeug oder unabhängige Sollbefunde bleibt es bei der synthetischen Erprobung.
+**Vorab festlegen.** Fachbereich und unabhängige Qualitätssicherung vereinbaren Zielwerkzeug, Versionen, Datenrechte, Referenzverfahren und Messziele. Der Betreiber bestimmt Aufbewahrung, Zugriff, Rückgabe und Löschung. Ohne nutzbares Zielwerkzeug oder unabhängige Sollbefunde bleibt es bei der synthetischen Erprobung. P4.29 zeigt einen Referenzlauf und elf benannte Gegenproben. Die sechs verdeckten Fallpaare und die Zeitmessung des folgenden Versuchs stehen noch aus.
 
 **Versuchsaufbau.** Sechs gültige Fälle und sechs jeweils einzeln veränderte Gegenfälle. Für jeden Gegenfall gibt es eine passende gültige Kontrolle. Die drei obigen Fehlermuster in das gemeinsame Projekt übertragen. Hinzu kommen vertauschte Kennfeldachsen bei gleichem Zahlenwert, geänderter Rohwert bei gleichem Anzeigetext und ein widerrufener Pflichtbericht. Eine absichtlich fehlende Information muss als offen oder gesperrt erkennbar sein.
 

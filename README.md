@@ -8,6 +8,21 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Ein Auftrag, zwei Fahrzeugstände
+
+[Pilotfall öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=de) · [Prüfanleitung](docs/CHANGE_TRACE.md) · [Referenzdaten](examples/e7/cold/trace.json) · [Tests](tests/change-trace.test.ts)
+
+Welche Fahrzeuge brauchen eine neue Prüfung, wenn der Prüfstand seinen Bericht zurückzieht? Wähle **Nach Widerruf** und dann **Fahrzeug C**. B und C teilen die neue ECM-Revision und den Bericht `BENCH-02`. A bleibt auf `Serie_01`. Unter **Historische Entscheidung** kannst du den ursprünglichen Befund mit der späteren Sperre vergleichen.
+
+Öffne **EgrLimit außerhalb des Auftrags**. Obwohl 36 % laut A2L zulässig sind, stoppt die Prüfung. Auftrag `CR-291` erlaubt nur IdleSpeed und StartSpeed am vereinbarten Betriebspunkt. Der synthetische Fall ist offline nutzbar und verändert kein Arbeitsprojekt.
+
+```sh
+npm run --silent check:trace -- examples/e7/cold/trace.json
+npm run --silent check:trace -- --after-revocation examples/e7/cold/trace.json
+```
+
+Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die optionale Gegenprobe `python3 scripts/check-trace.py` liest die Originale separat und benötigt `jsonschema`.
+
 ## Sprache wechseln
 
 **DE | EN** im Kopfbereich wechselt die Sprache auch im Winterversuch, in Dialogen und in den Videoanleitungen. [Deutsch](https://upgrade92.github.io/SolveEtCalibra/?lang=de) und [English](https://upgrade92.github.io/SolveEtCalibra/?lang=en) lassen sich direkt verlinken. Eine gültige Sprachangabe im Link hat Vorrang vor der im Browser gespeicherten Wahl. Ohne Vorgabe startet die Werkstatt auf Deutsch.

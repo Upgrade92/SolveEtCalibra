@@ -1,0 +1,290 @@
+{
+  "format": "solve-et-calibra/change-trace/1",
+  "tenantId": "DEMO-EU",
+  "projectId": "OrionCold",
+  "order": {
+    "id": "CR-291",
+    "version": 3,
+    "reason": "Cold start at low battery voltage",
+    "owner": "Engineer-12",
+    "from": "Serie_01",
+    "to": "Winter_02",
+    "parameters": [
+      "IdleSpeed",
+      "StartSpeed"
+    ],
+    "point": [
+      {
+        "input": "Coolant",
+        "value": -20,
+        "unit": "°C"
+      },
+      {
+        "input": "Battery",
+        "value": 10,
+        "unit": "V"
+      }
+    ],
+    "min": 750,
+    "max": 1100,
+    "unit": "rpm",
+    "criterion": "COLD-20V10"
+  },
+  "build": {
+    "id": "BLD-291",
+    "commit": "3c0b8f714aca1fc3bb4f6e4bc8dbccf8579f73a3",
+    "xcu": "ECM_01",
+    "hardware": "ECM-HW-3",
+    "software": "ECM-SW-7",
+    "rxswin": "OR-COLD-001",
+    "softwareSha256": "33d1055a6ccd828afc7eeb6c4af8ef457234307b804ebb160fac127ea366d204",
+    "a2lSha256": "816b5b6f45e465d22fa9e558d3eaa30ee8949f6fccf6288f34a015da9f787b02"
+  },
+  "plm": {
+    "id": "BOM-291.2",
+    "market": "EU",
+    "rules": "COLD-EU/2",
+    "validFrom": "2026-11-01",
+    "validUntil": "2027-03-31",
+    "vehicles": [
+      {
+        "id": "A",
+        "previous": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+        "stand": "Serie_01",
+        "xcu": "ECM_01",
+        "revision": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+        "hardware": "ECM-HW-3",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "companion": "TCM_01",
+        "companionRevision": "615628c0dc99278c1d2396463e9f521d95137cc1dd754a5d8989d910526fb00b"
+      },
+      {
+        "id": "B",
+        "previous": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+        "stand": "Winter_02",
+        "xcu": "ECM_01",
+        "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+        "hardware": "ECM-HW-3",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "companion": "TCM_01",
+        "companionRevision": "615628c0dc99278c1d2396463e9f521d95137cc1dd754a5d8989d910526fb00b"
+      },
+      {
+        "id": "C",
+        "previous": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+        "stand": "Winter_02",
+        "xcu": "ECM_01",
+        "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+        "hardware": "ECM-HW-3",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "companion": "THM_01",
+        "companionRevision": "8fb35345f591d6bb0e93077436dfcbccedabbafbc4b42d1ed56e78dfef3cd390"
+      }
+    ]
+  },
+  "states": [
+    {
+      "id": "Serie_01",
+      "buildId": "BLD-291",
+      "revision": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+      "datasetSha256": "4a621852ac0c619699586dd391568d8277b469928e21d1eb5c2fceddb35ebfc5",
+      "values": {
+        "IdleSpeed": 1600,
+        "StartSpeed[0]": 1900,
+        "StartSpeed[1]": 1700,
+        "StartSpeed[2]": 1800,
+        "StartSpeed[3]": 1600,
+        "EgrLimit": 35,
+        "Mode": 10
+      }
+    },
+    {
+      "id": "Winter_02",
+      "buildId": "BLD-291",
+      "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+      "datasetSha256": "b502f5b9279d70eca1282d0dbd16a4d8f455aaeef0e3aeebc5ff580b48910f22",
+      "values": {
+        "IdleSpeed": 1800,
+        "StartSpeed[0]": 2100,
+        "StartSpeed[1]": 1700,
+        "StartSpeed[2]": 1800,
+        "StartSpeed[3]": 1600,
+        "EgrLimit": 35,
+        "Mode": 10
+      }
+    }
+  ],
+  "exchange": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "tool": "Synthetic CDF reader",
+    "version": "1.0",
+    "configuration": "COLD-ECM/1",
+    "importId": "IMP-291",
+    "importVersion": 2,
+    "xcu": "ECM_01",
+    "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+    "handoffSha256": "4bb816073dfa84be32794e1df8937482a81be30511dd40581b0fe56556e4fb3b",
+    "returnSha256": "e9cd64a90dd2af1a0fcb5bb49eb4fa224b6a8fed909fb6f4b3dd6de813a1a45a",
+    "cells": [
+      {
+        "key": "IdleSpeed",
+        "raw": 1800,
+        "value": 900,
+        "unit": "rpm",
+        "axes": [],
+        "maturity": "checked"
+      },
+      {
+        "key": "StartSpeed[0]",
+        "raw": 2100,
+        "value": 1050,
+        "unit": "rpm",
+        "axes": [
+          {
+            "input": "Coolant",
+            "value": -20,
+            "unit": "°C"
+          },
+          {
+            "input": "Battery",
+            "value": 10,
+            "unit": "V"
+          }
+        ],
+        "maturity": "checked"
+      },
+      {
+        "key": "StartSpeed[1]",
+        "raw": 1700,
+        "value": 850,
+        "unit": "rpm",
+        "axes": [
+          {
+            "input": "Coolant",
+            "value": 20,
+            "unit": "°C"
+          },
+          {
+            "input": "Battery",
+            "value": 10,
+            "unit": "V"
+          }
+        ],
+        "maturity": "checked"
+      },
+      {
+        "key": "StartSpeed[2]",
+        "raw": 1800,
+        "value": 900,
+        "unit": "rpm",
+        "axes": [
+          {
+            "input": "Coolant",
+            "value": -20,
+            "unit": "°C"
+          },
+          {
+            "input": "Battery",
+            "value": 14,
+            "unit": "V"
+          }
+        ],
+        "maturity": "checked"
+      },
+      {
+        "key": "StartSpeed[3]",
+        "raw": 1600,
+        "value": 800,
+        "unit": "rpm",
+        "axes": [
+          {
+            "input": "Coolant",
+            "value": 20,
+            "unit": "°C"
+          },
+          {
+            "input": "Battery",
+            "value": 14,
+            "unit": "V"
+          }
+        ],
+        "maturity": "checked"
+      },
+      {
+        "key": "EgrLimit",
+        "raw": 35,
+        "value": 35,
+        "unit": "%",
+        "axes": [],
+        "maturity": "checked"
+      },
+      {
+        "key": "Mode",
+        "raw": 10,
+        "value": "Cold",
+        "unit": "",
+        "axes": [],
+        "maturity": "checked"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "runId": "RUN-291",
+      "datasetSha256": "4a621852ac0c619699586dd391568d8277b469928e21d1eb5c2fceddb35ebfc5",
+      "report": {
+        "format": "solve-et-calibra/bench/1",
+        "id": "BENCH-01",
+        "xcu": "ECM_01",
+        "revision": "fdbcdb88f033a3d0e48c5ca19ca8159789ca619f0d6adaa3aac47da6615ae2de",
+        "policy": "c87d29c0682ec7d43f7b856d00234867f0253482b79f14383ac73d653843655f",
+        "bench": "RIG-07",
+        "setup": "COLD-20V10",
+        "date": "2026-11-10",
+        "until": "2027-02-28",
+        "result": "pass",
+        "summary": "Production baseline passed"
+      },
+      "sha256": "78daffcb38ed34791afe8800be2e92fafdc9b481cbdf5479f8216384de9aaf99"
+    },
+    {
+      "runId": "RUN-292",
+      "datasetSha256": "b502f5b9279d70eca1282d0dbd16a4d8f455aaeef0e3aeebc5ff580b48910f22",
+      "report": {
+        "format": "solve-et-calibra/bench/1",
+        "id": "BENCH-02",
+        "xcu": "ECM_01",
+        "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+        "policy": "c87d29c0682ec7d43f7b856d00234867f0253482b79f14383ac73d653843655f",
+        "bench": "RIG-07",
+        "setup": "COLD-20V10",
+        "date": "2026-12-10",
+        "until": "2027-02-28",
+        "result": "pass",
+        "summary": "Cold start at -20 deg C and 10 V passed"
+      },
+      "sha256": "05e590eb813a0cb4d56bcd1513dae6b9fc4f246ac698a2a198e36c708ea532e2"
+    }
+  ],
+  "decision": {
+    "id": "DEC-291",
+    "proofId": "PROOF-291",
+    "reviewer": "QA-07",
+    "at": "2026-12-12T10:00:00Z",
+    "plan": "orion-cold/1",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "importId": "IMP-291",
+    "importVersion": 2,
+    "revision": "e6bf664f1ac4aedc9349a6a32568fb088baabd62b437980e1ce9153475ac69f3",
+    "reportId": "BENCH-02",
+    "reportSha256": "05e590eb813a0cb4d56bcd1513dae6b9fc4f246ac698a2a198e36c708ea532e2",
+    "result": "approve",
+    "archiveSha256": "36d85732ce2d439e71195b687c1f6f0a029411a5816c86b9a969b25941304ead"
+  }
+}
