@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run tests",
-    "check:contract": "vitest run tests/enterprise-contract.test.ts",
+    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts",
+    "check:conformance": "node scripts/check-conformance.mjs",
     "check:project": "node scripts/check-project.mjs",
     "check:exchange": "node scripts/check-exchange.mjs",
     "typecheck": "tsc --noEmit",
@@ -19,7 +20,7 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "record:demos": "node scripts/record-demos.mjs",
-    "format": "prettier --write src tests e2e scripts *.ts"
+    "format": "prettier --write src tests e2e scripts contracts/e6/*.ts *.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",

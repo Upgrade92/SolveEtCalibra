@@ -260,3 +260,18 @@ main.contract-guide {
     font-size: 24px;
   }
 }
+
+.contract-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.contract-intro .trace-link {
+  background: white;
+  color: #006458;
+  border: 1px solid #8ccbc1;
+}
+.contract-intro .trace-link:hover {
+  background: var(--light);
+}

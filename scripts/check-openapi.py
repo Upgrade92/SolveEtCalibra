@@ -64,3 +64,26 @@ missing = set(spec["components"]["examples"]) - seen
 if missing:
     raise ValueError(f"Unreferenced examples {sorted(missing)}")
 print(f"OpenAPI {spec['openapi']} · {len(spec['paths'])} paths · {len(schemas)} schemas · {len(seen)} examples")
+
+# Read the published response fixture independently of the TypeScript plan.
+# Bind each row to the operation, never infer a schema from the response body.
+fixture = source.parents[2] / "examples/e6/orion-responses.json"
+transcript = json.loads(fixture.read_text(encoding="utf-8"), object_pairs_hook=unique)
+if transcript["contractVersion"] != spec["info"]["version"]:
+    raise ValueError("Transcript and contract versions differ")
+operations = {
+    op["operationId"]: op["responses"]
+    for path in expand(spec["paths"]).values()
+    for op in [path.get("post") or path["get"]]
+}
+order = [
+    *["importProject"] * 5,
+    "checkImport", "checkImport", "requestChallenge",
+    *["decideRelease"] * 3,
+    *["importProject"] * 4,
+    "decideRelease", "exportRelease", "checkImport",
+]
+for operation, row in zip(order, transcript["responses"], strict=True):
+    message = operations[operation][str(row["status"])]
+    validate(message["content"]["application/json"]["schema"], row["body"])
+print(f"{transcript['scenario']} · {len(order)} responses checked against their operation and status")

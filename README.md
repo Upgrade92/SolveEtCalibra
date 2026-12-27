@@ -29,6 +29,14 @@ Graz liefert einen Stand auf Basis von Version 7. Die Antwort geht verloren. In 
 
 Die Schritte fünf bis acht führen von den Orion-Regeln bis zum historischen Freigabeindex. Die Ansicht zeigt synthetische Nachrichten und öffnet kein Arbeitsprojekt. Der öffentliche Build enthält keinen Enterprise-Dienst. `npm run check:contract` prüft die Beispiele lokal.
 
+### Antwortfolgen prüfen
+
+[18 Antworten vergleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&trace=1&lang=de) · [Prüfablauf und Fehlercodes](docs/ENTERPRISE_CONFORMANCE.md) · [Beispielprotokoll](examples/e6/orion-responses.json)
+
+Wähle **Veränderte Wiederholung**. Schritt 13 liefert Version 9, obwohl die erste Antwort Version 8 zugesagt hat. Beide Antworten sind einzeln zulässig. Der Vergleich zeigt, wo die Folge auseinanderläuft. Der Referenzlauf und sechs gezielte Fehlerfälle funktionieren nach der ersten Installation auch offline.
+
+Mit **Protokoll herunterladen** speicherst du den gewählten Fall als JSON. Prüfe ihn lokal mit `npm run --silent check:conformance -- orion-retry.json` im Projektverzeichnis. Für diese Gegenprobe ist Exitcode `2` das erwartete Ergebnis. Das mitgelieferte `examples/e6/orion-responses.json` ergibt `0`. Ausschließlich synthetische Daten verwenden.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

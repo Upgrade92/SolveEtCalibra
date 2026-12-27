@@ -151,3 +151,15 @@ Der [Beispieldatensatz](VARIANT_SERIES.md) prüft viele Zielzweige mit einer kle
 | [Zweiter Leser](../scripts/check-openapi.py) | Optional das OpenAPI-Modell mit FastAPI lesen, doppelte Felder, externe oder zyklische Referenzen ablehnen und die Beispiele mit jsonschema gegen die jeweils referenzierten Schemas prüfen. |
 
 `npm run check:contract` isoliert den Vertragslauf. Die öffentliche CI prüft die Definition und die statische Darstellung. Die Betreiberabnahme erfordert zusätzlich erfasste Antworten, echte Signaturen und Ausfallversuche am privaten System.
+
+## P4.24 · Prüfung der gesamten Antwortfolge
+
+| Ebene | Abnahmekriterium |
+| --- | --- |
+| [G14 und G16](../tests/enterprise-conformance.test.ts) | Zwei Mandanten mit gleichen Kennungen getrennt zählen. Bei einer geänderten Antwort nach dem Versionswechsel, einer falschen Konfliktversion oder einer bestätigten Offline-Überschreibung am ersten Fehler stoppen. Die veränderten Einzelantworten bestehen dabei jeweils die Formprüfung. Zusätzlich jede Antwort mit unveränderter Schrittkennung an allen anderen Positionen einsetzen. Nur eine in Status und Inhalt identische Antwort darf den Lauf bestehen. |
+| G15 | Standort, Person, Stand, Regelresultate, Ablauf, einmalige Verwendung und Belegzuordnung über mehrere Antworten verfolgen. Nach Entzug des Freigaberechts die frühere Antwort sperren. Historischen Export und aktuelle Regelprüfung auseinanderhalten. |
+| Datei und CLI | Reihenfolge, Vollständigkeit, UTF-8, Feldduplikate einschließlich Escape-Schreibweisen, Version, Größenlimit und fremde Felder prüfen. Exitcodes 0, 1 und 2 unterscheiden. Keine Dateipfade oder Nutzdaten in der Ergebniszeile. |
+| [Browser](../e2e/enterprise-conformance.spec.ts) | Für alle sieben Fälle die markierte Position, beide Werte und die heruntergeladene Datei vergleichen. Referenzlauf und veränderte Wiederholung aus den Downloads mit der CLI prüfen. Bei 320 Pixeln offline die Sprache wechseln, einen ungeprüften Schritt per Tastatur öffnen und ohne Projektzugriff zum Vertrag zurückkehren. |
+| [Zweiter Leser](../scripts/check-openapi.py) | Unabhängig vom TypeScript-Code den 18 Positionen die erwarteten Operationen zuordnen und die Körper gegen das jeweilige Antwortschema prüfen. |
+
+Der [Prüfplan](../contracts/e6/orion-plan.ts) ist von der Beispieldatei getrennt. `npm run check:contract` enthält beide Testsuiten. Nach dem Build laufen die Browserfälle mit `npm run e2e -- e2e/enterprise-conformance.spec.ts`. Für die operative Abnahme sind Vergleichsdaten aus dem tatsächlichen System erforderlich.

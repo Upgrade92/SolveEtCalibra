@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { z } from 'zod'
+import { resolve, validator, type SchemaName } from '../contracts/e6/schema'
 import spec from '../contracts/e6/openapi.json'
+import { assets } from '../contracts/e6/orion-plan'
 import { canonical } from '../src/digest'
 import { apply, sha } from '../src/core'
 import { demo } from '../src/reports'
@@ -55,6 +56,7 @@ async function orion() {
 describe('P4.23 · public E6 contract', () => {
   it('pins real synthetic E3 project and manifest bytes, not a local role or filename', async () => {
     const pins = await orion()
+    expect(assets).toEqual(pins)
     for (const sample of [ex.Import, ex.Imported, ex.Export])
       expect(sample.value).toMatchObject(pins)
     for (const sample of [ex.Checked, ex.Challenge, ex.Receipt])
@@ -66,32 +68,7 @@ describe('P4.23 · public E6 contract', () => {
   })
 })
 
-const { examples: ex, schemas } = spec.components
-type SchemaName = keyof typeof schemas
-
-// The contract only uses local, acyclic references. Validate the very document
-// that is offered for download, without a network resolver or a deployed API.
-function resolve(value: unknown, seen: string[] = []): unknown {
-  if (Array.isArray(value)) return value.map((v) => resolve(v, seen))
-  if (!value || typeof value !== 'object') return value
-  if ('$ref' in value) {
-    const ref = String(value.$ref)
-    if (
-      !/^#\/components\/(schemas|parameters|responses|examples)\/\w+$/.test(ref) ||
-      seen.includes(ref)
-    )
-      throw Error(ref)
-    let target: unknown = spec
-    for (const key of ref.slice(2).split('/')) {
-      if (!target || typeof target !== 'object' || !Object.hasOwn(target, key)) throw Error(ref)
-      target = (target as Record<string, unknown>)[key]
-    }
-    return resolve(target, [...seen, ref])
-  }
-  return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolve(v, seen)]))
-}
-const validator = (name: SchemaName) =>
-  z.fromJSONSchema(resolve(schemas[name]) as z.core.JSONSchema.JSONSchema)
+const { examples: ex } = spec.components
 const schemaFor = {
   Import: 'Import',
   Changed: 'Import',

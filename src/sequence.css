@@ -1,0 +1,109 @@
+.trace-result,
+.trace-strip .good {
+  background: #e4f6ef;
+  color: #006453;
+}
+.trace-panel .issue,
+.trace-strip .stopped {
+  background: #fff0dd;
+  color: #903d09;
+}
+.trace-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: 8px;
+}
+.trace-result h2,
+.trace-panel .issue small {
+  color: inherit;
+}
+.trace-panel .trace-strip {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 5px;
+  margin: 6px 0 11px;
+}
+.trace-guide .contract-list button[aria-current] svg {
+  color: inherit;
+}
+.trace-strip button {
+  padding: 0;
+  min-height: 36px;
+  border-radius: 6px;
+  box-shadow: none;
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  border: 0;
+}
+.trace-strip button.skipped {
+  background: #edf1f6;
+  color: #54657b;
+}
+.trace-strip button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.trace-strip button:hover:not(:disabled) {
+  background: var(--ink);
+  color: white;
+}
+.trace-detail {
+  border-top: 1px solid var(--line);
+  margin-top: 19px;
+  padding-top: 17px;
+  overflow-wrap: anywhere;
+}
+.trace-detail > small {
+  margin-top: 5px;
+}
+.trace-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.trace-compare > div {
+  background: #f3f6fa;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+.trace-compare code {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.trace-detail summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #006458;
+  font-size: 13px;
+}
+.trace-detail pre {
+  background: #132740;
+  color: #edf6ff;
+  max-height: 360px;
+  margin-top: 12px;
+}
+@media (max-width: 1060px) {
+  .trace-panel .trace-strip {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .trace-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trace-panel .trace-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .trace-guide .contract-intro p {
+    font-size: 13px;
+  }
+  .trace-result h2 {
+    font-size: 15px;
+  }
+}

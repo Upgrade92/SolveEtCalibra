@@ -62,10 +62,16 @@ export default function ContractGuide() {
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
         </div>
-        <a href="./contracts/e6/openapi.json" download="openapi.json">
-          <Download />
-          {t.download}
-        </a>
+        <div className="contract-links">
+          <a href={linkTo('./?contract=e6&trace=1')} className="trace-link">
+            {tr('Antwortfolgen prüfen')}
+            <ArrowRight />
+          </a>
+          <a href="./contracts/e6/openapi.json" download="openapi.json">
+            <Download />
+            {t.download}
+          </a>
+        </div>
       </div>
       <div className="contract-layout">
         <section className="card contract-list" aria-label={t.steps}>

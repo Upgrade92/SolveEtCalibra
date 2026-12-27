@@ -1,0 +1,291 @@
+{
+  "format": "solve-et-calibra/e6-responses/1",
+  "scenario": "orion-sites/1",
+  "contractVersion": "1.0.0",
+  "responses": [
+    {
+      "step": "graz",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "siteId": "Graz",
+        "buildId": "GT.2026.041",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "lyra",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-lyra",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 3,
+        "siteId": "Graz",
+        "buildId": "LY.2026.041",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "retry",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "siteId": "Graz",
+        "buildId": "GT.2026.041",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "collision",
+      "status": 409,
+      "body": {
+        "code": "ID_REUSE"
+      }
+    },
+    {
+      "step": "offline",
+      "status": 409,
+      "body": {
+        "code": "VERSION_CONFLICT",
+        "expectedVersion": 7,
+        "currentVersion": 8
+      }
+    },
+    {
+      "step": "foreign",
+      "status": 403,
+      "body": {
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "step": "rules",
+      "status": 200,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "passed": true,
+        "rules": [
+          {
+            "ruleId": "GT-01",
+            "status": "pass"
+          },
+          {
+            "ruleId": "GT-02",
+            "status": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "step": "challenge",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "decisionId": "release-042",
+        "signerSiteId": "Ingolstadt",
+        "actorId": "pilot-02",
+        "role": "calibration-pilot",
+        "decision": "approve",
+        "profile": "webauthn",
+        "challengeId": "challenge-042",
+        "expiresAt": "2026-03-01T10:05:00Z"
+      }
+    },
+    {
+      "step": "release",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "decisionId": "release-042",
+        "signerSiteId": "Ingolstadt",
+        "actorId": "pilot-02",
+        "role": "calibration-pilot",
+        "decision": "approve",
+        "profile": "webauthn",
+        "challengeId": "challenge-042",
+        "proofId": "proof-042"
+      }
+    },
+    {
+      "step": "receipt",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "decisionId": "release-042",
+        "signerSiteId": "Ingolstadt",
+        "actorId": "pilot-02",
+        "role": "calibration-pilot",
+        "decision": "approve",
+        "profile": "webauthn",
+        "challengeId": "challenge-042",
+        "proofId": "proof-042"
+      }
+    },
+    {
+      "step": "spent",
+      "status": 422,
+      "body": {
+        "code": "CHALLENGE_INVALID"
+      }
+    },
+    {
+      "step": "reconciled",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-043",
+        "version": 9,
+        "siteId": "Ingolstadt",
+        "buildId": "GT.2026.042",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "late-retry",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "siteId": "Graz",
+        "buildId": "GT.2026.041",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "late-offline",
+      "status": 409,
+      "body": {
+        "code": "VERSION_CONFLICT",
+        "expectedVersion": 7,
+        "currentVersion": 8
+      }
+    },
+    {
+      "step": "lyra-retry",
+      "status": 201,
+      "body": {
+        "tenantId": "tenant-lyra",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 3,
+        "siteId": "Graz",
+        "buildId": "LY.2026.041",
+        "vehicleId": "GT_EU",
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4"
+      }
+    },
+    {
+      "step": "revoked",
+      "status": 403,
+      "body": {
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "step": "export",
+      "status": 200,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-041",
+        "version": 8,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "decisionId": "release-042",
+        "signerSiteId": "Ingolstadt",
+        "actorId": "pilot-02",
+        "role": "calibration-pilot",
+        "decision": "approve",
+        "profile": "webauthn",
+        "challengeId": "challenge-042",
+        "proofId": "proof-042",
+        "vehicleId": "GT_EU",
+        "projectSha256": "63cb0277019acb3b0469d8d446b6a630eea7bb50c8b6263f606f59c7a8e74c4b",
+        "siteId": "Graz",
+        "buildId": "GT.2026.041"
+      }
+    },
+    {
+      "step": "current",
+      "status": 200,
+      "body": {
+        "tenantId": "tenant-orion",
+        "projectId": "orion-gt",
+        "importId": "imp-043",
+        "version": 9,
+        "revision": "0687ce60902fdf83cd83c12fedbd9e9a818de943b981b29870eb39a1548c2d2b",
+        "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+        "evidenceSha256": "2224c35b98aa8d2457412e70ca00eed8e8ef349e35b9ae856336dc09a3b9cdf4",
+        "passed": true,
+        "rules": [
+          {
+            "ruleId": "GT-01",
+            "status": "pass"
+          },
+          {
+            "ruleId": "GT-02",
+            "status": "pass"
+          }
+        ]
+      }
+    }
+  ]
+}

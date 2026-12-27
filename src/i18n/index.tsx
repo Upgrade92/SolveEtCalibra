@@ -43,7 +43,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const page = url.searchParams.has('film')
       ? 'Videoanleitungen'
       : url.searchParams.get('contract') === 'e6'
-        ? 'API-Vertrag'
+        ? url.searchParams.get('trace') === '1'
+          ? 'Antwortfolgen prüfen'
+          : 'API-Vertrag'
         : url.searchParams.get('demo') === 'winter'
           ? 'Winterversuch'
           : 'Kalibrierdaten'

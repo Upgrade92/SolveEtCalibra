@@ -2,6 +2,24 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.24 · E6 Abgleich von Antwortfolgen
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 72 von 72 Fällen bestanden. Je 36 für [Einzelnachrichten](../tests/enterprise-contract.test.ts) und [Antwortfolgen](../tests/enterprise-conformance.test.ts). |
+| `npm test` | 300 von 300 Fällen in 30 Dateien bestanden. Nach dem ersten Lauf mit 299 Fällen kam die systematische Gegenprobe über alle Positionspaare hinzu. |
+| `python3 scripts/check-openapi.py` | FastAPI und jsonschema lasen fünf Pfade, 20 Schemas und zwölf Beispiele. Für alle 18 Antworten des [Referenzlaufs](../examples/e6/orion-responses.json) passten Operation, HTTP-Status und Schema. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Das Hauptskript umfasst nach Aufteilung 436,50 kB, die zusätzliche Ansicht 33,64 kB vor Gzip. Ausgelieferte OpenAPI-Datei bytegleich. |
+| `npm run e2e` | 64 von 64 Fällen im ersten vollständigen Lauf bestanden. Die [beiden neuen Fälle](../e2e/enterprise-conformance.spec.ts) prüfen sieben Downloads, die Auswertung von zwei Downloads durch die CLI, DE und EN, Offline-Aufruf, Tastatursteuerung und die Rückkehr zum Vertrag auf 320 Pixeln. |
+| `npm run check:exchange` | HEX und S-Record stimmten mit Referenzleser und GNU objcopy an je 20 Kalibrierbytes sowie je sechs Original- und Patch-Bytes überein. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Positionsvergleich.** Für jede der 18 Positionen ersetzte der Test Status und Körper durch jeweils eine der 17 anderen Antworten. Die Schrittkennung blieb erhalten. 14 Ersetzungen waren inhaltlich identisch. Bei allen 292 abweichenden Kombinationen stoppte die Prüfung an der ersetzten Position.
+
+**Zusätzliche lokale Gegenprobe.** Nach einer frischen Installation der Werkstatt wurde die [Prüfansicht](ENTERPRISE_CONFORMANCE.md) erstmals offline geöffnet. Die sieben heruntergeladenen Protokolle enthalten zusammen 126 Antworten. Der zweite Leser bestätigte alle 126 Nachrichtenschemas. Die CLI akzeptierte den Referenzlauf mit Exitcode 0. Für die sechs veränderten Folgen meldete sie mit Exitcode 2 die erwarteten Positionen 2, 5, 9, 13, 16 und 17. Bei Breiten von 320 bis 1440 Pixeln blieb die geprüfte Ansicht ohne horizontalen Seitenüberlauf.
+
+**Offen.** Der Vergleich prüft synthetische Nachrichten für `orion-sites/1`. Die Herkunft der Antworten, authentifizierte Personen, Signaturen, tatsächliche Buchungen bei Ausfall und die Rücksicherung im Betreiberumfeld bleiben unabhängig zu belegen.
+
 ## P4.23 · E6 Öffentlicher API-Vertrag
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

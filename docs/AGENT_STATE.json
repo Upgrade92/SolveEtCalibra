@@ -78,9 +78,10 @@
     "P4.20",
     "P4.21",
     "P4.22",
-    "P4.23"
+    "P4.23",
+    "P4.24"
   ],
-  "next_task": "P4.24 tests/enterprise-conformance.test.ts",
+  "next_task": "P4.25 tests/enterprise-recovery.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -91,5 +92,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: publish the E6 OpenAPI contract, synthetic checks and bilingual offline guide"
+  "last_commit_message": "feat: check E6 response sequences offline with a bilingual guide and local CLI"
 }

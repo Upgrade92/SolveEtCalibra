@@ -23,6 +23,14 @@ Graz imports a revision based on version 7. The response is lost. Compare **Requ
 
 The guide displays synthetic messages without reading projects or calling an API. Run `npm run check:contract` locally. Identity verification, signing and the service belong to a separate private deployment.
 
+### Check response sequences
+
+[Compare 18 responses](https://upgrade92.github.io/SolveEtCalibra/?contract=e6&trace=1&lang=en) · [Reference transcript](examples/e6/orion-responses.json) · [Sequence tests](tests/enterprise-conformance.test.ts)
+
+Choose **Changed retry**. At step 13 the server would return the current version 9, even though the original request returned version 8. Both messages pass individual schema checks. The sequence check shows the first mismatch. A reference run and six deliberately altered cases are available offline after installation.
+
+Select **Download transcript** and run `npm run --silent check:conformance -- orion-retry.json` from the repository root, using the path to your download. This example should exit with code `2`. The included `examples/e6/orion-responses.json` should exit with `0`. Use synthetic data only. This check cannot establish identity or verify a signature.
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

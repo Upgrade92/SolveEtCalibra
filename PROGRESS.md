@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.24 tests/enterprise-conformance.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.25 tests/enterprise-recovery.test.ts`
 
 ## Protokoll
 
@@ -159,3 +159,5 @@
 - **P4.22** E5 · [Lokale Variantenserien](docs/VARIANT_SERIES.md) mit versionierten Regeln, Wirkungsanalyse, 200 Zielen, gemeinsamer Buchung und Rückspiel. Pflichtberichte mit SHA-256, Revisionsbindung, Ablauf und Widerruf bis zum historischen Fahrzeugmanifest. DE und EN, 228 Tests, Build, 60 Browserfälle, beide E5-Abläufe nach Korrektur der Regelauswahl erneut bestanden. [Prüfprotokoll](docs/VALIDATION.md). Weiter mit dem öffentlichen E6-Datenvertrag und synthetischen Beispielen. Der Dienst bleibt privat.
 
 - **P4.23** E6 · [Öffentlicher API-Vertrag 1.0.0](docs/ENTERPRISE_CONTRACT.md) mit fünf REST-Pfaden, zwölf synthetischen Beispielen und acht interaktiven Schritten auf Deutsch und Englisch. Die Prüfungen decken Antwortverlust, ID-Kollision, Versionskonflikt, Mandantenbezug und Bindung der Freigabe ab. 264 Tests einschließlich 36 Vertragsfällen, Build, zweiter Leser und 62 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Weiter mit dem Abgleich synthetischer Antwortfolgen. Der private Betreiberbetrieb und echte Signaturprüfungen stehen aus.
+
+- **P4.24** E6 · [Antwortfolgen prüfen](docs/ENTERPRISE_CONFORMANCE.md) für 18 Schritte über zwei Mandanten und zwei Standorte. Die zweisprachige Offline-Ansicht und die lokale CLI erkennen Abweichungen bei Wiederholungen, Konflikten, Berechtigungen und Freigabebelegen. 300 Tests einschließlich 72 Vertragsfällen, Build, zweiter Leser und 64 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Als Nächstes folgt der synthetische Abgleich vor und nach einer Unterbrechung. Echte Betriebsnachweise bleiben offen.
