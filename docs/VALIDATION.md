@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.26 · E7 Ereignisvertrag für ALM-Brücken
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 150 von 150 Fällen bestanden. 108 E6-Fälle und 42 [E7-Fälle](../tests/alm-events.test.ts), darunter alle 60 Anordnungen mit je einer zusätzlichen Wiederholung. |
+| `npm test` | 378 von 378 Fällen in 32 Dateien bestanden. Nach dem ersten Lauf mit 376 Fällen kamen zwei Gegenproben zur Zahlendarstellung hinzu. |
+| `npm run check:alm` | [Referenzlauf](../examples/e7/orion-events.json) mit sieben bestätigten Zustellungen, vier Statuswechseln und drei Wiederholungen. Bei der späten Wiederholung bestätigt der Prüfer Version 41 und behält Version 42 bei. 128 Zustellungen einschließlich 124 Wiederholungen bestanden, 129 wurden abgelehnt. |
+| Zweite Leser | `python3 scripts/check-alm.py` bestätigte das JSON-Schema 2020-12, alle Rückverweise auf den historischen E6-Export und vier Übergänge. `python3 scripts/check-openapi.py` bestätigte 18 Antworten und 17 Antwortprüfsummen an vier Zeitpunkten. Der E6-Wiederanlauf ergab weiterhin 4/4. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. Der neue JavaScript-Teil umfasst 14,79 kB vor Gzip. Die OpenAPI-Datei bleibt bytegleich. |
+| `npm run e2e` | 69 von 69 Browserfällen bestanden im ersten vollständigen Lauf. Die drei [E7-Tests](../e2e/alm-events.spec.ts) prüfen Downloads und Gegenproben, Tastaturbedienung und Sprachwechsel offline bei 320 Pixeln sowie den Erhalt eines ungespeicherten Entwurfs im separaten Werkstatttab. Der nach der Korrektur des Dateilesers erneut erzeugte statische Build war bytegleich. |
+| `npm run check:exchange` | HEX und S-Record stimmten an je 20 Kalibrierbytes und sechs Original- und Patch-Bytes mit den Referenzen überein. |
+| Struktur | Prettier, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Reihenfolge.** In einer zusätzlichen Gegenprobe wurden alle 420 unterschiedlichen Anordnungen der sieben Referenzmeldungen geprüft. Eine Folge ist zulässig, wenn Jira 41 erstmals vor Jira 42 und Codebeamer 8 erstmals vor Codebeamer 9 ankommt. 105 Folgen erfüllten beides und ergaben je vier Änderungen und drei Wiederholungen. Die übrigen 315 stoppten jeweils mit `GAP` an der ersten vorgezogenen höheren Version.
+
+**Mehrdeutige Zahlen.** Beim Einlesen wurde `41.000000000000000000001` zunächst als 41 akzeptiert. Der gemeinsame Dateileser prüft jetzt den ursprünglichen Zahlentext. Bruchteile, die durch Rundung wie exakte Versionsnummern oder HTTP-Codes wirken, stoppen mit `INPUT` und Feld `precision`. Exakt gleichwertige Schreibweisen wie `4.1e1` bleiben gültig.
+
+**Offline-Gegenprobe.** Nach der Installation der Werkstatt wurde die [E7-Ansicht](ALM_EVENTS.md) erstmals offline geöffnet. Das gespeicherte Schema stimmte inhaltlich, der Referenzlauf byteweise mit der Vorlage überein. Alle neun Downloads bestanden die unabhängige Schemaprüfung. Bei allen acht fachlich falschen Folgen meldete die CLI dieselbe Fehlerposition und denselben Code wie die Ansicht. Neun Breiten von 320 bis 1120 Pixeln ergaben keinen horizontalen Seitenüberlauf.
+
+**Offen.** Das Profil prüft synthetische Zustellungen in einem Lauf. Authentizität, dauerhafte Buchung über einen Neustart, Webhooks und die Abnahme in konkreten Jira- und Codebeamer-Versionen erfordern den privaten Betreiberbetrieb. Kein ALM-Status erteilt eine Fahrzeugfreigabe.
+
 ## P4.25 · E6 Wiederanlauf und Rücksicherung
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

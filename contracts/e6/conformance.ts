@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { canonical } from '../../src/digest'
 import { plan, profile, type Step } from './orion-plan'
 import { responseSchema } from './schema'
-
-export const maxBytes = 256 * 1024
+import { decodeDocument } from '../json'
+export { decodeDocument, maxBytes } from '../json'
 const envelope = z.strictObject({
   format: z.literal(profile.format),
   contractVersion: z.literal(profile.contractVersion),
@@ -189,33 +189,6 @@ export function checkSequence(value: unknown): Report {
   const result = verifyResponses(value)
   if (!result.ok) return result
   return { ok: true, total: plan.length, checked: plan.length }
-}
-
-export function decodeDocument(bytes: Uint8Array) {
-  if (!bytes.length || bytes.length > maxBytes) return { error: 'bytes' } as const
-  let raw: unknown
-  try {
-    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
-    raw = JSON.parse(text)
-    // Each colon outside a JSON string denotes one property. A duplicate,
-    // even with escaped spelling, would disappear from the decoded key count.
-    let keys = 0
-    for (const token of text.matchAll(/"(?:[^"\\]|\\.)*"|:/g)) if (token[0] === ':') keys++
-    function count(value: unknown, depth: number) {
-      if (!value || typeof value !== 'object') return
-      if (depth > 12) throw Error('depth')
-      if (!Array.isArray(value)) {
-        if (Object.hasOwn(value, '__proto__')) throw Error('field')
-        keys -= Object.keys(value).length
-      }
-      for (const field of Object.values(value)) count(field, depth + 1)
-    }
-    count(raw, 0)
-    if (keys !== 0) return { error: 'duplicate' } as const
-  } catch {
-    return { error: 'json' } as const
-  }
-  return { value: raw }
 }
 
 export function readSequence(bytes: Uint8Array): Report {

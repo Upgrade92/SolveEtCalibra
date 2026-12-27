@@ -1,0 +1,114 @@
+.alm-panel .trace-result span {
+  font-size: 13px;
+  font-weight: 580;
+}
+.alm-panel p {
+  min-height: 0;
+}
+.alm-list {
+  display: grid;
+  gap: 4px;
+  margin: 0 2px;
+}
+.alm-list button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1.3fr) 44px minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 10px;
+  box-shadow: none;
+  background: #f6f8fb;
+  border-color: transparent;
+  text-align: left;
+  justify-content: start;
+  padding: 7px 10px;
+  color: #344861;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.alm-list button[aria-pressed='true'] {
+  border-color: #13665b;
+  background: #eef9f7;
+  box-shadow: 0 0 0 1px #13665b;
+}
+.alm-list .alm-n {
+  font-variant-numeric: tabular-nums;
+  color: #53687f;
+}
+.alm-list .alm-effect {
+  justify-self: end;
+  padding: 4px 8px;
+  background: #dff5ee;
+  color: #006255;
+  border-radius: 5px;
+  font-weight: 630;
+}
+.alm-list .replay .alm-effect {
+  color: #254e92;
+  background: #e2ecff;
+}
+.alm-list .stop .alm-effect {
+  background: #ffecd5;
+  color: #8f3707;
+}
+.alm-list .skipped .alm-effect {
+  color: #4d627b;
+  background: #e9edf4;
+}
+.alm-list button.stop {
+  border-color: #bf6116;
+  background: #fff9f3;
+}
+.alm-list .stop[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px #bf6116;
+}
+.alm-list button:hover:not(:disabled) {
+  background: #e8f0f3;
+  border-color: #789592;
+}
+.alm-list code {
+  font-size: 12px;
+}
+.alm-panel .trace-compare small {
+  display: block;
+  line-height: 1.45;
+}
+@media (max-width: 980px) and (min-width: 861px), (max-width: 650px) {
+  .alm-list button {
+    grid-template-columns: 20px minmax(0, 1fr) max-content;
+    gap: 5px 6px;
+    padding: 8px;
+  }
+  .alm-list .alm-n {
+    grid-row: span 2;
+  }
+  .alm-list .alm-effect {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  .alm-list code {
+    justify-self: end;
+  }
+}
+@media (max-width: 390px) {
+  .alm-list button {
+    grid-template-columns: 16px minmax(0, 1fr) max-content;
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+  .alm-list strong {
+    grid-column: 2/-1;
+  }
+  .alm-list .alm-n {
+    grid-row: span 3;
+  }
+  .alm-list code {
+    justify-self: start;
+  }
+  .alm-list .alm-effect {
+    grid-column: 2/-1;
+    justify-self: start;
+  }
+  .alm-panel .trace-compare code {
+    font-size: 14px;
+  }
+}

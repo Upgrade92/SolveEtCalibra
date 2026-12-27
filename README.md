@@ -51,6 +51,20 @@ npm run --silent check:recovery -- examples/e6/orion-responses.json examples/e6/
 
 Die Beispiele laufen lokal. Ein tatsächlicher Wiederanlauf mit Betreiberjournal und gesicherten Originaldaten steht aus.
 
+## ALM-Ereignisse für Orion GT prüfen
+
+[Zustellungen vergleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&lang=de) · [Prüfanleitung](docs/ALM_EVENTS.md) · [JSON-Schema](contracts/e7/alm-events.schema.json) · [Beispieldatei](examples/e7/orion-events.json)
+
+Öffne **Schritt 5** im Referenzlauf. Jira meldet Version 41 erneut, nachdem der Vorgang bereits Version 42 erreicht hat. Vergleiche **Bestätigung** und **Aktueller Stand**. Die ursprüngliche Antwort bleibt abrufbar, der Vorgang bleibt auf 42. Sieben Zustellungen ergeben vier Statuswechsel und drei Wiederholungen.
+
+Wähle **Versionslücke** und dann **Ereignisse speichern**. Der lokale Prüfer stoppt bei der vierten Zustellung mit `GAP` und Exitcode `2`. Für den fehlerfreien Lauf verwende im folgenden Aufruf die mitgelieferte Datei.
+
+```sh
+npm run --silent check:alm -- examples/e7/orion-events.json
+```
+
+Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
+
 ## 200 Varianten gemeinsam ändern
 
 1. **Variantenserien → Beispiel mit 200 Varianten** lädt `GT-200.json` herunter. Über **Import** unter einem eigenen Projektnamen einlesen und **Hier wechseln** wählen. Das Ausgangsprojekt bleibt erhalten.

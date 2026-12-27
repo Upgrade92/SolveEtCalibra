@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.26 tests/alm-events.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.27 tests/exchange-roundtrip.test.ts`
 
 ## Protokoll
 
@@ -163,3 +163,5 @@
 - **P4.24** E6 · [Antwortfolgen prüfen](docs/ENTERPRISE_CONFORMANCE.md) für 18 Schritte über zwei Mandanten und zwei Standorte. Die zweisprachige Offline-Ansicht und die lokale CLI erkennen Abweichungen bei Wiederholungen, Konflikten, Berechtigungen und Freigabebelegen. 300 Tests einschließlich 72 Vertragsfällen, Build, zweiter Leser und 64 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Als Nächstes folgt der synthetische Abgleich vor und nach einer Unterbrechung. Echte Betriebsnachweise bleiben offen.
 
 - **P4.25** E6 · [Wiederanlauf und Rücksicherung](docs/ENTERPRISE_RECOVERY.md) mit 18 Antworten und vier synthetischen Zustandsauszügen. Die zweisprachige Offline-Ansicht und die CLI prüfen getrennte Mandanten, einmalige Buchung, gespeicherte Konflikte und Challenge-Verbrauch. Alle 165 gezielten Änderungen an den Auszügen wurden am richtigen Zeitpunkt erkannt. 335 Tests einschließlich 107 Vertragsfällen, Build, zweiter Leser und 66 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Die echte Rücksicherung im Betreiberumfeld bleibt offen. Der nächste öffentliche Schritt ist der E7-Ereignisvertrag für ALM-Brücken.
+
+- **P4.26** E7 · [Ereignisvertrag für ALM-Brücken](docs/ALM_EVENTS.md) für Orion GT. Die deutsch- und englischsprachige Offline-Ansicht und die CLI prüfen sieben synthetische Zustellungen, vier Statuswechsel und drei Wiederholungen. Alle acht Fehlerfälle stoppten an der erwarteten Meldung. Der gemeinsame E6- und E7-Dateileser erkennt auf Ganzzahlen gerundete Bruchteile. 378 Tests einschließlich 150 Vertragsfällen, Build, zweiter Leser und 69 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Reale Webhooks und die Abnahme mit Jira und Codebeamer bleiben privat. Weiter mit dem Rundlauf für Kalibrierdaten.

@@ -176,3 +176,17 @@ Der [Prüfplan](../contracts/e6/orion-plan.ts) ist von der Beispieldatei getrenn
 | [Unabhängiger Leser](../scripts/check-openapi.py) | Mit Python die kanonischen Prüfsummen erneut bilden. Pro Mandant, Zeitpunkt und Vorgangsart die Häufigkeiten sowie Versionszähler und Challenge-Verbrauch prüfen. |
 
 Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebnisse. Der private Nachweis erfordert einen tatsächlichen Ausfall mit getrennt erfassten Belegen aus dem Betrieb.
+
+## P4.26 · Rückverweis und Reihenfolge bei ALM-Ereignissen
+
+| Ebene | Abnahmekriterium |
+| --- | --- |
+| [Vertrag](../tests/alm-events.test.ts) | Sieben Zustellungen ergeben vier Änderungen und drei Wiederholungen. Bei der späten Wiederholung bestätigt Jira Version 41 und bleibt auf 42. Auch ein späterer Fehler nach beiden Endzuständen muss auffallen. |
+| Reihenfolge | Alle sechs zulässigen Anordnungen der beiden geordneten Paare prüfen. In jede Anordnung eine Wiederholung an jeder möglichen Stelle nach ihrer Erstzustellung einfügen. Alle 60 Folgen behalten vier Änderungen und die ursprüngliche Bestätigung. |
+| Zuordnung | Mandant, Projekt, Quellvorgang, Revision und jedes Nachweisfeld einzeln ändern. Der historische E6-Export bleibt maßgeblich, auch wenn der aktuelle Import dieselben Hashes trägt. Eine vollständige Umschreibung der Beleg-ID muss ebenfalls scheitern. |
+| Abbruch | Kollision, Versionslücke, alte oder doppelt beanspruchte Version, fehlender Endstand, unerlaubte Übergänge und neue Felder zurückweisen. Kein Schritt nach der ersten Abweichung darf als geprüft erscheinen. |
+| Datei und CLI | Grenzen, eindeutige Schlüssel, UTF-8 und exakte Versionszahlen prüfen. Das Runden eines Bruchteils auf eine ganze Zahl auch beim Einlesen von E6-Antworten verhindern. Exitcodes 0, 1 und 2 unterscheiden. Keine Dateipfade oder fremden Werte in der Ergebniszeile. |
+| [Browser](../e2e/alm-events.spec.ts) | Neun Fälle und Schema herunterladen. Erste Abweichung, betroffene Zeile und beide Werte prüfen. Referenz und verspätete Meldung mit neuer ID über die CLI abgleichen. Offline bei 320 Pixeln Sprache wechseln und die per Tastatur ausgewählte Meldung samt JSON beibehalten. Ungespeicherte Eingabe im Werkstatttab erhalten. |
+| [Zweiter Leser](../scripts/check-alm.py) | Mit Python und JSON Schema 2020-12 die sieben Meldungen gegen das Schema, den E6-Export und die separat aufgeschriebenen vier Übergänge prüfen. |
+
+`npm run check:contract` enthält die E6- und E7-Fälle. Für den gezielten Browserlauf nach dem Build `npm run e2e -- e2e/alm-events.spec.ts` verwenden. [Betriebsgrenzen](ALM_EVENTS.md).

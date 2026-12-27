@@ -42,15 +42,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const url = new URL(location.href)
     const page = url.searchParams.has('film')
       ? 'Videoanleitungen'
-      : url.searchParams.get('contract') === 'e6'
-        ? url.searchParams.get('recovery') === '1'
-          ? 'Wiederanlauf prüfen'
-          : url.searchParams.get('trace') === '1'
-            ? 'Antwortfolgen prüfen'
-            : 'API-Vertrag'
-        : url.searchParams.get('demo') === 'winter'
-          ? 'Winterversuch'
-          : 'Kalibrierdaten'
+      : url.searchParams.get('contract') === 'e7'
+        ? 'ALM-Ereignisse prüfen'
+        : url.searchParams.get('contract') === 'e6'
+          ? url.searchParams.get('recovery') === '1'
+            ? 'Wiederanlauf prüfen'
+            : url.searchParams.get('trace') === '1'
+              ? 'Antwortfolgen prüfen'
+              : 'API-Vertrag'
+          : url.searchParams.get('demo') === 'winter'
+            ? 'Winterversuch'
+            : 'Kalibrierdaten'
     document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
     if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
       url.searchParams.set('lang', language)

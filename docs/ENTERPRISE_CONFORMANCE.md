@@ -39,7 +39,7 @@ Der [CLI-Prüfer](../scripts/check-conformance.mjs) erwartet genau eine regulär
 | `1` | Aufruf, Dateizugriff, Größenlimit, Kodierung, JSON, äußerer Rahmen oder Start des Prüfers fehlgeschlagen. |
 | `2` | Die Folge weicht vom Ablauf ab. Auch fehlende, zusätzliche oder einzeln ungültige Antworten führen zum Stopp. |
 
-Der Rahmen enthält ausschließlich `format` = `solve-et-calibra/e6-responses/1`, `scenario` = `orion-sites/1`, `contractVersion` = `1.0.0` und die Liste `responses`. Jeder Eintrag enthält genau `step`, den ganzzahligen HTTP-`status` und ein Objekt `body`. Die Datei darf höchstens 256 KiB groß sein. UTF-8 ohne BOM, höchstens zwölf verschachtelte Container, keine doppelten Schlüssel und kein Feld `__proto__`. Mehr als 36 Einträge überschreiten bereits das Limit des Eingaberahmens. Bei einer 19. Antwort nach 18 passenden Schritten meldet der Prüfer `EXTRA` an Position 19.
+Der Rahmen enthält ausschließlich `format` = `solve-et-calibra/e6-responses/1`, `scenario` = `orion-sites/1`, `contractVersion` = `1.0.0` und die Liste `responses`. Jeder Eintrag enthält genau `step`, den ganzzahligen HTTP-`status` und ein Objekt `body`. Die Datei darf höchstens 256 KiB groß sein. UTF-8 ohne BOM, höchstens zwölf verschachtelte Container, keine doppelten Schlüssel und kein Feld `__proto__`. Der gemeinsame Dateileser weist Bruchteile ab, die beim Einlesen auf eine ganze Zahl gerundet würden (`INPUT` mit Feld `precision`). Ein exakt ganzzahliger Ausdruck wie `2.01e2` für HTTP 201 bleibt gültig. Mehr als 36 Einträge überschreiten bereits das Limit des Eingaberahmens. Bei einer 19. Antwort nach 18 passenden Schritten meldet der Prüfer `EXTRA` an Position 19.
 
 ## Woraus leitet der Prüfer das Ergebnis ab?
 

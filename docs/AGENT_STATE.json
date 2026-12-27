@@ -80,9 +80,10 @@
     "P4.22",
     "P4.23",
     "P4.24",
-    "P4.25"
+    "P4.25",
+    "P4.26"
   ],
-  "next_task": "P4.26 tests/alm-events.test.ts",
+  "next_task": "P4.27 tests/exchange-roundtrip.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -93,5 +94,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: verify synthetic E6 recovery across four checkpoints with offline guide and CLI"
+  "last_commit_message": "feat: validate synthetic E7 ALM event order, retries and evidence in the browser and CLI"
 }

@@ -4,6 +4,7 @@ import { integrationMessages } from './integration'
 import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
+  'ALM-Ereignisse prüfen': 'Check ALM events',
   'API-Vertrag': 'API contract',
   'Wiederanlauf prüfen': 'Check recovery',
   'Antwortfolgen prüfen': 'Check response sequences',

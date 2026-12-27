@@ -43,6 +43,20 @@ Run the reference check below. Replace the second path with your downloaded `ori
 npm run --silent check:recovery -- examples/e6/orion-responses.json examples/e6/orion-recovery.json
 ```
 
+## Check ALM events for Orion GT
+
+[Compare deliveries](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&lang=en) · [JSON schema](contracts/e7/alm-events.schema.json) · [Reference file](examples/e7/orion-events.json) · [Contract tests](tests/alm-events.test.ts)
+
+At **step 5**, Jira retries version 41 after the item has reached version 42. Compare **Acknowledgement** with **Current state**. The original reply is still available and the item stays at version 42. Seven deliveries produce four changes and three retries.
+
+Choose **Version gap** and **Save events**. Run the command below for the reference file. Substitute the path to `orion-alm-gap.json` to reproduce `GAP` at step 4 with exit code `2`.
+
+```sh
+npm run --silent check:alm -- examples/e7/orion-events.json
+```
+
+These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
+
 ## Apply one change to 200 variants
 
 1. Choose **Variant series → Example with 200 variants**. Import `GT-200.json` under a new project name, then select **Switch here**. Your original project stays separate.

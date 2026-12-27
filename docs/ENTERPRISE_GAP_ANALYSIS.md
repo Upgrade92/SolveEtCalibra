@@ -73,6 +73,10 @@ Bei G06 ergänzen [lokale Projekte](../src/projects.ts) und [getrennte Ablage](.
 
 Die [vier Videoanleitungen](demos/README.md) machen diese Abläufe mit synthetischen Beispielen zugänglich. Die fachliche Erprobung mit Erstnutzern bleibt offen. Der [Produktplan](PRODUCT_ROADMAP.md) trennt den lokalen Umfang von den geplanten privaten Erweiterungen. Vor einem Mehrpersonenpilot bleiben Mandantentrennung, verbindliche Identität und Betreiberbelege zwingend. Für die spätere Übergabe kommen die Abnahme der Schnittstellen, das Qualifizierungspaket, die Lizenzprüfung und die Wiederanlaufübung hinzu.
 
+## E7 · Was eine verspätete Meldung bewirken darf
+
+Ein bestätigter Import kann mehrere spätere Statusmeldungen auslösen. In der [E7-Gegenprobe](ALM_EVENTS.md) würde eine erneute Anwendung der fünften Zustellung den bereits geprüften Vorgang auf „In Prüfung“ zurücksetzen. Die [Tests](../tests/alm-events.test.ts) trennen daher die wiederholte Antwort zum alten Vorgangsschritt vom aktuell gültigen Stand. Eine neue ID für dieselbe alte Version stoppt den Lauf. Die Entscheidung bleibt an den historischen Import gebunden, selbst wenn ein späterer Import dieselbe Revision und denselben Nachweishash trägt. Echte Zustellung, dauerhafte Zuordnung und Wiederanlauf mit den Zielsystemen sind weiterhin offen.
+
 ## Pilotgespräche und fairer Vergleich
 
 Für ein Erstgespräch je eine konkrete Entscheidung vorführen. In einem domänenübergreifenden Integrationsgespräch (AU) fällt ein fehlendes Steuergerät auf. Im Gespräch zur Build-Automatisierung (BM) scheitert ein ausgetauschtes Manifest. Bei einer Versuchsübergabe (VW) wird der Stand vor den letzten Änderungen reproduziert. Vor einem Pilotversuch sind die reale Topologie, führenden Identifikatoren, genehmigten Werkzeuge, Pflichtberichte und erlaubten Datenflüsse mit dem Betreiber zu klären.

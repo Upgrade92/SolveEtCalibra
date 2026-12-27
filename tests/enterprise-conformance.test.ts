@@ -210,6 +210,20 @@ describe('Complete and unambiguous transcripts', () => {
       issue: { code: 'MISSING' },
     })
   })
+  it('keeps exact HTTP codes and import versions unambiguous in the shared file reader', () => {
+    for (const raw of [
+      encoded.replace('"status":201', '"status":201.0000000000000001'),
+      encoded.replace('"version":8', '"version":7.99999999999999999'),
+    ]) {
+      expect(JSON.parse(raw)).toEqual(observations)
+      expect(readSequence(bytes(raw))).toMatchObject({
+        ok: false,
+        checked: 0,
+        issue: { code: 'INPUT', field: 'precision' },
+      })
+    }
+    expect(readSequence(bytes(encoded.replace('"status":201', '"status":2.01e2'))).ok).toBe(true)
+  })
   it('accepts UTF-8 with formatting but no duplicate properties even with escaped spelling', () => {
     expect(readSequence(bytes(JSON.stringify(observations, null, 2))).ok).toBe(true)
     for (const alias of ['tenantId', 'tenant\\u0049d']) {

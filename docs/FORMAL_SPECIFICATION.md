@@ -199,3 +199,14 @@ Die Folge besteht genau dann, wenn alle 18 Schritte vollständig, geordnet und o
 **Wiederanlauf für `orion-sites/1`.** Voraussetzung sind 18 bestätigte Antworten. Für jede Kombination aus Mandant und Projekt ist der Sollzustand nach Schritt k aus dem Anfangszähler und den bestätigten Erstvorgängen bis einschließlich k abzuleiten. Der Zähler steigt um die Zahl erfolgreicher Erstimporte. Eine Importkennung darf höchstens einmal in der Vereinigung der Erfolgs- und Konfliktlisten vorkommen. Eine Entscheidung hat genau eine Buchung und genau einen passenden Verbrauchseintrag. Eine verbrauchte Challenge darf keiner weiteren Entscheidung zugeordnet sein. Die gespeicherten Prüfwerte binden die Erstantworten einschließlich der endgültigen Konflikte.
 
 Die [vier Auszüge](ENTERPRISE_RECOVERY.md) müssen der Reihe nach die Sollzustände nach den Schritten 9, 9, 11 und 18 zeigen. Bei diesem Ablauf sind die ersten drei Zustände gleich. Am Ende kommt genau ein Import bei Orion hinzu. Verglichen werden identische Schlüssel, Häufigkeiten und Werte ohne Abhängigkeit von der Listenreihenfolge. Eine spätere Übereinstimmung heilt einen früheren Fehler nicht.
+
+## E7 · Profil `orion-alm/1`
+
+Für den [synthetischen Ereignisvertrag](ALM_EVENTS.md) gilt eine feste Zuordnung je Quelle. Der Zustand eines Vorgangs ist das Paar aus letzter Quellversion und Status. Anfangswerte sind `(40, open)` für Jira GT-417 und `(7, open)` für Codebeamer CB-815. Die Projektversion im Prüfnachweis bleibt 8. Sie gehört zu `imp-041` und ist unabhängig von beiden Quellversionen.
+
+1. Prüfe jede Zustellung in Eingabereihenfolge gegen das Schema, die Zuordnung und den E6-Export. Der Rückverweis umfasst Mandant, Projekt, Revision, Import und dessen Version, Entscheidung, Beleg und Nachweishash.
+2. Ist die Ereignis-ID bekannt, muss der kanonische Inhalt der vollständigen Meldung mit der ersten bestätigten Meldung übereinstimmen. Gib die damalige Bestätigung zurück. Die Zustände beider Vorgänge bleiben unverändert.
+3. Andernfalls muss die Quellversion genau der letzten Version plus eins entsprechen. `from` muss der aktuelle Status sein und `to` dessen direkter Nachfolger in `open` → `in_review` → `verified`. Speichere den neuen Zustand ausschließlich für den betreffenden Vorgang und die Bestätigung unter der Ereignis-ID. Für `verified` gibt es keinen Nachfolger.
+4. Die erste Verletzung beendet den Lauf. Nur die davor bestätigten Meldungen zählen. Es gilt `checked = applied + replays`. Ein erfolgreicher Lauf umfasst alle Eingaben, beide Endzustände und genau vier Erstbuchungen. Wiederholungen sind optional.
+
+Kein Ergebnis dieses Profils kann eine Entscheidung im Projektjournal oder eine Fahrzeugfreigabe erzeugen.

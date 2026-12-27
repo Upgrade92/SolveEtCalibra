@@ -71,6 +71,10 @@ export default function ContractGuide() {
             {tr('Wiederanlauf prüfen')}
             <ArrowRight />
           </a>
+          <a href={linkTo('./?contract=e7')} className="trace-link">
+            {tr('ALM-Ereignisse prüfen')}
+            <ArrowRight />
+          </a>
           <a href="./contracts/e6/openapi.json" download="openapi.json">
             <Download />
             {t.download}
