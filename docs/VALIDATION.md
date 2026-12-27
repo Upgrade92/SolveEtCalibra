@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.30 · E7 Sechs Prüffallpaare für den Pilotversuch
+
+[Übung öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&pilot=1&lang=de) · [Ablauf und Auswertung](PILOT_CASES.md) · [Betreiberpilot](OEM_PILOT.md)
+
+| Prüfung | Lokaler Befund am 27.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 276 von 276 Fällen in acht Dateien bestanden, darunter [33 neue Tests](../tests/pilot-cases.test.ts). |
+| `npm test` | 504 von 504 Fällen in 36 Dateien bestanden. |
+| `npm run check:pilot` | Beide Musterabgaben ergeben 24 richtige Befunde. Doppeltes Team liefert Exitcode 2, fehlende Datei als Argument Exitcode 1. |
+| `python3 scripts/check-pilot.py` | [Zweiter Leser](../scripts/check-pilot.py) bestätigt sechs Kontrollen, sechs einzeln veränderte Gegenfälle, Sollbefunde, Reihenfolgen, Prüfsummen und beide Beispielabgaben. |
+| Frühere Profile | E4 mit HEX und S-Record sowie die Python-Prüfer für E6, ALM, Austausch, Nachweisindex und Änderungsauftrag bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 85 von 85 Browserfällen auf dem Produktionsbuild bestanden, davon [vier neue](../e2e/pilot-cases.spec.ts). |
+| Struktur | Prettier für die geänderten Programmdateien, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Gegenproben.** An jeder der 24 Positionen wurden nacheinander Abbruch, falscher Stand, falsche Fahrzeugmenge, falscher Grund und umgekehrte Entscheidung eingesetzt. In allen 120 Versuchen wurde genau die veränderte Zeile erkannt. Alle 24 Zeilen blieben erhalten. Der Zeitvergleich entfiel. Bei 24 einzeln ausgelassenen Einträgen erschien keine Einzelbewertung.
+
+**Zwei Teams.** Der Browserlauf mit einem Abbruch und einer falschen Bestätigung ergab 22 richtige Befunde. Die gespeicherte Auswertung entsprach nach dem JSON-Einlesen vollständig dem CLI-Ergebnis. Eine einzelne Abgabe oder zwei Dateien desselben Teams gaben keine Lösung frei. Die separate Musterrechnung mit 100 und 70 Sekunden Median sowie 24 und 12 manuellen Übertragungen prüft nur die Entscheidungsgrenze. Die Zeiten sind vorgegeben. Ein realer Zeitvorteil wurde nicht gemessen.
+
+**Browser.** Beim ersten Start der neuen Testdatei fehlte das JSON-Importattribut für Node. Nach der Korrektur liefen alle vier Szenarien einschließlich erstem Offline-Aufruf über den Referenzfall, Neuladen, Sprachwechsel, ungültigem Zwischenstand und unverändertem Werkstattentwurf. Die Ansichten für Einstieg, Fallbearbeitung und Bericht zeigten bei 14 Fensterbreiten zwischen 320 und 1.440 Pixeln keinen horizontalen Überlauf. Schlüsseldatei und Musterabgaben waren im statischen Paket nicht enthalten. Die öffentliche Übung bietet keine vertrauliche Prüfungsumgebung.
+
 ## P4.29 · E7 Ein Auftrag, zwei Fahrzeugstände
 
 | Prüfung | Lokaler Befund am 27.12.2026 |

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "solve-et-calibra/pilot-submission/1"
+    },
+    "trial": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{2,23}$"
+    },
+    "team": {
+      "type": "string",
+      "enum": [
+        "north",
+        "south"
+      ]
+    },
+    "deckSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "entries": {
+      "minItems": 12,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K-[0-9]{3}$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "solve"
+            ]
+          },
+          "elapsedMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 375299968947541
+          },
+          "setupSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "questions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "manual": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "response": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "decision"
+                  },
+                  "stand": {
+                    "type": "string",
+                    "enum": [
+                      "Serie_01",
+                      "Winter_02"
+                    ]
+                  },
+                  "vehicles": {
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C"
+                      ]
+                    }
+                  },
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "stop"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "software",
+                      "import",
+                      "project",
+                      "axes",
+                      "raw",
+                      "revoked"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "stand",
+                  "vehicles",
+                  "decision",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "abort"
+                  },
+                  "cause": {
+                    "type": "string",
+                    "enum": [
+                      "missing",
+                      "technical",
+                      "other"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "cause"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "method",
+          "elapsedMs",
+          "setupSeconds",
+          "waitSeconds",
+          "questions",
+          "manual",
+          "response"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submissionSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "format",
+    "trial",
+    "team",
+    "deckSha256",
+    "entries",
+    "submissionSha256"
+  ],
+  "additionalProperties": false
+}

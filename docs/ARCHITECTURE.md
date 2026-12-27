@@ -319,3 +319,11 @@ Der [Prüfer](../contracts/e7/change-trace.ts) liest einen vollständigen, auf 2
 Der Prüfer bestimmt die geänderten Zellen aus beiden Datensätzen. Vor der Berechnung von Fahrzeugpfaden kontrolliert er Auftrag, Build, Revisionen, Rückimport und Stückliste. Ein Index nach vollständiger ECM-Revision ordnet jedem Fahrzeug genau einen Prüfstandslauf zu. Aus dem Vergleich der früheren und aktuellen Revision des Fahrzeugs ergibt sich die Bindung an den Auftrag. Die Rückwärtssuche verwendet zusätzlich ID und SHA-256 des Berichts. Der Widerruf ändert nur die abgeleiteten Statuswerte. Der archivierte Entscheidungsstand bleibt erhalten.
 
 Die [Ansicht](../src/ChangeGuide.tsx) wird über `?contract=e7&trace=1` separat geladen. Sie hält Auswahl und Prüfzeitpunkt im Tab. Downloads und [CLI](../scripts/check-trace.mjs) verwenden dieselbe Auswertung. Es entstehen keine Projekt-, Geräte- oder Serverzugriffe. Der [zweite Leser](../scripts/check-trace.py) verwendet Python, das JSON-Schema und einen XML-Parser. [Daten und Grenzen](CHANGE_TRACE.md)
+
+## E7 · Lokale Übung mit zwei Teams
+
+[Aufgaben und Ablauf](../contracts/e7/pilot-tasks.json) sind vom [Sollbefund](../contracts/e7/pilot-key.json) und den ausgefüllten Musterabgaben getrennt. Die [Aufgabenansicht](../src/PilotGuide.tsx) unter `?contract=e7&pilot=1` lädt die Aufgaben und validiert einen geordneten Zwischenstand aus `sessionStorage`. Ein offener Fall hat einen Startzeitpunkt. Nach dem Eintrag folgt eine Pause. Erst ein vollständiges Protokoll kann als Teamdatei heruntergeladen werden. Die Sprachwahl verändert keine Kennungen, Zeiten oder Prüfsummen.
+
+Die [Auswertung](../src/PilotResults.tsx) liest zwei lokale Dateien mit jeweils höchstens 256 KiB. Erst nach Strukturprüfung, Prüfsummenabgleich und passender Kombination von Versuch und Teams ruft sie den [Prüfer](../contracts/e7/pilot-review.ts) auf. Er rekonstruiert die Sollbefunde und prüft sie gegen die vorab fixierte Prüfsumme. Die [CLI](../scripts/check-pilot.mjs) verwendet dieselben Regeln. Offline verfügbare Programmteile sind einsehbar. Das getrennte Laden der Auswertung dient der Bedienführung und garantiert keine Geheimhaltung.
+
+Keine Verbindung zur Projektdatenbank oder zu Kundensystemen. Aufgaben und Protokolle enthalten synthetische Daten. [Ablauf, Speichergrenzen und Auswertung](PILOT_CASES.md)

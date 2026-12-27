@@ -227,3 +227,14 @@ Der [zweite Leser](../scripts/check-qualification.py) prüft die fünf Originald
 | [Browser](../e2e/change-trace.spec.ts) | Vorwärts- und Rückwärtssuche, elf Gegenproben, beide Zeitpunkte und Dateigleichheit mit der CLI prüfen. Bei 320 Pixeln offline die Sprache wechseln. Fahrzeug, Zeitpunkt und geöffnete Details erhalten. Kein Arbeitsprojekt verändern. |
 
 Der [zweite Leser](../scripts/check-trace.py) prüft XML, Prüfsummen, Rohwertänderungen und betroffene Fahrzeuge gegen eigene Erwartungen für OrionCold. Die [Abnahme mit zwei Teams](OEM_PILOT.md) bleibt eine gesonderte Prüfung mit freigegebenen Originalen und einem realen Werkzeug.
+
+## P4.30 · Sechs Prüffallpaare
+
+| Prüfweg | Erwartung |
+| --- | --- |
+| [Vertrag](../tests/pilot-cases.test.ts) | Je Auftrag genau ein geändertes Merkmal. Beide Teams bearbeiten jeden Fall einmal mit entgegengesetzten Ansichten. Fehlende Kontrollen, eingebettete Lösungen und veränderte Pläne stoppen. |
+| [Zweiter Leser](../scripts/check-pilot.py) | Aus Archiv, Rückmeldung, Stückliste und Stichtag den Schlüssel separat herleiten. Solltabelle, Abstände im Ablauf, Prüfsummen und beide Beispielabgaben prüfen. |
+| Auswertung | Fehlender oder zusätzlicher Fahrzeugtreffer, falscher Stand, falscher Grund, falsche Bestätigung und Abbruch verhindern den Zeitvergleich. Kein Eintrag entfällt. Zeit knapp über der Schwelle oder zusätzliche Übertragungen verfehlen das Ziel auch bei 24 richtigen Antworten. |
+| [Browser](../e2e/pilot-cases.spec.ts) | Beide Teams durch alle Fälle führen. Ohne vollständiges Paar keine Lösungen anzeigen. Bei Fehler und Abbruch Bericht mit CLI vergleichen. Den korrekten Musterlauf, Offline-Aufruf, Sprachwechsel, Neuladen und einen ungültigen Zwischenstand prüfen. Werkstattentwurf erhalten. |
+
+Der [Betreiberpilot](OEM_PILOT.md) benötigt separat verwahrte, unabhängige Sollwerte und reale Vergleichsverfahren. Die öffentlich bekannten Fälle eignen sich zur Probe des Ablaufs.

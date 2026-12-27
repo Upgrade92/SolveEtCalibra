@@ -125,3 +125,7 @@ Für G08 und G18 trennt [P4.28](QUALIFICATION_EVIDENCE.md) den Werkzeugtest von 
 ## E7 · Reichweite des gemeinsamen Projektfalls
 
 [P4.29](CHANGE_TRACE.md) deckt die Zuordnung innerhalb eines synthetischen Projekts ab. Die Prüfung trennt eine A2L-konforme Änderung außerhalb des Auftrags von einem zulässigen Delta. Der Rückweg vom widerrufenen Bericht findet zwei Fahrzeuge trotz unterschiedlicher Begleitsteuergeräte. Die frühere Entscheidung bleibt erhalten. Offen bleiben der Vergleich gegen Originale aus den führenden Systemen, die tatsächliche Unabhängigkeit der Prüfer und die Messung des Aufwands für den [ersten Pilotversuch](OEM_PILOT.md).
+
+## E7 · Was die Teamübung belegt
+
+[P4.30](PILOT_CASES.md) zeigt für G18, dass sich Positivkontrollen und Gegenproben mit identischen Prüfregeln an zwei Teams verteilen und vollständig einschließlich aller Abbrüche auswerten lassen. Der Fallsatz ist öffentlich. Beide Ansichten laufen im selben Browserprodukt. Offen bleiben die unabhängige Werkzeugbewertung, ein geschützter Prüfplan beim Betreiber und der Vergleich gegen dessen heutigen Ablauf mit unbekannten Originalfällen. Die [Abnahmekriterien](OEM_PILOT.md) bleiben unverändert.

@@ -80,3 +80,5 @@ npm run --silent check:trace -- --after-revocation examples/e7/cold/trace.json
 Die optionale Gegenprobe `python3 scripts/check-trace.py` benötigt das Python-Paket `jsonschema`. Sie rekonstruiert den festen Referenzfall ohne Anwendungscode und liest die physischen XML-Werte einschließlich Achsen und Texten. [Vertragstests](../tests/change-trace.test.ts) · [Browserfälle](../e2e/change-trace.spec.ts) · [Prüfprotokoll](VALIDATION.md)
 
 **Grenze des Nachweises.** Beide CDFX-Dateien verwenden das lokale Profil SEC-CDFX/1. Der Rückimport wurde aus synthetischen Beobachtungen mit dem lokalen Schreiber erstellt. Das Beispiel enthält eine fiktive Quellrevision, einen Text als Softwareartefakt und vorgegebene Prüferkennungen. Ein echter Gegenimport, signierte Originale und die fachliche Gegenprüfung im [Betreiberpilot](OEM_PILOT.md) stehen aus. Die Demo erteilt keine Fahrzeugfreigabe.
+
+**Weiter mit zwei Teams.** Der [Pilotversuch](PILOT_CASES.md) übt die Zuordnung mit zwölf separaten Kurzfällen. Die Angaben aus CR-291 gelten nur für diesen Referenzfall. Fahrzeuge und Stände in jedem Kurzfall neu aus der dortigen Stückliste bestimmen.

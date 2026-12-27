@@ -110,3 +110,9 @@ Für den [Pilotversuch](OEM_PILOT.md) sind Originale, freigegebene Konfiguration
 Der [Referenzfall OrionCold](CHANGE_TRACE.md) verbindet einen synthetischen Auftrag mit zwei Kalibrierständen und drei Fahrzeugzuordnungen. Die Auswertung zeigt die auftragsgebundene Differenz, die historische Prüfentscheidung und den Umfang einer erneuten Prüfung nach Widerruf eines Berichts. Die getrennte Vorgabe legt den Widerruf fest. Es gibt keine laufende Überwachung externer Belege.
 
 Der Build verweist auf ein nicht ausführbares Textbeispiel. Werkzeugaustausch, Prüfstand, Personen und Entscheidung sind synthetisch. Die gemeinsame Datenbasis gestattet eine fachliche Gegenprobe der Zuordnung. Herkunft, Berechtigung und tatsächliche Ausführung im Zielsystem sind durch den Betreiber gesondert nachzuweisen. Das Beispiel berechtigt zu keiner Fahrzeugaktion.
+
+## E7 · Übungsprotokoll für zwei Teams
+
+Die [zwölf Kurzfälle](PILOT_CASES.md) sind synthetisches Schulungsmaterial. Nur einen frei gewählten Versuchscode ohne Personen- oder Kundenbezug verwenden. Der Browser speichert Team, Versuchscode, Fallbeginn und abgeschlossene Einträge im Tab. Nach dem Download löscht **Zur Startseite** den Zwischenstand. Heruntergeladene Teamdateien und Berichte bleiben bis zur gesonderten Löschung auf dem Gerät. Sie enthalten Antworten, Bearbeitungsdauer, Aufwand und gegebenenfalls Abbruchgründe. Die Anwendung überträgt diese Angaben an keinen Auswertungsdienst.
+
+Die Prüfung erkennt widersprüchliche Dateien. Sie verifiziert weder die Identität des Teams noch die Herkunft oder Unveränderlichkeit der Zeitangaben. Der Bericht mit `purpose: training-only` begründet keine Eignungsbewertung von Personen, Werkzeugqualifikation oder Serienfreigabe. Unabhängige Messungen und die Aufbewahrung echter Nachweise sind im [Betreiberpilot](OEM_PILOT.md) zu vereinbaren.

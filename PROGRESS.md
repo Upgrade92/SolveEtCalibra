@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.30 tests/pilot-cases.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.31 tests/qualification-kit.test.ts`
 
-**Planung nach P4.29** · [Ein Auftrag, zwei Fahrzeugstände](docs/CHANGE_TRACE.md) ist lokal in beide Richtungen prüfbar. Vorgeschlagen sind sechs Kontroll- und Gegenfallpaare für den [Pilotversuch](docs/OEM_PILOT.md). Die tatsächliche Durchführung und Zeitmessung im Betreiberumfeld bleiben offen.
+**Planung nach P4.30** · Die [sechs Prüffallpaare](docs/PILOT_CASES.md) sind als lokale Übung für zwei Teams verfügbar. Als Nächstes sind [Qualifizierungsvorlagen für den Pilotfall](docs/PRODUCT_ROADMAP.md) vorgeschlagen. Der unabhängige Versuch mit Originaldaten und die Zeitmessung im Betreiberumfeld bleiben offen.
 
 ## Protokoll
 
@@ -173,3 +173,5 @@
 - **P4.28** E7 · [Nachweisindex für Tool-Qualifizierung und SUMS](docs/QUALIFICATION_EVIDENCE.md) mit fünf Pflichtverweisen. Die zweisprachige Offline-Ansicht und die CLI zeigen bei einem simulierten Widerruf, welche Folgebelege betroffen sind. Für zehn Fälle stimmten alle 20 Berichte überein. 434 Tests einschließlich 206 Vertragsfällen, Build, zweiter Leser und 76 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Die Prüfung bestätigt ausschließlich die Vollständigkeit des synthetischen Index. Weiter mit einem Auftrag und zwei Fahrzeugständen.
 
 - **P4.29** E7 · [Ein Auftrag, zwei Fahrzeugstände](docs/CHANGE_TRACE.md) verbindet CR-291 mit Build, A2L, Delta, CDFX-Rückimport, Prüfstand, Stückliste und historischer Entscheidung. Eine Änderung von EgrLimit stoppt die Zuordnung. Der Widerruf von BENCH-02 betrifft B und C. A bleibt auf Serie_01. 471 Tests einschließlich 243 Vertragsfällen, Build, zweiter Leser und 81 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Der reale Zielwerkzeugvergleich steht aus. Weiter mit den sechs Prüffallpaaren für den Pilotversuch.
+
+- **P4.30** E7 · [Sechs Prüffallpaare](docs/PILOT_CASES.md) mit festen, ausgeglichenen Abläufen für zwei Teams. Die Offline-Übung zeigt Sollbefunde erst nach zwei passenden Abgaben. Eine falsche Bestätigung oder ein Abbruch sperrt den Zeitvergleich. 504 Tests einschließlich 276 Vertragsfällen, Build, zweiter Leser und 85 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Eigene Originalfälle, unabhängige Durchführung und Zeitmessung des Kundenablaufs stehen aus. Als Nächstes sind Qualifizierungsvorlagen für den Pilotfall vorgeschlagen.

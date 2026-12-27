@@ -1,0 +1,231 @@
+{
+  "format": "solve-et-calibra/pilot-submission/1",
+  "trial": "DEMO-30",
+  "team": "north",
+  "deckSha256": "ea91233a2ff7192fb4e4c6e8a4cb86286322f07c8e123a19c67be805c952a470",
+  "entries": [
+    {
+      "id": "K-741",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "A",
+          "B"
+        ],
+        "decision": "stop",
+        "reason": "raw"
+      }
+    },
+    {
+      "id": "K-530",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "A",
+          "C"
+        ],
+        "decision": "stop",
+        "reason": "import"
+      }
+    },
+    {
+      "id": "K-152",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "C"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-917",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "A"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-679",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "A",
+          "B"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-165",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "B",
+          "C"
+        ],
+        "decision": "stop",
+        "reason": "software"
+      }
+    },
+    {
+      "id": "K-364",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "B"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-395",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "C"
+        ],
+        "decision": "stop",
+        "reason": "revoked"
+      }
+    },
+    {
+      "id": "K-286",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "A",
+          "C"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-428",
+      "method": "baseline",
+      "elapsedMs": 100000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 2,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "A"
+        ],
+        "decision": "stop",
+        "reason": "project"
+      }
+    },
+    {
+      "id": "K-742",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Winter_02",
+        "vehicles": [
+          "B",
+          "C"
+        ],
+        "decision": "accept",
+        "reason": "none"
+      }
+    },
+    {
+      "id": "K-853",
+      "method": "solve",
+      "elapsedMs": 70000,
+      "setupSeconds": 3,
+      "waitSeconds": 5,
+      "questions": 1,
+      "manual": 1,
+      "response": {
+        "kind": "decision",
+        "stand": "Serie_01",
+        "vehicles": [
+          "B"
+        ],
+        "decision": "stop",
+        "reason": "axes"
+      }
+    }
+  ],
+  "submissionSha256": "db7b240c5f5bd2d3172370dbdbff188faffc0981f7646bd1805fcf74fef44d60"
+}

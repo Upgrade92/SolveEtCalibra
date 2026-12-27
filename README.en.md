@@ -8,6 +8,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
+## Compare teams across twelve cases
+
+[Open the pilot trial](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&pilot=1&lang=en) · [Trial protocol in German](docs/PILOT_CASES.md) · [Tests](tests/pilot-cases.test.ts)
+
+Which vehicles use the report, and is it still valid on the specified date? **Team North** and **Team South** start in separate tabs using the same trial code. Each team reviews twelve cases in a different order. For each case one team reads the sources separately while the other compares them side by side.
+
+Choose **Save team file** after the last case. On the start page choose **Review submissions** and select both JSON files together. The review shows every finding against the expected answer. Any error or aborted case blocks the time comparison. The synthetic exercise cannot establish gains over a customer workflow.
+
 ## One order, two vehicle configurations
 
 [Open the pilot case](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=en) · [Sample archive](examples/e7/cold/trace.json) · [Plan](contracts/e7/change-plan.json) · [Tests](tests/change-trace.test.ts)

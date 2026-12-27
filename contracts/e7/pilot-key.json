@@ -1,0 +1,116 @@
+[
+  {
+    "id": "K-152",
+    "stand": "Winter_02",
+    "vehicles": [
+      "C"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  },
+  {
+    "id": "K-165",
+    "stand": "Winter_02",
+    "vehicles": [
+      "B",
+      "C"
+    ],
+    "decision": "stop",
+    "reason": "software"
+  },
+  {
+    "id": "K-286",
+    "stand": "Serie_01",
+    "vehicles": [
+      "A",
+      "C"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  },
+  {
+    "id": "K-364",
+    "stand": "Serie_01",
+    "vehicles": [
+      "B"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  },
+  {
+    "id": "K-395",
+    "stand": "Winter_02",
+    "vehicles": [
+      "C"
+    ],
+    "decision": "stop",
+    "reason": "revoked"
+  },
+  {
+    "id": "K-428",
+    "stand": "Winter_02",
+    "vehicles": [
+      "A"
+    ],
+    "decision": "stop",
+    "reason": "project"
+  },
+  {
+    "id": "K-530",
+    "stand": "Serie_01",
+    "vehicles": [
+      "A",
+      "C"
+    ],
+    "decision": "stop",
+    "reason": "import"
+  },
+  {
+    "id": "K-679",
+    "stand": "Serie_01",
+    "vehicles": [
+      "A",
+      "B"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  },
+  {
+    "id": "K-741",
+    "stand": "Serie_01",
+    "vehicles": [
+      "A",
+      "B"
+    ],
+    "decision": "stop",
+    "reason": "raw"
+  },
+  {
+    "id": "K-742",
+    "stand": "Winter_02",
+    "vehicles": [
+      "B",
+      "C"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  },
+  {
+    "id": "K-853",
+    "stand": "Serie_01",
+    "vehicles": [
+      "B"
+    ],
+    "decision": "stop",
+    "reason": "axes"
+  },
+  {
+    "id": "K-917",
+    "stand": "Winter_02",
+    "vehicles": [
+      "A"
+    ],
+    "decision": "accept",
+    "reason": "none"
+  }
+]

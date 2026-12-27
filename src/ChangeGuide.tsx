@@ -325,6 +325,9 @@ export default function ChangeGuide() {
           <p>{t.intro}</p>
         </div>
         <div className="contract-links">
+          <a className="trace-link" href={linkTo('./?contract=e7&pilot=1')}>
+            {tr('Pilotversuch')} <ArrowRight />
+          </a>
           <button onClick={() => save(name, bytes)}>
             <FileJson />
             {t.download}

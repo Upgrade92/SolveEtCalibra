@@ -8,6 +8,14 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Zwölf Fälle im Teamvergleich
+
+[Pilotversuch starten](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&pilot=1&lang=de) · [Ablauf und Auswertung](docs/PILOT_CASES.md) · [Abnahmebogen für Betreiber](docs/OEM_PILOT.md)
+
+Welche Fahrzeuge gehören zum Prüfbericht, und ist er am Stichtag noch verwendbar? **Team Nord** und **Team Süd** öffnen die Übung getrennt mit demselben Versuchscode. Jedes Team prüft sechs Fälle mit getrennten Quellen und sechs im Direktvergleich. Auch ein Abbruch zählt als Eintrag.
+
+Nach dem letzten Fall jeweils **Teamdatei speichern**. Auf der Startseite unter **Abgaben auswerten** beide JSON-Dateien gemeinsam wählen. Erst dann erscheinen die Sollbefunde. Nur 24 richtige Antworten erlauben einen Zeitvergleich. Die Übung mit synthetischen Daten misst keinen Vorteil gegenüber einem Kundenwerkzeug.
+
 ## Ein Auftrag, zwei Fahrzeugstände
 
 [Pilotfall öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=de) · [Prüfanleitung](docs/CHANGE_TRACE.md) · [Referenzdaten](examples/e7/cold/trace.json) · [Tests](tests/change-trace.test.ts)

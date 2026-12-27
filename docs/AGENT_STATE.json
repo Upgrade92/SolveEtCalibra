@@ -84,9 +84,10 @@
     "P4.26",
     "P4.27",
     "P4.28",
-    "P4.29"
+    "P4.29",
+    "P4.30"
   ],
-  "next_task": "P4.30 tests/pilot-cases.test.ts",
+  "next_task": "P4.31 tests/qualification-kit.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -97,5 +98,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: trace a scoped calibration order to two vehicle configurations and replay bench withdrawal"
+  "last_commit_message": "feat: run six E7 pilot case pairs with two teams and deferred scoring"
 }

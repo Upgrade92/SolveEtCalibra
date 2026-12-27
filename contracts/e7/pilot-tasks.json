@@ -1,0 +1,779 @@
+{
+  "profile": "orion-pilot/1",
+  "tasks": [
+    {
+      "id": "K-152",
+      "orderId": "CR-416",
+      "asOf": "2026-12-17",
+      "withdrawnAt": "2026-12-26",
+      "revision": "ECM-R36",
+      "reportId": "BR-207",
+      "record": {
+        "project": "OrionCold-6",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-307",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1050,
+        "modeRaw": 15,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-6",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-307",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1050,
+        "modeRaw": 15,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R26",
+          "reportId": "BR-107"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R26",
+          "reportId": "BR-107"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R36",
+          "reportId": "BR-207"
+        }
+      ]
+    },
+    {
+      "id": "K-165",
+      "orderId": "CR-411",
+      "asOf": "2026-12-12",
+      "withdrawnAt": "2026-12-21",
+      "revision": "ECM-R31",
+      "reportId": "BR-202",
+      "record": {
+        "project": "OrionCold-1",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-302",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1000,
+        "modeRaw": 10,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-1",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-302",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1000,
+        "modeRaw": 10,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R21",
+          "reportId": "BR-102"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Winter_02",
+          "revision": "ECM-R31",
+          "reportId": "BR-202"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R31",
+          "reportId": "BR-202"
+        }
+      ]
+    },
+    {
+      "id": "K-286",
+      "orderId": "CR-412",
+      "asOf": "2026-12-13",
+      "withdrawnAt": "2026-12-22",
+      "revision": "ECM-R32",
+      "reportId": "BR-203",
+      "record": {
+        "project": "OrionCold-2",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-303",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1010,
+        "modeRaw": 11,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-2",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-303",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1010,
+        "modeRaw": 11,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R32",
+          "reportId": "BR-203"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Winter_02",
+          "revision": "ECM-R22",
+          "reportId": "BR-103"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Serie_01",
+          "revision": "ECM-R32",
+          "reportId": "BR-203"
+        }
+      ]
+    },
+    {
+      "id": "K-364",
+      "orderId": "CR-414",
+      "asOf": "2026-12-15",
+      "withdrawnAt": "2026-12-24",
+      "revision": "ECM-R34",
+      "reportId": "BR-205",
+      "record": {
+        "project": "OrionCold-4",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-305",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1030,
+        "modeRaw": 13,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-4",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-305",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1030,
+        "modeRaw": 13,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Winter_02",
+          "revision": "ECM-R24",
+          "reportId": "BR-105"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R34",
+          "reportId": "BR-205"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R24",
+          "reportId": "BR-105"
+        }
+      ]
+    },
+    {
+      "id": "K-395",
+      "orderId": "CR-416",
+      "asOf": "2026-12-17",
+      "withdrawnAt": "2026-12-16",
+      "revision": "ECM-R36",
+      "reportId": "BR-207",
+      "record": {
+        "project": "OrionCold-6",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-307",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1050,
+        "modeRaw": 15,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-6",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-307",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1050,
+        "modeRaw": 15,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R26",
+          "reportId": "BR-107"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R26",
+          "reportId": "BR-107"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R36",
+          "reportId": "BR-207"
+        }
+      ]
+    },
+    {
+      "id": "K-428",
+      "orderId": "CR-413",
+      "asOf": "2026-12-14",
+      "withdrawnAt": "2026-12-23",
+      "revision": "ECM-R33",
+      "reportId": "BR-204",
+      "record": {
+        "project": "OrionCold-3",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-304",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1020,
+        "modeRaw": 12,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-8",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-304",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1020,
+        "modeRaw": 12,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Winter_02",
+          "revision": "ECM-R33",
+          "reportId": "BR-204"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R23",
+          "reportId": "BR-104"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Serie_01",
+          "revision": "ECM-R23",
+          "reportId": "BR-104"
+        }
+      ]
+    },
+    {
+      "id": "K-530",
+      "orderId": "CR-412",
+      "asOf": "2026-12-13",
+      "withdrawnAt": "2026-12-22",
+      "revision": "ECM-R32",
+      "reportId": "BR-203",
+      "record": {
+        "project": "OrionCold-2",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-303",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1010,
+        "modeRaw": 11,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-2",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-303",
+        "version": 4,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1010,
+        "modeRaw": 11,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R32",
+          "reportId": "BR-203"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Winter_02",
+          "revision": "ECM-R22",
+          "reportId": "BR-103"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Serie_01",
+          "revision": "ECM-R32",
+          "reportId": "BR-203"
+        }
+      ]
+    },
+    {
+      "id": "K-679",
+      "orderId": "CR-415",
+      "asOf": "2026-12-16",
+      "withdrawnAt": "2026-12-25",
+      "revision": "ECM-R35",
+      "reportId": "BR-206",
+      "record": {
+        "project": "OrionCold-5",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-306",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1040,
+        "modeRaw": 14,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-5",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-306",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1040,
+        "modeRaw": 14,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R35",
+          "reportId": "BR-206"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R35",
+          "reportId": "BR-206"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R25",
+          "reportId": "BR-106"
+        }
+      ]
+    },
+    {
+      "id": "K-741",
+      "orderId": "CR-415",
+      "asOf": "2026-12-16",
+      "withdrawnAt": "2026-12-25",
+      "revision": "ECM-R35",
+      "reportId": "BR-206",
+      "record": {
+        "project": "OrionCold-5",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-306",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1040,
+        "modeRaw": 14,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-5",
+        "software": "ECM-SW-8",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-306",
+        "version": 3,
+        "axes": [
+          "Coolant -15 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1040,
+        "modeRaw": 15,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R35",
+          "reportId": "BR-206"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R35",
+          "reportId": "BR-206"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R25",
+          "reportId": "BR-106"
+        }
+      ]
+    },
+    {
+      "id": "K-742",
+      "orderId": "CR-411",
+      "asOf": "2026-12-12",
+      "withdrawnAt": "2026-12-21",
+      "revision": "ECM-R31",
+      "reportId": "BR-202",
+      "record": {
+        "project": "OrionCold-1",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-302",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1000,
+        "modeRaw": 10,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-1",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-302",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1000,
+        "modeRaw": 10,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Serie_01",
+          "revision": "ECM-R21",
+          "reportId": "BR-102"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Winter_02",
+          "revision": "ECM-R31",
+          "reportId": "BR-202"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R31",
+          "reportId": "BR-202"
+        }
+      ]
+    },
+    {
+      "id": "K-853",
+      "orderId": "CR-414",
+      "asOf": "2026-12-15",
+      "withdrawnAt": "2026-12-24",
+      "revision": "ECM-R34",
+      "reportId": "BR-205",
+      "record": {
+        "project": "OrionCold-4",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-305",
+        "version": 2,
+        "axes": [
+          "Coolant -20 °C",
+          "Battery 11 V"
+        ],
+        "rpm": 1030,
+        "modeRaw": 13,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-4",
+        "software": "ECM-SW-7",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-305",
+        "version": 2,
+        "axes": [
+          "Battery 11 V",
+          "Coolant -20 °C"
+        ],
+        "rpm": 1030,
+        "modeRaw": 13,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Winter_02",
+          "revision": "ECM-R24",
+          "reportId": "BR-105"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R34",
+          "reportId": "BR-205"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Winter_02",
+          "revision": "ECM-R24",
+          "reportId": "BR-105"
+        }
+      ]
+    },
+    {
+      "id": "K-917",
+      "orderId": "CR-413",
+      "asOf": "2026-12-14",
+      "withdrawnAt": "2026-12-23",
+      "revision": "ECM-R33",
+      "reportId": "BR-204",
+      "record": {
+        "project": "OrionCold-3",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-304",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1020,
+        "modeRaw": 12,
+        "modeLabel": "Cold"
+      },
+      "delivery": {
+        "project": "OrionCold-3",
+        "software": "ECM-SW-9",
+        "rxswin": "OR-COLD-001",
+        "importId": "IMP-304",
+        "version": 4,
+        "axes": [
+          "Coolant -10 °C",
+          "Battery 10 V"
+        ],
+        "rpm": 1020,
+        "modeRaw": 12,
+        "modeLabel": "Cold"
+      },
+      "fleet": [
+        {
+          "vehicle": "A",
+          "stand": "Winter_02",
+          "revision": "ECM-R33",
+          "reportId": "BR-204"
+        },
+        {
+          "vehicle": "B",
+          "stand": "Serie_01",
+          "revision": "ECM-R23",
+          "reportId": "BR-104"
+        },
+        {
+          "vehicle": "C",
+          "stand": "Serie_01",
+          "revision": "ECM-R23",
+          "reportId": "BR-104"
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "north": [
+      {
+        "id": "K-741",
+        "method": "baseline"
+      },
+      {
+        "id": "K-530",
+        "method": "solve"
+      },
+      {
+        "id": "K-152",
+        "method": "baseline"
+      },
+      {
+        "id": "K-917",
+        "method": "solve"
+      },
+      {
+        "id": "K-679",
+        "method": "solve"
+      },
+      {
+        "id": "K-165",
+        "method": "baseline"
+      },
+      {
+        "id": "K-364",
+        "method": "baseline"
+      },
+      {
+        "id": "K-395",
+        "method": "solve"
+      },
+      {
+        "id": "K-286",
+        "method": "baseline"
+      },
+      {
+        "id": "K-428",
+        "method": "baseline"
+      },
+      {
+        "id": "K-742",
+        "method": "solve"
+      },
+      {
+        "id": "K-853",
+        "method": "solve"
+      }
+    ],
+    "south": [
+      {
+        "id": "K-364",
+        "method": "solve"
+      },
+      {
+        "id": "K-742",
+        "method": "baseline"
+      },
+      {
+        "id": "K-428",
+        "method": "solve"
+      },
+      {
+        "id": "K-395",
+        "method": "baseline"
+      },
+      {
+        "id": "K-853",
+        "method": "baseline"
+      },
+      {
+        "id": "K-286",
+        "method": "solve"
+      },
+      {
+        "id": "K-679",
+        "method": "baseline"
+      },
+      {
+        "id": "K-917",
+        "method": "baseline"
+      },
+      {
+        "id": "K-165",
+        "method": "solve"
+      },
+      {
+        "id": "K-530",
+        "method": "baseline"
+      },
+      {
+        "id": "K-741",
+        "method": "solve"
+      },
+      {
+        "id": "K-152",
+        "method": "solve"
+      }
+    ]
+  }
+}

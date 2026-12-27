@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run tests",
-    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts tests/alm-events.test.ts tests/exchange-roundtrip.test.ts tests/qualification-evidence.test.ts tests/change-trace.test.ts",
+    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts tests/alm-events.test.ts tests/exchange-roundtrip.test.ts tests/qualification-evidence.test.ts tests/change-trace.test.ts tests/pilot-cases.test.ts",
+    "check:pilot": "node scripts/check-pilot.mjs",
     "check:trace": "node scripts/check-trace.mjs",
     "check:qualification": "node scripts/check-qualification.mjs",
     "check:roundtrip": "node scripts/check-roundtrip.mjs",
