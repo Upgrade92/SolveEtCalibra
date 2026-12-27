@@ -2,11 +2,11 @@
 
 [Belege und 18 Fehlerbilder](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
 
-## Stand am 26.12.2026
+## Stand am 27.12.2026
 
-E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Ein fachlich freigegebenes E3-Modell, E4, E5–E8 und die Abnahme durch Fachanwender sind offen.
+E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Das [lokale Austauschprofil 1](EXCHANGE_PROFILE.md) ist für den synthetischen Korpus umgesetzt. Ein fachlich freigegebenes E3-Modell, der Gegenimport im vorgesehenen E4-Zielwerkzeug, E5–E8 und die Abnahme durch Fachanwender sind offen.
 
-Die lokale Werkstatt ist vor P4.20 auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste fachliche Schritt ist **P4.21 · E4 Datenaustausch**.
+Die lokale Werkstatt einschließlich der Austauschfunktionen ist auf Deutsch und Englisch bedienbar. [Englischer Einstieg](../README.en.md) und alle 50 Videokapitel teilen sich die bestehenden Abläufe. Die Aufnahmen zeigen die deutsche Oberfläche. Der nächste lokale Entwicklungsschritt ist **P4.22 · E5 Serien von Varianten**.
 
 ## Priorisierung
 
@@ -70,7 +70,7 @@ Für jede Etappe dokumentiert die zuständige Stelle den geprüften Commit, Eing
 
 ## E4 · Datenaustausch und In-Place-Patching
 
-**P4.21** beginnt in `tests/exchange-profile.test.ts` mit unabhängig festgelegten Sollwerten und Ablehnungsfällen für A2L-Achsen und verbale Umrechnungstabellen. Danach folgen CDF-Profil und Patching mit getrennten Gegenproben.
+**P4.21** umfasst [Achsen und verbale Tabellen](../tests/exchange-profile.test.ts), das [CDFX-Profil](../tests/exchange-cdf.test.ts) und [Patch-Kopien](../tests/exchange-patch.test.ts). Der [Browserablauf](../e2e/exchange.spec.ts) ergänzt die Lesetests mit Python und GNU Binutils. [Sollwerte und Grenzen](EXCHANGE_PROFILE.md). Für die fachliche Abnahme bleiben der Rundlauf im vorgesehenen Kundensystem und die unabhängige Bestätigung der Dateien offen.
 
 | Teilpaket | Abnahme | Stopp |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Für jede Etappe dokumentiert die zuständige Stelle den geprüften Commit, Eing
 | Verbale Umrechnungstabellen | `COMPU_VTAB` und `COMPU_VTAB_RANGE` mit Einzelwerten, Intervallgrenzen, Lücken und Default-Text gegen den Korpus prüfen. Rückrichtung nur bei eindeutigem Rohwert zulassen. | Überlappungen, widersprüchliche Zuordnungen oder eine automatische Rückrechnung eines mehrdeutigen Texts. |
 | Intel HEX und S-Record | Gezieltes Patchen im bestehenden Adressraum auf einer Arbeitskopie. Änderungen auf freigegebene Parameterbytes und betroffene Satzprüfsummen begrenzen. Auch Satzgrenzen, erweiterte Adressen und Big Endian abdecken. Unabhängig zurücklesen und Differenzmenge gegen die Erlaubnisliste prüfen. | Adresslücke, Doppelbelegung, falsche Ausgangsprüfsumme, unklare Signaturabdeckung, geänderter Header, Startsatz, fremdes Firmwarebyte oder unerwartet geänderte Formatierung. Keine Teilausgabe. |
 
-Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 100 % der vereinbarten Rohwerte und Adressen exakt. Ein unveränderter Durchlauf muss bytegleich sein. Originaldatei erhalten. Der heutige Export erzeugt ein neues Parameterabbild. Ein Fahrzeugzugriff ist außerhalb des Umfangs.
+Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 100 % der vereinbarten Rohwerte und Adressen exakt. Ein unveränderter Durchlauf muss bytegleich sein. Originaldatei erhalten. Der gewöhnliche Export erzeugt ein neues Parameterabbild. Die optionale Patch-Kopie ist ein getrennter Vorgang und verlangt einen freigegebenen Stand sowie explizit geklärte Signaturabdeckung. Ein Fahrzeugzugriff ist außerhalb des Umfangs.
 
 ## E4.5 · Automatisiertes Video-Onboarding und Guided Tour
 
@@ -89,6 +89,8 @@ Je Konstruktion und Dateiformat mindestens ein Positiv- und zwei Negativfälle. 
 **Stopp.** Aufnahmen aus Kundenprofilen, fingierte Prüfergebnisse, unlesbare oder überdeckte Ziele, ein gebrochener Pfad, falsche Freigabe oder Verlust einer Eingabe. Nach Änderungen an den gezeigten Abläufen neu aufzeichnen und nachprüfen.
 
 ## E5 · Serien von Varianten
+
+**P4.22** beginnt in `tests/variant-series.test.ts` mit einem synthetischen Projekt aus mindestens 200 Varianten. Vor der ersten Sammelbuchung werden die erwartete Zielmenge, ein gesperrtes letztes Ziel und ein zwischenzeitlich geänderter Stand festgelegt.
 
 **Umfang.** Abhängigkeitsanalyse je xCU, Schema, Regel und Einsatzbereich. Betroffene Varianten und Ausschlüsse vorab auflisten. Sammeländerungen an eine feste Menge von Ausgangsrevisionen binden. Prüfstandsberichte mit ID, Prüfstand, Messkonfiguration, Ergebnis, Dateihash und getesteter Revision verknüpfen.
 

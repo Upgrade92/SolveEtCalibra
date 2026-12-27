@@ -1433,3 +1433,83 @@ dialog::backdrop,
     display: none;
   }
 }
+
+.axis-info,
+.verbal-edit {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.axis-info {
+  background: #f4f8fa;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.axis-info > div,
+.patch-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: space-between;
+}
+.verbal-edit {
+  margin-bottom: 12px;
+}
+.verbal-edit button,
+.patch-keys button {
+  font-size: 12px;
+  padding: 6px 9px;
+  min-height: 30px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.readout .value,
+.patch-box {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.paramrow > strong[title] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.patch-open {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.patch-open summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
+.patch-open[open] summary {
+  margin-bottom: 14px;
+}
+.patch-box .file {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.patch-keys {
+  justify-content: flex-start;
+}
+.patch-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.55;
+}
+.patch-confirm input {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.patch-keys a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  padding: 6px;
+}

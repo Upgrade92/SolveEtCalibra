@@ -15,6 +15,15 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.
 
+## Try the exchange workbench
+
+Open **Import → E4 · Sample files** in a project copy. As **Calibration Pilot**, add [bench.a2l](examples/e4/bench.a2l) as a new variant and import [values.hex](examples/e4/values.hex). Search for `Torque[4]`. The expected value is 300 Nm at 1,500 rpm and 30 °C.
+
+- Save **Export → CDFX · Profile 1**. Change `Mode` to `Off & idle` and save with a comment. Import the file to restore `Drive`. Text that represents an interval, such as `Hot` for `Band`, requires an explicit raw value.
+- Release the revision under **Review**. In **Export → HEX / S-record · Patch an existing file**, select [bench.hex](examples/e4/bench.hex) or [bench.s19](examples/e4/bench.s19) and enter `Torque[0], Torque[1]`. Expect four changed bytes in three records. Save the verified copy. Stop if the scope of any signature or additional integrity check is unclear.
+
+[Profile 1 (DE)](docs/EXCHANGE_PROFILE.md) accepts exact SEC-CDFX/1 documents for the same xCU and A2L source. Interoperability with third-party CDF tools remains unverified. Only use the provided synthetic images for this exercise.
+
 ## Check an integration rule
 
 Use a fresh copy of the Orion GT example. Under **Review**, confirm the review for **Basis** as **Type Approval Authority**, then release it as **Calibration Pilot**. Each decision needs a comment.
@@ -42,6 +51,6 @@ Each guide has an English step list synchronized with the original German screen
 
 ## Run locally
 
-Use Node.js 24 or later. Run `npm ci --ignore-scripts` and `npm run dev`. For verification, run `npm test`, `npm run build`, `npx playwright install chromium` and `npm run e2e`.
+Use Node.js 24 or later. The tests also require Python 3.9+ as `python3`. The optional `npm run check:exchange` uses GNU `objcopy` to cross-check the fixture addresses. Run `npm ci --ignore-scripts` and `npm run dev`. For verification, run `npm test`, `npm run build`, `npx playwright install chromium` and `npm run e2e`.
 
 [Validation report (DE)](docs/VALIDATION.md) · [CI results](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) · [AGPL-3.0-only](LICENSE) · [Commercial licensing](COMMERCIAL.md)

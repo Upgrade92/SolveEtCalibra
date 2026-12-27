@@ -19,8 +19,22 @@ type NumericTable = {
   points: [number, number][]
   fallback?: number
 }
-type Scaling = { factor: number; offset: number; unit: string; table?: NumericTable }
+type VerbalTable = { mode: 'TAB_VERB'; ranges: [number, number, string][]; fallback?: string }
+type Scaling = { factor: number; offset: number; unit: string; table?: NumericTable | VerbalTable }
+type Axis = { input: string; count: number; min: number; max: number; unit: string } & (
+  | { kind: 'FIX_AXIS'; values: number[] }
+  | { kind: 'COM_AXIS'; ref: string; direction: string; type: Kind; scale: Scaling }
+)
+export type Grid = {
+  name: string
+  kind: string
+  dimensions: number[]
+  layout: string
+  axes: Axis[]
+}
 export interface Param extends Scaling {
+  grid?: Grid
+  index?: number
   key: string
   title: string
   addr: number
@@ -128,12 +142,66 @@ function index(b: Block, kind: string) {
   }
   return map
 }
-function conversion(w: string[] | undefined, tables: Map<string, string[]>): Scaling {
+function verbalTables(m: Block, numeric: Map<string, string[]>) {
+  const result = new Map<string, VerbalTable>()
+  for (const tag of ['COMPU_VTAB', 'COMPU_VTAB_RANGE']) {
+    const range = tag === 'COMPU_VTAB_RANGE'
+    for (const { words: w, children } of blocks(m, tag)) {
+      const name = w[0]
+      check(
+        name && safe(name) && !result.has(name) && !numeric.has(name) && !children.length,
+        'SCHEMA',
+      )
+      unquote(w[1])
+      check(range || w[2] === 'TAB_VERB', 'SCHEMA')
+      let i = range ? 2 : 3
+      const n = num(w[i++])
+      check(Number.isInteger(n) && n > 0 && n <= 100000, 'SCHEMA')
+      const table: VerbalTable = { mode: 'TAB_VERB', ranges: [] }
+      for (let j = 0; j < n; j++) {
+        const min = num(w[i++]),
+          max = range ? num(w[i++]) : min,
+          text = unquote(w[i++])
+        check(
+          Number.isSafeInteger(min) &&
+            Number.isSafeInteger(max) &&
+            min <= max &&
+            text.length > 0 &&
+            text.length <= 512,
+          'SCHEMA',
+        )
+        table.ranges.push([min, max, text])
+      }
+      table.ranges.sort((a, b) => a[0] - b[0])
+      for (let j = 1; j < n; j++) check(table.ranges[j - 1]![1] < table.ranges[j]![0], 'SCHEMA')
+      if (w[i] === 'DEFAULT_VALUE') {
+        table.fallback = unquote(w[++i])
+        check(table.fallback.length > 0 && table.fallback.length <= 512, 'SCHEMA')
+        i++
+      }
+      check(i === w.length, 'SCHEMA')
+      result.set(name, table)
+    }
+  }
+  return result
+}
+function conversion(
+  w: string[] | undefined,
+  tables: Map<string, string[]>,
+  verbal: Map<string, VerbalTable>,
+): Scaling {
   if (!w) return { factor: 1, offset: 0, unit: '' }
+  unquote(w[1])
+  unquote(w[3])
   const unit = unquote(w[4])
+  if (w[2] === 'TAB_VERB') {
+    const table = verbal.get(w[6] ?? '')
+    check(w.length === 7 && w[5] === 'COMPU_TAB_REF' && table, 'SCHEMA')
+    return { factor: 1, offset: 0, unit, table }
+  }
   if (w[2] === 'TAB_INTP' || w[2] === 'TAB_NOINTP') {
     const t = tables.get(after(w, 'COMPU_TAB_REF') ?? '')
-    check(t && t[2] === w[2], 'SCHEMA')
+    check(w.length === 7 && w[5] === 'COMPU_TAB_REF' && t && t[2] === w[2], 'SCHEMA')
     const count = num(t[3])
     check(Number.isInteger(count) && count > 0 && count <= 100000, 'SCHEMA')
     const points: [number, number][] = []
@@ -144,20 +212,24 @@ function conversion(w: string[] | undefined, tables: Map<string, string[]>): Sca
       points.push([x, y])
     }
     const table: NumericTable = { mode: w[2], points }
-    const fallback = after(t, 'DEFAULT_VALUE_NUMERIC')
-    if (fallback !== undefined) table.fallback = num(fallback)
+    const end = 4 + 2 * count
+    check(
+      t.length === end || (t.length === end + 2 && t[end] === 'DEFAULT_VALUE_NUMERIC'),
+      'SCHEMA',
+    )
+    if (t.length > end) table.fallback = num(t[end + 1])
     return { factor: 1, offset: 0, unit, table }
   }
-  if (w[2] === 'IDENTICAL') return { factor: 1, offset: 0, unit }
+  if (w[2] === 'IDENTICAL' && w.length === 5) return { factor: 1, offset: 0, unit }
   if (w[2] === 'LINEAR') {
     const i = w.indexOf('COEFFS_LINEAR')
-    check(i >= 5, 'SCHEMA')
+    check(i === 5 && w.length === 8, 'SCHEMA')
     return { factor: num(w[i + 1]), offset: num(w[i + 2]), unit }
   }
   // RAT_FUNC specifies the inverse relation, internal = (b*p+c)/f.
   if (w[2] === 'RAT_FUNC') {
     const i = w.indexOf('COEFFS')
-    check(i >= 5, 'SCHEMA')
+    check(i === 5 && w.length === 12, 'SCHEMA')
     const a = num(w[i + 1]),
       b = num(w[i + 2]),
       c = num(w[i + 3]),
@@ -252,7 +324,23 @@ export function parseA2L(source: string): Schema {
   const layouts = index(m, 'RECORD_LAYOUT'),
     methods = index(m, 'COMPU_METHOD'),
     tables = index(m, 'COMPU_TAB')
+  const verbal = verbalTables(m, tables)
+  check(!methods.has('NO_COMPU_METHOD'), 'SCHEMA')
+  for (const block of m.children)
+    if (['RECORD_LAYOUT', 'COMPU_TAB', 'COMPU_METHOD'].includes(block.tag))
+      check(!block.children.length, 'SCHEMA')
   const scales = new Map<string, Scaling>()
+  function scaling(method: string) {
+    const methodData = methods.get(method)
+    check(method === 'NO_COMPU_METHOD' || methodData, 'SCHEMA')
+    let scale = scales.get(method)
+    if (!scale) {
+      scale = conversion(methodData, tables, verbal)
+      check(Number.isFinite(scale.factor) && Number.isFinite(scale.offset), 'SCHEMA')
+      scales.set(method, scale)
+    }
+    return scale
+  }
   const common = single(m, 'MOD_COMMON')?.words ?? [],
     mod = single(m, 'MOD_PAR')?.words ?? []
   const version = after(mod, 'VERSION')
@@ -266,18 +354,29 @@ export function parseA2L(source: string): Schema {
       groups.set(k, name)
     }
   }
+  const names = new Set<string>()
+  const definitions = m.children.filter((b) => b.tag === 'AXIS_PTS' || b.tag === 'CHARACTERISTIC')
+  const byBlock = new Map<Block, Param[]>()
+  const references = new Map<
+    string,
+    { param: Param; method: string; input: string; scale: Scaling }
+  >()
   let count = 0
-  for (const block of m.children) {
+  // Resolve shared axes first, including declarations following their users.
+  for (const block of [...blocks(m, 'AXIS_PTS'), ...blocks(m, 'CHARACTERISTIC')]) {
     const axis = block.tag === 'AXIS_PTS'
-    if (!axis && block.tag !== 'CHARACTERISTIC') continue
+    const cells: Param[] = []
+    byBlock.set(block, cells)
     const w = block.words,
       k = w[0],
       kind = w[2]
     check(k && safe(k) && w.length >= (axis ? 10 : 9), 'SCHEMA')
+    check(!names.has(k), 'SCHEMA')
+    names.add(k)
     const title = unquote(w[1]),
       addr = num(w[axis ? 2 : 3]),
       layout = layouts.get(w[4]!)
-    check(layout && Number.isInteger(addr) && addr >= 0, 'SCHEMA')
+    check(layout && Number.isInteger(addr) && addr >= 0 && num(w[5]) >= 0, 'SCHEMA')
     const field = axis ? 'AXIS_PTS_X' : 'FNC_VALUES',
       i = layout.indexOf(field)
     check(
@@ -289,55 +388,161 @@ export function parseA2L(source: string): Schema {
       (axis ? ['INDEX_INCR', 'INDEX_DECR'] : ['ROW_DIR', 'COLUMN_DIR']).includes(position),
       'SCHEMA: RECORD_LAYOUT',
     )
-    for (const axisBlock of blocks(block, 'AXIS_DESCR'))
-      check(['COM_AXIS', 'FIX_AXIS'].includes(axisBlock.words[0]!), 'SCHEMA: AXIS_DESCR')
     const type = layout[i + 2] as Kind
     check(Object.hasOwn(widths, type), 'SCHEMA')
     const size = widths[type],
       method = w[6]!,
-      methodData = methods.get(method)
-    check(method === 'NO_COMPU_METHOD' || methodData, 'SCHEMA')
-    let scale = scales.get(method)
-    if (!scale) {
-      scale = conversion(methodData, tables)
-      scales.set(method, scale)
+      scale = scaling(method)
+    if (scale.table?.mode === 'TAB_VERB') {
+      check(!axis && !type.startsWith('FLOAT'), 'SCHEMA')
+      const lo = scale.table.ranges[0]![0],
+        hi = scale.table.ranges.at(-1)![1]
+      const signed = type.startsWith('S') || type === 'A_INT64',
+        n = 2 ** (8 * size - Number(signed))
+      check(lo >= (signed ? -n : 0) && hi < n, 'SCHEMA')
     }
-    check(Number.isFinite(scale.factor) && Number.isFinite(scale.offset), 'SCHEMA')
     const min = num(w.at(axis ? 8 : 7)),
       max = num(w.at(axis ? 9 : 8))
     check(min <= max, 'SCHEMA')
     const order = after(w, 'BYTE_ORDER') ?? after(common, 'BYTE_ORDER') ?? 'MSB_LAST'
     check(['MSB_FIRST', 'MSB_LAST', 'BIG_ENDIAN', 'LITTLE_ENDIAN'].includes(order), 'SCHEMA')
+    const axisBlocks = blocks(block, 'AXIS_DESCR')
     check(
-      !w.some((a) => ['BIT_MASK', 'ECU_ADDRESS_EXTENSION', 'BIT_OPERATION'].includes(a)),
+      block.children.every(
+        (b) => b.tag === 'AXIS_DESCR' || b.tag === 'ANNOTATION' || b.tag === 'FUNCTION_LIST',
+      ),
       'SCHEMA',
     )
-    let length = 1
-    if (axis) length = num(w[7])
-    else if (kind !== 'VALUE' || w.includes('MATRIX_DIM') || w.includes('NUMBER')) {
+    const rank = ['VALUE', 'CURVE', 'MAP', 'CUBOID', 'CUBE_4', 'CUBE_5'].indexOf(kind!)
+    check(axis || kind === 'VAL_BLK' || rank >= 0, 'SCHEMA')
+    check(axisBlocks.length === (axis || rank < 0 ? 0 : rank), 'SCHEMA: AXIS_DESCR')
+    const dimensions: number[] = []
+    const seen = new Set<string>()
+    for (let n = axis ? 10 : 9; n < w.length;) {
+      const keyword = w[n++]!
+      check(!seen.has(keyword), 'SCHEMA')
+      seen.add(keyword)
+      if (keyword === 'MATRIX_DIM' || keyword === 'NUMBER') {
+        check(
+          !axis && !dimensions.length && (keyword === 'MATRIX_DIM' || !rank || kind === 'VAL_BLK'),
+          'SCHEMA',
+        )
+        do {
+          const d = num(w[n++])
+          check(Number.isSafeInteger(d) && d > 0 && dimensions.length < 5, 'SCHEMA')
+          dimensions.push(d)
+        } while (keyword === 'MATRIX_DIM' && /^\d+$/.test(w[n] ?? ''))
+      } else if (keyword === 'BYTE_ORDER') check(w[n++] !== undefined, 'SCHEMA')
+      else if (
+        keyword === 'PHYS_UNIT' ||
+        keyword === 'FORMAT' ||
+        keyword === 'DISPLAY_IDENTIFIER'
+      ) {
+        if (keyword === 'DISPLAY_IDENTIFIER') check(safe(w[n++] ?? ''), 'SCHEMA')
+        else unquote(w[n++])
+      } else check(keyword === 'RXSWIN' || keyword === 'GUARD_RAILS', 'SCHEMA')
+    }
+    if (axis) {
+      check(safe(w[3]!), 'SCHEMA')
+      dimensions.push(num(w[7]))
+    }
+    if (kind === 'VAL_BLK') check(dimensions.length, 'SCHEMA')
+    const axes = axisBlocks.map((a): Axis => {
+      const [tag, input, method] = a.words
+      const count = num(a.words[3]),
+        min = num(a.words[4]),
+        max = num(a.words[5])
       check(
-        ['VALUE', 'VAL_BLK', 'CURVE', 'MAP', 'CUBOID', 'CUBE_4', 'CUBE_5'].includes(kind!),
-        'SCHEMA',
+        input &&
+          safe(input) &&
+          method &&
+          Number.isSafeInteger(count) &&
+          count >= 1 &&
+          count <= 100000 &&
+          min <= max,
+        'SCHEMA: AXIS_DESCR',
       )
-      const dim = w.indexOf('MATRIX_DIM')
-      if (dim >= 0) {
-        let j = dim + 1
-        while (j < w.length && /^\d+$/.test(w[j]!)) {
-          const d = num(w[j++])
-          check(d > 0, 'SCHEMA')
-          length *= d
-        }
-        check(j > dim + 1, 'SCHEMA')
-      } else if (w.includes('NUMBER')) length = num(after(w, 'NUMBER'))
-      else {
-        const axes = blocks(block, 'AXIS_DESCR')
-        check(axes.length > 0, 'SCHEMA')
-        for (const a of axes) {
-          check(['FIX_AXIS', 'COM_AXIS'].includes(a.words[0]!), 'SCHEMA')
-          length *= num(a.words[3])
+      if (tag === 'COM_AXIS') {
+        const ref = a.words[7],
+          shared = ref && references.get(ref)
+        check(
+          a.words.length === 8 &&
+            a.words[6] === 'AXIS_PTS_REF' &&
+            !a.children.length &&
+            ref &&
+            shared,
+          'SCHEMA: AXIS_PTS_REF',
+        )
+        const { param } = shared
+        check(
+          param.grid?.dimensions[0] === count &&
+            param.min === min &&
+            param.max === max &&
+            shared.input === input &&
+            shared.method === method,
+          'SCHEMA: AXIS_PTS_REF',
+        )
+        return {
+          kind: tag,
+          ref,
+          count,
+          input,
+          min,
+          max,
+          direction: param.grid.layout,
+          type: param.type,
+          scale: shared.scale,
+          unit: param.unit,
         }
       }
+      check(tag === 'FIX_AXIS', 'SCHEMA: AXIS_DESCR')
+      const scale = scaling(method)
+      check(!scale.table, 'SCHEMA: FIX_AXIS')
+      let values: number[]
+      if (a.children.length) {
+        const list = single(a, 'FIX_AXIS_PAR_LIST')
+        check(
+          a.words.length === 6 &&
+            a.children.length === 1 &&
+            list &&
+            !list.children.length &&
+            list.words.length === count,
+          'SCHEMA: FIX_AXIS',
+        )
+        values = list.words.map(num)
+      } else {
+        const mode = a.words[6],
+          start = num(a.words[7]),
+          step = num(a.words[8])
+        check(
+          a.words.length === 10 &&
+            num(a.words[9]) === count &&
+            (mode === 'FIX_AXIS_PAR_DIST' ||
+              (mode === 'FIX_AXIS_PAR' && Number.isInteger(step) && step >= 0 && step <= 31)),
+          'SCHEMA: FIX_AXIS',
+        )
+        const delta = mode === 'FIX_AXIS_PAR' ? 2 ** step : step
+        check(delta > 0, 'SCHEMA: FIX_AXIS')
+        values = Array.from({ length: count }, (_, j) => start + delta * j)
+      }
+      values = values.map((v) => v * scale.factor + scale.offset)
+      check(
+        values.every((x, i) => x >= min && x <= max && (!i || x > values[i - 1]!)),
+        'SCHEMA: FIX_AXIS',
+      )
+      return { kind: tag, count, input, min, max, unit: scale.unit, values }
+    })
+    if (axes.length) {
+      if (!dimensions.length) dimensions.push(...axes.map((a) => a.count))
+      check(
+        dimensions.length === axes.length && axes.every((a, n) => a.count === dimensions[n]),
+        'SCHEMA: MATRIX_DIM',
+      )
     }
+    const grid: Grid | undefined = dimensions.length
+      ? { name: k, kind: axis ? 'AXIS_PTS' : kind!, dimensions, layout: position, axes }
+      : undefined
+    const length = dimensions.reduce((n, d) => n * d, 1)
     check(Number.isInteger(length) && length >= 1 && (count += length) <= 100000, 'SIZE')
     check(addr + size * length <= 2 ** 32, 'ADDRESS')
     const unit = after(w, 'PHYS_UNIT'),
@@ -347,6 +552,7 @@ export function parseA2L(source: string): Schema {
       const key = length === 1 ? k : k + '[' + j + ']'
       check(safe(key) && !Object.hasOwn(params, key), 'SCHEMA')
       params[key] = {
+        ...(grid ? { grid, index: j } : {}),
         ...scale,
         key,
         title,
@@ -360,6 +566,8 @@ export function parseA2L(source: string): Schema {
         group,
         protected: guarded,
       }
+      cells.push(params[key]!)
+      if (axis && !j) references.set(k, { param: params[key]!, method, input: w[3]!, scale })
     }
   }
   check(count, 'SCHEMA')
@@ -370,7 +578,10 @@ export function parseA2L(source: string): Schema {
   }
   return {
     source,
-    params,
+    // UI and historical projections keep source order, even with forward references.
+    params: references.size
+      ? Object.fromEntries(definitions.flatMap((b) => byBlock.get(b)!.map((p) => [p.key, p])))
+      : params,
     name: m.words[0],
     info: moduleInfo(single(m, 'MOD_PAR')),
     version: version ? unquote(version) : '',
@@ -422,8 +633,93 @@ export function serializeA2L(s: Schema, edits: readonly A2LEdit[] = []) {
   return result
 }
 
-export function physical(p: Param, raw: number) {
+export function verbalText(p: Scaling, raw: number) {
+  const t = p.table
+  check(t?.mode === 'TAB_VERB' && Number.isSafeInteger(raw), 'TYPE')
+  let lo = 0,
+    hi = t.ranges.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (t.ranges[mid]![1] < raw) lo = mid + 1
+    else hi = mid
+  }
+  const r = t.ranges[lo]
+  if (r && raw >= r[0]) return r[2]
+  check(t.fallback !== undefined, 'TYPE')
+  return t.fallback
+}
+export function verbalRaw(p: Param, text: string) {
+  const t = p.table
+  check(t?.mode === 'TAB_VERB' && t.fallback !== text, 'VERBAL')
+  let match: number | undefined
+  for (const [a, b, label] of t.ranges)
+    if (label === text) {
+      check(a === b && match === undefined, 'VERBAL')
+      match = a
+    }
+  check(match !== undefined, 'VERBAL')
+  packValue(p, match)
+  return match
+}
+export function axisKey(a: Extract<Axis, { kind: 'COM_AXIS' }>, i: number) {
+  const j = a.direction === 'INDEX_DECR' ? a.count - 1 - i : i
+  return a.count === 1 ? a.ref : a.ref + '[' + j + ']'
+}
+export function axisValue(a: Axis, index: number, raw: Raw) {
+  if (a.kind === 'FIX_AXIS') return a.values[index]!
+  const x = raw[axisKey(a, index)]
+  return x === undefined ? undefined : physical(a.scale, x)
+}
+// Preserve flat keys in memory order. Only X and Y swap for a column-major layout.
+export function indices(grid: Grid, offset: number) {
+  const result: number[] = []
+  for (let n = 0; n < grid.dimensions.length; n++) {
+    const i = grid.layout === 'COLUMN_DIR' && grid.dimensions.length > 1 && n < 2 ? 1 - n : n
+    const count = grid.dimensions[i]!
+    result[i] = grid.layout === 'INDEX_DECR' ? count - 1 - offset : offset % count
+    offset = Math.floor(offset / count)
+  }
+  return result
+}
+export function invalidAxisPoints(s: Schema, raw: Raw) {
+  const invalid = new Set<string>(),
+    checked = new Set<string>()
+  for (const p of Object.values(s.params)) {
+    if (!p.grid || p.index !== 0) continue
+    for (const a of p.grid.axes) {
+      if (a.kind !== 'COM_AXIS' || checked.has(a.ref)) continue
+      checked.add(a.ref)
+      let last = -Infinity
+      for (let i = 0; i < a.count; i++) {
+        const key = axisKey(a, i),
+          value = axisValue(a, i, raw)
+        if (value === undefined || value <= last || value < a.min || value > a.max) invalid.add(key)
+        if (value !== undefined) last = value
+      }
+    }
+  }
+  return invalid
+}
+export function coordinates(p: Param, raw: Raw) {
+  if (!p.grid) return []
+  const { grid } = p
+  return indices(grid, p.index!).map((index, i) => {
+    const a = grid.axes[i]
+    return {
+      index,
+      ref: a?.kind === 'COM_AXIS' ? a.ref : undefined,
+      input: a?.input,
+      unit: a?.unit ?? '',
+      value: a ? axisValue(a, index, raw) : undefined,
+    }
+  })
+}
+export function physical(p: Scaling, raw: number) {
   let x = p.factor * raw + p.offset
+  if (p.table?.mode === 'TAB_VERB') {
+    verbalText(p, raw)
+    return raw
+  }
   if (p.table) {
     const { mode, points, fallback } = p.table
     let lo = 0,

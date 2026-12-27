@@ -9,17 +9,18 @@ import type { PeerQuery, PeerPage, peerValues } from './peers'
 import type { DiffQuery, DiffPage, revisions } from './differences'
 import type { OverviewQuery, overview } from './overview'
 import type { Command, User, MergeResult, Event } from './core'
-import type { Param } from './formats'
+import type { Param, coordinates } from './formats'
 
-export type Output = 'a2l' | 'hex' | 's19' | 'sqlite' | 'json' | 'audit' | 'csv' | 'md'
+export type Output = 'cdfx' | 'a2l' | 'hex' | 's19' | 'sqlite' | 'json' | 'audit' | 'csv' | 'md'
 export type Transfer = { name: string; bytes: Uint8Array<ArrayBuffer>; hash: string }
 export const pageSize = 8
 export const address = (p: Pick<Param, 'addr'>) =>
   '0x' + p.addr.toString(16).padStart(8, '0').toUpperCase()
 type Meta = Extract<Command, { kind: 'metadata' }>
-type Change = Pick<Event, 'at' | 'hash' | 'note'> & { value: number }
+type Change = Pick<Event, 'at' | 'hash' | 'note'> & { value: number; text?: string }
 export type Row = Pick<Param, 'key' | 'title' | 'addr' | 'unit'> & {
   value?: number
+  text?: string
   flags?: string[]
   regulated: boolean
   label?: Meta['label']
@@ -28,6 +29,8 @@ export type Detail = Row &
   Pick<Param, 'type' | 'min' | 'max' | 'factor' | 'offset'> & {
     raw?: number
     tabular: boolean
+    verbal?: boolean
+    grid?: { layout: string; dimensions: number[]; axes: ReturnType<typeof coordinates> }
     meta?: Meta
     engineer: boolean
     history: number[]
@@ -76,7 +79,7 @@ export type Comparison = PageData<[string, MergeResult['conflicts'][string]]> & 
 }
 export type ImportResult =
   | { kind: 'modules'; ticket: number; modules: string[] }
-  | { kind: 'schema' | 'values'; ticket: number; count: number }
+  | { kind: 'schema' | 'values'; ticket: number; count: number; metadata?: number }
   | { kind: 'snapshot'; ticket: number; count: number; snapshot: string }
 export type SchemaAction = 'add' | 'new' | 'migrate'
 type Context = { v: string; expected: string }
@@ -135,6 +138,7 @@ export type Read =
   | { op: 'revisions'; variant: string; offset: number }
   | ({ op: 'overview' } & OverviewQuery)
   | ({ op: 'catalogue' } & CatalogueQuery)
+  | { op: 'verbal'; key: string; input: number | string }
   | { op: 'convert'; key: string; raw: number }
   | { op: 'history'; key: string; offset: number }
   | { op: 'audit'; search: string; offset: number }
@@ -154,6 +158,8 @@ export type CreateProject = { op: 'createProject'; label: string } & Context &
 export type Request =
   | StateRequest
   | CreateProject
+  | ({ op: 'preparePatch'; file: File; keys: string[]; unsigned: boolean; user: User } & Context)
+  | ({ op: 'patchFile'; ticket: number; source: string; user: User } & Context)
   | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
       Context)
   | { op: 'discard'; ticket: number }
@@ -169,6 +175,8 @@ export type Replies = Record<StateRequest['op'], View> & {
   import: ImportResult
   discard: boolean
   export: Transfer
+  preparePatch: { ticket: number; source: string; hash: string; changed: number; records: number }
+  patchFile: Transfer
   tasks: ReturnType<typeof taskList>
   taskDetail: ReturnType<typeof taskDetail>
   taskOptions: ReturnType<typeof taskOptions>
@@ -184,6 +192,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   overview: ReturnType<typeof overview>
   catalogue: Catalogue
   convert: number | null
+  verbal: { raw: number; text: string } | null
   history: PageData<Change>
   audit: PageData<AuditRow>
   print: (AuditRow & { evidence: string })[]

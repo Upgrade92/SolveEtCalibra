@@ -1,10 +1,17 @@
 import { useI18n, type Message } from './i18n'
-import { useRef, useState, useEffect } from 'react'
+import { lazy, Suspense, useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
 import { Dialog, Note, describe, request, useWorkspace, usePages, save } from './workspace'
 import { Destination, LocalLabel } from './ProjectPanel'
 import type { ProjectEntry } from './projects'
 import type { ImportResult, Output, Transfer, SchemaAction } from './protocol'
+const samples = [
+  ['bench.a2l', new URL('../examples/e4/bench.a2l', import.meta.url).href],
+  ['values.hex', new URL('../examples/e4/values.hex', import.meta.url).href],
+  ['bench.hex', new URL('../examples/e4/bench.hex', import.meta.url).href],
+  ['bench.s19', new URL('../examples/e4/bench.s19', import.meta.url).href],
+] as const
+const PatchPanel = lazy(() => import('./PatchPanel'))
 const types: Record<Output, Message> = {
   json: 'Projekt als JSON',
   sqlite: 'Projekt als SQLite',
@@ -14,6 +21,7 @@ const types: Record<Output, Message> = {
   audit: 'Audit als JSON',
   csv: 'Audit als CSV',
   md: 'Audit als Markdown',
+  cdfx: 'CDFX · Profil 1',
 }
 function Changes({ ticket }: { ticket: number }) {
   const { tr } = useI18n()
@@ -60,6 +68,8 @@ export function TransferPanel({
     [name, setName] = useState(''),
     [ok, setOk] = useState(false),
     [loading, setLoading] = useState(false)
+  const [patchOpen, openPatch] = useState(false),
+    [patchBusy, setPatchBusy] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
     [selected, setSelected] = useState('')
   const seq = useRef(0),
@@ -163,7 +173,10 @@ export function TransferPanel({
     if (done) go('Kalibrierdaten')
   }
   return (
-    <Dialog title={separate ? tr('Projekt importieren') : mode + ' · ' + v} locked={saving || busy}>
+    <Dialog
+      title={separate ? tr('Projekt importieren') : mode + ' · ' + v}
+      locked={saving || busy || patchBusy}
+    >
       {created ? (
         <Destination entry={created} created />
       ) : mode === 'Export' ? (
@@ -191,6 +204,21 @@ export function TransferPanel({
             ))}
           </div>
           {exported && <Checksum exported={exported} />}
+          <details className="patch-open" onToggle={(e) => openPatch(e.currentTarget.open)}>
+            <summary>{tr('HEX / S-Record · Bestehende Datei patchen')}</summary>
+            {patchOpen &&
+              (released && user === 'pilot' ? (
+                <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                  <PatchPanel locked={setPatchBusy} />
+                </Suspense>
+              ) : (
+                <p>
+                  {tr(
+                    'Für eine Patch-Kopie muss der Kalibrierpilot einen freigegebenen Stand wählen.',
+                  )}
+                </p>
+              ))}
+          </details>
           <small>
             {tr('PDF über Audit-Log und Druckansicht erstellen. Prüfsumme getrennt aufbewahren.')}
           </small>
@@ -206,7 +234,7 @@ export function TransferPanel({
           ) : (
             <p>
               {tr(
-                'A2L definiert die Struktur. HEX, S19 und MOT werden gegen das aktive Schema geprüft. JSON und SQLite enthalten ein ganzes Projekt.',
+                'A2L definiert die Struktur. CDFX (Profil 1), HEX, S19 und MOT werden gegen das aktive Schema geprüft. JSON und SQLite enthalten ein ganzes Projekt.',
               )}
             </p>
           )}
@@ -221,11 +249,28 @@ export function TransferPanel({
                   ? user === 'admin'
                     ? '.a2l,.json,.sqlite'
                     : '.json,.sqlite'
-                  : '.a2l,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
+                  : '.a2l,.cdfx,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
               }
               onChange={(e) => parse(e.target.files?.[0])}
             />
           </label>
+          {!separate && !data && (
+            <details className="patch-open">
+              <summary>{tr('E4 · Beispieldateien')}</summary>
+              <p>
+                {tr(
+                  'Zuerst bench.a2l, dann values.hex importieren. Die beiden bench-Abbilder dienen als Originale für eine Patch-Kopie.',
+                )}
+              </p>
+              <div className="patch-keys">
+                {samples.map(([name, url]) => (
+                  <a key={name} href={url} download={name}>
+                    {name}
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
           {modules.length > 1 && (
             <>
               <label>
@@ -249,6 +294,14 @@ export function TransferPanel({
                   ? data.snapshot + ' · ' + data.count + tr(' Ereignisse')
                   : data.count + tr(' Parameter eingelesen')}
               </div>
+              {data.kind === 'values' && data.metadata !== undefined && (
+                <div className="notice">
+                  CDFX · {data.metadata}{' '}
+                  {tr(
+                    'Parameter mit Metadaten. Der Import übernimmt Werte, Attribute und Kennzeichnungen gemeinsam. Eine Freigabe wird nicht übertragen.',
+                  )}
+                </div>
+              )}
               {snapshot && !separate && (
                 <label>
                   {tr('Wiederherstellungsziel')}

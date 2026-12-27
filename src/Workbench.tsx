@@ -207,7 +207,7 @@ function History({ def }: { def: Detail }) {
       {items.map((e) => (
         <div className="history" key={e.hash}>
           <strong>
-            {format(e.value)} {def.unit}
+            {e.text ? e.text + ' · ' + format(e.value) : format(e.value)} {def.unit}
           </strong>
           <small>
             {stamp(e.at)} · {short(e.hash)}
@@ -225,18 +225,30 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
 
   const { v, user, commit, busy } = useWorkspace()
   const { key, raw: x, value, flags, last } = def
+  const [label, setLabel] = useState('')
   const [edit, setEdit] = useState(x?.toString() ?? ''),
     [note, setNote] = useState(''),
     [tab, setTab] = useState('Wert')
   const can = user === 'pilot' || user === 'admin' || (user === 'engineer' && def.engineer)
+  function changeRaw(next: string) {
+    setLabel('')
+    setEdit(next)
+  }
   const series = [...def.history].reverse()
   if (value !== undefined) series.push(value)
   const edited = edit.trim() === '' ? undefined : Number(edit)
-  const converted = useRead(
-    def.tabular && edited !== undefined && edited !== x && Number.isFinite(edited)
+  const textResult = useRead(def.verbal && label ? { op: 'verbal', key, input: label } : undefined)
+  const mapped = useRead(
+    def.verbal && edited !== undefined && edited !== x && Number.isFinite(edited)
+      ? { op: 'verbal', key, input: edited }
+      : undefined,
+  )
+  const numeric = useRead(
+    !def.verbal && def.tabular && edited !== undefined && edited !== x && Number.isFinite(edited)
       ? { op: 'convert', key, raw: edited }
       : undefined,
   )
+  const converted = def.verbal ? (mapped === null ? null : mapped?.raw) : numeric
   const candidate =
     edited === undefined
       ? undefined
@@ -278,10 +290,11 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                 <div>
                   <small>{tr('Aktueller Wert')}</small>
                   <div className="value">
-                    {value === undefined ? '–' : format(value)} <span>{def.unit}</span>
+                    {value === undefined ? '–' : (def.text ?? format(value))}{' '}
+                    <span>{def.unit}</span>
                   </div>
                 </div>
-                <Trend points={series.slice(-10)} />
+                {!def.verbal && <Trend points={series.slice(-10)} />}
               </div>
               <div className="limits">
                 <span>
@@ -292,7 +305,38 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                 </span>
               </div>
             </div>
-            {flags && <div className="notice">{flags.join(' · ')}</div>}
+            {def.grid && (
+              <div className="axis-info">
+                <strong>
+                  {tr('Achsen und Layout')} · {def.grid.dimensions.join(' × ')}
+                </strong>
+                <code>{def.grid.layout}</code>
+                {def.grid.axes.map((a, i) => (
+                  <div key={i}>
+                    <code>
+                      {['X', 'Y', 'Z', 'Z4', 'Z5'][i]}[{a.index}] {a.ref ?? a.input}
+                    </code>
+                    {a.input && (
+                      <b>
+                        {a.value === undefined ? '–' : format(a.value)} {a.unit}
+                      </b>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            {flags && (
+              <div className="notice">
+                {flags.join(' · ')}
+                {flags.includes('AXIS_ORDER') && (
+                  <p>
+                    {tr(
+                      'Die gemeinsame Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
+                    )}
+                  </p>
+                )}
+              </div>
+            )}
             {def.regulated && (
               <div className="notice">
                 <ShieldAlert />
@@ -301,12 +345,35 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
             )}
             <div className="line" />
             <div>
+              {def.verbal && can && (
+                <div className="verbal-edit">
+                  <label htmlFor="verbal">{tr('Tabellentext')}</label>
+                  <input
+                    id="verbal"
+                    maxLength={512}
+                    value={label}
+                    onChange={(e) => setLabel(e.target.value)}
+                  />
+                  {label &&
+                    (textResult === null ? (
+                      <small className="warn">
+                        {tr('Kein eindeutiger Rohwert. Bitte direkt eingeben.')}
+                      </small>
+                    ) : (
+                      textResult && (
+                        <button type="button" onClick={() => changeRaw(String(textResult.raw))}>
+                          {tr('Rohwert übernehmen')} · {textResult.raw}
+                        </button>
+                      )
+                    ))}
+                </div>
+              )}
               <label htmlFor="raw">{tr('Rohwert')}</label>
               <div className="stepper">
                 <button
                   aria-label={tr('Verringern')}
                   disabled={!can}
-                  onClick={() => setEdit(String(Number(edit) - 1))}
+                  onClick={() => changeRaw(String(Number(edit) - 1))}
                 >
                   <Minus />
                 </button>
@@ -316,12 +383,12 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                   step="any"
                   disabled={!can}
                   value={edit}
-                  onChange={(e) => setEdit(e.target.value)}
+                  onChange={(e) => changeRaw(e.target.value)}
                 />
                 <button
                   aria-label={tr('Erhöhen')}
                   disabled={!can}
-                  onClick={() => setEdit(String(Number(edit) + 1))}
+                  onClick={() => changeRaw(String(Number(edit) + 1))}
                 >
                   <Plus />
                 </button>
@@ -330,7 +397,7 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                 <small className={invalid ? 'warn' : ''}>
                   {tr('Vorschau ·')}{' '}
                   {Number.isFinite(candidate)
-                    ? format(candidate) + ' ' + def.unit
+                    ? (mapped?.text ?? format(candidate) + ' ' + def.unit)
                     : tr('Keine Umrechnung')}
                   {invalid && Number.isFinite(candidate) ? tr(' · Grenzwert verletzt') : ''}
                 </small>
@@ -342,6 +409,7 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
                 <button
                   disabled={
                     busy ||
+                    !!label ||
                     edited === undefined ||
                     !Number.isFinite(edited) ||
                     !Number.isFinite(candidate) ||
@@ -511,7 +579,9 @@ export function Workbench() {
                   <code>{d.key}</code>
                 </div>
                 <code>{address(d)}</code>
-                <strong>{value === undefined ? '–' : format(value)}</strong>
+                <strong title={d.text}>
+                  {value === undefined ? '–' : (d.text ?? format(value))}
+                </strong>
                 <span>{d.unit || '–'}</span>
                 <span title={flags?.join(', ') ?? tr('Im Bereich')}>
                   {value === undefined ? (

@@ -38,6 +38,16 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 **Fehler** SCHEMA, ADDRESS, CHECKSUM, FORMAT, TYPE. Unbekannte Ablageformen ohne belegbare Adressgrenzen werden gesperrt.
 
+### P4.21 · Weitergehende Dateibedingungen
+
+Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Der Speicherindex j hat die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.
+
+Für eine Texttabelle sind die geschlossenen Intervalle paarweise disjunkt. Die Umkehr eines Textes ist nur zulässig, wenn er genau einmal für einen einzelnen Rohwert angegeben ist und vom Default abweicht. Ein Rohwert ohne Zuordnung und ohne Default ist unzulässig.
+
+Bei CDFX muss das aus dem gebundenen Schema S, der Ziel-xCU, den importierten Rohwerten und Metadaten rekonstruierte Dokument der Eingabe byteweise gleichen. Bei Replay muss sein Hash dem Ereignis entsprechen. Werte und Metadaten bilden eine atomare Revision mit gemeinsamer Reviewpflicht. Frühere Freigaben werden nicht übertragen.
+
+Für eine Patch-Kopie sei A die Vereinigung der vollständigen Intervalle aller explizit gewählten Parameter. A muss eine Teilmenge der Adressen des gültigen Originals sein. Die Adressmenge der Kopie ist gleich der des Originals. An jeder Adresse in A liegt das zugehörige Byte des freigegebenen Standes, außerhalb von A das ursprüngliche Byte. Nur die betroffenen Datenstellen und ihre Satzprüfsummen dürfen sich im Text ändern. Die Umwandlung einer bereits passenden Datei ist die Identität. Eine fehlende Voraussetzung liefert keine Ausgabedatei.
+
 ## INV-03 · Schreibberechtigung
 
 **Vorbedingung** Für alle betroffenen k gilt write(u,k) genau dann, wenn u Pilot oder Administrator ist oder u Engineer mit expliziter Zuweisung k oder Gruppe(k) ist. Eine leere Relation gewährt dem Engineer keine Rechte. Für Rollenzuweisungen ist Administration erforderlich. Schema- und Variantenverwaltung erfolgt durch Pilot oder Administration.

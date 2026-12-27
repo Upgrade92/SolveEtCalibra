@@ -112,3 +112,17 @@ Für die Versionsübernahme zusätzlich das vorherige Produktionspaket in einem 
 | [Browser](../e2e/integration-rules.spec.ts) | Manipuliertes Paket abweisen. Als Prüfstelle aktivieren, als Pilot gesperrtes Paar trotz freigegebener Köpfe ablehnen, Sprache wechseln, Istbeleg ersetzen, bei ungültiger Datei sperren und den zulässigen Nachweis offline wieder abrufen. |
 
 Vor einem Fachpiloten bleiben unabhängige Sollentscheidungen der Fahrzeugarchitektur, freigegebene Register und nachvollziehbare Messquellen erforderlich.
+
+## P4.21 · G09 und G10
+
+Die [Sollmatrix](EXCHANGE_PROFILE.md) bindet vorab Speicherreihenfolge, Achsenzuordnung, Skalierung und erwartete Bytes. Alle Prüfungen verwenden synthetische Dateien.
+
+| Prüfpfad | Obligatorische Gegenprobe |
+| --- | --- |
+| [A2L-Profil](../tests/exchange-profile.test.ts) | Gemeinsame und feste Achsen, zwei Speicherreihenfolgen, Vorwärtsreferenz, Umrechnung und Bereichsgrenzen. Fehlende, mehrdeutige oder widersprüchliche Angaben sperren. Schemawechsel entfernt unpassende Werte. |
+| [CDFX](../tests/exchange-cdf.test.ts) | Getrenntes Lesen der physischen XML-Struktur und Implementierungswerte mit Python. Eingriffe in Adressen, Einheiten, Werte, Achsen und Text, abweichendes Schema sowie drohender Metadatenverlust scheitern. Rechte, Begründung und Replay des gemeinsamen Ereignisses prüfen. |
+| [HEX und S-Record](../tests/exchange-patch.test.ts) | Fest vorgegebene vollständige Kopien, darunter geteilte Big-Endian-Werte, Segment- und Linearadressen, unveränderte fremde Bytes, Steuerdatensätze und gemischte Zeilenenden. Je Format Prüfsummenfehler, Lücken und Überlappungen zurückweisen. Wiederholung bytegleich. |
+| [Browser](../e2e/exchange.spec.ts) | Beispieldownload, Achsenanzeige, eindeutige und mehrdeutige Texte, CDFX-Rückimport, Rollen- und Freigabeweg, Bestätigung und mobile Ausgabe im Offline-Modus. |
+| [Separate Referenzprüfung](../scripts/check-exchange.mjs) | `npm run check:exchange` wandelt Originale, Kopien und neu erzeugte Abbilder mit GNU `objcopy` in die jeweils andere Satzfamilie um und prüft alle adressierten Bytes unabhängig. |
+
+Ein bestandener lokaler Lauf belegt die Übereinstimmung innerhalb von Profil 1. Für ein konkretes Werkzeugpaar die Schema- und Werkzeugversionen, das Referenzabbild sowie den unabhängigen Rücklesebericht zusätzlich freigeben.

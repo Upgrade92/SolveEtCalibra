@@ -1,6 +1,19 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 26.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## P4.21 · E4 Datenaustausch und Patch-Kopien
+
+| Prüfung | Lokaler Befund am 26. und 27.12.2026 |
+| --- | --- |
+| `npm test` | 210 von 210 Fällen in 26 Dateien bestanden. Unter den 54 neuen Fällen sind [A2L und Tabellen](../tests/exchange-profile.test.ts), [CDFX](../tests/exchange-cdf.test.ts) und [Patch-Kopien](../tests/exchange-patch.test.ts). |
+| `npm run build` | Strikte Typprüfung, Vite, Offline-Paket und CycloneDX mit 135 Komponenten einschließlich SQLite bestanden. Hauptskript im Abschlussbuild lokal 497,79 kB vor Gzip. |
+| `npm run e2e` | 58 von 58 Fällen im vollständigen lokalen Lauf bestanden. Nach der letzten Korrektur der Rohwerteingabe und der Anordnung der Exportoptionen bestanden beide [Austauschabläufe](../e2e/exchange.spec.ts) auf dem erneut gebauten Stand. Der vollständige Lauf auf dem veröffentlichten Commit ist über GitHub Actions nachvollziehbar. |
+| `npm run check:exchange` | GNU objcopy 2.44 und der [getrennte Python-Leser](../scripts/read-exchange.py) unter Python 3.12.16 bestätigten pro Format alle 20 Kalibrierbytes sowie je sechs Bytes von Original und Kopie an ihren Solladressen. Die XML-Gegenprobe prüfte zusätzlich physikalische Werte, Achsen und Textzuordnungen. |
+
+**Ergebnis am [Prüfkorpus](EXCHANGE_PROFILE.md).** Das Kennfeld kreuzt die 64-KiB-Grenze. Die Zelle `Torque[4]` liefert 300 Nm bei 1.500 rpm und 30 °C. Eine Eingabe des mehrdeutigen Texts `Hot` setzt keinen Code. Die direkte Eingabe von 24 zeigt den richtigen Text und erlaubt das begründete Speichern. Nach dem Wiederimport sind die exportierten CDFX-Bytes identisch. Bei der Patch-Kopie ändern sich nur vier ausgewählte Datenbytes und die drei zugehörigen Satzprüfsummen. Eine weitere Anwendung ergibt dieselbe Datei. Die englische Vorschau und der Download wurden offline bei 390 Pixeln Breite geprüft.
+
+**Abnahmegrenze.** Die Gegenprobe gilt für die veröffentlichten synthetischen Testdateien und das eigene Profil SEC-CDFX/1. Eine XSD-Prüfung, die Übernahme durch ein kommerzielles Zielsystem und die unabhängige Bestätigung herstellerspezifischer Integritätsregeln stehen aus. Die Rollen und die Bestätigung der Signaturabdeckung sind lokal.
 
 ## P4.20 · E3 Integrationsregeln
 

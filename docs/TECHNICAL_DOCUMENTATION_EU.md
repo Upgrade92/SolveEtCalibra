@@ -59,6 +59,12 @@ E2 trennt die Speicheradressen mehrerer Projekte innerhalb eines Browserprofils.
 
 Alle Projekte teilen die Speicherquote und die Zugriffsgrenze der Origin. Das Löschen der Websitedaten kann sämtliche lokalen Stände entfernen. Sicherungsdateien und getrennt verwahrte Prüfsummen je Projekt sind erforderlich, wenn die Daten erhalten bleiben sollen. Die lokale ID kann in Verlauf und Lesezeichen des Browsers stehen. Der Praxisbetrieb erfordert separate Vorgaben für die Aufbewahrung, Zugriffskontrolle und Wiederherstellung. [Abnahme und offene Grenzen](VALIDATION.md).
 
+## E4 · Verantwortung beim Dateiaustausch
+
+Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.
+
+CDFX enthält Werte und potenziell vertrauliche Attribute. Die Anwendung lädt die Dateien nicht zu einem Dienst hoch. Arbeitskopien enthalten auch die fremden Firmwarebytes des Originals. Ihr Schutzbedarf entspricht mindestens dem des Originals. Der Pilot muss die Abdeckung durch zusätzliche Integritätsprüfungen außerhalb der Anwendung klären und bei Unsicherheit abbrechen. Die lokale Bestätigung ist keine technische Signaturprüfung und keine Identitätsbestätigung.
+
 ## E4.5 · Schulungsmaterial und Auslieferung
 
 Die [Videoanleitung](demos/README.md) verwendet synthetische Beispiele. Der Produktionsbuild enthält vier optionale WebM-Dateien. Die browserseitige Anleitung liest den lokalen Kapiteldatensatz ohne Projektsitzung. FFmpeg und ffprobe sind externe Werkzeuge zur Neuerstellung der Filme und gehören nicht zur Laufzeit des Produkts oder zur npm-SBOM. Ein erneuter Schnitt kann andere Zeitstempel, UUIDs und Prüfsummen enthalten.

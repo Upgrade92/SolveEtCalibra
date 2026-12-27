@@ -195,6 +195,7 @@ export const actions = {
   create: 'Schema angelegt',
   rename: 'Projekt benannt',
   write: 'Werte geändert',
+  cdf: 'CDFX importiert',
   metadata: 'Attribute geändert',
   migrate: 'Schema gewechselt',
   branch: 'Variante angelegt',

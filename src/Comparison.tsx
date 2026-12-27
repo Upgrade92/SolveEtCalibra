@@ -45,6 +45,7 @@ const fields: Record<string, Message> = {
   group: 'Gruppe',
   protected: 'Geschützt',
   table: 'Umrechnungstabelle',
+  grid: 'Achsen und Layout',
 }
 type Item = DiffPage['items'][number]
 function useHistory(variant: string) {
@@ -141,7 +142,9 @@ function Reading({ data, side }: { data: Item['a']; side: string }) {
       ) : (
         <>
           <strong>
-            {data.value === undefined ? tr('Wert fehlt') : format(data.value) + ' ' + data.unit}
+            {data.value === undefined
+              ? tr('Wert fehlt')
+              : (data.text ?? format(data.value) + ' ' + data.unit)}
           </strong>
           <small title={address(data) + ' · ' + data.type}>
             {tr('Roh')} {data.raw ?? '–'} · {data.type}

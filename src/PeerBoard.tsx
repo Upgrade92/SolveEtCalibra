@@ -19,6 +19,7 @@ const skipped = {
   missing: 'Rohwert fehlt',
 } as const
 const reasons = {
+  verbal: 'Keine Statistik für Textwerte',
   small: 'Weniger als 4 Werte',
   missing: 'Zielwert fehlt',
   overflow: 'Zahlenbereich überschritten',

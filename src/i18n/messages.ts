@@ -1,9 +1,11 @@
+import { exchangeMessages } from './exchange'
 import { integrationMessages } from './integration'
 import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
   ...englishActions,
   ...integrationMessages,
+  ...exchangeMessages,
   unbekannt: 'unknown',
 
   // App
@@ -464,8 +466,8 @@ export const english = {
   'Audit als Markdown': 'Audit as Markdown',
   'Weitere Schemaänderungen': 'More schema changes',
   Schemaänderungen: 'Schema changes',
-  'A2L definiert die Struktur. HEX, S19 und MOT werden gegen das aktive Schema geprüft. JSON und SQLite enthalten ein ganzes Projekt.':
-    'A2L defines the structure. HEX, S19 and MOT are checked against the active schema. JSON and SQLite contain a whole project.',
+  'A2L definiert die Struktur. CDFX (Profil 1), HEX, S19 und MOT werden gegen das aktive Schema geprüft. JSON und SQLite enthalten ein ganzes Projekt.':
+    'A2L defines the structure. CDFX (profile 1), HEX, S19 and MOT are checked against the active schema. JSON and SQLite contain a whole project.',
   'Wähle eine JSON- oder SQLite-Sicherung': 'Select a JSON or SQLite backup',
   ' oder eine A2L-Datei': ' or an A2L file',
   '. Das aktive Projekt bleibt erhalten.': '. The active project remains intact.',

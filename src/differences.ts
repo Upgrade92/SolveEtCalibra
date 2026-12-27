@@ -1,5 +1,5 @@
 import {
-  canonical,
+  sameDescriptor,
   compatible,
   head,
   lineage,
@@ -9,7 +9,7 @@ import {
   values,
   type Project,
 } from './core'
-import { physical, type Param } from './formats'
+import { verbalText, physical, type Param } from './formats'
 import { check } from './image'
 import { csvLine } from './reports'
 import { diffSize, type Transfer } from './protocol'
@@ -97,7 +97,15 @@ function classify(a?: Param, b?: Param): Difference['schema'] {
 function measurement(p: Param | undefined, raw?: number) {
   if (!p) return
   const { unit, addr, type, title } = p
-  return { type, title, addr, unit, raw, value: raw === undefined ? undefined : physical(p, raw) }
+  return {
+    type,
+    title,
+    addr,
+    unit,
+    raw,
+    text: raw !== undefined && p.table?.mode === 'TAB_VERB' ? verbalText(p, raw) : undefined,
+    value: raw === undefined ? undefined : physical(p, raw),
+  }
 }
 function attributes(a?: Param, b?: Param) {
   if (!a || !b) return []
@@ -118,7 +126,9 @@ function attributes(a?: Param, b?: Param) {
     if (a[name] !== b[name]) changes.push({ name, a: String(a[name]), b: String(b[name]) })
   }
   // Tables can contain thousands of points. Identify a changed conversion without returning its data.
-  if (a.table !== b.table && canonical(a.table ?? null) !== canonical(b.table ?? null))
+  if (!sameDescriptor(a.grid, b.grid))
+    changes.push({ name: 'grid', a: a.grid?.layout, b: b.grid?.layout })
+  if (!sameDescriptor(a.table, b.table))
     changes.push({ name: 'table', a: a.table?.mode, b: b.table?.mode })
   return changes
 }
@@ -153,7 +163,11 @@ export function buildComparison(p: Project, first: Reference, second: Reference)
     const left = measurement(x, a.raw[key]),
       right = measurement(y, b.raw[key])
     const d =
-      left?.value !== undefined && right?.value !== undefined && change?.schema !== 'TYPE_CHANGED'
+      left?.value !== undefined &&
+      right?.value !== undefined &&
+      !left.text &&
+      !right.text &&
+      change?.schema !== 'TYPE_CHANGED'
         ? right.value - left.value
         : undefined
     return {
@@ -245,10 +259,10 @@ export function buildComparison(p: Project, first: Reference, second: Reference)
           b.ref.hash,
           key,
           row.a?.raw ?? '',
-          row.a?.value ?? '',
+          row.a?.text ?? row.a?.value ?? '',
           row.a?.unit ?? '',
           row.b?.raw ?? '',
-          row.b?.value ?? '',
+          row.b?.text ?? row.b?.value ?? '',
           row.b?.unit ?? '',
           row.delta ?? '',
           row.values ? 'ja' : 'nein',

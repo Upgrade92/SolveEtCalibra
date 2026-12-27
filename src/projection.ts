@@ -1,5 +1,5 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
-import { physical, type Param, type Schema } from './formats'
+import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
 import { check } from './image'
 import { actions, isExampleSource } from './reports'
 import { sampleLabels, translatedNote } from './i18n/samples'
@@ -90,7 +90,14 @@ export function projectView(p: Project, v: string, storage: string) {
         rev = p.revs[hash]
       if (rev?.v !== v || rev.schema !== r.schema) continue
       const x = rev.patch[d.key]
-      if (x !== undefined) yield { at, note, hash, value: physical(d, x) }
+      if (x !== undefined)
+        yield {
+          at,
+          note,
+          hash,
+          value: physical(d, x),
+          text: d.table?.mode === 'TAB_VERB' ? verbalText(d, x) : undefined,
+        }
     }
   }
   function row(d: Param): Row {
@@ -103,6 +110,7 @@ export function projectView(p: Project, v: string, storage: string) {
       unit,
       addr,
       value: x === undefined ? undefined : physical(d, x),
+      text: x !== undefined && d.table?.mode === 'TAB_VERB' ? verbalText(d, x) : undefined,
       flags: findings[key],
       label: meta?.label,
       regulated: regulated(d, meta),
@@ -135,6 +143,10 @@ export function projectView(p: Project, v: string, storage: string) {
         factor,
         offset,
         tabular: !!d.table,
+        verbal: d.table?.mode === 'TAB_VERB' || undefined,
+        grid: d.grid
+          ? { layout: d.grid.layout, dimensions: d.grid.dimensions, axes: coordinates(d, raw) }
+          : undefined,
         engineer: canWrite(p, 'engineer', d),
         raw: raw[key],
         meta: r.meta[key],

@@ -1,3 +1,5 @@
+import { patchImage } from './patch'
+import { cdfDocument, readCDF } from './cdf'
 import { equalBytes, vehicleFile, vehicleEvidence } from './vehicleEvidence'
 import { vehicleIndex, vehiclePlan } from './vehicles'
 import { taskList, taskDetail, taskOptions } from './tasks'
@@ -7,6 +9,7 @@ import { buildPeerCheck, peerValues } from './peers'
 import { buildComparison, revisions } from './differences'
 import { overview, summarize } from './overview'
 import {
+  head,
   apply,
   getTemplate,
   prepareSchema,
@@ -23,6 +26,9 @@ import {
 } from './core'
 import { MAX_BYTES, toJSON } from './database'
 import {
+  packValue,
+  verbalRaw,
+  verbalText,
   decode,
   encode,
   moduleNames,
@@ -59,6 +65,8 @@ interface Services {
 }
 type Staged =
   | { kind: 'snapshot'; project: Project; ticket: number }
+  | { kind: 'patch'; source: string; file: Transfer; ticket: number }
+  | { kind: 'cdf'; data: Awaited<ReturnType<typeof readCDF>>; ticket: number }
   | { kind: 'values'; patch: Raw; ticket: number }
   | { kind: 'schema'; prepared: ReturnType<typeof prepareSchema>; ticket: number }
 type Compare = (parts: [Raw, Raw, Raw]) => Promise<MergeResult>
@@ -152,7 +160,19 @@ export function createSession(
       return { kind: 'snapshot', ticket, snapshot: project.name, count: project.log.length }
     }
     check(f.size <= 16000000, 'SIZE')
-    const text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer())
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: ext === 'cdfx' }).decode(
+      await f.arrayBuffer(),
+    )
+    if (ext === 'cdfx') {
+      const data = await readCDF(text, active.s, p.variants[current]!.xcu, head(p, current).meta)
+      staged = { kind: 'cdf', data, ticket }
+      return {
+        kind: 'values',
+        ticket,
+        count: Object.keys(data.patch).length,
+        metadata: Object.keys(data.annotations).length,
+      }
+    }
     if (ext === 'a2l') {
       const names = moduleNames(text)
       if (names.length > 1 && !module) return { kind: 'modules', ticket, modules: names }
@@ -161,10 +181,40 @@ export function createSession(
       staged = { kind: 'schema', ticket, prepared }
       return { kind: 'schema', ticket, count: prepared.count }
     }
-    check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
-    const patch = readImage(active.s, decode(text, ext === 'hex' ? 'hex' : 's19'))
+    const patch = readImage(active.s, decode(text, imageFormat(ext)))
     staged = { kind: 'values', ticket, patch }
     return { kind: 'values', ticket, count: Object.keys(patch).length }
+  }
+  function imageFormat(ext: string | undefined) {
+    check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
+    return ext === 'hex' ? 'hex' : 's19'
+  }
+  async function preparePatch(r: Extract<Request, { op: 'preparePatch' }>) {
+    staged = undefined
+    const ticket = ++serial
+    check(r.user === 'pilot', 'FORBIDDEN')
+    const rev = head(p, current)
+    check(p.released.includes(rev.hash), 'PATCH_RELEASE')
+    check(r.unsigned === true, 'PATCH_SCOPE')
+    check(r.file.size <= 16000000, 'SIZE')
+    const ext = r.file.name.split('.').at(-1)?.toLowerCase()
+    const fmt = imageFormat(ext)
+    const input = new Uint8Array(await r.file.arrayBuffer())
+    const original = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input)
+    const { text, changed, records } = patchImage(
+      original,
+      fmt,
+      active.s,
+      active.analysis.raw,
+      r.keys,
+      r.unsigned,
+    )
+    const bytes = new TextEncoder().encode(text),
+      source = await sha(input),
+      hash = await sha(bytes)
+    const name = 'SolveEtCalibra-' + current + '-' + rev.hash.slice(0, 8) + '-patch.' + ext
+    staged = { kind: 'patch', ticket, source, file: { bytes, hash, name } }
+    return { ticket, source, hash, changed, records }
   }
   async function createProject(r: Extract<Request, { op: 'createProject' }>) {
     check(projects, 'FORBIDDEN')
@@ -194,10 +244,15 @@ export function createSession(
   async function confirm(r: Extract<Request, { op: 'confirm' }>) {
     check(staged && staged.ticket === r.ticket, 'STALE')
     const { user, note, action, v, id = '', xcu = '', name = '' } = r
+    check(staged.kind !== 'patch', 'VALIDATION')
     if (staged.kind === 'snapshot') {
       check(action === 'restore', 'VALIDATION')
       check(r.replace === true, 'CONFIRM')
       return save(staged.project, Object.keys(staged.project.variants)[0]!)
+    }
+    if (staged.kind === 'cdf') {
+      check(action === 'write', 'VALIDATION')
+      return commit({ kind: 'cdf', v, ...staged.data }, user, note)
     }
     if (staged.kind === 'values') {
       check(action === 'write', 'VALIDATION')
@@ -219,11 +274,14 @@ export function createSession(
   async function download(f: Output): Promise<Transfer> {
     const { s, analysis } = active
     let data: string | Uint8Array
-    if (f === 'hex' || f === 's19') {
+    if (f === 'hex' || f === 's19' || f === 'cdfx') {
       const { raw, findings } = analysis
       check(Object.keys(raw).length === Object.keys(s.params).length, 'INCOMPLETE')
       check(!Object.keys(findings).length, 'OUTLIER')
-      data = encode(s, raw, f)
+      data =
+        f === 'cdfx'
+          ? await cdfDocument(s, p.variants[current]!.xcu, raw, head(p, current).meta)
+          : encode(s, raw, f)
     } else if (f === 'a2l') data = serializeA2L(s)
     else if (f === 'sqlite') data = services.encode(p)
     else if (f === 'json') data = toJSON(p)
@@ -309,9 +367,21 @@ export function createSession(
         )
       }
       case 'apply':
-        check(r.cmd.kind !== 'applyTemplate', 'CONFIRM')
+        check(r.cmd.kind !== 'applyTemplate' && r.cmd.kind !== 'cdf', 'CONFIRM')
         if ('v' in r.cmd && r.cmd.kind !== 'create') check(r.cmd.v === current, 'STALE')
         return commit(r.cmd, r.user, r.note)
+      case 'preparePatch':
+        return preparePatch(r)
+      case 'patchFile': {
+        check(r.user === 'pilot', 'FORBIDDEN')
+        check(
+          staged?.kind === 'patch' && staged.ticket === r.ticket && staged.source === r.source,
+          'STALE',
+        )
+        const result = staged.file
+        staged = undefined
+        return result
+      }
       case 'import':
         return preview(r.file, r.module)
       case 'confirm':
@@ -347,6 +417,17 @@ export function createSession(
         return overview((summaries ??= summarize(p)), r)
       case 'catalogue':
         return active.catalogue(r)
+      case 'verbal': {
+        const d = active.s.params[r.key]
+        check(d?.table?.mode === 'TAB_VERB', 'UNKNOWN')
+        try {
+          const raw = typeof r.input === 'string' ? verbalRaw(d, r.input) : r.input
+          packValue(d, raw)
+          return { raw, text: verbalText(d, raw) }
+        } catch {
+          return null
+        }
+      }
       case 'convert':
         return active.convert(r.key, r.raw)
       case 'history':

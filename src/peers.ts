@@ -12,7 +12,7 @@ type Row = {
   value?: number
   n: number
   status: Status
-  reason?: 'missing' | 'small' | 'overflow'
+  reason?: 'missing' | 'small' | 'overflow' | 'verbal'
 } & Partial<ReturnType<typeof iqrBand>>
 type Omitted = 'shared' | 'incompatible' | 'missing' | 'limit'
 
@@ -35,7 +35,8 @@ function references(p: Project, v: string, peers: string[]) {
   })
 }
 function measure(target: Param, def: Param | undefined, x: number | undefined): number | Omitted {
-  if (!def || (target !== def && !compatible(target, def))) return 'incompatible'
+  if (target.table?.mode === 'TAB_VERB' || !def || (target !== def && !compatible(target, def)))
+    return 'incompatible'
   if (x === undefined) return 'missing'
   const value = physical(def, x)
   return value < def.min || value > def.max ? 'limit' : value
@@ -64,6 +65,7 @@ function assess(param: Param, x: number | undefined, sample: number[]): Row {
   const value = x === undefined ? undefined : physical(param, x)
   const base = { key, unit, value, n: sample.length }
   if (value === undefined) return { ...base, status: 'unrated', reason: 'missing' }
+  if (param.table?.mode === 'TAB_VERB') return { ...base, status: 'unrated', reason: 'verbal' }
   if (sample.length < 4) return { ...base, status: 'unrated', reason: 'small' }
   const stats = iqrBand(sample)
   if (!Object.values(stats).every(Number.isFinite))

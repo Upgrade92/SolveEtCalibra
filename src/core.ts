@@ -15,8 +15,20 @@ import {
   type Policy,
   type IntegrationDecision,
 } from './integrationRules'
-import { type Param, type Raw, type Schema, packValue, parseA2L, physical, safe } from './formats'
+import {
+  type Param,
+  type Raw,
+  type Schema,
+  invalidAxisPoints,
+  packValue,
+  parseA2L,
+  physical,
+  safe,
+} from './formats'
 import { check } from './image'
+import { canonical, sha } from './digest'
+export { canonical, sha } from './digest'
+import { cdfDocument, ensureMetadata, annotationSchema } from './cdf'
 
 export const roles = {
   admin: 'Administrator',
@@ -28,7 +40,7 @@ export type User = keyof typeof roles
 const id = z.string().refine(safe),
   keys = z.array(id).max(100000),
   source = z.string().max(8000000)
-const attributes = z.record(z.string().trim().min(1).max(64), z.string().max(250))
+const { attributes, label } = annotationSchema.shape
 const command = z.discriminatedUnion('kind', [
   createTask,
   assignTask,
@@ -36,11 +48,18 @@ const command = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source }),
   z.strictObject({ kind: z.literal('write'), v: id, patch: z.record(id, z.number()) }),
   z.strictObject({
+    kind: z.literal('cdf'),
+    v: id,
+    patch: z.record(id, z.number()),
+    annotations: z.record(id, annotationSchema),
+    fileSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+  z.strictObject({
     kind: z.literal('metadata'),
     v: id,
     key: id,
     attributes,
-    label: z.enum(['critical', 'checked', 'draft', '']),
+    label,
   }),
   z.strictObject({ kind: z.literal('branch'), v: id, id }),
   z.strictObject({ kind: z.literal('migrate'), v: id, source }),
@@ -140,26 +159,6 @@ export const empty = (): Project => ({
   components: {},
   vehicles: {},
 })
-export function canonical(value: unknown): string {
-  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']'
-  if (value && typeof value === 'object')
-    return (
-      '{' +
-      Object.keys(value)
-        .sort()
-        .map((k) => JSON.stringify(k) + ':' + canonical((value as Record<string, unknown>)[k]))
-        .join(',') +
-      '}'
-    )
-  check(value !== undefined && (typeof value !== 'number' || Number.isFinite(value)), 'VALIDATION')
-  return JSON.stringify(value)
-}
-export async function sha(input: string | Uint8Array) {
-  const data = typeof input === 'string' ? new TextEncoder().encode(input) : Uint8Array.from(input)
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), (b) =>
-    b.toString(16).padStart(2, '0'),
-  ).join('')
-}
 export function validateInput(x: unknown, depth = 0) {
   check(depth < 20, 'VALIDATION')
   if (x && typeof x === 'object') {
@@ -183,6 +182,16 @@ export function schema(p: Project, r: Revision) {
   check(s, 'SCHEMA')
   return s
 }
+// All cells share their axis and conversion descriptors. Compare each pair only once.
+const descriptors = new WeakMap<object, WeakMap<object, boolean>>()
+export function sameDescriptor(a?: object, b?: object) {
+  if (a === b) return true
+  if (!a || !b) return false
+  let row = descriptors.get(a)
+  if (!row) descriptors.set(a, (row = new WeakMap()))
+  if (!row.has(b)) row.set(b, canonical(a) === canonical(b))
+  return row.get(b)!
+}
 export function compatible(a?: Param, b?: Param) {
   return !!(
     a &&
@@ -191,7 +200,8 @@ export function compatible(a?: Param, b?: Param) {
     a.unit === b.unit &&
     a.offset === b.offset &&
     a.factor === b.factor &&
-    canonical(a.table ?? null) === canonical(b.table ?? null)
+    sameDescriptor(a.table, b.table) &&
+    sameDescriptor(a.grid, b.grid)
   )
 }
 export function diff(a: Schema, b: Schema): SchemaDelta {
@@ -277,9 +287,18 @@ export function inspect(p: Project, v: string) {
     const k = def.key,
       x = raw[k],
       flags =
-        x === undefined ? ['MISSING'] : issues(physical(def, x), def.min, def.max, history[k] ?? [])
+        x === undefined
+          ? ['MISSING']
+          : issues(
+              physical(def, x),
+              def.min,
+              def.max,
+              def.table?.mode === 'TAB_VERB' ? [] : (history[k] ?? []),
+            )
     if (flags.length) findings[k] = flags
   }
+  for (const key of invalidAxisPoints(s, raw))
+    if (raw[key] !== undefined) (findings[key] ??= []).push('AXIS_ORDER')
   return { raw, history, findings }
 }
 // A reference constrains the xCU set, never the current branch name or its revision.
@@ -629,11 +648,32 @@ async function execute(
     }
     case 'merge':
     case 'write':
+    case 'cdf':
     case 'applyTemplate':
     case 'use': {
       const s = schema(p, current!),
         base = values(p, current!.hash)
       let proposed: Raw = {}
+      let metadataChanged = false
+      if (cmd.kind === 'cdf') {
+        check(supervisor, 'FORBIDDEN')
+        ensureMetadata(meta, cmd.annotations)
+        const doc = await cdfDocument(s, p.variants[cmd.v]!.xcu, cmd.patch, cmd.annotations)
+        check((await sha(doc)) === cmd.fileSha256, 'CDF')
+        for (const [key, data] of Object.entries(cmd.annotations)) {
+          const before = meta[key]
+          if (
+            before &&
+            before.label === data.label &&
+            canonical(before.attributes) === canonical(data.attributes)
+          )
+            continue
+          const next: Metadata = { kind: 'metadata', key, v: cmd.v, ...data }
+          warning ||= regulated(s.params[key], before) || regulated(s.params[key], next)
+          meta[key] = next
+          metadataChanged = true
+        }
+      }
       if (cmd.kind === 'merge') {
         const result = preview(p, cmd.v, cmd.other)
         const conflicts = Object.keys(result.conflicts)
@@ -687,7 +727,9 @@ async function execute(
         if (regulated(def, meta[k])) warning = true
       }
       check(
-        Object.keys(patch).length || (cmd.kind === 'merge' && Object.keys(cmd.choices).length),
+        metadataChanged ||
+          Object.keys(patch).length ||
+          (cmd.kind === 'merge' && Object.keys(cmd.choices).length),
         'NO_CHANGE',
       )
       if (cmd.kind === 'write') cmd.patch = patch

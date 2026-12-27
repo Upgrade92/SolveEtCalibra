@@ -11,6 +11,7 @@
     "dev": "vite",
     "test": "vitest run tests",
     "check:project": "node scripts/check-project.mjs",
+    "check:exchange": "node scripts/check-exchange.mjs",
     "typecheck": "tsc --noEmit",
     "sbom": "npm sbom --sbom-format=cyclonedx --package-lock-only > sbom.cdx.json && node scripts/check-sbom.mjs",
     "build": "npm run typecheck && vite build && node scripts/offline.mjs && npm run sbom",

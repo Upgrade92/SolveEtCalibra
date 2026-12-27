@@ -1,6 +1,15 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  CDF: 'Die Datei entspricht nicht dem unveränderten CDFX-Profil 1.',
+  CDF_META: 'Der Import würde vorhandene Kennzeichnungen oder Attribute entfernen.',
+  CDF_SCOPE: 'CDFX-Profil 1 benötigt dieselbe xCU, dieselbe A2L und unterstützte Dimensionen.',
+  CDF_AXIS:
+    'Die gemeinsame Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
+  VERBAL: 'Kein eindeutiger Rohwert. Bitte direkt eingeben.',
+  PATCH_RELEASE: 'Für eine Patch-Kopie muss der Kalibrierpilot einen freigegebenen Stand wählen.',
+  PATCH_SCOPE: 'Signaturabdeckung ungeklärt. Es wird keine Kopie erstellt.',
+  PATCH_VERIFY: 'Die Gegenprüfung der Kopie ist fehlgeschlagen.',
   PROJECT_MISSING: 'Dieses lokale Projekt ist in diesem Browserprofil nicht verfügbar.',
   PROJECT_LABEL: 'Gib einen lokalen Namen mit 1 bis 80 Zeichen ohne Steuerzeichen ein.',
   PROJECT_DIRECTORY: 'Das lokale Projektverzeichnis ist beschädigt. Bitte die Daten sichern.',

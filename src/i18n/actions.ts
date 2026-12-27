@@ -11,6 +11,7 @@ export const englishActions = {
   'Schema angelegt': 'Schema created',
   'Projekt benannt': 'Project named',
   'Werte geändert': 'Values changed',
+  'CDFX importiert': 'CDFX imported',
   'Attribute geändert': 'Attributes changed',
   'Schema gewechselt': 'Schema changed',
   'Variante angelegt': 'Variant created',

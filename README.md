@@ -21,7 +21,17 @@ Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfs
 | Kalibrieringenieur | Calibration Engineer |
 | Prüfstelle | Type Approval Authority |
 
-## Neu · Integrationsregeln für Orion GT
+## Neu · A2L, CDFX und Patch-Kopien
+
+Unter **Import → E4 · Beispieldateien** stehen vier synthetische Dateien bereit. Den Versuch in einer Projektkopie durchführen.
+
+1. Als **Kalibrierpilot** [bench.a2l](examples/e4/bench.a2l) als neue Variante importieren und danach [values.hex](examples/e4/values.hex) laden. Bei `Torque[4]` müssen 300 Nm bei 1.500 rpm und 30 °C stehen.
+2. **Export → CDFX · Profil 1** wählen. Bei `Mode` den Text `Off & idle` auf Rohwert 0 abbilden und die Änderung begründen. Durch Import der CDFX-Datei kehrt der Wert zu `Drive` zurück. Bei `Band` ist `Hot` ein Intervall und erfordert einen expliziten Rohwert.
+3. Unter **Prüfung** freigeben. In **Export → HEX / S-Record · Bestehende Datei patchen** [bench.hex](examples/e4/bench.hex) oder [bench.s19](examples/e4/bench.s19) wählen. Für `Torque[0], Torque[1]` ändern sich vier Bytes in drei Datensätzen. Bei ungeklärter Signaturabdeckung abbrechen.
+
+[Profil, exakte Sollwerte und Grenzen](docs/EXCHANGE_PROFILE.md) · Der CDFX-Import erfordert dieselbe xCU, identische A2L und das dokumentierte Profil. Die unabhängige Gegenprobe für den synthetischen Korpus ersetzt keine Abnahme durch ein kommerzielles Zielwerkzeug.
+
+## Integrationsregeln für Orion GT
 
 Zwei einzeln zugelassene Softwarestände können zusammen gesperrt sein. Unter **Fahrzeug → Neuer Stand → Integrationsregeln** kannst du das mit drei synthetischen JSON-Dateien nachvollziehen. Die Dateien stehen auch direkt im aufklappbaren Bereich zum Download bereit.
 
@@ -117,7 +127,7 @@ Das blaue Feld zeigt die mittleren 50 % der Referenzwerte. Der Punkt zeigt den W
 
 ## Lokal bauen und prüfen
 
-Node.js 24 mit npm und ein aktueller Browser mit Web Crypto, Web Locks, WebAssembly und IndexedDB werden benötigt.
+Node.js 24 mit npm und ein aktueller Browser mit Web Crypto, Web Locks, WebAssembly und IndexedDB werden benötigt. Für die unabhängigen Dateitests in `npm test` zusätzlich Python 3.9 oder neuer als `python3` bereitstellen. `npm run check:exchange` nutzt ergänzend GNU `objcopy` aus Binutils. Die Web-App benötigt diese Werkzeuge nicht.
 
 ```sh
 npm ci --ignore-scripts
@@ -199,10 +209,11 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 | Bereich | Geprüftes Verhalten und Grenzen |
 | --- | --- |
 | A2L | UTF-8, ein PROJECT, explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einer Position. Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
-| Werte | Skalare und feste Blöcke, flach indizierte Tabellen und Achsen bei bekannter Länge. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
-| Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP. Bei fehlender Byteordnung gilt MSB_LAST. |
-| Grenzen | Kein vollständiger ASAM-Validator. Includes, indirekte oder dynamische Layouts, eingebettete STD_AXIS, Bitmasken, verbale Tabellen und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
-| Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Export erzeugt ein neues Parameterabbild ohne fremde Firmwarebytes oder ursprüngliche Startmetadaten. |
+| Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen und gemeinsam referenzierten Achsen. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
+| Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP, TAB_VERB mit COMPU_VTAB und COMPU_VTAB_RANGE. Text wird nur bei eindeutigem Einzelwert zurückgerechnet. Bei fehlender Byteordnung gilt MSB_LAST. |
+| Grenzen | Kein vollständiger ASAM-Validator. Includes, indirekte oder dynamische Layouts, eingebettete STD_AXIS, Bitmasken und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
+| Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Der normale Export erzeugt ein neues Parameterabbild. Patch-Kopien bewahren alle fremden Bytes und ursprüngliche Metadaten. |
+| CDFX | [Profil 1](docs/EXCHANGE_PROFILE.md) für vollständige Werte mit Einheiten, Achsen und Qualitätsmetadaten. Ein Wiederimport ändert weder Rechte noch frühere Freigaben. |
 | Portabilität | Kanonisches JSON und SQLite-Datenbankabbild mit validiertem Replay. Für Wechsel der SQLite-Engine JSON verwenden. Abweichende DB-Abbilder werden abgelehnt. |
 | Audit | JSON mit Journal, CSV und Markdown als Zusammenfassungen. PDF über Browserdruck. Der lokale SHA-256-Vergleich erkennt keine vollständige Neuschreibung ohne vertrauenswürdige Referenz. |
 | Größen | Maximal 100.000 aufgelöste Parameter, acht Millionen Zeichen A2L, 16 MB Bildtext, zwei Millionen adressierte Bytes, 64 MiB Snapshots, 50.000 Ereignisse beim Replay. Diese Eingabegrenzen sind keine Zusage über Laufzeiten oder Gerätespeicher. |
