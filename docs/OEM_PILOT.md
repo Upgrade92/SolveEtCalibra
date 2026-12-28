@@ -77,3 +77,16 @@ Vorgeschlagenes E6-Profil für den privaten Dienst. Zwei Standorte mit je 30 gle
 2. Einer Person während der Trennung das Schreibrecht auf eine Kennlinie entziehen. Einen Auftrag nach erfolgter Buchung ohne Empfangsbestätigung wiederholen. Einen Konflikt und einen Freigabebeleg über eine echte Rücksicherung hinweg nachprüfen.
 3. Für jede Auftrags-ID Endzustand, Anzahl dauerhafter Buchungen und Belegzuordnung rekonstruieren. Keine verlorene bestätigte Änderung, keine doppelte Wirkung, keine Fremdauskunft, keine stille Konfliktauflösung. Zugriffe mit entzogenen Rechten bleiben gesperrt.
 4. Latenz bis zur Bestätigung und Zeit bis zum vollständigen Abgleich nach Rückkehr des Netzes getrennt messen. p50, p95, Fehlerrate, Datenvolumen und Spitzenlast festhalten. Betreiber und Fachbereich vereinbaren Grenzen vor dem Lauf. Für die Betriebsabnahme gelten zusätzlich die Lastwiederholungen und Wiederanlaufziele aus [E1 und E8](PRODUCT_ROADMAP.md).
+
+## Abnahme vor der Pilotübergabe
+
+Den [Abnahmebogen aus P4.32](PILOT_HANDOFF.md) an `CR-291` durchspielen. Die Übung macht sechs Zuständigkeiten sichtbar. Der fachliche Vergleich und der Zeitversuch oben bleiben eigenständige Prüfungen. Die synthetische Akte bestätigt keine Durchführung beim Kunden.
+
+| Vor Übergabe festhalten | Im Betreiberpilot zu belegen |
+| --- | --- |
+| Auftragsgrenze und Prüfumfang | Originale, konkrete Versionen, unabhängige Sollwerte und Ergebnis des Fachvergleichs |
+| Rechte und Vertragsrahmen | Schriftlich bestätigter Umfang, Laufzeit, Kontakte, Nutzungs- und Datenrechte |
+| Ausfall und Wiederanlauf | Vorab vereinbarte Ziele, tatsächlich wiederhergestellte Inhalte und Zeiten einschließlich Verifikation |
+| Pilotende und Abweichungen | Export, Empfangsbestätigung, Zugriffsende, Löschprotokoll sowie dokumentierte Nachprüfung jeder Korrektur |
+
+Offene Punkte, ungeklärte Rechte und Zielüberschreitungen stoppen die Übergabe. Ein Abschlussvermerk ohne passenden Beleg genügt nicht. Originale, Verträge und Unterschriften in der Betreiberumgebung belassen.

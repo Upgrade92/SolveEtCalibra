@@ -476,6 +476,9 @@ export default function KitGuide() {
       )}
       <div className="kit-footer">
         <span>{t.privacy}</span>
+        <a href={linkTo('./?contract=e8')} target="_blank" rel="noopener noreferrer">
+          {tr('Pilotübergabe')} <ArrowRight />
+        </a>
         <a href={linkTo('./?contract=e7&trace=1')} target="_blank" rel="noopener noreferrer">
           {tr('Ein Auftrag, zwei Fahrzeugstände')} <ArrowRight />
         </a>

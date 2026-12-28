@@ -86,9 +86,10 @@
     "P4.28",
     "P4.29",
     "P4.30",
-    "P4.31"
+    "P4.31",
+    "P4.32"
   ],
-  "next_task": "P4.32 tests/pilot-handoff.test.ts",
+  "next_task": "P4.33 tests/pilot-archive.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -99,5 +100,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: replay seven E7 qualification pairs and review bilingual pilot templates"
+  "last_commit_message": "feat: verify and rehearse the read-only E8 pilot handoff for CR-291"
 }

@@ -250,3 +250,15 @@ Der [Betreiberpilot](OEM_PILOT.md) benötigt separat verwahrte, unabhängige Sol
 | [Zweiter Leser](../scripts/check-kit.py) | Die festen Beispiele mit Python nachrechnen. Die vollständigen Ergebnisse der Kontrolle und des Widerrufs sowie die sechs abweichenden Eingaben und zugehörigen Berichte gegen die 14 Beobachtungen vergleichen. |
 
 Die Tests kontrollieren [Vollständigkeit und Zuordnung](QUALIFICATION_KIT.md). Inhaltliche Begründung, Unabhängigkeit und reales Einsatzumfeld sind separat zu prüfen.
+
+## P4.32 · Abnahmebogen für die Pilotübergabe
+
+| Prüfung | Erwartung |
+| --- | --- |
+| [Pflichtpunkte](../tests/pilot-handoff.test.ts) | Je Zeile zehn Änderungen getrennt prüfen. Fehlender oder doppelter Punkt, falsche Zuständigkeit, Grenze, Version, offener Status, fehlender, fremder, veralteter oder veränderter Beleg sperren genau diese Zeile. |
+| Gesamtentscheidung | Andere Kontexte, erhöhte Zielwerte und fehlende, fremde, doppelte oder offene Abweichungen sperren auch bei sechs erfüllten Zeilen. Eine spätere Prüfung darf geänderte Werte aus einem zurückgegebenen Bericht nicht übernehmen. |
+| Wiederanlauf | RTO und RPO am Grenzwert, je eine Sekunde darüber und gemeinsam darüber prüfen. Eine falsche Datei trotz guter Zeiten melden. Bei vertauschter Lauf-ID keine Zeit ausweisen. |
+| [Browser](../e2e/pilot-handoff.spec.ts) | Alle neun Bogenvarianten mit der CLI vergleichen. Entwurf vollständig aufbauen und erneut öffnen. Sprachwechsel und Laufwechsel, ungültige Eingabe, Offline-Erstaufruf bei 320 Pixeln und unveränderte Werkstatteingabe prüfen. |
+| [Python-Leser](../scripts/check-handoff.py) | Quellen und zwölf Referenzen getrennt berechnen, alle sechs Zeitverläufe mit den erwarteten Stopps vergleichen. Vorlage, Beispiel, Rückgabe und Abschlussbeleg einbeziehen. |
+
+[Echte Betreiberabnahme](OEM_PILOT.md) und [synthetischer Nachweis](PILOT_HANDOFF.md) werden getrennt dokumentiert.

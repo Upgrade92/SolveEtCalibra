@@ -2,6 +2,29 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.32 · E8 Abnahmebogen für die Pilotübergabe
+
+[Bogen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=de) · [Prüfplan und Anleitung](PILOT_HANDOFF.md) · [Betreiberpilot](OEM_PILOT.md)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm run check:contract -- --maxWorkers=2` | 359 von 359 Fällen in zehn Dateien bestanden, darunter [41 neue Tests](../tests/pilot-handoff.test.ts). |
+| `npm test -- --maxWorkers=1` | 587 von 587 Fällen in 38 Dateien bestanden. |
+| `npm run --silent check:handoff -- …` | [Vollständiges Beispiel](../examples/e8/pilot-handoff.json) mit 6/6 und Exitcode 0. [Leere Vorlage](../examples/e8/pilot-handoff-template.json) mit 0/6 und Exitcode 2. Fehlendes Argument liefert Exitcode 1. |
+| `python3 scripts/check-handoff.py` | Der [zweite Leser](../scripts/check-handoff.py) bestätigt die beiden Formulare, sechs Pflichtpunkte, zwölf Belegverweise, sechs Sicherungsläufe und die Zuordnung von `FIX-01` zu `OBS-01`. |
+| Frühere Profile | E4 mit HEX und S-Record sowie alle bisherigen Python-Prüfer für E6 und E7 bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 97 von 97 Browserfällen auf dem Produktionsbuild bestanden, davon [sechs neue](../e2e/pilot-handoff.spec.ts). |
+| Struktur | Prettier für die geänderten Programmdateien, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Einzelfehler.** Je Pflichtpunkt wurden zehn Fehler einzeln eingesetzt. In allen 60 Fällen scheiterte genau der geänderte Punkt. Ein zusätzlicher lokaler Durchlauf ersetzte jeden der 72 Einzelwerte des vollständigen Beispiels einmal und entfernte ihn einmal. Alle 144 veränderten Eingaben wurden abgewiesen. Das unveränderte Beispiel bestand weiterhin.
+
+**Wiederanlauf und Abschluss.** `DR-02` erreichte 1.800 und 300 Sekunden genau. `DR-03` und `DR-04` überschritten je ein Ziel um eine Sekunde. Bei `DR-05` stimmte der wiederhergestellte Änderungsnachweis trotz passender Zeiten nicht. Der Befund benennt `restoredTraceSha256`. Bei `DR-06` blieben beide Überschreitungen auch bei erhöhten Zielwerten im Bogen sichtbar. Ein ungeklärter Vorgang sperrte die Übergabe bei 6/6. Ein Regressionstest sichert ab, dass eine Änderung der Sollwerte im zurückgegebenen Bericht die nächste Auswertung nicht beeinflusst.
+
+**Browser.** Beim ersten gezielten Lauf erfasste eine Abfrage sechs gleichlautende Felder. Ein neu geöffneter Tab hatte zudem die Standardbreite des Browsers. Nach Eingrenzung auf den Abschnitt zum Pilotende und expliziter Einstellung der Breite im neuen Tab bestanden die sechs Browserfälle. Die neun exportierten Berichte entsprachen nach dem JSON-Einlesen den CLI-Ergebnissen. Der aufgebaute Entwurf entsprach byteweise dem vollständigen Beispiel. Sprachwechsel, Wechsel des Sicherungslaufs, ungültige Dateien, Offline-Aufruf und ungespeicherte Eingaben wurden geprüft. Bei 16 Fensterbreiten von 320 bis 1.440 Pixeln gab es in der Übersicht, dem geöffneten Fehlerszenario in beiden Sprachen und dem Entwurf keinen horizontalen Überlauf.
+
+**Aussagegrenze.** Die Zielzeiten sind Teil eines synthetischen Profils. Ein reales System wurde weder installiert noch rückgesichert. Die unabhängige Abnahme, eine Lizenz und die Betriebsfreigabe bleiben offen.
+
 ## P4.31 · E7 Qualifizierungsvorlagen für den Pilotfall
 
 [Vorlagen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=de) · [Prüfplan und Anleitung](QUALIFICATION_KIT.md) · [Grenzen des Betreiberpiloten](OEM_PILOT.md)

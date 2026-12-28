@@ -8,6 +8,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
+## Review a pilot handoff
+
+[Open the handoff form](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=en) · [Blank form](examples/e8/pilot-handoff-template.json) · [Complete example](examples/e8/pilot-handoff.json) · [Test cases and limits in German](docs/PILOT_HANDOFF.md)
+
+Choose **Open deviation**. All six items pass, yet the missing closure record for the return receipt blocks handoff. **RTO exceeded by 1 s** shows why finishing a restore before the deadline can still leave too little time for verification.
+
+Choose **Fill in form**, link the records, select a recovery run and check each item. Close the deviation after checking the replacement receipt. Save the form and report separately before reloading. To verify the example locally, run `npm run --silent check:handoff -- examples/e8/pilot-handoff.json`. This synthetic exercise grants no licence, operating approval or independent signature.
+
 ## Qualification kit for the pilot case
 
 [Open the kit](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=en) · [Blank template](examples/e7/qualification-template.json) · [Completed example](examples/e7/qualification-kit.json) · [Test plan](contracts/e7/qualification-plan.json)

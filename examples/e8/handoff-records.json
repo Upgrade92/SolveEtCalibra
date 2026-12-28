@@ -1,0 +1,124 @@
+{
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "records": [
+    {
+      "id": "DATA-01",
+      "version": 2,
+      "scope": "synthetic-only",
+      "allowed": [
+        "read",
+        "export-locally"
+      ],
+      "customerData": false,
+      "writeBack": false
+    },
+    {
+      "id": "TERMS-01",
+      "version": 1,
+      "scope": "exercise-only",
+      "durationDays": 14,
+      "contact": "PILOT-LEAD",
+      "escalation": "OPS",
+      "commercialGrant": false
+    },
+    {
+      "id": "EXIT-01",
+      "version": 2,
+      "scope": "return-and-delete",
+      "exportSha256": [
+        "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+      ],
+      "returnReceipt": "RETURN-02",
+      "workingCopies": "deletion-rehearsed",
+      "access": "withdrawal-rehearsed"
+    },
+    {
+      "id": "FIX-01",
+      "version": 1,
+      "observation": "OBS-01",
+      "item": "EXIT",
+      "receipt": "RETURN-02",
+      "superseded": "RETURN-01",
+      "verification": "receipt-rechecked"
+    }
+  ],
+  "drills": [
+    {
+      "id": "DR-01",
+      "version": 1,
+      "external": true,
+      "point": 3480,
+      "outage": 3600,
+      "restored": 4590,
+      "verified": 4680,
+      "restoredTraceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DR-02",
+      "version": 1,
+      "external": true,
+      "point": 3300,
+      "outage": 3600,
+      "restored": 5310,
+      "verified": 5400,
+      "restoredTraceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DR-03",
+      "version": 1,
+      "external": true,
+      "point": 3300,
+      "outage": 3600,
+      "restored": 5311,
+      "verified": 5401,
+      "restoredTraceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DR-04",
+      "version": 1,
+      "external": true,
+      "point": 3299,
+      "outage": 3600,
+      "restored": 5310,
+      "verified": 5400,
+      "restoredTraceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DR-05",
+      "version": 1,
+      "external": true,
+      "point": 3480,
+      "outage": 3600,
+      "restored": 4590,
+      "verified": 4680,
+      "restoredTraceSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DR-06",
+      "version": 1,
+      "external": true,
+      "point": 3299,
+      "outage": 3600,
+      "restored": 5311,
+      "verified": 5401,
+      "restoredTraceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+      "restoredKitSha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    }
+  ]
+}

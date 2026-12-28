@@ -135,3 +135,9 @@ Für G08 und G18 trennt [P4.28](QUALIFICATION_EVIDENCE.md) den Werkzeugtest von 
 Mit [P4.31](QUALIFICATION_KIT.md) lässt sich für sieben konkrete Fehlwirkungen nachprüfen, welcher Test sie aufdecken soll und ob die Wiederholung denselben Befund liefert. Eine Abweichung im Prüfbericht bleibt erkennbar, auch wenn der Fehlercode stimmt. Die Aussage gilt für die mitgelieferten synthetischen Eingaben.
 
 Offen bleiben insbesondere die Auswahl repräsentativer Daten des Betreibers, eine unabhängige fachliche Beurteilung der Fehlererkennung, die Bewertung der eingesetzten Werkzeugversion und der Nachweis im vorgesehenen Zielsystem. Die [Pilotübergabe](OEM_PILOT.md) benötigt diese Entscheidungen zusätzlich zu einem vollständigen Beispielpaket.
+
+## G18 · Vom vollständigen Beleg zur Pilotübergabe
+
+[P4.32](PILOT_HANDOFF.md) prüft nun, ob Auftrag und Qualifizierungspaket zusammen mit den Nachweisen zu Datenrechten, Vertragsrahmen, Wiederanlauf und Pilotende den vereinbarten synthetischen Umfang abdecken. `DR-05` hält die Zeitziele ein, enthält aber den falschen Auftragsstand. `OBS-01` kann eine Akte mit sechs passenden Belegen sperren. Beide Fehler lassen sich getrennt reproduzieren.
+
+Offen bleiben die Rückgabe des gesamten Archivs an eine zweite Stelle sowie die unabhängige Prüfung echter Quellen und Betriebsabläufe. Die Zeiten der Beispielprotokolle tragen keine Aussage über die Leistung eines Kundensystems.

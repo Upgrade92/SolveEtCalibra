@@ -68,3 +68,7 @@ Der [Python-Prüfer](../scripts/check-kit.py) benötigt `jsonschema`. Er berechn
 ## Grenze der Aussage
 
 `purpose` lautet `completeness-only`. Die Anwendung prüft, ob Begründungen eingetragen sind. Ihre fachliche Tragfähigkeit, Identität und Unabhängigkeit der Beteiligten lassen sich aus einem lokalen JSON-Dokument nicht ableiten. `independentReview`, `tcl` und `approval` bleiben immer `null`. Die Übung bescheinigt weder Werkzeugqualifikation noch eine Fahrzeugfreigabe. Echte Belege, die Bewertung des konkreten Einsatzfalls und die Entscheidung des Betreibers verbleiben im [privaten Pilotverfahren](OEM_PILOT.md).
+
+## Übergabe an den Pilotbetrieb vorbereiten
+
+Der [E8-Abnahmebogen](PILOT_HANDOFF.md) verwendet die unveränderten Bytes des ausgefüllten Beispiels als `KIT-291` v1. Die sieben Prüfpaare werden vor der Auswertung wiederholt. Ein lokal bearbeiteter Freitextentwurf gehört zu einer anderen Bewertungsbasis und ersetzt den im Übergabeplan fixierten Beleg nicht. Die unabhängige Beurteilung bleibt beim Betreiber.

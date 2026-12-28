@@ -1,0 +1,130 @@
+{
+  "profile": "orion-handoff/1",
+  "version": 1,
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "targets": {
+    "rtoSeconds": 1800,
+    "rpoSeconds": 300
+  },
+  "items": [
+    {
+      "id": "ORDER",
+      "owner": "CAL",
+      "scope": "trace-only",
+      "version": 1,
+      "evidenceId": "CR-291"
+    },
+    {
+      "id": "KIT",
+      "owner": "QA",
+      "scope": "completeness-only",
+      "version": 1,
+      "evidenceId": "KIT-291"
+    },
+    {
+      "id": "DATA",
+      "owner": "DATA-OWNER",
+      "scope": "synthetic-only",
+      "version": 1,
+      "evidenceId": "DATA-01"
+    },
+    {
+      "id": "TERMS",
+      "owner": "PILOT-LEAD",
+      "scope": "exercise-only",
+      "version": 1,
+      "evidenceId": "TERMS-01"
+    },
+    {
+      "id": "RESTORE",
+      "owner": "OPS",
+      "scope": "external-restore",
+      "version": 1,
+      "evidenceId": "drill"
+    },
+    {
+      "id": "EXIT",
+      "owner": "CUSTODIAN",
+      "scope": "return-and-delete",
+      "version": 1,
+      "evidenceId": "EXIT-01"
+    }
+  ],
+  "deviation": {
+    "id": "OBS-01",
+    "item": "EXIT",
+    "resolutionId": "FIX-01"
+  },
+  "proofs": [
+    {
+      "id": "CR-291",
+      "version": 3,
+      "sha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be"
+    },
+    {
+      "id": "KIT-291",
+      "version": 1,
+      "sha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "id": "DATA-01",
+      "version": 2,
+      "sha256": "4a85a3f3b7b412b2f5b6910396f9c8333c29e3199a3c9b5cce01ea0c57e48e73"
+    },
+    {
+      "id": "TERMS-01",
+      "version": 1,
+      "sha256": "156c59e88d2d1e44246b19bab165c15dc608523d3f64afd7a0a0e82699113a51"
+    },
+    {
+      "id": "EXIT-01",
+      "version": 2,
+      "sha256": "d9385da38e3db8febfdf7d9ea1655b0b912b5f716268276cf24c319113a77d53"
+    },
+    {
+      "id": "FIX-01",
+      "version": 1,
+      "sha256": "9e55e9168b067d35e54d257256549415a9c20f97238767e3ed73d80e9a852805"
+    },
+    {
+      "id": "DR-01",
+      "version": 1,
+      "sha256": "9ca35493f0385c8a700024e45cf99dccca7937a6cdee1f140627fdcba71e5be3"
+    },
+    {
+      "id": "DR-02",
+      "version": 1,
+      "sha256": "918b7d9515c72ac7796903c594a09c6766c11dd32c50baed1b05a99ae6157903"
+    },
+    {
+      "id": "DR-03",
+      "version": 1,
+      "sha256": "2a63b091c8600842b08885f9776071dd27b47b3b588bb68419ba92f9d583e1a1"
+    },
+    {
+      "id": "DR-04",
+      "version": 1,
+      "sha256": "2e4cbc488bdff794143ff2abe7ecfa6cfd30442ea37924702ee445ecc748b3e6"
+    },
+    {
+      "id": "DR-05",
+      "version": 1,
+      "sha256": "8425ce27b41f7b7e273c1410e9874b0b329fc0560d60e812e52e93bad4410664"
+    },
+    {
+      "id": "DR-06",
+      "version": 1,
+      "sha256": "07a30e8f986da762473be59ae7bbc81a527c1119ec1d52d981aa3bc39c24f87b"
+    }
+  ]
+}

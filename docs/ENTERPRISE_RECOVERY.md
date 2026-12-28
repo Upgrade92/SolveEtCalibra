@@ -74,3 +74,7 @@ Der Prüfer leitet die Sollzustände aus dem [festen Plan](../contracts/e6/orion
 ## Was offen bleibt
 
 Die Ansicht nutzt synthetische Dateien, öffnet kein Arbeitsprojekt und ruft keinen Betreiber auf. Ein passender Auszug beweist weder dessen Herkunft noch den Zustand zwischen zwei Aufnahmen. Die Betriebsabnahme verlangt eine echte Unterbrechung und Rücksicherung, unabhängig erfasste Journal- und Datenbankauszüge sowie die Prüfung der Berechtigungen und Originalbelege im privaten Betreiberumfeld. Produktionsdaten und echte Freigabebelege bleiben dort.
+
+## Bezug zur Pilotübergabe
+
+Die [E8-Übung](PILOT_HANDOFF.md) bewertet die Zeit bis zur abgeschlossenen Prüfung und das Alter des wiederherstellbaren Stands getrennt. Ihre sechs festen Beobachtungen gehören zu `DEMO-EU/OrionCold` und `CR-291`. Die hier beschriebenen vier E6-Zustände prüfen die Einmaligkeit von Buchungen in einem anderen Projekt. Ein passender E6-Endzustand ist kein Zeit- oder Inhaltsnachweis für den E8-Versuch.

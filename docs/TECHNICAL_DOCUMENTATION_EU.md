@@ -122,3 +122,9 @@ Die Prüfung erkennt widersprüchliche Dateien. Sie verifiziert weder die Identi
 Die [Qualifizierungsvorlagen](QUALIFICATION_KIT.md) beschränken sich auf einen lesenden, synthetischen Einsatz. Sie verbinden Einsatzgrenze, Fehlerwirkungen, Prüfvorgaben und Ergebnisse für `CR-291`. Die Anwendung vergleicht Einträge und Wiederholung und kontrolliert, ob Erläuterungen vorhanden sind. Die inhaltliche Bewertung der Erläuterungen und die unabhängige Qualifizierungsentscheidung sind offene Aufgaben beim Betreiber.
 
 Freitexte, auch die jeweils andere Sprachfassung, sind Teil der heruntergeladenen Paketdatei. Nur synthetische Einträge verwenden. Die Seite legt keine Projektkopie an. Der Entwurf endet mit dem Schließen oder Neuladen des Tabs. Gespeicherte Pakete und Berichte bleiben auf dem Gerät. Wer sie weitergibt, prüft vorab die Inhalte beider Sprachen. Die Prüfsummen erlauben einen Vergleich gegen bekannte Daten. Sie bestätigen keine Identität oder Unterschrift.
+
+## E8 · Abnahmebogen für die Pilotübergabe
+
+Die [lokale Übung](PILOT_HANDOFF.md) verwendet synthetische Zuständigkeiten und einen festen Belegkatalog. Die abgebildeten Zeitspannen, Rechte und Rückgabevorgänge gelten nur innerhalb der Übung. Die Oberfläche erfasst keine Unterschriften und führt keine Rücksicherung, Lizenzvergabe, Übertragung an einen Betreiber oder Löschung von Systemdaten aus.
+
+Nur Beispieldaten verwenden. Geöffnete JSON-Dateien können eigene Bezeichner enthalten. Die Prüfung erfolgt lokal und ein gespeicherter Bogen enthält die Eingabedaten. Bereits heruntergeladene Dateien bleiben außerhalb des Tabs. Entwurf vor dem Neuladen sichern. Die Prüfung im konkreten Betreiberumfeld mit Datenrechten, Zeitvorgaben, Originalbelegen und unabhängiger Entscheidung ist weiterhin ausstehend.

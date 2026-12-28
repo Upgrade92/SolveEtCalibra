@@ -1,0 +1,239 @@
+.ho-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 18px;
+  margin: 18px 0;
+  align-items: start;
+}
+.ho-layout .card {
+  padding: 0 22px 4px;
+}
+.ho-layout h2,
+.ho-checks summary,
+.ho-fields,
+.ho-layout label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ho-layout h2 {
+  padding: 19px 0 16px;
+  font-size: 16px;
+  flex-wrap: wrap;
+}
+.ho-layout h2 svg,
+.ho-icon svg {
+  color: #007667;
+}
+.ho-layout h2 code,
+.ho-layout h2 span,
+.ho-checks summary .kit-match {
+  margin-left: auto;
+}
+.ho-layout h2 code {
+  color: #516681;
+}
+.ho-layout article {
+  border-top: 1px solid var(--line);
+}
+.ho-checks article details {
+  border: none;
+}
+.ho-checks summary {
+  list-style: none;
+  padding: 14px 0;
+  min-height: 65px;
+  line-height: 1.35;
+  color: var(--ink);
+  font-size: 14px;
+}
+.ho-checks summary::before,
+.ho-checks summary::-webkit-details-marker {
+  display: none;
+}
+.ho-checks summary .kit-match {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.ho-checks summary::before {
+  content: none;
+}
+.ho-checks summary::after {
+  content: '';
+  border: solid #72839b;
+  border-width: 0 1.5px 1.5px 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  margin: 0 4px 3px 4px;
+  flex-shrink: 0;
+}
+.ho-checks details[open] summary::after {
+  transform: rotate(225deg);
+  margin: 4px 4px 0;
+}
+.ho-checks summary:hover .ho-label {
+  color: var(--green);
+}
+.ho-checks .ho-label {
+  min-width: 0;
+}
+.ho-checks summary small {
+  display: block;
+  color: #546781;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 450;
+}
+.ho-checks summary:has(.kit-problem) .ho-icon svg {
+  color: #a44911;
+}
+.ho-layout p,
+.ho-help,
+.ho-info details div {
+  font-size: 13px;
+  color: #51647a;
+  line-height: 1.58;
+  margin: 0 0 12px;
+}
+.ho-help {
+  padding: 14px 18px;
+  background: #e6f4f1;
+  color: #144f49;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.ho-fields {
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin: 0 0 15px 28px;
+}
+.ho-layout label {
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  gap: 8px;
+  line-height: 1.45;
+}
+.ho-layout label input {
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+.ho-fields select {
+  width: auto;
+  margin: 0;
+  max-width: 100%;
+}
+.ho-info + .ho-info {
+  margin-top: 16px;
+}
+.ho-info label {
+  padding: 6px 0 14px;
+}
+.ho-info details div {
+  margin-bottom: 4px;
+}
+.ho-metric {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #485e75;
+}
+.ho-metric b,
+.ho-metric strong {
+  color: var(--ink);
+  font-weight: 640;
+}
+.ho-metric b {
+  margin-right: 5px;
+}
+.ho-metric span {
+  float: right;
+  color: #00665b;
+  font-weight: 600;
+}
+.ho-track {
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #e4ecf1;
+  margin: 7px 0;
+}
+.ho-track div {
+  background: #00867a;
+  height: 100%;
+  border-radius: 9px;
+}
+.ho-over .ho-track div {
+  background: #c96a21;
+}
+.ho-over span,
+.ho-layout .ho-error {
+  color: #9a4105;
+  font-weight: 600;
+}
+@media (max-width: 940px) {
+  .ho-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ho-layout > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  .ho-info + .ho-info {
+    margin-top: 0;
+  }
+}
+@media (max-width: 680px) {
+  .ho-layout > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ho-layout .card {
+    padding: 0 15px 4px;
+  }
+  .ho-layout h2 {
+    padding: 15px 0 12px;
+  }
+  .ho-checks summary {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .ho-checks summary .kit-match {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .ho-checks summary .kit-match svg {
+    display: none;
+  }
+  .ho-fields {
+    margin-left: 0;
+  }
+  .ho-guide .kit-toolbar label {
+    min-width: 0;
+    white-space: normal;
+  }
+  .ho-guide .kit-toolbar select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .ho-guide .kit-status {
+    grid-template-columns: 1.15fr 1.1fr 1fr;
+  }
+  .ho-guide .kit-toolbar label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ho-checks .ho-icon {
+    display: none;
+  }
+  .ho-layout h2 code {
+    width: 100%;
+    margin-left: 0;
+  }
+  .ho-fields {
+    gap: 12px;
+  }
+}

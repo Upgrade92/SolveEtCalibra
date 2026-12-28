@@ -1,0 +1,82 @@
+{
+  "format": "solve-et-calibra/pilot-handoff/1",
+  "profile": "orion-handoff/1",
+  "planSha256": "b9737fdfbca7318b2d9d737e1dcfcbc1b5b8fab0d82bc8e3baf4dff639500fdb",
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "targets": {
+    "rtoSeconds": 1800,
+    "rpoSeconds": 300
+  },
+  "drillId": null,
+  "items": [
+    {
+      "id": "ORDER",
+      "owner": "CAL",
+      "scope": "trace-only",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    },
+    {
+      "id": "KIT",
+      "owner": "QA",
+      "scope": "completeness-only",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    },
+    {
+      "id": "DATA",
+      "owner": "DATA-OWNER",
+      "scope": "synthetic-only",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    },
+    {
+      "id": "TERMS",
+      "owner": "PILOT-LEAD",
+      "scope": "exercise-only",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    },
+    {
+      "id": "RESTORE",
+      "owner": "OPS",
+      "scope": "external-restore",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    },
+    {
+      "id": "EXIT",
+      "owner": "CUSTODIAN",
+      "scope": "return-and-delete",
+      "version": 1,
+      "status": "open",
+      "evidence": null
+    }
+  ],
+  "deviations": [
+    {
+      "id": "OBS-01",
+      "item": "EXIT",
+      "state": "open",
+      "resolution": null
+    }
+  ],
+  "operatingApproval": null,
+  "license": null,
+  "independentSignature": null
+}

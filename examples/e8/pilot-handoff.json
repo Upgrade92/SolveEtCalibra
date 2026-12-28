@@ -1,0 +1,110 @@
+{
+  "format": "solve-et-calibra/pilot-handoff/1",
+  "profile": "orion-handoff/1",
+  "planSha256": "b9737fdfbca7318b2d9d737e1dcfcbc1b5b8fab0d82bc8e3baf4dff639500fdb",
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "targets": {
+    "rtoSeconds": 1800,
+    "rpoSeconds": 300
+  },
+  "drillId": "DR-01",
+  "items": [
+    {
+      "id": "ORDER",
+      "owner": "CAL",
+      "scope": "trace-only",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "CR-291",
+        "version": 3,
+        "sha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be"
+      }
+    },
+    {
+      "id": "KIT",
+      "owner": "QA",
+      "scope": "completeness-only",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "KIT-291",
+        "version": 1,
+        "sha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+      }
+    },
+    {
+      "id": "DATA",
+      "owner": "DATA-OWNER",
+      "scope": "synthetic-only",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "DATA-01",
+        "version": 2,
+        "sha256": "4a85a3f3b7b412b2f5b6910396f9c8333c29e3199a3c9b5cce01ea0c57e48e73"
+      }
+    },
+    {
+      "id": "TERMS",
+      "owner": "PILOT-LEAD",
+      "scope": "exercise-only",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "TERMS-01",
+        "version": 1,
+        "sha256": "156c59e88d2d1e44246b19bab165c15dc608523d3f64afd7a0a0e82699113a51"
+      }
+    },
+    {
+      "id": "RESTORE",
+      "owner": "OPS",
+      "scope": "external-restore",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "DR-01",
+        "version": 1,
+        "sha256": "9ca35493f0385c8a700024e45cf99dccca7937a6cdee1f140627fdcba71e5be3"
+      }
+    },
+    {
+      "id": "EXIT",
+      "owner": "CUSTODIAN",
+      "scope": "return-and-delete",
+      "version": 1,
+      "status": "checked",
+      "evidence": {
+        "id": "EXIT-01",
+        "version": 2,
+        "sha256": "d9385da38e3db8febfdf7d9ea1655b0b912b5f716268276cf24c319113a77d53"
+      }
+    }
+  ],
+  "deviations": [
+    {
+      "id": "OBS-01",
+      "item": "EXIT",
+      "state": "resolved",
+      "resolution": {
+        "id": "FIX-01",
+        "version": 1,
+        "sha256": "9e55e9168b067d35e54d257256549415a9c20f97238767e3ed73d80e9a852805"
+      }
+    }
+  ],
+  "operatingApproval": null,
+  "license": null,
+  "independentSignature": null
+}

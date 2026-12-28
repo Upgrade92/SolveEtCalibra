@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.32 tests/pilot-handoff.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `P4.33 tests/pilot-archive.test.ts`
 
-**Planung nach P4.31** · Die [Qualifizierungsvorlagen für den Pilotfall](docs/QUALIFICATION_KIT.md) sind lokal prüfbar. Als Nächstes ist ein [synthetischer Abnahmebogen für die Pilotübergabe](docs/PRODUCT_ROADMAP.md#e8--pilot--und-lizenzpaket) vorgeschlagen. Die unabhängige Bewertung und die betriebliche Abnahme bleiben offen.
+**Planung nach P4.32** · Der [Abnahmebogen für die Pilotübergabe](docs/PILOT_HANDOFF.md) ist lokal prüfbar. Als Nächstes ist die [Rückgabe und Prüfung eines synthetischen Pilotarchivs](docs/PRODUCT_ROADMAP.md#e8--pilot--und-lizenzpaket) vorgeschlagen. Die unabhängige Bewertung und die betriebliche Abnahme bleiben offen.
 
 ## Protokoll
 
@@ -177,3 +177,5 @@
 - **P4.30** E7 · [Sechs Prüffallpaare](docs/PILOT_CASES.md) mit festen, ausgeglichenen Abläufen für zwei Teams. Die Offline-Übung zeigt Sollbefunde erst nach zwei passenden Abgaben. Eine falsche Bestätigung oder ein Abbruch sperrt den Zeitvergleich. 504 Tests einschließlich 276 Vertragsfällen, Build, zweiter Leser und 85 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Eigene Originalfälle, unabhängige Durchführung und Zeitmessung des Kundenablaufs stehen aus. Als Nächstes sind Qualifizierungsvorlagen für den Pilotfall vorgeschlagen.
 
 - **P4.31** E7 · [Qualifizierungsvorlagen für den Pilotfall](docs/QUALIFICATION_KIT.md) verbinden sieben Anforderungen mit Fehlwirkungen, Kontrollen, Gegenproben und versionierten Belegen für `CR-291`. Die zweisprachige Vorlage, die Beispiele und der lokale Prüfer unterscheiden die Vollständigkeit des Pakets von einer unabhängigen Bewertung. 546 Tests einschließlich 318 Vertragsfällen, Build, zweiter Leser und 91 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Als Nächstes ist der synthetische Abnahmebogen für die Pilotübergabe in E8 vorgeschlagen.
+
+- **P4.32** E8 · Der [Abnahmebogen für die Pilotübergabe](docs/PILOT_HANDOFF.md) bindet sechs Pflichtpunkte an `CR-291`. Ein offener Vorgang sperrt auch bei 6/6. Zeitüberschreitungen und der falsche Sicherungsstand werden getrennt erkannt. 587 Tests einschließlich 359 Vertragsfällen, Build, zweiter Leser und 97 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Das Beispiel erteilt keine Betriebsfreigabe. Als Nächstes ist die Rückgabe und Prüfung eines synthetischen Pilotarchivs vorgeschlagen.

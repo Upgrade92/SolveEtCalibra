@@ -8,6 +8,7 @@ export const english = {
   Nachweisindex: 'Evidence index',
   Pilotversuch: 'Pilot trial',
   Qualifizierungsvorlagen: 'Qualification kit',
+  Pilotübergabe: 'Pilot handoff',
   'Ein Auftrag, zwei Fahrzeugstände': 'One order, two vehicle configurations',
   'ALM-Ereignisse prüfen': 'Check ALM events',
   'API-Vertrag': 'API contract',

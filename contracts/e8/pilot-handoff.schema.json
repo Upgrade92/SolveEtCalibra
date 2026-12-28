@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "solve-et-calibra/pilot-handoff/1"
+    },
+    "profile": {
+      "type": "string",
+      "maxLength": 96
+    },
+    "planSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "orderVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "build": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "toolVersion": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 96
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "orderId",
+        "orderVersion",
+        "source",
+        "target",
+        "build",
+        "toolVersion",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "rtoSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rpoSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "rtoSeconds",
+        "rpoSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "drillId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 96
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "items": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "owner": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "checked"
+            ]
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 96
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "owner",
+          "scope",
+          "version",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "deviations": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "item": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 96
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "state",
+          "resolution"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "operatingApproval": {
+      "type": "null"
+    },
+    "license": {
+      "type": "null"
+    },
+    "independentSignature": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "format",
+    "profile",
+    "planSha256",
+    "context",
+    "targets",
+    "drillId",
+    "items",
+    "deviations",
+    "operatingApproval",
+    "license",
+    "independentSignature"
+  ],
+  "additionalProperties": false
+}

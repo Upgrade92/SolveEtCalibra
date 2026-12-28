@@ -8,6 +8,14 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Pilotübergabe prüfen
+
+[Abnahmebogen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=de) · [Leere Vorlage](examples/e8/pilot-handoff-template.json) · [Vollständiges Beispiel](examples/e8/pilot-handoff.json) · [Prüfanleitung](docs/PILOT_HANDOFF.md)
+
+Wähle **Offene Abweichung**. Alle sechs Pflichtpunkte sind geprüft, doch zum Pilotende fehlt der dokumentierte Abschluss der Rückgabe. **RTO um 1 s überschritten** zeigt, warum auch eine rechtzeitig eingespielte Sicherung zu spät sein kann.
+
+Mit **Bogen ausfüllen** ordnest du die Belege zum Auftrag `CR-291` zu, wählst einen Sicherungslauf und prüfst das Ende des Versuchs. Bogen und Prüfbericht lassen sich getrennt speichern. Der lokale Vorversuch mit synthetischen Daten erteilt keine Betriebsfreigabe. Die CLI prüft das Beispiel mit `npm run --silent check:handoff -- examples/e8/pilot-handoff.json`.
+
 ## Qualifizierungsvorlagen für den Pilotfall
 
 [Paket öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=de) · [Leere Vorlage](examples/e7/qualification-template.json) · [Ausgefülltes Beispiel](examples/e7/qualification-kit.json) · [Prüfanleitung](docs/QUALIFICATION_KIT.md)
