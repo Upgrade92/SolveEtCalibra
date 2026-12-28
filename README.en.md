@@ -12,7 +12,8 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 - **Work on a project** – Choose **Open calibration** or pick a local copy under **Projects**. Use **Workspace** and **Resume** to return to an edit in the same tab. Save before reloading or changing variants. Only the last area is remembered for each project.
 - **Find a specific item** – Press **Ctrl + K** or **⌘ + K** and try `StartSpeed`, `Startdrehzahl` or `CR-291`. Use the arrow keys to choose a hit, Enter to open it and Escape to cancel. **Back to …** returns to the previous form with its draft intact. Parameter results cover the active variant. Work orders and evidence cover the active project. Other projects appear by catalogue name and ID only. Those projects and synthetic examples open in separate tabs after selection.
-- **Investigate a block** – Select **Blocked** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
+- **Work by keyboard** – After opening a parameter result, press **Tab** and **Enter** on **Go to selected parameter**. The raw value field gives the parameter ID, physical limits and preview. **Escape** closes the current dialog and restores focus. [Keyboard guide and test scope](docs/ACCESSIBILITY.md#keyboard-guide)
+- **Investigate a block** – Select **Blocked variants** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
 - **Try a guided example** – **Start Winter Trial**, **Trace a change** and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
 
 Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The four videos use the German interface with step-by-step instructions in both languages.

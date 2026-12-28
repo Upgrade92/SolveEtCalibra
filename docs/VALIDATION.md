@@ -2,6 +2,25 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.03 · Zugänglichkeit von Arbeitsplatz, Suche und Editor
+
+[Prüfprotokoll mit Sprachfolge und Gegenproben](ACCESSIBILITY.md) · [Playwright-Fälle](../e2e/accessibility.spec.ts) · [Bedienung](WORKSPACE.md#mit-der-tastatur)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 629 von 629 Fällen in 41 Dateien bestanden. |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Vertragsfällen in elf Dateien bestanden. Diese Fälle sind bereits in der Gesamtsuite enthalten. |
+| `npm run build` | TypeScript, Vite, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Nach `npm ci --ignore-scripts` waren alle 91 Dateien in `dist` bytegleich zum lokalen Testbuild. `npm audit --audit-level=high` meldete null bekannte Schwachstellen. |
+| `npm run e2e` | 124 von 124 Browserfällen bestanden in 7,2 Minuten. Sieben neue Fälle für Tastatur, Fokus, Dialoge, kleine Fenster, Statusmeldungen und automatische Prüfung bestanden auch im gezielten Lauf. |
+| axe-core 4.14.1 | In sechs Zuständen des Kernwegs nach Korrektur keine automatisch festgestellten Verstöße gegen die ausgewählten WCAG-Regeln. Im ersten Durchlauf fielen Kontraste und Abweichungen zwischen sichtbarer Beschriftung und zugänglichem Namen auf. |
+| Bildschirm und Tastatur | Je 26 Breiten von 320 bis 1440 CSS-Pixeln für Arbeitsplatz, Suche und Editor in DE und EN. Kein horizontaler Seitenüberlauf in 156 Kombinationen. Sichtkontrolle und Tastaturprobe mit 320 × 256 CSS-Pixeln. |
+| Demodrehbücher | Alle 50 Kapitelziele der vier Abläufe erreicht und die zugehörigen Prüfungen ausgeführt. Die vorhandenen Videos wurden nicht neu aufgenommen. |
+| Gegenprüfungen | Die neun Python-Prüfer zu E6 bis E8 und `npm run check:exchange` für HEX und S-Record bestanden. Formatierung des geänderten Codes, Verweise, SQLite-DDL, Fremdschlüssel und alle acht Invarianten in vier Dokumenten geprüft. |
+
+**Manuelle Gegenprobe.** Der virtuelle Screenreader Guidepup 0.36.0 meldete zunächst einen Fokuswechsel zur Sprachtaste und mehrfach dieselbe Vorschau. Nach der Korrektur begann die Suche direkt im Feld. Bei zügiger Eingabe folgte nach der Pause eine Ansage. Der Entwurf `IdleSpeed` mit `842` blieb über den zweiten Suchsprung zu `StartSpeed` und den Importdialog erhalten. Die zusätzliche Null in der Simulation wurde anhand des Chromium-Zugänglichkeitsbaums eingegrenzt.
+
+**Offene Nachweise.** Die virtuelle Ausgabe und der Umbruch bei kleiner Fläche decken die Prüfung mit nativem Screenreader und der Zoomfunktion eines Desktopbrowsers nur teilweise ab. Diese beiden Versuche, weitere Fachabläufe und die Abnahme durch Anwender stehen aus. Aus diesem Lauf ergibt sich keine WCAG-Konformitätsaussage.
+
 ## UX.02 · Übergreifende Suche und kontextabhängige Aktionen
 
 [Anleitung](WORKSPACE.md#werkstatt-durchsuchen) · [Modultests](../tests/workspace-search.test.ts) · [Browserfälle](../e2e/workspace-search.spec.ts) · [Produktplan](PRODUCT_ROADMAP.md)
@@ -21,7 +40,7 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux
 
 **Zusatzversuch mit 50.000 Einträgen.** Für eine lokale Browsermessung wurde der A2L-Block aus [scripts/measure.mjs](../scripts/measure.mjs) mit `MATRIX_DIM 50000` als Variante `Test50000` geladen. Die Anfrage `Probe` lieferte eine Gesamtzahl von 50.000 und vier sichtbare Zeilen. `T[49999]` lieferte genau einen Treffer mit Editorposition 49.992 am Seitenanfang. Der Editor zeigte `T[49999]`, die Rückkehr wieder `T[0]`. Die als UTF-8-JSON gemessenen Antwortinhalte des Workers umfassten 378 und 133 Bytes. Diese Einzelmessung erfasst weder den Speicherbedarf des Workers noch Netzwerkverkehr oder eine Laufzeitgarantie.
 
-Die Ergebnisse gelten für die synthetischen Testdaten in Chromium. Die eigenständige Prüfung mit assistiven Technologien folgt in UX.03.
+Die Ergebnisse gelten für die synthetischen Testdaten in Chromium. Die anschließende Tastatur- und Screenreader-Prüfung ist unter [UX.03](ACCESSIBILITY.md) dokumentiert.
 
 ## UX.01 · Arbeitsplatz und Fachansicht
 

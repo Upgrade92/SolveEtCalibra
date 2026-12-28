@@ -92,7 +92,6 @@ dialog.finder[open] {
 .finder-input input:focus {
   border-color: #007568;
   box-shadow: 0 0 0 3px #d4efeb;
-  outline: none;
 }
 .finder-input input::placeholder {
   color: #5d7186;
@@ -402,5 +401,18 @@ dialog.finder[open] {
   dialog.finder[open],
   .finder-back {
     display: none;
+  }
+}
+
+@media (max-height: 520px) {
+  /* Use one scrollport so arrow-key focus can bring a whole result into view. */
+  .finder-body {
+    flex: none;
+    overflow: visible;
+    min-height: 0;
+  }
+  dialog.finder {
+    max-height: 94dvh;
+    margin-top: 3dvh;
   }
 }

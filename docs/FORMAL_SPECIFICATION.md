@@ -295,3 +295,11 @@ Die zulässige Prüfbasis ist das Profil `orion-kit/1` des [Prüfplans](../contr
 - Die Ergebnisgruppen behalten ihre Herkunft. Exakte Kennungen stehen innerhalb der Gruppe vor Präfixen und übrigen Teiltreffern. Katalogpositionen beziehen sich auf die vollständige unsortierte Parameterliste der aktiven Variante. Die Trefferseite kann von der Editorseite abweichen.
 - Eine Texteingabe öffnet kein Ziel. Bei mehreren Treffern ist eine Auswahl erforderlich. Synthetische Ziele übernehmen keine lokalen Projektkennungen. Fremde Projekte dürfen erst nach expliziter Auswahl in einem eigenen Tab geöffnet werden.
 - Ein gezielt ausgewählter Beleg ist durch den gesamten Ereignishash bestimmt. Anzeige und Druck verwenden dieselbe Gleichheitsprüfung. Ein Kommentar, der den Hash nur zitiert, gehört weiterhin zur Volltextsuche.
+
+## UX.03 · Fokus im aktiven Formular
+
+- Öffnet sich die Suche, erhält das Suchfeld den Fokus. Ein entsperrter Standarddialog startet bei **Schließen**. Abbruch schließt genau eine Ebene. Ein gesperrter Dialog behält seine bestehenden Sperrbedingungen.
+- Ein geöffneter Parametertreffer führt zur Seitenüberschrift. Das Eintreffen der Parameterdaten darf diese Position nicht verdecken. Die Sprungtaste führt zum bedienbaren Rohwert oder zum aktiven Reiter der sichtbaren Detailansicht.
+- Eine Rückkehr entfernt genau den jüngsten Suchsprung. Das vorherige Feld erhält den Fokus, sofern es noch vorhanden und fokussierbar ist. Andernfalls erhält ihn die Überschrift. Ein ausgeblendetes Formular darf weder die Beschriftung noch das Sprungziel eines aktiven Feldes übernehmen.
+- Der Rohwert verweist auf Kennung, physikalischen Bereich, Einheit und aktuelle Vorschau. Die Kennzeichnung als fehlerhaft umfasst eine gelöschte vorhandene Zahl, eine fehlgeschlagene Umrechnung und eine physikalische Bereichsverletzung. Korrektur entfernt den Hinweis. Die Fachlogik für Speichern, Prüfung und Freigabe bleibt maßgeblich.
+- Ein Fokuswechsel, eine Statusansage oder eine Eingabe ohne Speichern erzeugen kein Projektkommando. Suchsprünge und die Referenz auf das Ausgangsfeld sind flüchtig.

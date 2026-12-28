@@ -1,5 +1,13 @@
 import { useI18n, LanguageSwitch } from './i18n'
-import { createContext, useContext, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  createContext,
+  useContext,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { sampleLabels } from './i18n/samples'
 import { X } from 'lucide-react'
 import type {
@@ -154,6 +162,22 @@ export function Note({ value, change }: { value: string; change: (n: string) => 
     </label>
   )
 }
+// Set the initial target before showModal, so the language switch never receives
+// transient focus. Close while the element is still mounted for native focus return.
+export function useDialog<T extends HTMLElement>() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const initial = useRef<T>(null)
+  const origin = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    const el = dialog.current!
+    origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (initial.current) initial.current.autofocus = true
+    el.showModal()
+    return () => el.close()
+  }, [])
+  return { dialog, initial, origin }
+}
+
 export function Dialog({
   title,
   children,
@@ -165,16 +189,11 @@ export function Dialog({
 }) {
   const { tr } = useI18n()
 
-  const ref = useRef<HTMLDialogElement>(null),
-    { modal } = useWorkspace()
-  useEffect(() => {
-    const d = ref.current!
-    d.showModal()
-    return () => d.close()
-  }, [])
+  const { modal } = useWorkspace()
+  const { dialog, initial } = useDialog<HTMLButtonElement>()
   return (
     <dialog
-      ref={ref}
+      ref={dialog}
       onCancel={(e) => (locked ? e.preventDefault() : modal(null))}
       aria-label={title}
     >
@@ -183,6 +202,7 @@ export function Dialog({
         <LanguageSwitch />
         <button
           className="icon"
+          ref={initial}
           aria-label={tr('Schließen')}
           disabled={locked}
           onClick={() => modal(null)}

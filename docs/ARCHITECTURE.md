@@ -367,3 +367,13 @@ Die letzte explizit gewählte Fachansicht steht je Projekt als bekannter Seitens
 [Die Sitzung](../src/session.ts) prüft Variante und Journalstand vor Ausführung. Die [lokale Suche](../src/workspace-search.ts) verwendet den Parameterindex und die Ereignisfilter der [Projektion](../src/projection.ts), die Aufgaben des geladenen Projekts und ausschließlich die Verzeichnisfunktion `list` für die weiteren Projekte. Die Rückgabe beschränkt sich auf bis zu vier Treffer pro Gruppe. Die Treffer enthalten weder Rohwerttabellen noch Berichtsdateien. Ein separates [Verzeichnis von Beispielen](../src/search-examples.ts) verweist ausschließlich auf bestehende Routen.
 
 Die Werkstatt hält bei einem Suchsprung das Ausgangsformular ausgeblendet im Tab. Die gewählte Ansicht erhält die Katalogposition, Aufgabenkennung oder den vollständigen Ereignishash. Fachliche Aktionen laufen weiter über die bestehenden Rollen- und Versionsprüfungen. Die Rückkehr entfernt die jeweils letzte Ansicht. Bei normaler Bereichswahl, geändertem Journalstand oder Variantenwechsel endet die Folge. Die Suchfolge ist kein dauerhaft gespeicherter Navigationsverlauf.
+
+## UX.03 · Fokus und Statusmeldungen
+
+[useDialog](../src/workspace.tsx) setzt das erste Fokusziel vor `showModal()`. Der Suchdialog beginnt im Suchfeld, die anderen Werkstattdialoge bei der verfügbaren Schließen-Taste. Der Aufräumschritt schließt den nativen Dialog vor dem Entfernen aus dem DOM. Dadurch erhält der Aufrufer bei Abbruch den Fokus zurück. Das mobile Menü bleibt hinter dem Datenschutzdialog geöffnet.
+
+Bei einem [Suchsprung](../src/App.tsx) merkt sich der Tab im jeweiligen Verlaufseintrag zusätzlich zum Entwurf das ursprüngliche Bedienelement. Bei der Rückkehr wird es erst nach dem Einblenden fokussiert. Kann es den Fokus nicht mehr erhalten, dient die Überschrift als Ersatz. Diese Referenzen verlassen den Tab nicht. Beim Öffnen eines Treffers bleibt die Überschrift sichtbar, auch wenn der Katalog später eintrifft.
+
+[Der Editor](../src/Workbench.tsx) erzeugt eindeutige IDs für Vorschau, Bereich, Eingaben und Farbverlauf je Instanz. Dadurch bleiben Bezüge auch mit ausgeblendeten Entwürfen eindeutig. Der sichtbare Wert und die Feldbeschreibung reagieren sofort. Eine eigene Statusregion übernimmt die Vorschau nach 350 ms ohne Änderung. Die [Suche](../src/WorkspaceSearch.tsx) hält ihre Statusregion beim Ersetzen der Trefferliste im DOM. So können Trefferzahl, Anfangsposition, Leermeldung und Fehler ohne Fokuswechsel gelesen werden.
+
+Die Prüfhilfen laufen außerhalb der ausgelieferten Anwendung. Projektformat, Worker-Protokoll, Rechte und Journal bleiben unverändert. [Prüfumfang und offene Nachweise](ACCESSIBILITY.md)

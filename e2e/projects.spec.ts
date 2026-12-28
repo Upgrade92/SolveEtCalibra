@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: true })
 const field = (page: Page, name: string) => page.getByLabel(name, { exact: true })
 const value = (page: Page) => field(page, 'Rohwert')
 async function edit(page: Page, raw: string) {
@@ -10,13 +11,13 @@ async function edit(page: Page, raw: string) {
   await button(page, 'Änderung speichern').click()
 }
 async function copy(page: Page, label: string) {
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await button(page, 'Kopie anlegen').click()
   await field(page, 'Lokaler Projektname').fill(label)
   await button(page, 'Kopie speichern').click()
 }
 async function backup(page: Page, format: 'JSON' | 'SQLite') {
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await button(page, 'Sicherung erstellen').click()
   const wait = page.waitForEvent('download')
   await button(page, 'Projekt als ' + format).click()
@@ -78,7 +79,7 @@ test('same branches in parallel tabs stay independent, reject stale writes and r
   await expect(page.getByRole('textbox', { name: 'Kommentar', exact: true })).toHaveValue(
     'Entwurf im Hauptprojekt',
   )
-  await expect(button(other, 'Projekte')).toContainText('Nord')
+  await expect(button(other, /^Projekte\b/)).toContainText('Nord')
   await expect(field(other, 'Kommentar')).toHaveValue('')
   await expect(field(other, 'Aktive Variante')).toHaveValue('Basis')
   const parallel = await context.newPage()
@@ -97,11 +98,11 @@ test('same branches in parallel tabs stay independent, reject stale writes and r
   await context.setOffline(true)
   await parallel.reload()
   await expect(value(parallel)).toHaveValue('824')
-  await button(parallel, 'Projekte').click()
+  await button(parallel, /^Projekte\b/).click()
   await button(parallel, 'Stammprojekt öffnen').click()
   await button(parallel, 'Hier wechseln').click()
   await expect(value(parallel)).toHaveValue('819')
-  await expect(button(parallel, 'Projekte')).toContainText('Orion GT')
+  await expect(button(parallel, /^Projekte\b/)).toContainText('Orion GT')
   await expect(value(other)).toHaveValue('824')
 })
 for (const format of ['SQLite', 'JSON'] as const) {
@@ -118,19 +119,19 @@ for (const format of ['SQLite', 'JSON'] as const) {
       await page.locator('input[type=file]').setInputFiles(file)
       await field(page, 'Lokaler Projektname').fill('Rückspiel')
       await page.keyboard.press('Escape')
-      await button(page, 'Projekte').click()
+      await button(page, /^Projekte\b/).click()
       await expect(page.getByText('Rückspiel', { exact: true })).toHaveCount(0)
       await button(page, 'Projekt importieren').click()
       await page.locator('input[type=file]').setInputFiles(file)
       await field(page, 'Lokaler Projektname').fill('Rückspiel')
       await button(page, 'Import übernehmen').click()
       await button(page, 'Hier wechseln').click()
-      await expect(button(page, 'Projekte')).toContainText('Rückspiel')
+      await expect(button(page, /^Projekte\b/)).toContainText('Rückspiel')
       await expect(value(page)).toHaveValue('800')
       expect((await backup(page, format)).buffer.equals(file.buffer)).toBe(true)
       expect(await legacy(page)).toEqual(before)
       await page.setViewportSize({ width: 390, height: 844 })
-      await button(page, 'Projekte').click()
+      await button(page, /^Projekte\b/).click()
       await button(page, 'Stammprojekt öffnen').click()
       await page.keyboard.press('Escape')
       await expect(value(page)).toHaveValue('800')
@@ -192,7 +193,7 @@ test('administrator creates a separate A2L project on an IndexedDB profile witho
   await dialog.getByLabel('Kommentar').fill('Aufbau')
   await button(page, 'Import übernehmen').click()
   await button(page, 'Hier wechseln').click()
-  await expect(button(page, 'Projekte')).toContainText('Werkbank')
+  await expect(button(page, /^Projekte\b/)).toContainText('Werkbank')
   await expect(page.getByRole('heading', { name: 'Prüfpunkt' })).toBeVisible()
   await expect(field(page, 'Rolle')).toHaveValue('pilot')
   expect(await legacy(page)).toEqual(before)
@@ -245,7 +246,7 @@ test('quota and aborted transaction between directory and data leave no phantom 
   await expect(button(page, 'Hier wechseln')).toBeVisible()
   expect(await legacy(page)).toEqual(before)
   await button(page, 'Im aktuellen Projekt bleiben').click()
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await expect(button(page, 'Süd öffnen')).toHaveCount(1)
 })
 
@@ -317,7 +318,7 @@ test('a missing registered v1 image blocks seeding and still permits explicit ac
   await expect(page.getByRole('alert')).toContainText('PROJECT_MISSING')
   await expect(value(page)).toHaveCount(0)
   await button(page, 'Reserve öffnen').click()
-  await expect(button(page, 'Projekte')).toContainText('Reserve')
+  await expect(button(page, /^Projekte\b/)).toContainText('Reserve')
   await expect(value(page)).toHaveValue('853')
 })
 
@@ -348,7 +349,7 @@ test('recovery can start from an external backup alone without overwriting a dam
   await expect(page.getByText(/\(HASH\)/)).toBeVisible()
   await input.setInputFiles(saved)
   await button(page, 'Prüfen und als neues Projekt öffnen').click()
-  await expect(button(page, 'Projekte')).toContainText('Neustart')
+  await expect(button(page, /^Projekte\b/)).toContainText('Neustart')
   expect((await backup(page, 'JSON')).buffer.equals(saved.buffer)).toBe(true)
   expect(
     await page.evaluate(async () => {
@@ -376,9 +377,9 @@ test('unavailable primary offers an explicit separate example without reseeding 
   await button(page, 'Separates Beispiel anlegen').click()
   await field(page, 'Lokaler Projektname').fill('Neuer Versuch')
   await button(page, 'Beispiel speichern und öffnen').click()
-  await expect(button(page, 'Projekte')).toContainText('Neuer Versuch')
+  await expect(button(page, /^Projekte\b/)).toContainText('Neuer Versuch')
   await expect(value(page)).toHaveValue('800')
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await expect(button(page, 'Kopie anlegen')).toBeVisible()
   const original = await page.context().newPage()
   await original.goto('./?view=editor')

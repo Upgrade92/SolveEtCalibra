@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-const btn = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const btn = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true })
 const field = (page: Page, name: string) => page.getByLabel(name, { exact: true })
 async function download(page: Page, name: string) {
   const event = page.waitForEvent('download')
@@ -24,7 +24,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
   await field(page, 'Lokaler Projektname').fill('Flotte')
   await btn(page, 'Import übernehmen').click()
   await btn(page, 'Hier wechseln').click()
-  await expect(btn(page, 'Projekte')).toContainText('Flotte')
+  await expect(btn(page, /^Projekte\b/)).toContainText('Flotte')
   await btn(page, 'Variantenserien').click()
   const submit = btn(page, 'Serie gemeinsam buchen · 200')
   await expect(submit).toBeDisabled()

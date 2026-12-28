@@ -12,7 +12,8 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 - **Am eigenen Projekt arbeiten** – Öffne die Kalibrierung oder wähle unter **Projekte** eine lokale Kopie. Über **Arbeitsplatz** und **Fortsetzen** kehrst du im selben Tab zur laufenden Bearbeitung zurück.
 - **Direkt zum Treffer springen** – Drücke **Strg + K** oder **⌘ + K** und suche nach `StartSpeed`, `Cranking speed` oder `CR-291`. Die [Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) zeigt Variante, Herkunft und Aktion. **Zurück zu …** bringt dich zum laufenden Entwurf. Andere Projekte und synthetische Beispiele öffnen erst nach Auswahl in einem eigenen Tab.
-- **Eine Sperre untersuchen** – Wähle **Gesperrt** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
+- **Mit der Tastatur bearbeiten** – Nach einem Parametertreffer führt **Tab** zu **Zum ausgewählten Parameter**. Drücke **Eingabe**, um direkt zum Rohwert zu springen. **Escape** schließt einen Dialog und bringt dich zum Auslöser zurück. [Tastaturwege und Prüfgrenzen](docs/ACCESSIBILITY.md)
+- **Eine Sperre untersuchen** – Wähle **Gesperrte Varianten** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
 - **Den Ablauf kennenlernen** – **Winterversuch starten**, **Änderung verfolgen** und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
 
 [Wegweiser für den Arbeitsplatz](docs/WORKSPACE.md) · [Produktplan](docs/PRODUCT_ROADMAP.md)

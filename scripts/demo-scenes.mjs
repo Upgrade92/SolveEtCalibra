@@ -153,7 +153,7 @@ async function sums(page, take) {
 async function recovery(page, take) {
   const click = (name) => take(button(page, name), () => button(page, name).click())
   await expect(raw(page)).toHaveValue('800')
-  await click('Projekte')
+  await click(/^Projekte\b/)
   await click('Kopie anlegen')
   const label = field(page, 'Lokaler Projektname')
   await take(label, () => label.fill('Winter Nord'))
@@ -164,7 +164,7 @@ async function recovery(page, take) {
     const popup = page.waitForEvent('popup')
     await link.click()
     copy = await popup
-    await expect(button(copy, 'Projekte')).toContainText('Winter Nord')
+    await expect(button(copy, /^Projekte\b/)).toContainText('Winter Nord')
     await expect(raw(copy)).toHaveValue('800')
     await page.keyboard.press('Escape')
     return copy
@@ -181,7 +181,7 @@ async function recovery(page, take) {
   await edit(copy, '824', 'Winter Nord bei Frost')
   await expect(raw(page)).toHaveValue('800')
   await edit(page, '819', 'Warmlauf im Stammprojekt')
-  await click('Projekte')
+  await click(/^Projekte\b/)
   await click('Sicherung erstellen')
   const save = button(page, 'Projekt als JSON')
   let file
@@ -211,12 +211,12 @@ async function recovery(page, take) {
   const open = button(page, 'Prüfen und als neues Projekt öffnen')
   await take(open, async () => {
     await open.click()
-    await expect(button(page, 'Projekte')).toContainText('Rückspiel')
+    await expect(button(page, /^Projekte\b/)).toContainText('Rückspiel')
     await expect(raw(page)).toHaveValue('819')
   })
   await expect(raw(copy)).toHaveValue('824')
   await take(raw(page))
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await button(page, 'Sicherung erstellen').click()
   expect((await download(page, save)).buffer.equals(file.buffer)).toBe(true)
   expect(

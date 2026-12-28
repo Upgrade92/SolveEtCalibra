@@ -2,7 +2,7 @@ import { test, expect, type Page, type Locator } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
-const button = (root: Page | Locator, name: string) =>
+const button = (root: Page | Locator, name: string | RegExp) =>
   root.getByRole('button', { name, exact: true })
 const field = (page: Page, name: string) => page.getByLabel(name, { exact: true })
 async function download(page: Page, name: string) {
@@ -57,7 +57,7 @@ test('dialog edits and pending errors change language without closing or retryin
   page,
 }) => {
   await page.goto('./?lang=en')
-  await button(page, 'Projects').click()
+  await button(page, /^Projects\b/).click()
   const dialog = page.getByRole('dialog')
   await button(dialog, 'Create copy').click()
   await field(page, 'Local project name').fill('Winter Nord')

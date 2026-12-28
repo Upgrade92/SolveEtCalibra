@@ -8,6 +8,13 @@ export const english = {
   'Werkstatt durchsuchen': 'Search workspace',
   'Bereich auswählen': 'Select a search scope',
   Suchbegriff: 'Search term',
+  'Mit den Pfeiltasten einen Treffer auswählen und mit Eingabe öffnen. Escape schließt die Suche.':
+    'Select a result with the arrow keys and press Enter to open it. Escape closes the search.',
+  'Ab Treffer': 'From result',
+  'Zum ausgewählten Parameter': 'Go to selected parameter',
+  'Zurück zum Seitenanfang': 'Back to top',
+  'Bitte eine Zahl eingeben.': 'Enter a number.',
+  'Physikalischer Bereich': 'Physical range',
   'ID, Bezeichnung oder Prüfwert …': 'ID, name or digest…',
   'Suche läuft …': 'Searching…',
   Aufträge: 'Work orders',

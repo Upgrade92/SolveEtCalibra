@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 
-const action = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
+const action = (p: Page, name: string | RegExp) => p.getByRole('button', { name, exact: true })
 const link = (p: Page, name: string) => p.getByRole('link', { name, exact: true })
 const heading = (p: Page, name: string) => p.getByRole('heading', { name, exact: true, level: 1 })
 
@@ -54,15 +54,15 @@ test('UX.01 · project totals lead to the filtered variants, task scope and jour
   page,
 }) => {
   await page.goto('./')
-  await action(page, 'Gesperrte Varianten').click()
+  await action(page, /^Gesperrte Varianten 1$/).click()
   await expect(page.getByLabel('Status filtern')).toHaveValue('blocked')
   await expect(page.getByText('1–1 von 1', { exact: true })).toBeVisible()
   await page.getByLabel('Status filtern').selectOption('all')
   await action(page, 'Arbeitsplatz').click()
-  await action(page, 'Gesperrte Varianten').click()
+  await action(page, /^Gesperrte Varianten 1$/).click()
   await expect(page.getByLabel('Status filtern')).toHaveValue('blocked')
   await action(page, 'Arbeitsplatz').click()
-  await action(page, 'Offene Aufgaben').click()
+  await action(page, /^Offene Aufgaben \d+$/).click()
   await expect(action(page, 'Gesamtes Projekt')).toHaveAttribute('aria-pressed', 'true')
   await expect(action(page, 'Nicht abgeschlossen')).toHaveAttribute('aria-pressed', 'true')
   await action(page, 'Arbeitsplatz').click()

@@ -165,9 +165,9 @@ export function WorkspaceNav({
 }
 
 const stages = [
-  ['blocked', 'Gesperrt', 'Gesperrte Varianten'],
-  ['ready', 'Freigabebereit', 'Freigabebereite Varianten'],
-  ['released', 'Freigegeben', 'Freigegebene Varianten'],
+  ['blocked', 'Gesperrte Varianten'],
+  ['ready', 'Freigabebereite Varianten'],
+  ['released', 'Freigegebene Varianten'],
 ] as const
 
 type HomeActions = {
@@ -225,31 +225,20 @@ function Status({ openArea }: Pick<HomeActions, 'openArea'>) {
           </div>
         </div>
         <div className="ws-stages">
-          {stages.map(([id, label, aria]) => (
-            <button
-              key={id}
-              disabled={!counts}
-              aria-label={tr(aria)}
-              aria-describedby={'total-' + id}
-              onClick={() => openArea('Projektübersicht', id)}
-            >
+          {stages.map(([id, label]) => (
+            <button key={id} disabled={!counts} onClick={() => openArea('Projektübersicht', id)}>
               <i className={'ws-' + id} />
-              {tr(label)}
-              <strong id={'total-' + id}>{counts ? format(counts[id]) : '…'}</strong>
+              <span>{tr(label)}</span>
+              <strong>{counts ? format(counts[id]) : '…'}</strong>
               <ChevronRight />
             </button>
           ))}
         </div>
       </div>
-      <button
-        className="ws-tasks"
-        aria-label={tr('Offene Aufgaben')}
-        aria-describedby="ws-tasks-count"
-        onClick={() => openArea('Aufgaben')}
-      >
+      <button className="ws-tasks" onClick={() => openArea('Aufgaben')}>
         <ListChecks />
         {tr('Offene Aufgaben')}
-        <strong id="ws-tasks-count">{tasks ? format(openTasks(tasks)) : '…'}</strong>
+        <strong>{tasks ? format(openTasks(tasks)) : '…'}</strong>
         <ChevronRight />
       </button>
     </section>
@@ -370,26 +359,26 @@ export function WorkspaceHome({ resume, openArea, resumeArea }: HomeActions) {
         <h2 id="ws-examples">{tr('Synthetische Beispiele')}</h2>
         <div className="ws-paths">
           {paths.map(([to, title, description, Icon, tone]) => (
-            <a
-              key={to}
-              href={linkTo(destinations[to])}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={tr(title)}
-              aria-describedby={'ws-' + tone}
-            >
+            <div className="ws-path" key={to}>
               <span className={'ws-symbol ws-' + tone}>
                 <Icon />
               </span>
               <div>
-                <strong>{tr(title)}</strong>
+                <a
+                  href={linkTo(destinations[to])}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby={'ws-' + tone}
+                >
+                  <strong>{tr(title)}</strong>
+                </a>
                 <p id={'ws-' + tone}>
                   {tr(description)}
                   <span className="sr-only"> {tr('Öffnet in einem neuen Tab')}</span>
                 </p>
               </div>
               <ArrowUpRight />
-            </a>
+            </div>
           ))}
         </div>
       </section>

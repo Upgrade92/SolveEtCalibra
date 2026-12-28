@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { useI18n, LanguageSwitch } from './i18n'
-import { request, describe, useWorkspace, useSampleLabels } from './workspace'
+import { request, describe, useWorkspace, useSampleLabels, useDialog } from './workspace'
 import {
   searchPageSize,
   searchLimit,
@@ -65,14 +65,13 @@ export function SearchButton({ blocked }: { blocked: boolean }) {
       className="finder-toggle"
       disabled={busy}
       onClick={() => modal('Suche')}
-      aria-label={label}
+      aria-label={label + ' ' + tr('Strg') + ' K'}
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+k Meta+k"
       title={label + ' (' + tr('Strg') + ' K / ⌘ K)'}
     >
       <Search />
-      <span>{tr('Suchen …')}</span>
-      <kbd>{tr('Strg')} K</kbd>
+      <span>{label}</span> <kbd>{tr('Strg')} K</kbd>
     </button>
   )
 }
@@ -151,11 +150,15 @@ function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
   )
 }
 
-export function WorkspaceSearch({ open }: { open: Open }) {
+export function WorkspaceSearch({
+  open,
+}: {
+  open: (hit: SearchHit, origin: HTMLElement | null) => void
+}) {
+  const { dialog, initial: input, origin } = useDialog<HTMLInputElement>()
+  const visit = (hit: SearchHit) => open(hit, origin.current)
   const { tr, parameters, errorText, projectName } = useI18n()
   const { modal, project, name, tip, v, variants, first } = useWorkspace()
-  const input = useRef<HTMLInputElement>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
   const [query, change] = useState('')
   const [scope, scopeTo] = useState<Scope>('all')
   const [offset, move] = useState(0)
@@ -180,12 +183,6 @@ export function WorkspaceSearch({ open }: { open: Open }) {
   const context = [name, scopeName === name ? null : scopeName, v, variants[v]!.xcu]
     .filter(Boolean)
     .join(' · ')
-  useLayoutEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    input.current?.focus()
-    return () => el.close()
-  }, [])
   useEffect(() => {
     if (!term || scope === 'example') return
     let active = true
@@ -260,6 +257,7 @@ export function WorkspaceSearch({ open }: { open: Open }) {
           autoComplete="off"
           spellCheck={false}
           aria-label={tr('Suchbegriff')}
+          aria-describedby="finder-context finder-help"
           placeholder={tr('ID, Bezeichnung oder Prüfwert …')}
           maxLength={searchLimit}
           value={query}
@@ -276,10 +274,32 @@ export function WorkspaceSearch({ open }: { open: Open }) {
           </button>
         ))}
       </div>
-      <div className="finder-context">
+      <div className="finder-context" id="finder-context">
         <Folder />
         {context}
       </div>
+      <span className="sr-only" id="finder-help">
+        {tr(
+          'Mit den Pfeiltasten einen Treffer auswählen und mit Eingabe öffnen. Escape schließt die Suche.',
+        )}
+      </span>
+      <span role="status" aria-atomic="true" className="sr-only">
+        {!term
+          ? ''
+          : loading
+            ? tr('Suche läuft …')
+            : current?.error
+              ? errorText(current.error)
+              : total
+                ? [
+                    tr('Treffer insgesamt') + ' ' + total,
+                    labels[scope],
+                    offset ? tr('Ab Treffer') + ' ' + (offset + 1) : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : tr('Keine Treffer.') + ' ' + tr('Andere ID oder Bezeichnung versuchen.')}
+      </span>
       <div className="finder-body" key={key} aria-busy={!!loading}>
         {!term ? (
           <div className="finder-hints">
@@ -307,18 +327,11 @@ export function WorkspaceSearch({ open }: { open: Open }) {
             </div>
           </div>
         ) : loading ? (
-          <div className="finder-hints" role="status">
-            {tr('Suche läuft …')}
-          </div>
+          <div className="finder-hints">{tr('Suche läuft …')}</div>
         ) : current?.error ? (
-          <div className="finder-hints" role="alert">
-            {errorText(current.error)}
-          </div>
+          <div className="finder-hints">{errorText(current.error)}</div>
         ) : (
           <>
-            <span role="status" className="sr-only">
-              {tr('Treffer insgesamt')} {total}
-            </span>
             {!total && (
               <div className="finder-hints">
                 <h3>{tr('Keine Treffer.')}</h3>
@@ -337,7 +350,7 @@ export function WorkspaceSearch({ open }: { open: Open }) {
                   )}
                 </h3>
                 {g.items.map((hit) => (
-                  <Result key={hit.id} hit={hit} open={open} />
+                  <Result key={hit.id} hit={hit} open={visit} />
                 ))}
                 {scope !== 'all' && (g.total > searchPageSize || offset > 0) && (
                   <div className="finder-pages">
@@ -368,7 +381,7 @@ export function WorkspaceSearch({ open }: { open: Open }) {
                   {tr('Synthetische Beispiele')} <span>{examples.length}</span>
                 </h3>
                 {examples.map((key) => (
-                  <Result key={key} hit={key} open={open} />
+                  <Result key={key} hit={key} open={visit} />
                 ))}
               </section>
             )}

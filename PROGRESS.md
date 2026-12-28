@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `UX.03 e2e/accessibility.spec.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `UX.04 e2e/guided-trace.spec.ts`
 
-**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Als Nächstes folgt die vertiefte Prüfung der Zugänglichkeit. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
+**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. Als Nächstes führt UX.04 anhand von `CR-291` durch die Belegkette. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
 ## Protokoll
 
@@ -185,3 +185,5 @@
 - **UX.01** Der neue [Arbeitsplatz](docs/WORKSPACE.md) zeigt Projekt, Variante, Steuergerät, offene Aufgaben und die jüngsten Journaleinträge. Sechs Bereiche führen zur Fachansicht oder zu getrennten Beispielen. Das Pilotarchiv ist direkt erreichbar. Die Rückkehr in den Editor erhält den laufenden Entwurf im Tab bei gleichem Bearbeitungskontext. Direkte Projektlinks, `?view=editor` und alle Übungsrouten bleiben erhalten. [Tests](tests/workspace-home.test.ts) · [Browserabläufe](e2e/workspace-home.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).
 
 - **UX.02** Die [übergreifende Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) öffnet gezielt Parameter, Aufträge und Belege. Die Rückkehr erhält laufende Eingaben. Katalogangaben anderer Projekte und synthetische Beispiele bleiben getrennt. Der gezielte Belegaufruf und sein Ausdruck verwenden den vollständigen Ereignishash. [Modultests](tests/workspace-search.test.ts) · [Browserfälle](e2e/workspace-search.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).
+
+- **UX.03** [Zugänglichkeit](docs/ACCESSIBILITY.md) · Der Fokus führt von der Suche zum ausgewählten Parameter und aus Dialogen oder weiteren Suchsprüngen zurück zur Eingabe. Projekt und Trefferzahl, physikalischer Bereich und Eingabefehler sind für Hilfsmittel zugänglich. Sieben neue [Browserfälle](e2e/accessibility.spec.ts) und manuelle Prüfungen mit Guidepup decken den Kernweg ab. Der [Prüfbericht](docs/VALIDATION.md) grenzt die Ergebnisse von der offenen nativen Abnahme ab.

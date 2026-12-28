@@ -146,3 +146,9 @@ Der Browser kann unter `SolveEtCalibra.lastArea.v1.<Projektkennung>` den Namen d
 Die [Suche](WORKSPACE.md#werkstatt-durchsuchen) arbeitet im lokalen Browser. Parameter stammen aus der aktiven Variante. Aufträge und Journalbelege können sich auf andere Varianten desselben Projekts beziehen. Weitere Projekte erscheinen mit ihren Katalogdaten. Ein Treffer bestätigt weder die Verfügbarkeit einer Projektdatei noch die Gültigkeit einer Freigabe. Ein historischer Bericht und sein späterer Widerruf sind getrennte Ereignisse.
 
 Die Anwendung schreibt Suchtext und Suchverlauf weder in die Projektdatei noch in die URL oder einen dauerhaften Suchindex. Das Öffnen eines anderen Projekts erfolgt in einem separaten Tab unter der lokalen Projektadresse. Suchergebnisse können vertrauliche Kennungen enthalten. Bei einer Vorführung sind die sichtbaren Projektdaten entsprechend zu berücksichtigen. Aus einem erfolgreichen Tastaturtest folgt keine Bewertung der gesamten Anwendung nach WCAG.
+
+## UX.03 · Zugänglichkeit im lokalen Betrieb
+
+Die Bedienung von Arbeitsplatz, Suche, ausgewähltem Parameter und Werkstattdialogen wurde mit synthetischen Daten in Chromium geprüft. Die Anwendung berücksichtigt reduzierte Bewegung und erzwungene Systemfarben. Bereichsverletzungen werden als Text und am Feld kenntlich. Fokus und Statusansagen verändern weder die Kalibrierung noch die fachlichen Freigabekriterien.
+
+Das [Prüfprotokoll](ACCESSIBILITY.md) unterscheidet automatisierte Regelprüfungen, Tastatur- und Sichtkontrolle, manuell ausgewertete virtuelle Sprachausgabe und die noch ausstehende native Prüfung. WCAG 2.2 AA bleibt ein Entwicklungsziel. Für Aussagen über eine bestimmte Arbeitsumgebung sind reale Hilfstechnologien, Browserzoom und die dort genutzten Abläufe gesondert zu prüfen.

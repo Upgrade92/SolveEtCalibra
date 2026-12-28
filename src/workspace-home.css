@@ -1,5 +1,6 @@
 /* The task workspace and the engineering pages share the same shell and breakpoints. */
-.ws-skip {
+.ws-skip,
+.shell button.ws-skip {
   position: fixed;
   left: 15px;
   top: -150px;
@@ -10,8 +11,14 @@
   font-weight: 650;
   color: #0b3e55;
 }
-.ws-skip:focus {
+.ws-skip:focus,
+.shell button.ws-skip:focus {
   top: 12px;
+}
+.shell
+  main:not(:has(.ws-tool:not([hidden]) .detail:not([inert]) [data-parameter-target]))
+  .to-parameter {
+  display: none;
 }
 .shell :focus-visible {
   outline: 3px solid #1662be;
@@ -270,14 +277,14 @@
   gap: 16px;
   margin-top: 12px;
 }
-.ws-paths a,
+.ws-path,
 .ws-panel {
   background: white;
   border: 1px solid #dfe6ee;
   box-shadow: var(--box);
   border-radius: 13px;
 }
-.ws-paths a {
+.ws-path {
   display: flex;
   align-items: flex-start;
   gap: 13px;
@@ -287,11 +294,21 @@
     border-color 0.15s,
     box-shadow 0.15s;
 }
-.ws-paths a:hover {
+.ws-path a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+}
+.ws-path:has(a:focus-visible) {
+  outline: 3px solid #1662be;
+  outline-offset: 3px;
+}
+.ws-path:hover {
   border-color: #549f9a;
   box-shadow: 0 4px 14px #18475610;
 }
-.ws-paths a > svg {
+.ws-path > svg {
   width: 16px;
   height: 16px;
   color: #617991;
@@ -436,7 +453,13 @@
   font-size: 13px;
 }
 .ws-stages button {
-  padding: 0 5px;
+  text-align: left;
+  white-space: normal;
+  padding: 5px;
+}
+.ws-stages i,
+.ws-stages svg {
+  flex-shrink: 0;
 }
 .ws-stages strong,
 .ws-panel .ws-tasks strong {
@@ -531,7 +554,7 @@
   }
 }
 @media (max-width: 1180px) {
-  .ws-paths a {
+  .ws-path {
     padding: 14px;
     gap: 10px;
   }
@@ -587,7 +610,7 @@
   .ws-panels {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ws-paths a {
+  .ws-path {
     flex-direction: column;
   }
   .ws-paths strong {
@@ -694,7 +717,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
-  .ws-paths a {
+  .ws-path {
     flex-direction: row;
     align-items: center;
     gap: 14px;
@@ -824,12 +847,5 @@
   }
   .ws-actions button {
     padding: 8px 7px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shell aside,
-  .shell button,
-  .ws-paths a {
-    transition: none;
   }
 }

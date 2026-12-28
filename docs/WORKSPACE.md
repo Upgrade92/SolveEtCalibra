@@ -27,8 +27,8 @@ Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ +
 
 ### Warum ist eine Variante gesperrt?
 
-1. Wähle im Bereich **Gespeicherte Varianten** die Zeile **Gesperrt**. Die Zahl steht für Varianten im aktiven Projekt. Die Projektübersicht öffnet sich mit dem passenden Statusfilter.
-2. Ändere den Filter auf **Alle Varianten** und kehre über **Arbeitsplatz** zurück. **Fortsetzen** behält deine Auswahl im laufenden Tab. Über **Gesperrt** setzt du den Filter erneut.
+1. Wähle im Bereich **Gespeicherte Varianten** die Zeile **Gesperrte Varianten**. Die Zahl steht für Varianten im aktiven Projekt. Die Projektübersicht öffnet sich mit dem passenden Statusfilter.
+2. Ändere den Filter auf **Alle Varianten** und kehre über **Arbeitsplatz** zurück. **Fortsetzen** behält deine Auswahl im laufenden Tab. Über **Gesperrte Varianten** setzt du den Filter erneut.
 3. **Offene Aufgaben** zeigt die nicht abgeschlossenen Aufgaben des gesamten Projekts. Dazu zählen offene, laufende, zur Prüfung vorgelegte und eskalierte Aufgaben. Eine Sperre kann auch ohne offene Aufgabe bestehen.
 4. Unter **Letzte Aktivitäten** stehen bis zu drei Einträge aus dem Journal. **Audit-Log** öffnet den Verlauf.
 
@@ -67,3 +67,11 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 ## Mit der Tastatur
 
 Mit **Tab** erreichst du zuerst **Zum Inhalt**. **Eingabe** überspringt die Navigation. Mit **Tab** und **Umschalt + Tab** bewegst du dich vor und zurück. Auf schmalen Bildschirmen bleibt der Fokus im geöffneten Menü. **Escape** schließt es und führt zur Menütaste zurück. Bei der Auswahl eines Arbeitsbereichs wechselt der Fokus zur Überschrift der neuen Ansicht.
+
+Nach einem Parametertreffer gelangst du mit **Tab** zu **Zum ausgewählten Parameter**. **Eingabe** führt im bearbeitbaren Reiter **Wert** zum Rohwert. Bei Leserechten oder einem anderen Reiter erreichst du dessen aktive Taste. Das Feld nennt Kennung, physikalische Grenzen und Einheit. Die Vorschau zeigt sofort, wie sich die Eingabe auswirkt. Für die Statusansage wartet die Anwendung eine kurze Eingabepause ab.
+
+Mit **Umschalt + Tab** gelangst du über die Reiter zu **Zurück zum Seitenanfang**. Drücke **Eingabe** und bei einem Suchsprung nochmals **Umschalt + Tab** für **Zurück zu …**. Ist das Ausgangsfeld noch vorhanden und bedienbar, erhält es den Fokus zurück. Andernfalls liegt der Fokus auf der Seitenüberschrift.
+
+**Escape** schließt zuerst den aktuellen Dialog. Bei **Daten & Datenschutz** im mobilen Menü erreichst du wieder dessen Aufrufer. Ein zweites **Escape** schließt das Menü. Ein laufender gesperrter Import behält seinen Schutz vor vorzeitigem Schließen.
+
+[Schrittfolge zum Nachspielen und geprüfter Umfang](ACCESSIBILITY.md)

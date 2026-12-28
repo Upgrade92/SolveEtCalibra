@@ -1,5 +1,5 @@
 import { useI18n } from './i18n'
-import { useState, useEffect, useRef, useLayoutEffect } from 'react'
+import { useId, useState, useEffect, useRef, useLayoutEffect } from 'react'
 import {
   ArrowDownUp,
   Check,
@@ -78,6 +78,7 @@ function Metrics() {
 function Trend({ points }: { points: number[] }) {
   const { tr, format } = useI18n()
 
+  const wash = useId()
   if (points.length < 2) return null
   const lo = Math.min(...points),
     range = Math.max(...points) - lo
@@ -97,12 +98,12 @@ function Trend({ points }: { points: number[] }) {
       aria-label={tr('Bisherige Werte ') + points.map(format).join(', ')}
     >
       <defs>
-        <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
+        <linearGradient id={wash} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor="#10b7a0" stopOpacity=".25" />
           <stop offset="100%" stopColor="#10b7a0" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <polygon points={'4,47 ' + path + ' 128,47'} fill="url(#wash)" />
+      <polygon points={'4,47 ' + path + ' 128,47'} fill={`url(#${wash})`} />
       <polyline points={path} fill="none" stroke="#009887" strokeWidth="2" strokeLinejoin="round" />
       {xy.map(([x, y], i) => (
         <circle
@@ -236,6 +237,7 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
   const { parameterTitle } = useSampleLabels()
 
   const { v, user, commit, busy } = useWorkspace()
+  const id = useId()
   const { key, raw: x, value, flags, last } = def
   const saved = draft.value?.key === key ? draft.value : undefined
   const [label, setLabel] = useState(saved?.label ?? '')
@@ -278,8 +280,31 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
   const invalid =
     candidate !== undefined &&
     (!Number.isFinite(candidate) || candidate > def.max || candidate < def.min)
+  const missing = edited === undefined && x !== undefined
+  const preview = missing
+    ? tr('Bitte eine Zahl eingeben.')
+    : candidate === undefined || edited === x
+      ? ''
+      : !Number.isFinite(candidate)
+        ? tr('Vorschau ·') + ' ' + tr('Keine Umrechnung')
+        : tr('Vorschau ·') +
+          ' ' +
+          (mapped?.text ?? format(candidate) + ' ' + def.unit) +
+          (invalid ? tr(' · Grenzwert verletzt') : '')
+  // Keep the visual preview and field description immediate. Speak only after a typing pause.
+  const [announcement, announce] = useState('')
+  useEffect(() => {
+    const timer = setTimeout(() => announce(preview), 350)
+    return () => clearTimeout(timer)
+  }, [preview])
   return (
     <section className="card detail" inert={waiting}>
+      <button
+        className="ws-skip"
+        onClick={() => document.querySelector<HTMLElement>('.body h1')?.focus()}
+      >
+        {tr('Zurück zum Seitenanfang')}
+      </button>
       <div className="intro">
         <div className="flex items-center justify-between gap-2">
           <code className="code">{def.key}</code>
@@ -289,7 +314,12 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
       </div>
       <div className="tabs">
         {(['Wert', 'Verlauf', 'Attribute'] as const).map((t) => (
-          <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>
+          <button
+            key={t}
+            data-parameter-target={t === tab && (!can || tab !== 'Wert') ? '' : undefined}
+            aria-pressed={t === tab}
+            onClick={() => setTab(t)}
+          >
             {tr(t)}
           </button>
         ))}
@@ -312,12 +342,16 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                 </div>
                 {!def.verbal && <Trend points={series.slice(-10)} />}
               </div>
-              <div className="limits">
+              <div className="limits" id={id + '-range'}>
+                <span className="sr-only">
+                  {key} · {tr('Physikalischer Bereich')}
+                </span>
                 <span>
                   Min. <strong>{format(def.min)}</strong>
                 </span>
                 <span>
                   Max. <strong>{format(def.max)}</strong>
+                  <span className="sr-only"> {def.unit}</span>
                 </span>
               </div>
             </div>
@@ -363,9 +397,9 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
             <div>
               {def.verbal && can && (
                 <div className="verbal-edit">
-                  <label htmlFor="verbal">{tr('Tabellentext')}</label>
+                  <label htmlFor={id + '-verbal'}>{tr('Tabellentext')}</label>
                   <input
-                    id="verbal"
+                    id={id + '-verbal'}
                     maxLength={512}
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
@@ -384,7 +418,7 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                     ))}
                 </div>
               )}
-              <label htmlFor="raw">{tr('Rohwert')}</label>
+              <label htmlFor={id + '-raw'}>{tr('Rohwert')}</label>
               <div className="stepper">
                 <button
                   aria-label={tr('Verringern')}
@@ -394,7 +428,10 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                   <Minus />
                 </button>
                 <input
-                  id="raw"
+                  id={id + '-raw'}
+                  data-parameter-target={can ? '' : undefined}
+                  aria-describedby={id + '-range ' + id + '-preview'}
+                  aria-invalid={can && (invalid || missing)}
                   type="number"
                   step="any"
                   disabled={!can}
@@ -409,15 +446,12 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                   <Plus />
                 </button>
               </div>
-              {candidate !== undefined && edited !== x && (
-                <small className={invalid ? 'warn' : ''}>
-                  {tr('Vorschau ·')}{' '}
-                  {Number.isFinite(candidate)
-                    ? (mapped?.text ?? format(candidate) + ' ' + def.unit)
-                    : tr('Keine Umrechnung')}
-                  {invalid && Number.isFinite(candidate) ? tr(' · Grenzwert verletzt') : ''}
-                </small>
-              )}
+              <small id={id + '-preview'} className={invalid || missing ? 'warn' : ''}>
+                {preview}
+              </small>
+              <span className="sr-only" role="status" aria-atomic="true">
+                {announcement}
+              </span>
             </div>
             {can ? (
               <>
@@ -486,7 +520,8 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
   const data = initial ? first : (loaded ?? previous ?? first)
   const { rows: visible, detail: current, total, offset: start } = data
   const size = pageSize
-  const scroll = useRef(!!saved?.selected)
+  // A search navigation focuses the page heading. Do not scroll it away when the worker replies.
+  const scroll = useRef(false)
   useEffect(() => {
     if (!waiting && current && scroll.current && current.key === selected) {
       scroll.current = false

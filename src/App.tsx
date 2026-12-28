@@ -87,7 +87,12 @@ const resultPages = {
   project: 'Projektübersicht',
   evidence: 'Audit-Log',
 } as const satisfies Record<SearchHit['kind'], Page>
-type Jump = { hit: SearchHit; from: Page | 'Arbeitsplatz'; draft: EditorDraft }
+type Jump = {
+  hit: SearchHit
+  from: Page | 'Arbeitsplatz'
+  draft: EditorDraft
+  origin: HTMLElement | null
+}
 
 export default function App() {
   const { tr, roles, errorText, linkTo, projectName, originalTitle } = useI18n()
@@ -143,7 +148,7 @@ export default function App() {
     requestAnimationFrame(() => menuButton.current?.focus())
   }
   // Search is a temporary visit. Keep the originating form mounted and its task binding intact.
-  function visitResult(hit: SearchHit) {
+  function visitResult(hit: SearchHit, origin: HTMLElement | null) {
     if (busy || (hit.kind === 'project' && !hit.active)) return
     const activeDraft = lastJump?.draft ?? draft
     if (
@@ -170,7 +175,7 @@ export default function App() {
         : {}
     setJumps((previous) => [
       ...previous,
-      { hit, from: home ? 'Arbeitsplatz' : page, draft: resultDraft },
+      { hit, from: home ? 'Arbeitsplatz' : page, draft: resultDraft, origin },
     ])
     setModal(null)
     setHome(false)
@@ -179,7 +184,15 @@ export default function App() {
   function returnFromSearch() {
     setJumps((previous) => previous.slice(0, -1))
     setHome(lastJump?.from === 'Arbeitsplatz')
-    focusContent()
+    // Restore the original control only if it still belongs to the revealed form.
+    requestAnimationFrame(() => {
+      const field = lastJump?.origin
+      if (field && field !== document.body && field.isConnected) {
+        field.focus()
+        if (document.activeElement === field) return
+      }
+      document.querySelector<HTMLElement>('.body h1')?.focus()
+    })
   }
   function enter(pg: Page, task?: TaskLink, filter?: VariantStatus, allTasks = false) {
     setJumps([])
@@ -450,14 +463,14 @@ export default function App() {
                       </div>
                     )}
                     <button
-                      aria-label={tr(pg)}
+                      aria-describedby={pg === 'Prüfung' && flags > 0 ? 'issue-count' : undefined}
                       aria-current={page === pg ? 'page' : undefined}
                       onClick={() => go(pg)}
                     >
                       <Icon />
                       {tr(pg)}
-                      {pg === 'Prüfung' && flags > 0 && <b>{flags}</b>}
                     </button>
+                    {pg === 'Prüfung' && flags > 0 && <b id="issue-count">{flags}</b>}
                   </div>
                 )
               })}
@@ -472,12 +485,7 @@ export default function App() {
               </div>
               <i />
             </div>
-            <button
-              onClick={() => {
-                setOpen(false)
-                setModal('Datenschutz')
-              }}
-            >
+            <button onClick={() => setModal('Datenschutz')}>
               <LockKeyhole />
               {tr('Daten & Datenschutz')}
             </button>
@@ -502,8 +510,6 @@ export default function App() {
                 <>
                   <button
                     className="project-picker"
-                    aria-label={tr('Projekte')}
-                    aria-describedby="active-project"
                     aria-haspopup="dialog"
                     title={projectName(view.project) + ' · ' + view.name}
                     onClick={() => {
@@ -513,7 +519,7 @@ export default function App() {
                     disabled={busy}
                   >
                     <Folder />
-                    <span id="active-project">
+                    <span>
                       <small>
                         {tr('Projekte')}
                         {view.project && view.project.id !== primary.id
@@ -597,6 +603,20 @@ export default function App() {
               <div className="titlebar">
                 <div>
                   <h1 tabIndex={-1}>{tr(page)}</h1>
+                  {page === 'Kalibrierdaten' && (
+                    <button
+                      className="ws-skip to-parameter"
+                      onClick={() => {
+                        content.current
+                          ?.querySelector<HTMLElement>(
+                            '.ws-tool:not([hidden]) [data-parameter-target]',
+                          )
+                          ?.focus()
+                      }}
+                    >
+                      {tr('Zum ausgewählten Parameter')}
+                    </button>
+                  )}
                   {page === 'Kalibrierdaten' ? (
                     <div className="subline">
                       <Cpu />

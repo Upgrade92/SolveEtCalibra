@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
+const button = (p: Page, name: string | RegExp) => p.getByRole('button', { name, exact: true })
 const popup = (p: Page) => p.getByRole('dialog')
 const term = (p: Page) => popup(p).getByRole('searchbox')
 const field = (p: Page, name: string) => p.getByRole('textbox', { name, exact: true })
@@ -95,7 +95,7 @@ test('UX.02 · the directory opens a copy only on explicit selection and never i
 }) => {
   await page.goto('./?view=editor&lang=en')
   await button(page, 'DE').click()
-  await button(page, 'Projekte').click()
+  await button(page, /^Projekte\b/).click()
   await button(page, 'Kopie anlegen').click()
   await page.getByLabel('Lokaler Projektname').fill('Prüfung Nord')
   await button(page, 'Kopie speichern').click()
@@ -109,7 +109,7 @@ test('UX.02 · the directory opens a copy only on explicit selection and never i
   const opened = page.waitForEvent('popup')
   await result.click()
   const other = await opened
-  await expect(button(other, 'Projekte')).toContainText('Prüfung Nord')
+  await expect(button(other, /^Projekte\b/)).toContainText('Prüfung Nord')
   await expect(field(other, 'Kommentar')).toHaveValue('')
   await other.close()
   await expect(field(page, 'Kommentar')).toHaveValue('Stammprojekt')
@@ -121,10 +121,10 @@ test('UX.02 · bilingual offline search, pagination, stale replies and 320 px la
 }) => {
   await page.setViewportSize({ width: 320, height: 760 })
   await page.goto('./?lang=en')
-  await expect(button(page, 'Search workspace')).toBeVisible()
+  await expect(button(page, 'Search workspace Ctrl K')).toBeVisible()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   await context.setOffline(true)
-  await button(page, 'Search workspace').click()
+  await button(page, 'Search workspace Ctrl K').click()
   await term(page).fill('0x')
   await popup(page).getByRole('button', { name: 'Parameters', exact: true }).click()
   await expect(popup(page).getByRole('button', { name: /IdleSpeed/ })).toBeVisible()
@@ -147,7 +147,7 @@ test('UX.02 · bilingual offline search, pagination, stale replies and 320 px la
   )
   expect(await popup(page).evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
   await page.keyboard.press('Escape')
-  await expect(button(page, 'Werkstatt durchsuchen')).toBeFocused()
+  await expect(button(page, 'Werkstatt durchsuchen Strg K')).toBeFocused()
 })
 
 test('UX.02 · reselecting the edited parameter keeps its draft and a second lookup can be reversed', async ({
