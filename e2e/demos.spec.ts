@@ -11,6 +11,10 @@ test('the landing page offers the four guides without preloading video or replac
     if (req.url().includes('.webm')) media.push(req.url())
   })
   await page.goto('./')
+  await expect(
+    page.getByRole('region', { name: 'Videoanleitungen' }).getByRole('link'),
+  ).toHaveCount(4)
+  await page.getByRole('button', { name: 'Kalibrierung öffnen' }).click()
   const draft = page.getByRole('textbox', { name: 'Kommentar', exact: true })
   await draft.fill('Laufender Versuch')
   await expect(

@@ -1,8 +1,12 @@
 import { benchReasons } from './i18n/series'
 import { useI18n, LanguageSwitch } from './i18n'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
+import { WorkspaceHome, WorkspaceNav } from './WorkspaceHome'
+import { lastAreaKey, resumePage, startsAtHome } from './workspace-home'
+import type { VariantStatus } from './overview'
 import {
   Activity,
+  House,
   ListChecks,
   ArrowLeftRight,
   LayoutDashboard,
@@ -43,7 +47,7 @@ import {
 import type { View, StateRequest } from './protocol'
 import { Comparison } from './Comparison'
 import { Overview } from './Overview'
-import { Workbench } from './Workbench'
+import { Workbench, type EditorDraft } from './Workbench'
 import { Workflow, Audit } from './Workflow'
 import { ProjectPanel, ProjectRecovery } from './ProjectPanel'
 import { primary, type ProjectEntry } from './projects'
@@ -75,7 +79,7 @@ const nav = {
   Zugriffsrechte: Users,
 }
 export default function App() {
-  const { tr, roles, errorText, linkTo, projectName } = useI18n()
+  const { tr, roles, errorText, linkTo, projectName, originalTitle } = useI18n()
 
   const [exampleOnly] = useState(
     () => new URLSearchParams(location.search).get('demo') === 'winter',
@@ -85,9 +89,23 @@ export default function App() {
       ? undefined
       : (new URLSearchParams(location.hash.slice(1)).get('project') ?? primary.id),
   )
+  const [home, setHome] = useState(() => startsAtHome(location.search, location.hash))
+  const [visited, setVisited] = useState(!home)
+  const [entry, setEntry] = useState<{
+    visit: number
+    filter?: VariantStatus
+    projectTasks?: boolean
+  }>({ visit: 0 })
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const content = useRef<HTMLElement>(null)
   const [alternatives, setAlternatives] = useState<ProjectEntry[]>([])
   const [view, setView] = useState<View>(),
-    [page, setPage] = useState<Page>('Kalibrierdaten'),
+    [page, setPage] = useState<Page>(() =>
+      home && projectId
+        ? resumePage(projectId, (key) => localStorage.getItem(key))
+        : 'Kalibrierdaten',
+    ),
     [user, setUser] = useState<User>('pilot')
   const [modal, setModal] = useState<Modal>(null),
     [busy, setBusy] = useState(false),
@@ -97,13 +115,61 @@ export default function App() {
     [updateReady, showUpdate] = useState(false),
     [open, setOpen] = useState(false)
   const [taskLink, link] = useState<TaskLink>()
-  const go = (pg: Page, task?: TaskLink) => {
-    link(task)
+  const draft = useMemo<EditorDraft>(() => ({}), [view?.v, view?.hash, taskLink?.id])
+  function focusContent() {
     setOpen(false)
-    setPage(pg)
-    setError('')
     window.scrollTo(0, 0)
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>('.body h1')?.focus({ preventScroll: true }),
+    )
   }
+  function closeMenu() {
+    if (!open) return
+    setOpen(false)
+    requestAnimationFrame(() => menuButton.current?.focus())
+  }
+  function enter(pg: Page, task?: TaskLink, filter?: VariantStatus, allTasks = false) {
+    link(task)
+    // A dashboard shortcut applies its filter again. Resume keeps the mounted selection.
+    if (home || pg !== page)
+      setEntry((previous) => ({ visit: previous.visit + 1, filter, projectTasks: allTasks }))
+    setPage(pg)
+    setVisited(true)
+    setHome(false)
+    setError('')
+    if (projectId) {
+      try {
+        localStorage.setItem(lastAreaKey(projectId), pg)
+      } catch {
+        /* Navigation still works in this tab. */
+      }
+    }
+    focusContent()
+  }
+  const go = (pg: Page, task?: TaskLink) => enter(pg, task)
+  const openArea = (pg: Page, filter?: VariantStatus) =>
+    enter(pg, undefined, filter, pg === 'Aufgaben')
+  const resumeArea = () => {
+    if (!visited) go(page)
+    else {
+      setHome(false)
+      focusContent()
+    }
+  }
+  useEffect(() => {
+    if (!open) return
+    const media = matchMedia('(max-width: 990px)')
+    const resize = () => {
+      if (!media.matches) setOpen(false)
+    }
+    media.addEventListener('change', resize)
+    closeButton.current?.focus()
+    return () => media.removeEventListener('change', resize)
+  }, [open])
+  useEffect(() => {
+    if (!exampleOnly)
+      document.title = originalTitle.replace(/Kalibrierdaten$/, tr(home ? 'Arbeitsplatz' : page))
+  }, [exampleOnly, home, page, tr, originalTitle])
   const run = async (req: StateRequest) => {
     setBusy(true)
     setError('')
@@ -242,49 +308,99 @@ export default function App() {
   }
   return (
     <Context.Provider value={context}>
-      <div className={'shell ' + (open ? 'open' : '')} aria-busy={busy}>
+      <div className={'shell ' + (open ? 'open ' : '') + (home ? 'ws-home' : '')} aria-busy={busy}>
+        <a
+          href="#content"
+          className="ws-skip"
+          tabIndex={open ? -1 : 0}
+          onClick={(e) => {
+            e.preventDefault()
+            content.current?.focus()
+          }}
+        >
+          {tr('Zum Inhalt')}
+        </a>
         {open && (
           <button
             className="scrim"
-            onClick={() => setOpen(false)}
+            tabIndex={-1}
+            onClick={closeMenu}
             aria-label={tr('Menü schließen')}
           />
         )}
-        <aside>
+        <aside
+          id="navigation"
+          onKeyDown={(e) => {
+            if (!open) return
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              closeMenu()
+            }
+            if (e.key === 'Tab') {
+              const items = Array.from(
+                e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),a[href]'),
+              ).filter((el) => el.offsetWidth)
+              const first = items[0],
+                last = items.at(-1)
+              if (e.shiftKey && e.target === first) {
+                e.preventDefault()
+                last?.focus()
+              } else if (!e.shiftKey && e.target === last) {
+                e.preventDefault()
+                first?.focus()
+              }
+            }
+          }}
+        >
           <div className="brand">
             <img src={logo} alt="" />
             SolveEtCalibra
             <button
               aria-label={tr('Menü einklappen')}
               className="icon mobile"
-              onClick={() => setOpen(false)}
+              ref={closeButton}
+              onClick={closeMenu}
             >
               <PanelLeftClose />
             </button>
           </div>
-          <nav>
-            {(Object.keys(nav) as Page[]).map((pg, i) => {
-              const Icon = nav[pg]
-              return (
-                <div key={pg}>
-                  {(i === 0 || pg === 'Aufgaben') && (
-                    <div className="eyebrow">
-                      {i === 0 ? tr('Arbeitsbereich') : tr('Verwaltung')}
-                    </div>
-                  )}
-                  <button
-                    aria-label={tr(pg)}
-                    aria-current={page === pg ? 'page' : undefined}
-                    onClick={() => go(pg)}
-                  >
-                    <Icon />
-                    {tr(pg)}
-                    {pg === 'Prüfung' && flags > 0 && <b>{flags}</b>}
-                  </button>
-                </div>
-              )
-            })}
-          </nav>
+          {home ? (
+            <WorkspaceNav focusHome={focusContent} closeMenu={closeMenu} />
+          ) : (
+            <nav aria-label={tr('Arbeitsbereiche')}>
+              <button
+                className="ws-back"
+                onClick={() => {
+                  setHome(true)
+                  focusContent()
+                }}
+              >
+                <House />
+                {tr('Arbeitsplatz')}
+              </button>
+              {(Object.keys(nav) as Page[]).map((pg, i) => {
+                const Icon = nav[pg]
+                return (
+                  <div key={pg}>
+                    {(i === 0 || pg === 'Aufgaben') && (
+                      <div className="eyebrow">
+                        {i === 0 ? tr('Arbeitsbereich') : tr('Verwaltung')}
+                      </div>
+                    )}
+                    <button
+                      aria-label={tr(pg)}
+                      aria-current={page === pg ? 'page' : undefined}
+                      onClick={() => go(pg)}
+                    >
+                      <Icon />
+                      {tr(pg)}
+                      {pg === 'Prüfung' && flags > 0 && <b>{flags}</b>}
+                    </button>
+                  </div>
+                )
+              })}
+            </nav>
+          )}
           <div className="sidefoot">
             <div className="storage">
               <Database />
@@ -294,61 +410,91 @@ export default function App() {
               </div>
               <i />
             </div>
-            <button onClick={() => setModal('Datenschutz')}>
+            <button
+              onClick={() => {
+                setOpen(false)
+                setModal('Datenschutz')
+              }}
+            >
               <LockKeyhole />
               {tr('Daten & Datenschutz')}
             </button>
           </div>
         </aside>
-        <div className="body">
+        <div className="body" inert={open}>
           <header>
             <div className="flex items-center gap-3 min-w-0">
-              <button className="icon mobile" onClick={() => setOpen(true)} aria-label={tr('Menü')}>
+              <button
+                className="icon mobile"
+                ref={menuButton}
+                aria-controls="navigation"
+                aria-expanded={open}
+                onClick={() => setOpen(true)}
+                aria-label={tr('Menü')}
+              >
                 <Menu />
               </button>
-              <button
-                className="project-picker"
-                aria-label={tr('Projekte')}
-                aria-describedby="active-project"
-                aria-haspopup="dialog"
-                title={projectName(view.project) + ' · ' + view.name}
-                onClick={() => {
-                  setError('')
-                  setModal('Projekte')
-                }}
-                disabled={busy}
-              >
-                <Folder />
-                <span id="active-project">
-                  <small>
-                    {tr('Projekte')}
-                    {view.project && view.project.id !== primary.id
-                      ? ' · ' + view.project.id.slice(0, 5)
-                      : ''}
-                  </small>
-                  <strong>
-                    {view.project?.id === primary.id ? view.name : view.project?.label}
-                  </strong>
-                </span>
-                <ChevronDown />
-              </button>
-              <div className="selectbox">
-                <GitBranch />
-                <select
-                  aria-label={tr('Aktive Variante')}
-                  value={v}
-                  disabled={busy}
-                  onChange={(e) => switchTo(e.target.value)}
-                >
-                  {Object.entries(variants).map(([k, a]) => (
-                    <option key={k} value={k}>
-                      {k} · {a.xcu}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown />
-              </div>
+              {home ? (
+                <h1 tabIndex={-1}>{tr('Arbeitsplatz')}</h1>
+              ) : (
+                <>
+                  <button
+                    className="project-picker"
+                    aria-label={tr('Projekte')}
+                    aria-describedby="active-project"
+                    aria-haspopup="dialog"
+                    title={projectName(view.project) + ' · ' + view.name}
+                    onClick={() => {
+                      setError('')
+                      setModal('Projekte')
+                    }}
+                    disabled={busy}
+                  >
+                    <Folder />
+                    <span id="active-project">
+                      <small>
+                        {tr('Projekte')}
+                        {view.project && view.project.id !== primary.id
+                          ? ' · ' + view.project.id.slice(0, 5)
+                          : ''}
+                      </small>
+                      <strong>
+                        {view.project?.id === primary.id ? view.name : view.project?.label}
+                      </strong>
+                    </span>
+                    <ChevronDown />
+                  </button>
+                  <div className="selectbox">
+                    <GitBranch />
+                    <select
+                      aria-label={tr('Aktive Variante')}
+                      value={v}
+                      disabled={busy}
+                      onChange={(e) => switchTo(e.target.value)}
+                    >
+                      {Object.entries(variants).map(([k, a]) => (
+                        <option key={k} value={k}>
+                          {k} · {a.xcu}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown />
+                  </div>
+                </>
+              )}
             </div>
+            {home && (
+              <button
+                className="ws-import"
+                aria-label="Import"
+                aria-haspopup="dialog"
+                disabled={busy}
+                onClick={() => setModal('Import')}
+              >
+                <Upload />
+                <span>Import</span>
+              </button>
+            )}
             <LanguageSwitch />
             <div className="role selectbox">
               <span className="avatar">
@@ -377,51 +523,53 @@ export default function App() {
               <ChevronDown />
             </div>
           </header>
-          <main>
-            <div className="titlebar">
-              <div>
-                <h1>{tr(page)}</h1>
-                {page === 'Kalibrierdaten' ? (
-                  <div className="subline">
-                    <Cpu />
-                    {a.xcu}
-                    <span>·</span>
-                    {s.name}
-                    {s.version && ' v' + s.version}.a2l<span>·</span>
-                    <strong className={'state ' + (pending || view.benchBlocked ? 'amber' : '')}>
-                      {view.benchBlocked
-                        ? tr(benchReasons[view.benchBlocked])
-                        : pending
-                          ? tr('Review offen')
-                          : view.released
-                            ? tr('Freigegeben')
-                            : view.approved
-                              ? tr('Geprüft')
-                              : tr('Festgeschrieben')}
-                    </strong>
-                  </div>
+          <main id="content" ref={content} tabIndex={-1}>
+            {!home && (
+              <div className="titlebar">
+                <div>
+                  <h1 tabIndex={-1}>{tr(page)}</h1>
+                  {page === 'Kalibrierdaten' ? (
+                    <div className="subline">
+                      <Cpu />
+                      {a.xcu}
+                      <span>·</span>
+                      {s.name}
+                      {s.version && ' v' + s.version}.a2l<span>·</span>
+                      <strong className={'state ' + (pending || view.benchBlocked ? 'amber' : '')}>
+                        {view.benchBlocked
+                          ? tr(benchReasons[view.benchBlocked])
+                          : pending
+                            ? tr('Review offen')
+                            : view.released
+                              ? tr('Freigegeben')
+                              : view.approved
+                                ? tr('Geprüft')
+                                : tr('Festgeschrieben')}
+                      </strong>
+                    </div>
+                  ) : (
+                    <p>{titles[page]}</p>
+                  )}
+                </div>
+                {page === 'Vergleich' ? (
+                  <span className="state">
+                    <LockKeyhole /> {tr('Schreibgeschützt')}
+                  </span>
                 ) : (
-                  <p>{titles[page]}</p>
+                  <div className="flex gap-2">
+                    {page === 'Kalibrierdaten' && <DemoLink />}
+                    <button onClick={() => setModal('Import')}>
+                      <Upload />
+                      Import
+                    </button>
+                    <button className="primary" onClick={() => setModal('Export')}>
+                      <Download />
+                      Export
+                    </button>
+                  </div>
                 )}
               </div>
-              {page === 'Vergleich' ? (
-                <span className="state">
-                  <LockKeyhole /> {tr('Schreibgeschützt')}
-                </span>
-              ) : (
-                <div className="flex gap-2">
-                  {page === 'Kalibrierdaten' && <DemoLink />}
-                  <button onClick={() => setModal('Import')}>
-                    <Upload />
-                    Import
-                  </button>
-                  <button className="primary" onClick={() => setModal('Export')}>
-                    <Download />
-                    Export
-                  </button>
-                </div>
-              )}
-            </div>
+            )}
             {updateReady && (
               <div role="status" className="notice">
                 {tr('Neue Version verfügbar. Speichere offene Änderungen und lade die Seite neu.')}
@@ -452,35 +600,46 @@ export default function App() {
                 </button>
               </div>
             )}
-            {page === 'Projektübersicht' ? (
-              <Overview />
-            ) : page === 'Fahrzeug' ? (
-              <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
-                <Vehicle />
-              </Suspense>
-            ) : page === 'Variantenserien' || page === 'Aufgaben' || page === 'Vorlagen' ? (
-              <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
-                {page === 'Variantenserien' ? (
-                  <SeriesDesk key={v} />
-                ) : page === 'Aufgaben' ? (
-                  <Tasks />
-                ) : (
-                  <TemplateLibrary />
-                )}
-              </Suspense>
-            ) : page === 'Vergleich' ? (
-              <Comparison key={v + view.tip} />
-            ) : page === 'Kalibrierdaten' ? (
-              <>
-                <Workbench key={v + a.schema} />
-                <DemoIndex />
-              </>
-            ) : page === 'Audit-Log' ? (
-              <Audit key={view.tip} />
-            ) : (
-              <Workflow key={v + page + user + view.tip} page={page} />
+            {home && (
+              <WorkspaceHome
+                resume={visited || page !== 'Kalibrierdaten' ? page : undefined}
+                resumeArea={resumeArea}
+                openArea={openArea}
+              />
             )}
-            <SourceLinks />
+            {visited && (
+              <div className="ws-tool" hidden={home}>
+                {page === 'Projektübersicht' ? (
+                  <Overview key={entry.visit} initialStatus={entry.filter} />
+                ) : page === 'Fahrzeug' ? (
+                  <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                    <Vehicle />
+                  </Suspense>
+                ) : page === 'Variantenserien' || page === 'Aufgaben' || page === 'Vorlagen' ? (
+                  <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                    {page === 'Variantenserien' ? (
+                      <SeriesDesk key={v} />
+                    ) : page === 'Aufgaben' ? (
+                      <Tasks key={entry.visit} projectWide={entry.projectTasks} />
+                    ) : (
+                      <TemplateLibrary />
+                    )}
+                  </Suspense>
+                ) : page === 'Vergleich' ? (
+                  <Comparison key={v + view.tip} />
+                ) : page === 'Kalibrierdaten' ? (
+                  <>
+                    <Workbench key={v + a.schema} draft={draft} />
+                    <DemoIndex />
+                  </>
+                ) : page === 'Audit-Log' ? (
+                  <Audit key={view.tip} />
+                ) : (
+                  <Workflow key={v + page + user + view.tip} page={page} />
+                )}
+              </div>
+            )}
+            <SourceLinks contract={!home} />
           </main>
         </div>
         {modal === 'Datenschutz' && (

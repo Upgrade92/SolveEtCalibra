@@ -153,7 +153,7 @@ async function scenario(browser, size, mode) {
   if (mode === 'traffic') await page.addInitScript(captureMessages)
   if (mode === 'phases') await page.addInitScript(capturePhases)
   try {
-    await page.goto('http://127.0.0.1:4192/')
+    await page.goto('http://127.0.0.1:4192/?view=editor')
     const button = (name) => page.getByRole('button', { name, exact: true })
     const source = `/begin PROJECT T "" /begin MODULE Load ""
  /begin RECORD_LAYOUT L FNC_VALUES 1 UBYTE ROW_DIR DIRECT /end RECORD_LAYOUT

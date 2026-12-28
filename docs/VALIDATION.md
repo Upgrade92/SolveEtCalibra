@@ -2,6 +2,33 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.01 · Arbeitsplatz und Fachansicht
+
+[Arbeitsplatz](WORKSPACE.md) · [Modultests](../tests/workspace-home.test.ts) · [Browsertests](../e2e/workspace-home.spec.ts) · [Produktplan](PRODUCT_ROADMAP.md)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 621 von 621 Fällen in 40 Dateien bestanden. Fünf neue Fälle prüfen den Einstieg, die letzte Ansicht je Projekt, die Aufgabenzählung, den Filter und die getrennten Ziele. |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Fällen in elf Dateien bestanden. Diese Fälle sind in der Gesamtsuite enthalten. |
+| `npm run build` | TypeScript, Vite, Offline-Dateien und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 110 von 110 Browserfällen bestanden, darunter sieben neue Abläufe für UX.01. Weitere Fälle prüfen unter anderem die Übernahme eines Updates mit laufendem Entwurf, Aufgaben, Projektwechsel und Wiederherstellung. |
+| Darstellung in Chromium | Je Sprache 18 Breiten zwischen 320 und 1440 CSS-Pixeln am Beispiel Orion GT. Kein horizontaler Seitenüberlauf und keine überbreiten Bedienelemente in den geprüften Bereichen. |
+| Kompatibilität | Neun Python-Prüfer von der E6-Schnittstelle bis zum E8-Pilotarchiv bestanden. `npm run check:exchange` bestätigt die erwarteten Adressen und Bytes in HEX und S-Record. |
+| Prüfungen vor Übergabe | Prettier für die geänderten TypeScript-, CSS- und Skriptdateien, Verweise, SQLite-DDL, Fremdschlüssel und Zuordnung der acht Invarianten in vier Dokumenten geprüft. |
+
+**Weg zum Pilotarchiv.** Gezählt wurden Tab-Schritte ab dem ersten Fokusziel in einer frischen deutschen Sitzung bis zum Link. In [P4.33](https://github.com/Upgrade92/SolveEtCalibra/commit/f22cfb44609faa41a007360e14e0f5cd5c25d2ba) führte der Weg zur Fußzeile. Heute gibt es den direkten Link **Pilotarchiv prüfen**. Mit der Maus genügt ein Klick.
+
+| Breite | P4.33 | UX.01 | UX.01 über „Zum Inhalt“ |
+| --- | ---: | ---: | ---: |
+| 1440 px | 54 | 20 | 6 und eine Eingabetaste |
+| 390 px | 56 | 11 | 6 und eine Eingabetaste |
+
+Bei 390 px lagen zuvor die ersten 14 Fokusziele im geschlossenen Menü. Auf beiden geprüften Wegen zum Archiv lagen nun alle Tab-Ziele im sichtbaren Bereich. Das ist eine Messung des Tastaturwegs in Chromium. Ein Test mit Screenreader und eine unabhängige Bewertung der Barrierefreiheit stehen noch aus.
+
+**Gegenproben.** Nach der manuellen Umstellung von **Gesperrt** auf **Alle Varianten** öffnete der erneute Aufruf zunächst den alten Filter. Der Statusaufruf setzt ihn jetzt erneut. **Fortsetzen** behält die Auswahl. Ein ungespeicherter Rohwert und sein Kommentar überstehen den Sprachwechsel und den Abstecher in die Übersicht. Beim Wechsel von Basis zu Winter erscheinen die Werte der Zielvariante. Offline gelang der Start bei 320 px auch mit gesperrtem `localStorage`. Die Startseite forderte beim Laden keine WebM-Datei an.
+
+Im ersten parallelen Testlauf vor der Implementierung fehlte das neue Modul noch. Neun bestehende CLI-Fälle überschritten unter Last die Zeitgrenze. Der anschließende vollständige Lauf mit einem Worker bestand mit unveränderten Zeitgrenzen.
+
 ## P4.33 · E8 Rückgabe und Prüfung des Pilotarchivs
 
 [Empfang öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=de) · [Anleitung und Format](PILOT_ARCHIVE.md) · [Beispiel](../examples/e8/pilot-archive.json) · [Prüfwert](../examples/e8/pilot-archive.sha256)

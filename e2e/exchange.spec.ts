@@ -23,7 +23,7 @@ async function download(page: Page, name: string) {
   return readFile(await (await event).path())
 }
 test('E4 · axes, unambiguous verbal editing and a CDFX round trip', async ({ page }) => {
-  await page.goto('./?lang=de')
+  await page.goto('./?view=editor&lang=de')
   await btn(page, 'Import').click()
   await page.getByText('E4 · Beispieldateien').click()
   const example = page.waitForEvent('download')
@@ -70,7 +70,7 @@ test('E4 · released selection, original coverage and offline patch preview on a
   page,
   context,
 }) => {
-  await page.goto('./?lang=de')
+  await page.goto('./?view=editor&lang=de')
   await load(page, 'bench.a2l')
   await load(page, 'values.hex')
   await btn(page, 'Prüfung').click()

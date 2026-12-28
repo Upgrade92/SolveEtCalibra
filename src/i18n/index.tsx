@@ -11,10 +11,15 @@ import { initialLanguage, preference, localLink, translator, type Language } fro
 import { sampleLabels } from './samples'
 export type { Message } from './messages'
 
-function languageTools(language: Language, choose: (next: Language) => void) {
+function languageTools(
+  language: Language,
+  choose: (next: Language) => void,
+  originalTitle: string,
+) {
   return {
     ...translator(language),
     choose,
+    originalTitle,
     demos: demos[language],
     trialName: sampleLabels(language === 'en').groupName,
     linkTo: (path: string) =>
@@ -36,7 +41,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, choose] = useState(() =>
     initialLanguage(location.search, () => localStorage.getItem(preference)),
   )
-  const tools = useMemo(() => languageTools(language, choose), [language])
+  const tools = useMemo(
+    () => languageTools(language, choose, originalTitle),
+    [language, originalTitle],
+  )
   useLayoutEffect(() => {
     document.documentElement.lang = language
     const url = new URL(location.href)
@@ -66,8 +74,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
                 : 'API-Vertrag'
             : url.searchParams.get('demo') === 'winter'
               ? 'Winterversuch'
-              : 'Kalibrierdaten'
-    document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
+              : null
+    if (page) document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
     if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
       url.searchParams.set('lang', language)
       history.replaceState(history.state, '', url)

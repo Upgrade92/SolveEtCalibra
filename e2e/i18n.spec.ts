@@ -44,7 +44,7 @@ test('DE ↔ EN keeps an unsaved edit, variant, role, project hash and saved exp
     dialog.getByText(createHash('sha256').update(english).digest('hex'), { exact: true }),
   ).toBeVisible()
   await button(dialog, 'Close').click()
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(field(page, 'Raw value')).toHaveValue('826')
   await expect(button(page, 'EN')).toHaveAttribute('aria-pressed', 'true')
   await button(page, 'History').click()
@@ -125,7 +125,7 @@ test('video steps switch in place on mobile, including with storage blocked', as
 test('English navigation, audit filtering and the print view retain the chosen role and query', async ({
   page,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   await field(page, 'Role').selectOption('authority')
   for (const name of [
     'Project overview',

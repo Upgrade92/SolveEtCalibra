@@ -272,3 +272,9 @@ Die Tests kontrollieren [Vollständigkeit und Zuordnung](QUALIFICATION_KIT.md). 
 | Getrennter Vergleich | Zwei intern gültige Archive desselben Auftrags gegeneinander prüfen. Fehlender, ungültiger, unpassender und passender Prüfwert ergeben unterscheidbare Zustände. |
 | [Browser](../e2e/pilot-archive.spec.ts) | Tatsächlichen Download in einem frischen Kontext offline öffnen. Ersten und wiederholten Bericht bytegenau vergleichen. CLI, Sprachwechsel, Gegenproben, schmale Ansicht, Fehlerwechsel und unveränderte Werkstatteingabe prüfen. |
 | [Python-Leser](../scripts/check-archive.py) | Für die [Beispielrückgabe](PILOT_ARCHIVE.md) Schema, Quelldateien, externen Plan, Inhaltsverzeichnis und Prüfwert separat abgleichen. Bericht aus Regeln, Belegen und Zeitpunkten erneut zusammensetzen. |
+
+## UX.01 · Einstieg und Rückkehr
+
+[Modultests](../tests/workspace-home.test.ts) prüfen Routen, Projekttrennung der letzten Ansicht, ungültige Einstellungen, Zählweise der offenen Aufgaben und die getrennten Ziele in beiden Sprachen. [Browsertests](../e2e/workspace-home.spec.ts) starten am Arbeitsplatz und über den Direkteinstieg. Sie prüfen die Projekt- und Importdialoge, unabhängige Beispiele, Sprachwechsel, Filter auch beim zweiten Aufruf, Rückkehr zum Entwurf, Verwerfen beim Variantenwechsel, mobile Fokusfolge und Offline-Start ohne Zugriff auf Einstellungen.
+
+Für einen Tastaturvergleich in einem frischen Chromium-Profil die deutsche Startseite laden. Ab dem ersten Tab bis zum Link ins Pilotarchiv zählen und nach jedem Schritt die Sichtbarkeit des Fokus prüfen. Bei 1440 und 390 Pixel Breite wiederholen. Danach die erste Sprungmarke mit Eingabe aktivieren und erneut zählen. Zahlen und Grenzen der Prüfung stehen im [Prüfbericht](VALIDATION.md). Ziel einer späteren Prüfung mit assistiven Technologien ist die korrekte Ansage von Projekt, Zielen, Zustand und Fokus.

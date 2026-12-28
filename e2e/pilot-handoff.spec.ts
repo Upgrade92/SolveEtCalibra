@@ -168,7 +168,7 @@ test('E8 · opening the handoff does not change an unsaved workbench input', asy
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Still working')
   const opened = context.waitForEvent('page')

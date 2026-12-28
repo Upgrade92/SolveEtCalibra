@@ -145,7 +145,7 @@ test('E7 · first trace visit offline at 320px preserves the selected vehicle an
 })
 
 test('E7 · standalone trace keeps a workbench draft intact', async ({ page, context }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Working on the baseline')
   const open = context.waitForEvent('page')

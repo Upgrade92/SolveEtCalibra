@@ -2,11 +2,19 @@
 
 **DE** | [EN](README.en.md)
 
-[Anwendung öffnen](https://upgrade92.github.io/SolveEtCalibra/) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
+[Arbeitsplatz öffnen](https://upgrade92.github.io/SolveEtCalibra/?lang=de) · [Direkt zum Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
 
 Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt A2L-Struktur und Rohwerte, verwaltet Delta-Varianten und hält Änderungen bis zum Fahrzeugstand in einem SHA-256-Journal fest.
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
+
+## Wo möchtest du anfangen?
+
+- **Am eigenen Projekt arbeiten** – Öffne die Kalibrierung oder wähle unter **Projekte** eine lokale Kopie. Über **Arbeitsplatz** und **Fortsetzen** kehrst du im selben Tab zur laufenden Bearbeitung zurück.
+- **Eine Sperre untersuchen** – Wähle **Gesperrt** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
+- **Den Ablauf kennenlernen** – **Winterversuch starten**, **Änderung verfolgen** und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
+
+[Wegweiser für den Arbeitsplatz](docs/WORKSPACE.md) · [Produktplan](docs/PRODUCT_ROADMAP.md)
 
 ## Pilotarchiv in einer zweiten Sitzung prüfen
 
@@ -185,7 +193,7 @@ Alle vier Filme verwenden synthetische Daten und Texteinblendungen ohne Ton. Die
 
 [Winterversuch direkt starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) öffnet nur das Beispiel. Dieser Einstieg benötigt keinen Projektspeicher. Er eignet sich zum Vorführen auf einem geteilten Bildschirm. Die Schaltfläche **Werkstatt öffnen** öffnet die vollständige Anwendung in einem neuen Tab mit den lokalen Projektdaten. Bei einer älteren Offline-Version zunächst den Updatehinweis abwarten und neu laden.
 
-In der [Anwendung](https://upgrade92.github.io/SolveEtCalibra/) ist derselbe Versuch unter **Fahrzeug → Winterversuch** verfügbar. Hier bleibt der Projektkopf der Werkstatt sichtbar. **Separat vorführen** öffnet die isolierte Ansicht.
+Im [Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) ist derselbe Versuch unter **Fahrzeug → Winterversuch** verfügbar. Vom Arbeitsplatz aus wähle **Fahrzeug → Fahrzeug konfigurieren → Winterversuch**. Hier bleibt der Projektkopf der Werkstatt sichtbar. **Separat vorführen** öffnet die isolierte Ansicht.
 
 1. Vier von fünf Steuergeräten sind ausgewählt. **THM_01** fehlt und der Nachweis bleibt gesperrt. **Thermik** ergänzen.
 2. **Nachweis ansehen** öffnet den synthetischen Folgestand Winter_02 zur Referenz Serie_01. Zwei Revisionshashes haben sich geändert.
@@ -198,7 +206,7 @@ Für eigene Daten unter **Fahrzeug → Neuer Stand** mindestens zwei freigegeben
 
 ## In fünf Minuten ausprobieren
 
-1. **Projektübersicht** öffnen. Im unveränderten Beispiel Orion GT fehlen keine Werte. Bei **Basis** ist ein Review offen, **Winter** ist freigabebereit und **Getriebe** ist freigegeben. Die Statuskarten und die Legende filtern die Liste. Über einen Variantennamen lassen sich die Kalibrierdaten direkt öffnen.
+1. Auf dem Arbeitsplatz **Projektübersicht** neben **Gespeicherte Varianten** öffnen. Im unveränderten Beispiel Orion GT fehlen keine Werte. Bei **Basis** ist ein Review offen, **Winter** ist freigabebereit und **Getriebe** ist freigegeben. Die Statuskarten und die Legende filtern die Liste. Über einen Variantennamen lassen sich die Kalibrierdaten direkt öffnen.
 2. Unter **Vergleich** die Stände Basis und Winter wählen. Winter hat 100 rpm mehr Leerlaufdrehzahl und 60 rpm mehr Startdrehzahl. Bei EgrLimit unterscheiden sich die Metadaten. Die Zeile aufklappen, um die Änderungen zu sehen. Für einen Zeitvergleich dieselbe Variante auf beiden Seiten wählen und unter **Stand** einen Vorgänger auswählen.
 3. **Vergleich als CSV** exportiert alle Treffer des aktuellen Filters mit beiden Revisionshashes und bietet die Prüfsumme getrennt an. Metadaten können vertrauliche Inhalte enthalten. Beide Stände bleiben unverändert.
 4. Zum Bearbeiten unter **Kalibrierdaten** in Basis die Leerlaufdrehzahl auswählen, einen Rohwert und eine Begründung eintragen und speichern. Unter **Varianten** den Winterzweig zusammenführen. Als Calibration Pilot eine Konfliktseite wählen und die Entscheidung begründen.

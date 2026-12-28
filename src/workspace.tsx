@@ -53,19 +53,7 @@ export function request<R extends WorkerRequest>(request: R): Promise<Replies[R[
     }
   })
 }
-export type Page =
-  | 'Projektübersicht'
-  | 'Kalibrierdaten'
-  | 'Vergleich'
-  | 'Varianten'
-  | 'Komponenten'
-  | 'Variantenserien'
-  | 'Vorlagen'
-  | 'Fahrzeug'
-  | 'Aufgaben'
-  | 'Prüfung'
-  | 'Audit-Log'
-  | 'Zugriffsrechte'
+export type Page = import('./workspace-home').WorkPage
 export type Modal = 'Projekte' | 'Projektimport' | 'Import' | 'Export' | 'Datenschutz' | null
 export type TaskLink = { id: string; group: string; v: string }
 type Workspace = View & {

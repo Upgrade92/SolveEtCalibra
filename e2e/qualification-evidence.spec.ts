@@ -162,7 +162,7 @@ test('E7 · workbench opens the independent evidence view without losing a draft
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Keep this comment')
   const opened = context.waitForEvent('page')

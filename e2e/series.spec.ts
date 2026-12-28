@@ -13,7 +13,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
   context,
 }) => {
   test.setTimeout(90000)
-  await page.goto('./?lang=de')
+  await page.goto('./?view=editor&lang=de')
   await btn(page, 'Variantenserien').click()
   const file = await download(page, 'Beispiel mit 200 Varianten')
   await btn(page, 'Import').click()
@@ -54,7 +54,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
 test('E5 · authority sets the rule and binds an exact report, then revokes it', async ({
   page,
 }) => {
-  await page.goto('./?lang=de')
+  await page.goto('./?view=editor&lang=de')
   await field(page, 'Rolle').selectOption('authority')
   await btn(page, 'Variantenserien').click()
   const selectedRule = page.getByRole('combobox', { name: 'Aktive Regel', exact: true })

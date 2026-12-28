@@ -68,6 +68,7 @@ test('a complete update reaches new tabs without discarding an open draft or old
     if (!address || typeof address === 'string') throw Error('Missing local server')
     const url = 'http://127.0.0.1:' + address.port + '/app/'
     await page.goto(url)
+    await page.getByRole('button', { name: 'Kalibrierung öffnen' }).click()
     await expect(page).toHaveTitle(/Vorversion/)
     const draft = page.getByRole('textbox', { name: 'Kommentar', exact: true })
     await draft.fill('Entwurf im ersten Tab')
@@ -83,6 +84,7 @@ test('a complete update reaches new tabs without discarding an open draft or old
     await context.setOffline(true)
     const fresh = await context.newPage()
     await fresh.goto(url)
+    await fresh.getByRole('button', { name: 'Kalibrierung öffnen' }).click()
     await expect(fresh).toHaveTitle('SolveEtCalibra · Kalibrierdaten')
     await expect(fresh.getByRole('button', { name: 'Aufgaben', exact: true })).toBeVisible()
     expect(await page.evaluate(async () => (await fetch('./assets/previous.txt')).text())).toBe(

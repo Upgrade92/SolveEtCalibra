@@ -98,7 +98,7 @@ export async function historyRun(browser, fixture, dashboard, peers) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const round = (x) => Number(x.toFixed(1))
   try {
-    await page.goto('http://127.0.0.1:4192/')
+    await page.goto('http://127.0.0.1:4192/?view=editor')
     await button('Import').click()
     await page
       .locator('input[type=file]')

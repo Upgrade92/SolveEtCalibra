@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `P4.34 tests/pilot-runbook.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `UX.02 tests/workspace-search.test.ts`
 
-**Planung nach P4.33** · Das [Pilotarchiv](docs/PILOT_ARCHIVE.md) lässt sich in einer zweiten Sitzung lokal prüfen. Als Nächstes ist eine [Betriebsprobe mit Rücknahme eines fehlgeschlagenen Updates](docs/PRODUCT_ROADMAP.md#e8--pilot--und-lizenzpaket) vorgeschlagen. Die unabhängige fachliche Bewertung und die betriebliche Abnahme bleiben offen.
+**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Als Nächstes folgt die kontextbezogene Suche. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
 ## Protokoll
 
@@ -181,3 +181,5 @@
 - **P4.32** E8 · Der [Abnahmebogen für die Pilotübergabe](docs/PILOT_HANDOFF.md) bindet sechs Pflichtpunkte an `CR-291`. Ein offener Vorgang sperrt auch bei 6/6. Zeitüberschreitungen und der falsche Sicherungsstand werden getrennt erkannt. 587 Tests einschließlich 359 Vertragsfällen, Build, zweiter Leser und 97 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Das Beispiel erteilt keine Betriebsfreigabe. Als Nächstes ist die Rückgabe und Prüfung eines synthetischen Pilotarchivs vorgeschlagen.
 
 - **P4.33** E8 · Das [Pilotarchiv](docs/PILOT_ARCHIVE.md) verbindet zwölf Dateien mit dem Auftrag `CR-291`. Eine zweite Sitzung wiederholt die Übergabe offline. Auch bei 12/12 und 6/6 bleibt eine offene Abweichung sichtbar. 132 vertauschte Berichte und 132 unpassende Prüfwerte erkannt. 616 Tests einschließlich 388 Vertragsfällen, Build, zweiter Leser und 103 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Als Nächstes ist eine synthetische Betriebsprobe mit Rücknahme eines fehlgeschlagenen Updates vorgeschlagen.
+
+- **UX.01** Der neue [Arbeitsplatz](docs/WORKSPACE.md) zeigt Projekt, Variante, Steuergerät, offene Aufgaben und die jüngsten Journaleinträge. Sechs Bereiche führen zur Fachansicht oder zu getrennten Beispielen. Das Pilotarchiv ist direkt erreichbar. Die Rückkehr in den Editor erhält den laufenden Entwurf im Tab bei gleichem Bearbeitungskontext. Direkte Projektlinks, `?view=editor` und alle Übungsrouten bleiben erhalten. [Tests](tests/workspace-home.test.ts) · [Browserabläufe](e2e/workspace-home.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).

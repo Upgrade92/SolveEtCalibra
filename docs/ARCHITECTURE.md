@@ -351,3 +351,11 @@ Die Rücksicherung im E8-Profil verwendet [eigene synthetische Beobachtungen](..
 Der [gemeinsame Prüfer](../contracts/e8/pilot-archive.ts) trennt den [festen Plan](../contracts/e8/archive-plan.json) vom mitgelieferten Verzeichnis. Nach Prüfung des Verzeichnisses vergleicht er zehn Referenzen mit dem außerhalb der Lieferung fixierten Profil. Damit sind die mit der Anwendung ausgelieferten Referenzdaten und die empfangenen Quelldateien bytegleich. Die drei Leser für Auftrag, Vorlagen und Bogen werten die jeweiligen Eingabedateien aus. Der zwölfte Eintrag dient nur dem Vergleich mit dem neu berechneten Bericht.
 
 Die [CLI](PILOT_ARCHIVE.md) verwendet dieselben Funktionen für Export und Prüfung. Der [zweite Leser](../scripts/check-archive.py) rekonstruiert den vollständigen Beispielfall separat. Übertragung, Vertrauensweg für den Prüfwert und Zugriff auf Originalsysteme liegen außerhalb der Anwendung.
+
+## UX.01 · Arbeitsplatz und Fachansicht
+
+[App](../src/App.tsx) trennt den Einstieg vom zuletzt besuchten Werkzeug. Beim Öffnen des [Arbeitsplatzes](WORKSPACE.md) bleibt die besuchte Ansicht verborgen im Tab. **Fortsetzen** zeigt dieselbe Instanz. Ein ausdrücklich gewählter Status oder ein Klick auf **Offene Aufgaben** initialisiert die jeweilige Ansicht erneut. Die Besuchsnummer trennt diese Einstiege auch nach einer manuellen Filteränderung.
+
+[WorkspaceHome](../src/WorkspaceHome.tsx) verwendet die vorhandenen lesenden Worker-Abfragen `overview`, `tasks` und `audit` im aktiven Projekt. [Bereiche und Ziele](../src/workspace-home.ts) definieren die erlaubten lokalen Seiten und die unabhängigen Beispiele. Die isolierten Ziele erhalten ihre Sprachwahl über die URL. Das Projektfragment bleibt im Ursprungstab. Der Einstieg benötigt keinen WebM-Abruf.
+
+Die letzte explizit gewählte Fachansicht steht je Projekt als bekannter Seitenschlüssel in `localStorage`. Bei einem fehlenden oder ungültigen Eintrag oder gesperrtem Speicher ist der Einstieg **Kalibrierdaten**. Der aktuelle Editorentwurf lebt ausschließlich im Arbeitsspeicher. [Workbench](../src/Workbench.tsx) ordnet die Eingaben dem Parameter zu. Variante, Revisionshash und Aufgabenkontext begrenzen die Wiederverwendung. Datenbankschema, Journal, Freigaben und Exporte bleiben unverändert.

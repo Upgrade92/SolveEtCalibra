@@ -16,9 +16,10 @@ import { manager, taskStates, type Action, type Owner, type TaskStatus } from '.
 import { taskSize, type Replies } from './protocol'
 import { Pager } from './Overview'
 import { Note, short, useRead, useQuery, useWorkspace, useSampleLabels } from './workspace'
+import { openTasks } from './workspace-home'
 import './tasks.css'
 
-const filters = { all: 'Alle', ...taskStates } as const
+const filters = { all: 'Alle', active: 'Nicht abgeschlossen', ...taskStates } as const
 const verbs: Record<Action, Message> = {
   start: 'Starten',
   submit: 'Zur Prüfung geben',
@@ -357,16 +358,16 @@ function Detail({ id }: { id: string }) {
   )
 }
 
-export function Tasks() {
+export function Tasks({ projectWide = false }: { projectWide?: boolean }) {
   const { tr, roles } = useI18n()
   const { groupName } = useSampleLabels()
 
   const { v, user, tip, busy, taskLink } = useWorkspace()
   const [creating, begin] = useState(false),
     [selected, pick] = useState(taskLink?.id ?? '')
-  const [project, scope] = useState(false),
+  const [project, scope] = useState(projectWide),
     [mine, limit] = useState(false)
-  const [status, filter] = useState<keyof typeof filters>('all'),
+  const [status, filter] = useState<keyof typeof filters>(projectWide ? 'active' : 'all'),
     [search, find] = useState(''),
     [offset, move] = useState(0)
   const data = useRead({
@@ -461,7 +462,8 @@ export function Tasks() {
                 filter(k)
               }}
             >
-              {tr(filters[k])} <b>{data?.counts[k] ?? '…'}</b>
+              {tr(filters[k])}{' '}
+              <b>{data ? (k === 'active' ? openTasks(data.counts) : data.counts[k]) : '…'}</b>
             </button>
           ))}
         </div>

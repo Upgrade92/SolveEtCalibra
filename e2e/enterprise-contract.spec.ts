@@ -83,7 +83,7 @@ test('E6 · the workbench opens the contract in its own tab and keeps the unsave
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const note = page.getByRole('textbox', { name: 'Comment', exact: true })
   await note.fill('Keep this local')
   const next = context.waitForEvent('page')

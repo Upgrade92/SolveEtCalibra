@@ -134,3 +134,9 @@ Nur Beispieldaten verwenden. Geöffnete JSON-Dateien können eigene Bezeichner e
 Das [Pilotarchiv](PILOT_ARCHIVE.md) enthält zwölf lesbare Texte einschließlich des ausgewählten Bogens und seiner Auswertung. Nur synthetische Eingaben verwenden. Die Dateien werden lokal verglichen. Das Speichern erzeugt unverschlüsselte Kopien außerhalb der Anwendung. Die Anwendung versendet die Rückgabe nicht und löscht keine Kopien.
 
 Ein zweites Browserprofil kann den Befund wiederholen. Beide Sitzungen verwenden dieselbe fachliche Implementierung. Der separate Prüfwert ermöglicht einen Vergleich mit einer zuvor festgelegten Datei. Die Herkunft dieses Werts, die Identität des Absenders und eine tatsächliche Empfangsbestätigung sind außerhalb der Übung zu prüfen. Für eine gesperrte Übergabe bleibt der Grund im rekonstruierten Bericht erhalten.
+
+## UX.01 · Orientierung in der lokalen Werkstatt
+
+Der [Arbeitsplatz](WORKSPACE.md) zeigt Projekt, Variante und Steuergerät an. Statuszahlen und Aufgaben beziehen sich auf das aktive Projekt. Demonstrationen und Vertragsprüfungen öffnen synthetische Beispiele in getrennten Tabs. Das begrenzt die Verwechslung eines Beispielbefunds mit einer fachlichen Freigabe. Die lokale Rollenwahl und die Verantwortung für eine externe Sicherung bleiben unverändert.
+
+Der Browser kann unter `SolveEtCalibra.lastArea.v1.<Projektkennung>` den Namen des zuletzt gewählten Bereichs speichern. Eingaben im Editor sind davon ausgenommen. Ungespeicherte Eingaben können beim Neuladen, Schließen oder Kontextwechsel verloren gehen. Die [lokalen Prüfungen](VALIDATION.md) decken ausgewählte Tastaturwege und Bildschirmbreiten ab. Eine vollständige Bewertung der Barrierefreiheit und eine unabhängige Abnahme durch Fachanwender stehen aus.

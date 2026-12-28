@@ -130,7 +130,7 @@ test('E7 · workbench launches an isolated kit while preserving unsaved input', 
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Keep this draft')
   const open = context.waitForEvent('page')

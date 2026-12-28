@@ -52,7 +52,7 @@ async function capture(browser, url, film, dir) {
     }
   }
   try {
-    await page.goto(url + (film.id === '01' ? '?demo=winter' : ''))
+    await page.goto(url + (film.id === '01' ? '?demo=winter' : '?view=editor'))
     await scenes[film.id](page, take)
     assert.equal(targets.length, film.chapters.length)
     assert.deepEqual(errors, [])

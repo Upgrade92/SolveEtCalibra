@@ -65,7 +65,7 @@ test('same branches in parallel tabs stay independent, reject stale writes and r
   page,
   context,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(value(page)).toHaveValue('800')
   const before = await legacy(page)
   expect(before.mode).toBe('OPFS')
@@ -109,7 +109,7 @@ for (const format of ['SQLite', 'JSON'] as const) {
     format +
       ' backup restores in a new project by default, cancel and switch leave original intact',
     async ({ page }) => {
-      await page.goto('./')
+      await page.goto('./?view=editor')
       const file = await backup(page, format)
       await edit(page, '829')
       await expect(page.getByText('Versuch 829')).toBeVisible()
@@ -172,7 +172,7 @@ test('administrator creates a separate A2L project on an IndexedDB profile witho
         (await response.text()),
     })
   })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(value(page)).toHaveValue('800')
   const before = await legacy(page)
   expect(before.mode).toBe('IndexedDB')
@@ -217,7 +217,7 @@ test('quota and aborted transaction between directory and data leave no phantom 
     `
     await route.fulfill({ response, body: faults + (await response.text()) })
   })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(value(page)).toHaveValue('800')
   const before = await legacy(page)
   await copy(page, 'Süd')
@@ -254,7 +254,7 @@ test('100 alternating cold worker sessions bind the correct project, branch and 
   context,
 }) => {
   test.setTimeout(240000)
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await copy(page, 'Vergleich')
   const link = await page.getByRole('link', { name: 'In neuem Tab öffnen' }).getAttribute('href')
   const id = new URLSearchParams(new URL(link!, page.url()).hash.slice(1)).get('project')!
@@ -304,7 +304,7 @@ test('100 alternating cold worker sessions bind the correct project, branch and 
 test('a missing registered v1 image blocks seeding and still permits explicit access to surviving copies', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await edit(page, '853')
   await expect(page.getByText('Versuch 853')).toBeVisible()
   await copy(page, 'Reserve')
@@ -324,7 +324,7 @@ test('a missing registered v1 image blocks seeding and still permits explicit ac
 test('recovery can start from an external backup alone without overwriting a damaged primary image', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   const saved = await backup(page, 'JSON')
   const damaged = await page.evaluate(async () => {
     const file = await (
@@ -363,7 +363,7 @@ test('recovery can start from an external backup alone without overwriting a dam
 test('unavailable primary offers an explicit separate example without reseeding the missing file', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(value(page)).toHaveValue('800')
   await page.evaluate(async () =>
     (await navigator.storage.getDirectory()).removeEntry('solve-et-calibra-v1.sqlite'),
@@ -381,7 +381,7 @@ test('unavailable primary offers an explicit separate example without reseeding 
   await button(page, 'Projekte').click()
   await expect(button(page, 'Kopie anlegen')).toBeVisible()
   const original = await page.context().newPage()
-  await original.goto('./')
+  await original.goto('./?view=editor')
   await expect(original.getByRole('alert')).toContainText('PROJECT_MISSING')
   await button(original, 'Neuer Versuch öffnen').click()
   await expect(value(original)).toHaveValue('800')

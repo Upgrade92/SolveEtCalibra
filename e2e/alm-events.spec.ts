@@ -114,7 +114,7 @@ test('E7 · opening ALM events from the workbench keeps an unsaved draft intact'
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const note = page.getByRole('textbox', { name: 'Comment', exact: true })
   await note.fill('Keep this local')
   const next = context.waitForEvent('page')

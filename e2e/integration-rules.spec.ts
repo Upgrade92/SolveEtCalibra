@@ -8,7 +8,7 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
 }) => {
   const btn = (name: string) => page.getByRole('button', { name, exact: true })
   const field = (name: string) => page.getByLabel(name, { exact: true })
-  await page.goto('./?lang=de')
+  await page.goto('./?view=editor&lang=de')
   await btn('Prüfung').click()
   await field('Rolle').selectOption('authority')
   await field('Kommentar').fill('Basis geprüft')

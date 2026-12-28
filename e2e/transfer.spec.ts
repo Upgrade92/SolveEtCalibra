@@ -52,7 +52,7 @@ test('worker returns a small page without the journal, A2L text or all findings'
       }
     }
   })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await source(page, 10000)
   await page.getByLabel('Rohwert', { exact: true }).fill('71')
   await page.getByLabel('Kommentar').fill('Einzelwert')
@@ -67,7 +67,7 @@ test('worker returns a small page without the journal, A2L text or all findings'
 test('query, sort, filter and pagination preserve the correct parameter after a write', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await source(page, 100)
   await button(page, 'Weiter').click()
   await expect(page.locator('.detail code').first()).toHaveText('T[8]')
@@ -88,7 +88,7 @@ test('query, sort, filter and pagination preserve the correct parameter after a 
   await expect(page.getByLabel('Rohwert', { exact: true })).toHaveValue('23')
 })
 test('review findings and history are accessible beyond the first page', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await source(page, 1500)
   await button(page, 'Prüfung').click()
   await expect(page.getByText(/1500 Parameter · 1500 Befunde/)).toBeVisible()
@@ -119,7 +119,7 @@ test('late search replies cannot replace a newer selection and waiting preserves
       }
     }
   })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   const search = page.getByLabel('Parameter suchen')
   await search.fill('EgrLimit')
   await expect(page.locator('html')).toHaveAttribute('data-held', 'yes')
@@ -133,7 +133,7 @@ test('late search replies cannot replace a newer selection and waiting preserves
   await expect(page.locator('.detail code').first()).toHaveText('FanStart')
 })
 test('on-demand permissions and component selection keep the assigned keys', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await page.getByLabel('Rolle').selectOption('admin')
   await button(page, 'Zugriffsrechte').click()
   const checkbox = (name: string) => page.getByRole('checkbox', { name, exact: true })
@@ -169,7 +169,7 @@ test('audit print loads evidence for the entire filtered selection then restores
       )
     }
   })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await button(page, 'Audit-Log').click()
   await page.getByLabel('Historie durchsuchen').fill('Schema angelegt')
   await expect(page.locator('.audit details')).toHaveCount(2)
@@ -179,7 +179,7 @@ test('audit print loads evidence for the entire filtered selection then restores
   await expect(page.locator('.audit details')).toHaveCount(2)
 })
 test('table conversion preview distinguishes zero from an undefined mapping', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await button(page, 'Import').click()
   const dialog = page.getByRole('dialog')
   await dialog.locator('input[type=file]').setInputFiles({

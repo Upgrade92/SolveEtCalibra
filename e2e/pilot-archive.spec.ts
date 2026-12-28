@@ -148,7 +148,7 @@ test('E8 · the workbench opens the archive separately without touching the curr
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const input = page.getByRole('textbox', { name: 'Comment', exact: true })
   await input.fill('My local edit')
   const opening = context.waitForEvent('page')

@@ -20,7 +20,7 @@ export type TaskQuery = {
   focus?: string
   mine?: boolean
   search?: string
-  status?: TaskStatus | 'all'
+  status?: TaskStatus | 'all' | 'active'
 }
 export type TaskDetailQuery = { offset: number; user: User; id: string }
 const rank: Record<TaskStatus, number> = {
@@ -50,7 +50,8 @@ function changed(t: Task, current: string) {
 export function taskList(p: Project, v: string, q: TaskQuery) {
   const { status = 'all', offset, user, project, mine, search = '' } = q
   check(
-    Object.hasOwn(roles, user) && (status === 'all' || Object.hasOwn(taskStates, status)),
+    Object.hasOwn(roles, user) &&
+      (status === 'all' || status === 'active' || Object.hasOwn(taskStates, status)),
     'VALIDATION',
   )
   const query = search.trim().toLowerCase()
@@ -66,7 +67,9 @@ export function taskList(p: Project, v: string, q: TaskQuery) {
         return false
       counts.all++
       counts[t.status]++
-      return status === 'all' || status === t.status
+      return status === 'active'
+        ? t.status !== 'done' && t.status !== 'cancelled'
+        : status === 'all' || status === t.status
     })
   filtered.sort((a, b) => rank[a.status] - rank[b.status])
   check(Number.isSafeInteger(offset) && offset >= 0, 'VALIDATION')

@@ -279,3 +279,11 @@ Die zulässige Prüfbasis ist das Profil `orion-kit/1` des [Prüfplans](../contr
 **Wiederholung.** Auftrag und Qualifizierungspaket bestehen die E7-Prüfungen. Der elfte Eintrag ist ein zulässiger Übungsbogen. Sein Bericht enthält `inputSha256 = H(B₁₁)`. `B₁₂` muss gleich der UTF-8-Ausgabe des erneut ermittelten Berichts mit `version = 1`, zwei Leerzeichen Einrückung und abschließendem LF sein. Jede Verletzung stoppt ohne verwerteten Altbefund.
 
 **Ergebnis.** Erst nach vollständiger Wiederholung entspricht `ok` dem Gesamtbefund des Bogens. Bei `ok = false` nach erfolgreichem Berichtvergleich bleiben `issue.code = BLOCKED` und die ursprünglichen Gründe im wiederholten Bericht erhalten. Aus `complete = 12` und `handoff.complete = 6` folgt keine Freigabe. Die Grenzen der lesenden Pilotübergabe bleiben unverändert.
+
+## UX.01 · Navigation und Projektbezug
+
+- Am normalen Einstieg erscheint der Arbeitsplatz. `?view=editor` und Projektfragmente `#project=…` starten in der Fachansicht. Die eigenständigen Routen für Übungen und Filme behalten Vorrang.
+- Die Variantenzahlen entsprechen den Statusgruppen der Projektübersicht vor der Seitenauswahl. Jeder Statusaufruf setzt den ausgewählten Filter erneut. **Fortsetzen** behält den Zustand der aktuell besuchten Ansicht.
+- Die Zahl offener Aufgaben ist `open + doing + review + escalated` über das gesamte aktive Projekt. Dieselbe Menge liefert `tasks` mit `project=true` und `status=active` vor der Seitenauswahl. `done` und `cancelled` sind ausgeschlossen.
+- Die Anzeige des Arbeitsplatzes erzeugt keinen fachlichen Schreibvorgang. Ein Sprachwechsel lässt Parameter-IDs, gespeicherte Werte, Revisionshashes und den laufenden Entwurf unverändert. Eingaben aus einem anderen Bearbeitungskontext dürfen niemals als aktueller Entwurf erscheinen.
+- Das Menü im geschlossenen Zustand darf keine unsichtbaren Tastaturziele anbieten. Der Sprung zum Inhalt lässt die Projektadresse unverändert.

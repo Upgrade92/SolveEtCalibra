@@ -4,7 +4,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const field = (page: Page, name: string) => page.getByLabel(name, { exact: true })
 const role = (p: Page, user: string) => field(p, 'Rolle').selectOption(user)
 async function create(page: Page) {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await button(page, 'Aufgaben').click({ timeout: 5000 })
   await button(page, 'Neue Aufgabe').click()
   await field(page, 'Titel').fill('Kaltstart prüfen')

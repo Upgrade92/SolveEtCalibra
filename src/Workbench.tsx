@@ -1,5 +1,5 @@
 import { useI18n } from './i18n'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import {
   ArrowDownUp,
   Check,
@@ -118,16 +118,28 @@ function Trend({ points }: { points: number[] }) {
     </svg>
   )
 }
-function Metadata({ def }: { def: Detail }) {
+// Only the active variant and revision may restore these fields. The parent
+// replaces the buffer when that context changes. Never send it to the worker.
+export type EditorDraft = {
+  catalogue?: { query: string; filter: string; selected: string; offset: number; sorted: boolean }
+  value?: { key: string; label: string; edit: string; note: string; tab: string }
+  attributes?: { key: string; attrs: [string, string][]; note: string; label: Detail['label'] | '' }
+}
+
+function Metadata({ def, draft }: { def: Detail; draft: EditorDraft }) {
   const { tr } = useI18n()
 
   const { v, commit, user, busy } = useWorkspace(),
     meta = def.meta
+  const saved = draft.attributes?.key === def.key ? draft.attributes : undefined
   const [attrs, setAttrs] = useState(
-    Object.entries({ RXSWIN: '', 'Regulation Number': '', ...meta?.attributes }),
+    saved?.attrs ?? Object.entries({ RXSWIN: '', 'Regulation Number': '', ...meta?.attributes }),
   )
-  const [note, setNote] = useState(''),
-    [label, setLabel] = useState(meta?.label ?? '')
+  const [note, setNote] = useState(saved?.note ?? ''),
+    [label, setLabel] = useState(saved?.label ?? meta?.label ?? '')
+  useLayoutEffect(() => {
+    draft.attributes = { key: def.key, attrs, note, label }
+  }, [draft, def.key, attrs, note, label])
   const can = user === 'pilot' || user === 'admin'
   return (
     <div className="stack">
@@ -219,16 +231,20 @@ function History({ def }: { def: Detail }) {
     </div>
   )
 }
-function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
+function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; draft: EditorDraft }) {
   const { tr, format, stamp, displayNote } = useI18n()
   const { parameterTitle } = useSampleLabels()
 
   const { v, user, commit, busy } = useWorkspace()
   const { key, raw: x, value, flags, last } = def
-  const [label, setLabel] = useState('')
-  const [edit, setEdit] = useState(x?.toString() ?? ''),
-    [note, setNote] = useState(''),
-    [tab, setTab] = useState('Wert')
+  const saved = draft.value?.key === key ? draft.value : undefined
+  const [label, setLabel] = useState(saved?.label ?? '')
+  const [edit, setEdit] = useState(saved?.edit ?? x?.toString() ?? ''),
+    [note, setNote] = useState(saved?.note ?? ''),
+    [tab, setTab] = useState(saved?.tab ?? 'Wert')
+  useLayoutEffect(() => {
+    if (!waiting) draft.value = { key, label, edit, note, tab }
+  }, [draft, key, label, edit, note, tab, waiting])
   const can = user === 'pilot' || user === 'admin' || (user === 'engineer' && def.engineer)
   function changeRaw(next: string) {
     setLabel('')
@@ -280,7 +296,7 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
       </div>
       <div className="pad">
         {tab === 'Attribute' ? (
-          <Metadata def={def} />
+          <Metadata def={def} draft={draft} />
         ) : tab === 'Verlauf' ? (
           <History def={def} />
         ) : (
@@ -446,16 +462,20 @@ function Inspector({ def, waiting }: { def: Detail; waiting: boolean }) {
     </section>
   )
 }
-export function Workbench() {
+export function Workbench({ draft }: { draft: EditorDraft }) {
   const { tr, format, parameters } = useI18n()
   const { parameterTitle, groupName } = useSampleLabels()
 
   const { hash, first, groups, taskLink, go } = useWorkspace()
-  const [query, setQuery] = useState(''),
-    [filter, setFilter] = useState(taskLink?.group ?? ''),
-    [selected, setSelected] = useState('')
-  const [offset, setOffset] = useState(0),
-    [sorted, setSorted] = useState(false)
+  const saved = draft.catalogue
+  const [query, setQuery] = useState(saved?.query ?? ''),
+    [filter, setFilter] = useState(saved?.filter ?? taskLink?.group ?? ''),
+    [selected, setSelected] = useState(saved?.selected ?? '')
+  const [offset, setOffset] = useState(saved?.offset ?? 0),
+    [sorted, setSorted] = useState(saved?.sorted ?? false)
+  useLayoutEffect(() => {
+    draft.catalogue = { query, filter, selected, offset, sorted }
+  }, [draft, query, filter, selected, offset, sorted])
   const search = query.trim().toLowerCase()
   const initial = !search && !filter && !sorted && !offset && !selected
   const { value: loaded, previous } = useQuery(
@@ -637,7 +657,9 @@ export function Workbench() {
             </div>
           </div>
         </section>
-        {current && <Inspector key={hash + current.key} def={current} waiting={waiting} />}
+        {current && (
+          <Inspector key={hash + current.key} def={current} waiting={waiting} draft={draft} />
+        )}
       </div>
     </>
   )

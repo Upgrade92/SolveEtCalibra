@@ -2,11 +2,19 @@
 
 [DE](README.md) | **EN**
 
-[Open the workbench](https://upgrade92.github.io/SolveEtCalibra/?lang=en) · [Start the isolated Winter Trial](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=en) · [Watch the guides](https://upgrade92.github.io/SolveEtCalibra/?film=01&lang=en)
+[Open workspace](https://upgrade92.github.io/SolveEtCalibra/?lang=en) · [Go straight to the editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) · [Start the isolated Winter Trial](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=en) · [Watch the guides](https://upgrade92.github.io/SolveEtCalibra/?film=01&lang=en)
 
 SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L parameters, compare variants, resolve changes and follow a revision through review and release to a vehicle configuration.
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
+
+## Where to start
+
+- **Work on a project** – Choose **Open calibration** or pick a local copy under **Projects**. Use **Workspace** and **Resume** to return to an edit in the same tab. Save before reloading or changing variants. Only the last area is remembered for each project.
+- **Investigate a block** – Select **Blocked** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
+- **Try a guided example** – **Start Winter Trial**, **Trace a change** and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
+
+Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The four videos use the German interface with step-by-step instructions in both languages.
 
 ## Verify a pilot archive in a fresh session
 
@@ -57,7 +65,7 @@ The second command deliberately returns exit code `2` with `REVOKED`. The option
 
 ## Try Orion GT
 
-1. Open **Calibration data** with **Basis** selected. Check `IdleSpeed` and its raw value of 800 rpm in the fresh example.
+1. From the workspace choose **Calibrate → Calibration data** with **Basis** selected. Check `IdleSpeed` and its raw value of 800 rpm in the fresh example.
 2. Open **Comparison** and compare **Basis** with **Winter**. The winter value is 100 rpm higher. Return to **Calibration data** to make an edit and explain it in the comment.
 3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.

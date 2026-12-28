@@ -6,7 +6,7 @@ import { apply, canonical, tip, type Project } from '../src/core'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const comment = (page: Page) => page.getByLabel('Kommentar', { exact: true })
 async function open(page: Page) {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await button(page, 'Vorlagen').click({ timeout: 5000 })
   await expect(page.getByRole('heading', { name: 'Kaltstart · v1' })).toBeVisible()
 }

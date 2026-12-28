@@ -169,7 +169,7 @@ test('E7 · workbench draft survives a new pilot tab, invalid saved runs cannot 
   page,
   context,
 }) => {
-  await page.goto('./?lang=en')
+  await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Do not lose this draft')
   const open = context.waitForEvent('page')

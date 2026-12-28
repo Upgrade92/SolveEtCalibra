@@ -69,13 +69,13 @@ const indicators = [
   ['review', ShieldCheck, 'violet'],
   ['released', CircleCheck, ''],
 ] as const
-export function Overview() {
+export function Overview({ initialStatus = 'all' }: { initialStatus?: StatusFilter }) {
   const { tr, stamp, named } = useI18n()
 
   const { variants, v, run, go, busy } = useWorkspace()
   const [search, searchFor] = useState(''),
     [xcu, choose] = useState(''),
-    [status, filter] = useState<StatusFilter>('all'),
+    [status, filter] = useState<StatusFilter>(initialStatus),
     [offset, move] = useState(0)
   const { value, previous } = useQuery({ op: 'overview', search, xcu, status, offset })
   const result = value ?? previous

@@ -3,7 +3,7 @@ test('explain an outlier in a hand-picked group, then drop below the minimum sam
   page,
 }) => {
   const button = (name: string) => page.getByRole('button', { name, exact: true })
-  await page.goto('./')
+  await page.goto('./?view=editor')
   for (let i = 1; i <= 4; i++) {
     await page.getByLabel('Aktive Variante').selectOption('Basis')
     await button('Varianten').click()

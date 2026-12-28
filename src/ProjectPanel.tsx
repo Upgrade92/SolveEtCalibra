@@ -14,7 +14,8 @@ import { describe, Dialog, request, short, useRead, useWorkspace } from './works
 import { primary, type ProjectEntry } from './projects'
 import './projects.css'
 
-const address = (id: string) => (id === primary.id ? './' : './#project=' + encodeURIComponent(id))
+const address = (id: string) =>
+  id === primary.id ? './?view=editor' : './#project=' + encodeURIComponent(id)
 
 export function switchProject(id: string) {
   // A fresh worker and React tree prevent drafts or tickets crossing identical journal heads.

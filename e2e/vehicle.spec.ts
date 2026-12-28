@@ -20,7 +20,7 @@ test('isolated winter trial catches missing xCU, changed files and replays offli
   page,
   context,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   const before = await project(page)
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
@@ -80,7 +80,7 @@ test('isolated winter trial catches missing xCU, changed files and replays offli
 test('preflight keeps filtered blockers, enforces reference membership and persists the new vehicle proof', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await btn(page, 'Fahrzeug').click()
   const save = btn(page, 'Fahrzeug bündeln')
   await box(page, 'Basis').check()

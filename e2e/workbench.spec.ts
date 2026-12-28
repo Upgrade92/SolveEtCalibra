@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 async function ready(page: Page) {
-  await page.goto('./')
+  await page.goto('./?view=editor')
   await expect(page.getByRole('heading', { name: 'Kalibrierdaten', exact: true })).toBeVisible()
 }
 test('E01 local edit, persistence, no third parties, export and offline reload', async ({
@@ -276,7 +276,7 @@ test('two simultaneous first opens share one initial project without a stale wri
       }),
   )
   const other = await context.newPage()
-  await Promise.all([page.goto('./'), other.goto('./')])
+  await Promise.all([page.goto('./?view=editor'), other.goto('./?view=editor')])
   await expect
     .poll(() =>
       gate.evaluate(
