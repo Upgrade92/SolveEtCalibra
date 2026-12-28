@@ -8,6 +8,14 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Pilotarchiv in einer zweiten Sitzung prüfen
+
+[Pilotarchiv öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=de) · [Beispielarchiv](examples/e8/pilot-archive.json) · [Prüfwert](examples/e8/pilot-archive.sha256) · [Anleitung und CLI](docs/PILOT_ARCHIVE.md)
+
+Wähle **Offene Abweichung**. Alle zwölf Dateien stimmen und alle sechs Pflichtpunkte sind belegt. Trotzdem bleibt die Übergabe gesperrt, weil `OBS-01` noch offen ist. **Fremder Beleg** zeigt, wie die Prüfung eine ausgetauschte Datei trotz neu berechnetem Inhaltsverzeichnis erkennt.
+
+Für einen eigenen Durchlauf im synthetischen Beispiel zuerst im Abnahmebogen **Pilotarchiv speichern** und **Prüfwert speichern** wählen. In einer frischen Sitzung **Archiv öffnen** und den getrennt erhaltenen Prüfwert laden. Die Prüfung läuft lokal ohne gespeichertes Projekt. Der Prüfwert dient dem Dateivergleich und bestätigt keine Identität.
+
 ## Pilotübergabe prüfen
 
 [Abnahmebogen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=de) · [Leere Vorlage](examples/e8/pilot-handoff-template.json) · [Vollständiges Beispiel](examples/e8/pilot-handoff.json) · [Prüfanleitung](docs/PILOT_HANDOFF.md)

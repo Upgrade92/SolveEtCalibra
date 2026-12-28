@@ -90,3 +90,9 @@ Den [Abnahmebogen aus P4.32](PILOT_HANDOFF.md) an `CR-291` durchspielen. Die Üb
 | Pilotende und Abweichungen | Export, Empfangsbestätigung, Zugriffsende, Löschprotokoll sowie dokumentierte Nachprüfung jeder Korrektur |
 
 Offene Punkte, ungeklärte Rechte und Zielüberschreitungen stoppen die Übergabe. Ein Abschlussvermerk ohne passenden Beleg genügt nicht. Originale, Verträge und Unterschriften in der Betreiberumgebung belassen.
+
+## Die Übergabe ohne Projektzugriff durchspielen
+
+Team A wählt im [Bogen](PILOT_HANDOFF.md) `DR-02` und sichert Bericht, Archiv und Prüfwert. Team B erhält die [Rückgabe](PILOT_ARCHIVE.md) und den Vergleichswert über getrennte Wege. Es prüft die Datei in einer frischen Sitzung ohne Zugriff auf das Projekt von Team A und legt den rekonstruierten Befund vor. Beide Teams vergleichen erst danach die Berichte. Erwartet werden dieselben Eingabebytes und dieselbe Entscheidung bei 1.800 Sekunden RTO und 300 Sekunden RPO.
+
+Als Gegenprobe ersetzt Team A das Archiv durch den vollständigen Lauf `DR-01` zum selben Auftrag. Der ursprüngliche Prüfwert muss die Verwechslung aufdecken. Eine zweite Gegenprobe mit ungeklärter Abweichung und **passendem** Prüfwert muss die Sperre trotz vollständiger Akte erhalten. Für die spätere Betreiberabnahme bleiben Originale, Empfangsbestätigung, unabhängige fachliche Prüfung und Nachweis des Zugriffsendes erforderlich.

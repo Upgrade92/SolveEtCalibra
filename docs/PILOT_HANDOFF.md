@@ -14,6 +14,10 @@ Dieser lesende Vorversuch nutzt ausschließlich das synthetische Profil `orion-h
 4. Unter **Abweichung** den Ersatzbeleg `RETURN-02` mit `OBS-01` abgleichen und den Abschluss über **Abweichung mit FIX-01 schließen** eintragen. Im vollständigen Übungsfall stehen jetzt sechs erfüllte Punkte und null Befunde.
 5. Mit **Bogen speichern** die Eingabe und mit **Prüfbericht speichern** die Auswertung sichern. Ein Sprachwechsel oder der Blick in ein Beispiel erhält den Entwurf. Nach dem Neuladen oder Schließen des Tabs ist er weg. **JSON öffnen** prüft eine gespeicherte Eingabe schreibgeschützt. Sie ersetzt den Entwurf nicht.
 
+## Rückgabe an eine zweite Sitzung
+
+Unter **Rückgabe an eine zweite Sitzung** mit **Pilotarchiv speichern** die gesamte synthetische Akte und mit **Prüfwert speichern** den Vergleichswert sichern. Die Schaltflächen beziehen sich auf den aktuell ausgewählten Bogen. Wechselt der Lauf, beide Dateien erneut sichern. **Pilotarchiv prüfen** öffnet die [Empfangsansicht](PILOT_ARCHIVE.md) in einem eigenen Tab. Dort das gespeicherte Archiv auswählen. Der Tab beginnt mit dem mitgelieferten Beispiel. Ein offener Vorgang bleibt auch nach dem Export sichtbar.
+
 ## Wer prüft was?
 
 | Punkt | Zuständigkeit | Einsatzgrenze und Beleg |

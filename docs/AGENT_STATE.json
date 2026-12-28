@@ -87,9 +87,10 @@
     "P4.29",
     "P4.30",
     "P4.31",
-    "P4.32"
+    "P4.32",
+    "P4.33"
   ],
-  "next_task": "P4.33 tests/pilot-archive.test.ts",
+  "next_task": "P4.34 tests/pilot-runbook.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -100,5 +101,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: verify and rehearse the read-only E8 pilot handoff for CR-291"
+  "last_commit_message": "feat: return and independently replay the read-only E8 pilot archive"
 }

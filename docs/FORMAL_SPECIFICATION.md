@@ -269,3 +269,13 @@ Die zulässige Prüfbasis ist das Profil `orion-kit/1` des [Prüfplans](../contr
 **Gesamtprüfung.** `complete` ist die Anzahl der gültigen Sollzeilen, unabhängig von deren Eingabereihenfolge. `ok` erfordert alle sechs Zeilen, keine zusätzlichen Einträge, passendes Profil, Plan, Kontext und Zielwerte sowie genau den auf `EXIT` bezogenen Eintrag `OBS-01` im Zustand `resolved` mit `FIX-01`. Die Liste `findings` sammelt die erkannten Stopps. Keine spätere gültige Zeile hebt einen früheren Fehler auf.
 
 **Nachbedingung.** Nur `purpose = rehearsal-only` ist möglich. `operatingApproval`, `license` und `independentSignature` sind stets `null`. Die Prüfung verändert keinen Projektzustand. [Beispiele und Ausgaben](PILOT_HANDOFF.md)
+
+## E8 · Rückgabe `orion-archive/1`
+
+**Eingabe.** Archivbytes `A` und optional ein extern vorgegebener Vergleichswert `R`. Das [Profil](../contracts/e8/archive-plan.json) fixiert den Kontext, die geordnete Liste von zehn Deskriptoren und die beiden abschließenden Dateinamen. Es gilt `H(x) = SHA-256(x)` über Bytes und `C(x)` für kanonisches JSON in UTF-8. Wenn `R` vorliegt, muss nach Ausschluss des optionalen Zeilenendes `R = H(A)` gelten. Fehlt `R`, bleibt `receiptMatched = null`.
+
+**Bestand.** `names(files) = names(manifest) = names(plan)` als geordnete Folge mit zwölf verschiedenen Namen. Für jeden Index `i` gilt `Bᵢ = UTF8(files[i].text)` und `manifest[i] = (nameᵢ, |Bᵢ|, H(Bᵢ))`. `manifestSha256 = H(C(manifest))` und `planSha256 = H(C(plan))`. Der zweite Wert muss mit der im Prüfer festgelegten Konstante übereinstimmen. Die ersten zehn Deskriptoren müssen einzeln dem Plan entsprechen.
+
+**Wiederholung.** Auftrag und Qualifizierungspaket bestehen die E7-Prüfungen. Der elfte Eintrag ist ein zulässiger Übungsbogen. Sein Bericht enthält `inputSha256 = H(B₁₁)`. `B₁₂` muss gleich der UTF-8-Ausgabe des erneut ermittelten Berichts mit `version = 1`, zwei Leerzeichen Einrückung und abschließendem LF sein. Jede Verletzung stoppt ohne verwerteten Altbefund.
+
+**Ergebnis.** Erst nach vollständiger Wiederholung entspricht `ok` dem Gesamtbefund des Bogens. Bei `ok = false` nach erfolgreichem Berichtvergleich bleiben `issue.code = BLOCKED` und die ursprünglichen Gründe im wiederholten Bericht erhalten. Aus `complete = 12` und `handoff.complete = 6` folgt keine Freigabe. Die Grenzen der lesenden Pilotübergabe bleiben unverändert.

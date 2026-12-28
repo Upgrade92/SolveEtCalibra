@@ -9,6 +9,7 @@ export const english = {
   Pilotversuch: 'Pilot trial',
   Qualifizierungsvorlagen: 'Qualification kit',
   Pilotübergabe: 'Pilot handoff',
+  Pilotarchiv: 'Pilot archive',
   'Ein Auftrag, zwei Fahrzeugstände': 'One order, two vehicle configurations',
   'ALM-Ereignisse prüfen': 'Check ALM events',
   'API-Vertrag': 'API contract',

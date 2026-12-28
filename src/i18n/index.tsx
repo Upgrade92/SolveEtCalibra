@@ -43,7 +43,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const page = url.searchParams.has('film')
       ? 'Videoanleitungen'
       : url.searchParams.get('contract') === 'e8'
-        ? 'Pilotübergabe'
+        ? url.searchParams.get('archive') === '1'
+          ? 'Pilotarchiv'
+          : 'Pilotübergabe'
         : url.searchParams.get('contract') === 'e7'
           ? url.searchParams.get('kit') === '1'
             ? 'Qualifizierungsvorlagen'

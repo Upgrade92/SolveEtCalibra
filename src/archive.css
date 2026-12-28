@@ -1,0 +1,233 @@
+.arc-send,
+.arc-layout .card {
+  padding: 19px 22px;
+}
+.arc-send,
+.arc-bound {
+  margin-bottom: 16px;
+}
+.arc-send h2,
+.arc-send a,
+.arc-layout h2,
+.arc-layout h3,
+.arc-decision dl > div,
+.arc-guide .arc-stop,
+.arc-bound {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.arc-send h2,
+.arc-layout h2 {
+  color: #19344f;
+  font-size: 16px;
+  flex-wrap: wrap;
+}
+.arc-layout h2 svg,
+.arc-send h2 svg,
+.arc-send a {
+  color: #006d61;
+}
+.arc-send a {
+  font-size: 13px;
+  font-weight: 600;
+}
+.arc-send a:hover {
+  text-decoration: underline;
+}
+.arc-send p,
+.arc-bound,
+.arc-proofs p,
+.arc-inventory p,
+.arc-guide .arc-stop p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 9px 0 14px;
+  color: #51647a;
+}
+.arc-bound {
+  background: #e5f3f1;
+  color: #154e48;
+  border-radius: 10px;
+  padding: 8px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.arc-guide .kit-status {
+  grid-template-columns: minmax(265px, 2.4fr) 0.8fr 0.92fr 1fr;
+}
+.arc-guide .kit-status b {
+  font-size: 19px;
+  font-weight: 630;
+}
+.arc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin: 18px 0;
+}
+.arc-layout code {
+  overflow-wrap: anywhere;
+}
+.arc-inventory h2 code,
+.arc-inventory summary code {
+  margin-left: auto;
+  color: #536783;
+}
+.arc-inventory h3 {
+  margin-top: 16px;
+  background: #eef3f8;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #495f79;
+  font-size: 12px;
+  font-weight: 630;
+}
+.arc-inventory h3 span {
+  margin-left: auto;
+}
+.arc-inventory h3 + details {
+  border: none;
+}
+.arc-inventory summary {
+  padding: 10px 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  gap: 9px;
+  color: #223a52;
+}
+.arc-inventory summary:hover {
+  color: #00665b;
+}
+.arc-inventory summary svg {
+  width: 15px;
+  height: 15px;
+  color: #738598;
+}
+.arc-inventory summary code {
+  flex-shrink: 0;
+}
+.arc-inventory summary svg:last-child {
+  color: #007469;
+  stroke-width: 2.5;
+}
+.arc-inventory p {
+  margin: 0 6px;
+}
+.arc-decision dl {
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.arc-decision dl > div {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 11px 0;
+}
+.arc-decision dl > div:first-child {
+  border-top: none;
+}
+.arc-decision dt {
+  color: #546781;
+}
+.arc-decision dd {
+  font-weight: 550;
+}
+.arc-proofs {
+  margin-top: 16px;
+}
+.arc-proofs .arc-match {
+  color: #00685b;
+}
+.arc-proofs details summary {
+  padding-bottom: 0;
+}
+.arc-guide .arc-stop {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 21px;
+  margin: 12px 0 18px;
+}
+.arc-stop h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.arc-stop svg {
+  width: 26px;
+  height: 26px;
+}
+.arc-guide .arc-stop p {
+  color: #723c18;
+  margin-bottom: 0;
+}
+@media (max-width: 850px) {
+  .arc-guide .kit-status {
+    grid-template-columns: 0.8fr 1fr 1.15fr;
+  }
+  .arc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arc-layout > div {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .arc-proofs {
+    margin: 0;
+  }
+}
+@media (max-width: 620px) {
+  .arc-layout > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arc-send,
+  .arc-layout .card {
+    padding: 16px;
+  }
+  .arc-guide .kit-toolbar label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .arc-guide .kit-toolbar > div,
+  .arc-guide .kit-toolbar button,
+  .arc-send button {
+    width: 100%;
+  }
+  .arc-inventory summary {
+    padding: 10px 0;
+    gap: 6px;
+  }
+  .arc-inventory summary code {
+    font-size: 11px;
+  }
+  .arc-inventory summary svg:first-of-type {
+    display: none;
+  }
+  .arc-guide .kit-status b {
+    font-size: 16px;
+  }
+  .arc-send .kit-line {
+    align-items: start;
+    flex-direction: column;
+  }
+  .arc-guide .kit-status > div + div {
+    padding-left: 6px;
+  }
+  .arc-guide .kit-status > div:nth-child(2) {
+    padding: 0;
+  }
+  .arc-guide .kit-status {
+    gap: 6px;
+  }
+  .arc-guide .kit-status span {
+    font-size: 11px;
+  }
+  .arc-guide .kit-status > div:first-child {
+    padding-bottom: 8px;
+  }
+}

@@ -8,6 +8,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
+## Verify a pilot archive in a fresh session
+
+[Open the archive checker](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=en) · [Example archive](examples/e8/pilot-archive.json) · [Digest](examples/e8/pilot-archive.sha256) · [Guide and CLI in German](docs/PILOT_ARCHIVE.md)
+
+Choose **Open deviation**. All twelve files match and all six items have evidence, yet `OBS-01` still blocks the handoff. **Foreign evidence** shows why rebuilding the inventory after replacing a record still fails the check.
+
+To try a round trip, use **Save pilot archive** and **Save digest** in the synthetic handoff form. In a fresh session, choose **Open archive**, then **Load digest** using the digest received separately. The review runs locally without a saved project. A matching digest confirms the file bytes only. It cannot establish the sender’s identity.
+
 ## Review a pilot handoff
 
 [Open the handoff form](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=en) · [Blank form](examples/e8/pilot-handoff-template.json) · [Complete example](examples/e8/pilot-handoff.json) · [Test cases and limits in German](docs/PILOT_HANDOFF.md)

@@ -2,6 +2,29 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.33 · E8 Rückgabe und Prüfung des Pilotarchivs
+
+[Empfang öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=de) · [Anleitung und Format](PILOT_ARCHIVE.md) · [Beispiel](../examples/e8/pilot-archive.json) · [Prüfwert](../examples/e8/pilot-archive.sha256)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Fällen in elf Dateien bestanden, darunter [29 neue Tests](../tests/pilot-archive.test.ts). |
+| `npm test -- --maxWorkers=1` | 616 von 616 Fällen in 39 Dateien bestanden. |
+| `export:archive` und `check:archive` | Export des vollständigen Bogens stimmt bytegenau mit dem Beispiel überein. Mit passendem Prüfwert Exitcode 0. Die leere Vorlage bleibt mit 0/6 gesperrt. Sie liefert `BLOCKED`, mit dem Prüfwert der vollständigen Akte `RECEIPT`, jeweils Exitcode 2. Ohne Argument Exitcode 1. |
+| `python3 scripts/check-archive.py` | Der [zweite Leser](../scripts/check-archive.py) bestätigt die elf Quelldateien, das Verzeichnis, den externen Vergleichswert und den separat rekonstruierten Bericht als zwölften Eintrag. |
+| Frühere Profile | Acht weitere Python-Leser für E6 bis E8 sowie `npm run check:exchange` für HEX und S-Record bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 103 von 103 Browserfällen auf dem Produktionsbuild bestanden, davon [sechs neue](../e2e/pilot-archive.spec.ts). |
+| Struktur | Prettier für die geänderten Programmdateien, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Zwei Sitzungen.** Die erste Sitzung wählte `DR-02` und lud Bericht, Archiv und Prüfwert herunter. Ein frischer Browserkontext ohne gespeichertes Projekt wiederholte den Befund offline bei 320 Pixeln. Der rekonstruierte Bericht stimmte bytegenau mit dem ersten überein. Das Archivprotokoll entsprach der CLI-Ausgabe. Ein weiterer Durchlauf prüfte Empfang, Sperre, fremden Beleg und Export bei 16 Breiten zwischen 320 und 1.440 Pixeln auf horizontalen Überlauf.
+
+**Zwölf Rückgaben.** Für eine zusätzliche lokale Gegenprobe wurde jeder Lauf `DR-01` bis `DR-06` einmal mit geschlossenem und einmal mit offenem `OBS-01` exportiert. Bei zwölf passenden Prüfwerten ließen sich alle zwölf Befunde reproduzieren. Nur `DR-01` und `DR-02` mit geschlossener Abweichung bestanden. Bei `DR-06` mit offener Abweichung blieben `RTO`, `RPO` und `DEVIATION` zusammen sichtbar.
+
+**Verwechslung und Austausch.** Jede Rückgabe wurde mit den elf anderen Prüfwerten verglichen. Alle 132 Verwechslungen stoppten mit `RECEIPT`. Danach wurde jeweils der Bericht einer der elf anderen Rückgaben samt seinem Verzeichniseintrag eingesetzt und der Verzeichniswert neu berechnet. Ohne externen Prüfwert stoppten alle 132 Fälle mit `REPORT`. Für jede der zehn festen Quellen wurde zusätzlich im Vertragstest eine Byteänderung mit neu berechnetem Verzeichnis erkannt.
+
+Die Prüfung gilt für `orion-archive/1` mit synthetischen Belegen. Ein zweiter Browserkontext verwendet dieselbe TypeScript-Logik. Der separate Python-Leser deckt das veröffentlichte vollständige Beispiel ab. Die [unabhängige fachliche Prüfung durch den Betreiber](OEM_PILOT.md) steht aus.
+
 ## P4.32 · E8 Abnahmebogen für die Pilotübergabe
 
 [Bogen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&lang=de) · [Prüfplan und Anleitung](PILOT_HANDOFF.md) · [Betreiberpilot](OEM_PILOT.md)

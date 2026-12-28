@@ -140,4 +140,10 @@ Offen bleiben insbesondere die Auswahl repräsentativer Daten des Betreibers, ei
 
 [P4.32](PILOT_HANDOFF.md) prüft nun, ob Auftrag und Qualifizierungspaket zusammen mit den Nachweisen zu Datenrechten, Vertragsrahmen, Wiederanlauf und Pilotende den vereinbarten synthetischen Umfang abdecken. `DR-05` hält die Zeitziele ein, enthält aber den falschen Auftragsstand. `OBS-01` kann eine Akte mit sechs passenden Belegen sperren. Beide Fehler lassen sich getrennt reproduzieren.
 
-Offen bleiben die Rückgabe des gesamten Archivs an eine zweite Stelle sowie die unabhängige Prüfung echter Quellen und Betriebsabläufe. Die Zeiten der Beispielprotokolle tragen keine Aussage über die Leistung eines Kundensystems.
+Die Zeiten der Beispielprotokolle tragen keine Aussage über die Leistung eines Kundensystems.
+
+## G18 · Rückgabe an ein zweites Team
+
+Mit [P4.33](PILOT_ARCHIVE.md) kann eine zweite Sitzung die zwölf Dateien ohne Projektzustand prüfen. Ein neu berechnetes Inhaltsverzeichnis verdeckt weder einen fremden Beleg noch einen geänderten Bericht. Zwei intern gültige Archivstände lassen sich erst mit einem vorab getrennt übermittelten Prüfwert der erwarteten Lieferung zuordnen.
+
+Offen bleiben die unabhängige Prüfung der Originalquellen, eine authentisierte Empfangsbestätigung und die Betriebsprobe beim Kunden. Insbesondere fehlen gemessene Zeiten und Verantwortungsnachweise für Eskalation und Rücknahme eines fehlgeschlagenen Updates.

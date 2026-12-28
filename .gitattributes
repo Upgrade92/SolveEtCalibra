@@ -11,3 +11,4 @@
 /contracts/e7/change-cases.ts text eol=lf
 /examples/e8/*.json text eol=lf
 /contracts/e8/*.json text eol=lf
+/examples/e8/*.sha256 text eol=lf

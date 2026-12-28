@@ -44,6 +44,11 @@ export function SourceLinks({ contract = true }: { contract?: boolean }) {
           {tr('Pilotübergabe')}
         </a>
       )}
+      {contract && (
+        <a target="_blank" rel="noopener noreferrer" href={linkTo('./?contract=e8&archive=1')}>
+          {tr('Pilotarchiv')}
+        </a>
+      )}
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>

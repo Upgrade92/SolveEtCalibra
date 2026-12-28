@@ -31,6 +31,7 @@ import { LanguageSwitch, useI18n } from './i18n'
 import { handoffCopy, type HandoffChoice, type HandoffCopy, type ItemID } from './i18n/handoff'
 import { save } from './workspace'
 import { SourceLinks } from './SourceLinks'
+import { ArchiveExport } from './ArchiveExport'
 import logo from './mark.svg'
 import './contract.css'
 import './kit.css'
@@ -439,6 +440,7 @@ function Form({ input, t, edit }: { input: Input; t: HandoffCopy; edit?: Edit })
           {t.report}
         </button>
       </div>
+      {!pending && <ArchiveExport bytes={input.bytes} blocked={!r.ok} />}
       <section className="card kit-more">
         <details>
           <summary>{t.files}</summary>

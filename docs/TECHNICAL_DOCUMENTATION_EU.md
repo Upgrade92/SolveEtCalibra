@@ -128,3 +128,9 @@ Freitexte, auch die jeweils andere Sprachfassung, sind Teil der heruntergeladene
 Die [lokale Übung](PILOT_HANDOFF.md) verwendet synthetische Zuständigkeiten und einen festen Belegkatalog. Die abgebildeten Zeitspannen, Rechte und Rückgabevorgänge gelten nur innerhalb der Übung. Die Oberfläche erfasst keine Unterschriften und führt keine Rücksicherung, Lizenzvergabe, Übertragung an einen Betreiber oder Löschung von Systemdaten aus.
 
 Nur Beispieldaten verwenden. Geöffnete JSON-Dateien können eigene Bezeichner enthalten. Die Prüfung erfolgt lokal und ein gespeicherter Bogen enthält die Eingabedaten. Bereits heruntergeladene Dateien bleiben außerhalb des Tabs. Entwurf vor dem Neuladen sichern. Die Prüfung im konkreten Betreiberumfeld mit Datenrechten, Zeitvorgaben, Originalbelegen und unabhängiger Entscheidung ist weiterhin ausstehend.
+
+## E8 · Rückgabe und erneute Prüfung
+
+Das [Pilotarchiv](PILOT_ARCHIVE.md) enthält zwölf lesbare Texte einschließlich des ausgewählten Bogens und seiner Auswertung. Nur synthetische Eingaben verwenden. Die Dateien werden lokal verglichen. Das Speichern erzeugt unverschlüsselte Kopien außerhalb der Anwendung. Die Anwendung versendet die Rückgabe nicht und löscht keine Kopien.
+
+Ein zweites Browserprofil kann den Befund wiederholen. Beide Sitzungen verwenden dieselbe fachliche Implementierung. Der separate Prüfwert ermöglicht einen Vergleich mit einer zuvor festgelegten Datei. Die Herkunft dieses Werts, die Identität des Absenders und eine tatsächliche Empfangsbestätigung sind außerhalb der Übung zu prüfen. Für eine gesperrte Übergabe bleibt der Grund im rekonstruierten Bericht erhalten.

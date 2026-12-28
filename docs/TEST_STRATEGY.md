@@ -262,3 +262,13 @@ Die Tests kontrollieren [Vollständigkeit und Zuordnung](QUALIFICATION_KIT.md). 
 | [Python-Leser](../scripts/check-handoff.py) | Quellen und zwölf Referenzen getrennt berechnen, alle sechs Zeitverläufe mit den erwarteten Stopps vergleichen. Vorlage, Beispiel, Rückgabe und Abschlussbeleg einbeziehen. |
 
 [Echte Betreiberabnahme](OEM_PILOT.md) und [synthetischer Nachweis](PILOT_HANDOFF.md) werden getrennt dokumentiert.
+
+## P4.33 · Rückgabe und Prüfung des Pilotarchivs
+
+| Ebene | Erwartete Beobachtung |
+| --- | --- |
+| [Dateivertrag](../tests/pilot-archive.test.ts) | Feste Reihenfolge, eindeutige Namen, Bytezahl, Hash und Kontext für Verzeichnis und Inhalt prüfen. Auch nach neuer Indexierung jede der zehn festen Quellen einzeln verändern. |
+| Wiederholung | Einen anderen gültigen Bogen mit seinen Originalbytes erhalten. Einen getauschten oder neu formatierten Bericht ablehnen. Bei einer offenen Abweichung die ursprünglichen Gründe auch bei 12/12 und 6/6 ausweisen. |
+| Getrennter Vergleich | Zwei intern gültige Archive desselben Auftrags gegeneinander prüfen. Fehlender, ungültiger, unpassender und passender Prüfwert ergeben unterscheidbare Zustände. |
+| [Browser](../e2e/pilot-archive.spec.ts) | Tatsächlichen Download in einem frischen Kontext offline öffnen. Ersten und wiederholten Bericht bytegenau vergleichen. CLI, Sprachwechsel, Gegenproben, schmale Ansicht, Fehlerwechsel und unveränderte Werkstatteingabe prüfen. |
+| [Python-Leser](../scripts/check-archive.py) | Für die [Beispielrückgabe](PILOT_ARCHIVE.md) Schema, Quelldateien, externen Plan, Inhaltsverzeichnis und Prüfwert separat abgleichen. Bericht aus Regeln, Belegen und Zeitpunkten erneut zusammensetzen. |

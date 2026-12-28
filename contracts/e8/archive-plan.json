@@ -1,0 +1,70 @@
+{
+  "profile": "orion-archive/1",
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "pinned": [
+    {
+      "name": "trace.json",
+      "size": 8170,
+      "sha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be"
+    },
+    {
+      "name": "controller.txt",
+      "size": 175,
+      "sha256": "33d1055a6ccd828afc7eeb6c4af8ef457234307b804ebb160fac127ea366d204"
+    },
+    {
+      "name": "engine.a2l",
+      "size": 1382,
+      "sha256": "816b5b6f45e465d22fa9e558d3eaa30ee8949f6fccf6288f34a015da9f787b02"
+    },
+    {
+      "name": "winter.cdfx",
+      "size": 3218,
+      "sha256": "4bb816073dfa84be32794e1df8937482a81be30511dd40581b0fe56556e4fb3b"
+    },
+    {
+      "name": "return.cdfx",
+      "size": 3218,
+      "sha256": "e9cd64a90dd2af1a0fcb5bb49eb4fa224b6a8fed909fb6f4b3dd6de813a1a45a"
+    },
+    {
+      "name": "change-plan.json",
+      "size": 1833,
+      "sha256": "b185be9483705c9a742b39e1bd95de039915a286db4ed87ff658435e20c0506e"
+    },
+    {
+      "name": "qualification-kit.json",
+      "size": 14088,
+      "sha256": "5f18744e13216b9789ae9b8f80bed0abdfffeb0d2a779ed948d54272ef50a308"
+    },
+    {
+      "name": "qualification-plan.json",
+      "size": 2435,
+      "sha256": "543389bc1330780a895d338c31f0cf0dbbe11995d45df85048fbafbdede0a5b8"
+    },
+    {
+      "name": "handoff-plan.json",
+      "size": 3004,
+      "sha256": "d30c090f369ed0df923ec9db5d6965a1a69fcd63b860a5d2faad939d710d1d7f"
+    },
+    {
+      "name": "handoff-records.json",
+      "size": 3479,
+      "sha256": "b0129c71d35db5073facc23def0ccd6b2107ff7da032a0e1d9589e325eb2d722"
+    }
+  ],
+  "generated": [
+    "pilot-handoff.json",
+    "pilot-handoff-report.json"
+  ]
+}
