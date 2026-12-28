@@ -358,14 +358,14 @@ function Detail({ id }: { id: string }) {
   )
 }
 
-export function Tasks({ projectWide = false }: { projectWide?: boolean }) {
+export function Tasks({ projectWide = false, focus }: { projectWide?: boolean; focus?: string }) {
   const { tr, roles } = useI18n()
   const { groupName } = useSampleLabels()
 
   const { v, user, tip, busy, taskLink } = useWorkspace()
   const [creating, begin] = useState(false),
-    [selected, pick] = useState(taskLink?.id ?? '')
-  const [project, scope] = useState(projectWide),
+    [selected, pick] = useState(focus ?? taskLink?.id ?? '')
+  const [project, scope] = useState(projectWide || !!focus),
     [mine, limit] = useState(false)
   const [status, filter] = useState<keyof typeof filters>(projectWide ? 'active' : 'all'),
     [search, find] = useState(''),

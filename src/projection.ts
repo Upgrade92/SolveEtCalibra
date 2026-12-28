@@ -2,6 +2,8 @@ import { canWrite, head, inspect, regulated, schema, tip, type Event, type Proje
 import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
 import { benchAllows, benchStatus } from './bench'
 import { check } from './image'
+import { searchWorkspace, type SearchQuery } from './workspace-search'
+import type { ProjectEntry } from './projects'
 import { actions, isExampleSource } from './reports'
 import { sampleLabels, translatedNote } from './i18n/samples'
 import { englishActions } from './i18n/actions'
@@ -190,8 +192,10 @@ export function projectView(p: Project, v: string, storage: string) {
       first: catalogue({}),
     }
   }
-  function events(search: string) {
+  function events(search: string, exact = false) {
     const q = search.toLowerCase()
+    if (exact) return p.log.filter((e) => e.hash === q)
+    const reports = new Map(Object.values(p.bench?.reports ?? {}).map((r) => [r.event, r]))
     return p.log
       .filter(
         (e) =>
@@ -201,6 +205,8 @@ export function projectView(p: Project, v: string, storage: string) {
             translatedNote(e),
             e.user,
             e.hash,
+            reports.get(e.hash)?.id,
+            reports.get(e.hash)?.digest,
             actions[e.cmd.kind],
             englishActions[actions[e.cmd.kind]],
             'id' in e.cmd ? e.cmd.id : '',
@@ -229,6 +235,10 @@ export function projectView(p: Project, v: string, storage: string) {
   }
   return {
     view,
+    workspaceSearch: (
+      q: SearchQuery,
+      projects: { entry: ProjectEntry; list: () => Promise<ProjectEntry[]> },
+    ) => searchWorkspace(p, index, events, projects, q),
     catalogue,
     analysis,
     s,
@@ -243,12 +253,12 @@ export function projectView(p: Project, v: string, storage: string) {
     history(key: string, offset: number) {
       return page(Array.from(updates(param(key))), offset)
     },
-    audit(search: string, offset: number) {
-      const batch = page(events(search), offset)
+    audit(search: string, offset: number, exact = false) {
+      const batch = page(events(search, exact), offset)
       return { ...batch, items: batch.items.map(summary) }
     },
-    print(search: string) {
-      return events(search).map((e) => ({ ...summary(e), evidence: evidence(e) }))
+    print(search: string, exact = false) {
+      return events(search, exact).map((e) => ({ ...summary(e), evidence: evidence(e) }))
     },
     evidence(hash: string) {
       const e = p.log.find((e) => e.hash === hash)

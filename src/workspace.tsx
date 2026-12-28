@@ -54,7 +54,8 @@ export function request<R extends WorkerRequest>(request: R): Promise<Replies[R[
   })
 }
 export type Page = import('./workspace-home').WorkPage
-export type Modal = 'Projekte' | 'Projektimport' | 'Import' | 'Export' | 'Datenschutz' | null
+export type Modal =
+  'Suche' | 'Projekte' | 'Projektimport' | 'Import' | 'Export' | 'Datenschutz' | null
 export type TaskLink = { id: string; group: string; v: string }
 type Workspace = View & {
   user: User
@@ -116,7 +117,7 @@ type PageQuery =
   | { op: 'revisions'; variant: string }
   | { op: 'review' | 'warnings' }
   | { op: 'history'; key: string }
-  | { op: 'audit'; search: string }
+  | { op: 'audit'; search: string; exact?: boolean }
   | { op: 'changes'; ticket: number }
   | { op: 'keys'; source: 'assigned' | 'all'; search: string }
 export function usePages<Q extends PageQuery>(query: Q, caption: string) {

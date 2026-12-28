@@ -100,10 +100,18 @@ export function Keys({ source, ...props }: Selection & { source: 'assigned' | 'a
   const { items, more } = usePages({ op: 'keys', source, search: query }, tr('Weitere Parameter'))
   return <Options {...props} options={items} query={query} change={change} search more={more} />
 }
-function EventRow({ row: e, printed }: { row: AuditRow; printed?: string }) {
+function EventRow({
+  row: e,
+  printed,
+  expand = false,
+}: {
+  row: AuditRow
+  printed?: string
+  expand?: boolean
+}) {
   const { tr, stamp, roles, language, displayNote } = useI18n()
 
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(expand)
   const evidence = useRead(
     open && printed === undefined ? { op: 'evidence', hash: e.hash } : undefined,
   )
@@ -144,14 +152,16 @@ function EventRow({ row: e, printed }: { row: AuditRow; printed?: string }) {
     </details>
   )
 }
-export function Audit() {
+export function Audit({ initialHash = '' }: { initialHash?: string }) {
   const { tr } = useI18n()
 
   const { name } = useWorkspace()
-  const [search, setSearch] = useState(''),
+  const [search, setSearch] = useState(initialHash),
     [printing, setPrinting] = useState(false)
-  const { items, total, more } = usePages({ op: 'audit', search }, tr('Weitere Ereignisse'))
-  const all = useRead(printing ? { op: 'print', search } : undefined)
+  // A referenced hash in a later comment must not become a second receipt.
+  const exact = !!initialHash && search === initialHash
+  const { items, total, more } = usePages({ op: 'audit', search, exact }, tr('Weitere Ereignisse'))
+  const all = useRead(printing ? { op: 'print', search, exact } : undefined)
   useEffect(() => {
     if (!all) return
     const frame = requestAnimationFrame(() => {
@@ -189,7 +199,7 @@ export function Audit() {
       </div>
       {all
         ? all.map((e) => <EventRow key={'print' + e.hash} row={e} printed={e.evidence} />)
-        : items.map((e) => <EventRow key={e.hash} row={e} />)}
+        : items.map((e) => <EventRow key={e.hash} row={e} expand={e.hash === initialHash} />)}
       {!printing && more}
     </div>
   )

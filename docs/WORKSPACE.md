@@ -4,6 +4,25 @@
 
 Oben stehen das aktive Projekt, die Variante, das Steuergerät und die Parameterzahl. Beim ersten Start ist das Beispiel Orion GT geladen. Prüfe diese Angaben, bevor du Werte bearbeitest. Über **Projekte** wählst du eine lokale Kopie. **Import** öffnet die Dateiauswahl und die zugehörigen Prüfungen.
 
+## Werkstatt durchsuchen
+
+Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ + K**. Die Suche ist am Arbeitsplatz und in den Fachansichten verfügbar. Im Dialog siehst du das aktuelle Projekt, die Variante und die xCU. Über **DE | EN** kannst du die Sprache bei laufender Suche umschalten.
+
+1. Suche in **Orion GT → Basis** nach `StartSpeed`, `Startdrehzahl` oder `Cranking speed`. Alle drei führen zum selben Parameter. **Im Editor öffnen** springt auf die richtige Katalogseite.
+2. Suche nach `CR-291`. Unter **Synthetische Beispiele** findest du den Referenzfall. Gibt es im Projekt einen lokalen Auftrag mit diesem Namen, erscheint er gesondert unter **Aufträge**. Ein Journaleintrag dazu steht unter **Nachweise**. Die Treffer sind unabhängig voneinander.
+3. Grenze die Suche über die Bereichstasten ein. Pro lokaler Gruppe siehst du zunächst bis zu vier Treffer. Mit **Alle zeigen**, **Weiter** und **Zurück** blätterst du innerhalb der Gruppe.
+4. Mit **↑** und **↓** wählst du einen Treffer, mit **Eingabe** öffnest du ihn. Bei genau einem Treffer genügt **Eingabe** im Suchfeld. Bei mehreren setzt die erste Eingabetaste nur den Fokus auf den ersten Treffer. **Escape** schließt die Suche und gibt den Fokus zurück.
+
+| Bereich | Was wird durchsucht? | Was passiert nach der Auswahl? |
+| --- | --- | --- |
+| Parameter | Aktive Variante, ID, A2L-Titel, Gruppe und Hex-Adresse. Das mitgelieferte Beispiel hat zusätzlich englische Anzeigenamen. | Der Editor zeigt den ausgewählten Parameter. Wenn er bereits in Bearbeitung ist, bleibt der Entwurf sichtbar. |
+| Lokale Projekte | ID und Katalogname. Im geöffneten Projekt zusätzlich der Projektname. | Das aktive Projekt führt in die Übersicht. Andere Einträge öffnen im neuen Tab. Der Eintrag allein bestätigt keine erfolgreiche Wiederherstellung. |
+| Aufträge | ID, Titel, Gruppe und Variante aller Aufgaben im aktiven Projekt, einschließlich abgeschlossener Aufgaben. | Die Aufgabenliste zeigt den gewählten Auftrag projektweit. Die aktive Variante und die Rolle bleiben erhalten. |
+| Nachweise | Lokales Journal, unter anderem Ereignisse, Kommentare, IDs und SHA-256. Gebundene Prüfstandsberichte sind über ihre Kennung und ihren Prüfwert auffindbar. | Der gewählte Beleg wird im Audit-Log aufgeklappt. Auch der Druck bezieht sich auf diesen Hash. Eine geänderte Suchanfrage wechselt wieder zur Volltextsuche. |
+| Beispiele | Die zwölf festen Einstiege in Winterversuch und E6 bis E8 mit deutschen und englischen Titeln sowie ausgewählten Beispiel-IDs. | Der getrennte Tab übernimmt die Sprache. Er erhält weder die Suchanfrage noch den lokalen Projektverweis. |
+
+**Entwürfe erhalten.** Kehr mit **Zurück zu …** schrittweise zum Ausgangsformular zurück. Das funktioniert auch über mehrere Suchtreffer hinweg. Eine normale Bereichswahl über die Seitenleiste beendet diese Folge. Speichere vor einem Wechsel von Variante, Projekt oder Revision und vor einem Neuladen. Eine Suche speichert keine Entwürfe auf dem Datenträger und ändert keinen Freigabestatus.
+
 ## Drei Wege durch die Werkstatt
 
 ### Warum ist eine Variante gesperrt?

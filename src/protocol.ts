@@ -1,4 +1,5 @@
 import type { benchStatus, BenchReason } from './bench'
+import type { SearchQuery, SearchGroup } from './workspace-search'
 import type { SeriesPage } from './variantSeries'
 import type { SeriesVersion } from './seriesPolicy'
 import type { ProjectEntry } from './projects'
@@ -117,6 +118,7 @@ export const peerSize = 12
 export const templateSize = 12
 export const taskSize = 12
 export type Read =
+  | ({ op: 'workspaceSearch' } & SearchQuery)
   | { op: 'seriesExample' }
   | { op: 'seriesField'; id: string; version: number; key: string }
   | { op: 'benchStatus' }
@@ -152,8 +154,8 @@ export type Read =
   | { op: 'verbal'; key: string; input: number | string }
   | { op: 'convert'; key: string; raw: number }
   | { op: 'history'; key: string; offset: number }
-  | { op: 'audit'; search: string; offset: number }
-  | { op: 'print'; search: string }
+  | { op: 'audit'; search: string; offset: number; exact?: boolean }
+  | { op: 'print'; search: string; exact?: boolean }
   | { op: 'evidence'; hash: string }
   | { op: 'review' | 'warnings'; offset: number }
   | { op: 'merge'; other: string; offset: number }
@@ -184,6 +186,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   benchStatus: ReturnType<typeof benchStatus> | null
   seriesRules: SeriesVersion[]
   seriesPreview: SeriesPage
+  workspaceSearch: SearchGroup[]
   projects: ProjectEntry[]
   createProject: ProjectEntry
   recoverProject: ProjectEntry

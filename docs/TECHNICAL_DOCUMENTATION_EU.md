@@ -140,3 +140,9 @@ Ein zweites Browserprofil kann den Befund wiederholen. Beide Sitzungen verwenden
 Der [Arbeitsplatz](WORKSPACE.md) zeigt Projekt, Variante und Steuergerät an. Statuszahlen und Aufgaben beziehen sich auf das aktive Projekt. Demonstrationen und Vertragsprüfungen öffnen synthetische Beispiele in getrennten Tabs. Das begrenzt die Verwechslung eines Beispielbefunds mit einer fachlichen Freigabe. Die lokale Rollenwahl und die Verantwortung für eine externe Sicherung bleiben unverändert.
 
 Der Browser kann unter `SolveEtCalibra.lastArea.v1.<Projektkennung>` den Namen des zuletzt gewählten Bereichs speichern. Eingaben im Editor sind davon ausgenommen. Ungespeicherte Eingaben können beim Neuladen, Schließen oder Kontextwechsel verloren gehen. Die [lokalen Prüfungen](VALIDATION.md) decken ausgewählte Tastaturwege und Bildschirmbreiten ab. Eine vollständige Bewertung der Barrierefreiheit und eine unabhängige Abnahme durch Fachanwender stehen aus.
+
+## UX.02 · Grenzen der Suche
+
+Die [Suche](WORKSPACE.md#werkstatt-durchsuchen) arbeitet im lokalen Browser. Parameter stammen aus der aktiven Variante. Aufträge und Journalbelege können sich auf andere Varianten desselben Projekts beziehen. Weitere Projekte erscheinen mit ihren Katalogdaten. Ein Treffer bestätigt weder die Verfügbarkeit einer Projektdatei noch die Gültigkeit einer Freigabe. Ein historischer Bericht und sein späterer Widerruf sind getrennte Ereignisse.
+
+Die Anwendung schreibt Suchtext und Suchverlauf weder in die Projektdatei noch in die URL oder einen dauerhaften Suchindex. Das Öffnen eines anderen Projekts erfolgt in einem separaten Tab unter der lokalen Projektadresse. Suchergebnisse können vertrauliche Kennungen enthalten. Bei einer Vorführung sind die sichtbaren Projektdaten entsprechend zu berücksichtigen. Aus einem erfolgreichen Tastaturtest folgt keine Bewertung der gesamten Anwendung nach WCAG.

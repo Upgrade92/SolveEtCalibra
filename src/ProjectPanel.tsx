@@ -14,12 +14,12 @@ import { describe, Dialog, request, short, useRead, useWorkspace } from './works
 import { primary, type ProjectEntry } from './projects'
 import './projects.css'
 
-const address = (id: string) =>
+export const projectAddress = (id: string) =>
   id === primary.id ? './?view=editor' : './#project=' + encodeURIComponent(id)
 
 export function switchProject(id: string) {
   // A fresh worker and React tree prevent drafts or tickets crossing identical journal heads.
-  history.replaceState(null, '', address(id))
+  history.replaceState(null, '', projectAddress(id))
   location.reload()
 }
 
@@ -65,7 +65,7 @@ export function Destination({
         )}
       </p>
       <div className="project-actions">
-        <a href={linkTo(address(entry.id))} rel="noopener noreferrer" target="_blank">
+        <a href={linkTo(projectAddress(entry.id))} rel="noopener noreferrer" target="_blank">
           <ExternalLink />
           {tr('In neuem Tab öffnen')}
         </a>

@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `UX.02 tests/workspace-search.test.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `UX.03 e2e/accessibility.spec.ts`
 
-**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Als Nächstes folgt die kontextbezogene Suche. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
+**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Als Nächstes folgt die vertiefte Prüfung der Zugänglichkeit. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
 ## Protokoll
 
@@ -183,3 +183,5 @@
 - **P4.33** E8 · Das [Pilotarchiv](docs/PILOT_ARCHIVE.md) verbindet zwölf Dateien mit dem Auftrag `CR-291`. Eine zweite Sitzung wiederholt die Übergabe offline. Auch bei 12/12 und 6/6 bleibt eine offene Abweichung sichtbar. 132 vertauschte Berichte und 132 unpassende Prüfwerte erkannt. 616 Tests einschließlich 388 Vertragsfällen, Build, zweiter Leser und 103 Browserfälle bestanden. [Prüfprotokoll](docs/VALIDATION.md). Als Nächstes ist eine synthetische Betriebsprobe mit Rücknahme eines fehlgeschlagenen Updates vorgeschlagen.
 
 - **UX.01** Der neue [Arbeitsplatz](docs/WORKSPACE.md) zeigt Projekt, Variante, Steuergerät, offene Aufgaben und die jüngsten Journaleinträge. Sechs Bereiche führen zur Fachansicht oder zu getrennten Beispielen. Das Pilotarchiv ist direkt erreichbar. Die Rückkehr in den Editor erhält den laufenden Entwurf im Tab bei gleichem Bearbeitungskontext. Direkte Projektlinks, `?view=editor` und alle Übungsrouten bleiben erhalten. [Tests](tests/workspace-home.test.ts) · [Browserabläufe](e2e/workspace-home.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).
+
+- **UX.02** Die [übergreifende Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) öffnet gezielt Parameter, Aufträge und Belege. Die Rückkehr erhält laufende Eingaben. Katalogangaben anderer Projekte und synthetische Beispiele bleiben getrennt. Der gezielte Belegaufruf und sein Ausdruck verwenden den vollständigen Ereignishash. [Modultests](tests/workspace-search.test.ts) · [Browserfälle](e2e/workspace-search.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).

@@ -287,3 +287,11 @@ Die zulässige Prüfbasis ist das Profil `orion-kit/1` des [Prüfplans](../contr
 - Die Zahl offener Aufgaben ist `open + doing + review + escalated` über das gesamte aktive Projekt. Dieselbe Menge liefert `tasks` mit `project=true` und `status=active` vor der Seitenauswahl. `done` und `cancelled` sind ausgeschlossen.
 - Die Anzeige des Arbeitsplatzes erzeugt keinen fachlichen Schreibvorgang. Ein Sprachwechsel lässt Parameter-IDs, gespeicherte Werte, Revisionshashes und den laufenden Entwurf unverändert. Eingaben aus einem anderen Bearbeitungskontext dürfen niemals als aktueller Entwurf erscheinen.
 - Das Menü im geschlossenen Zustand darf keine unsichtbaren Tastaturziele anbieten. Der Sprung zum Inhalt lässt die Projektadresse unverändert.
+
+## UX.02 · Suchergebnisse und Gültigkeit
+
+- `workspaceSearch` ist eine Leseoperation im geöffneten Projekt. Abweichungen von aktiver Variante oder Journalspitze ergeben `STALE`. Im isolierten Winterversuch ist der Zugriff auf den Projektkatalog gesperrt.
+- Der Suchtext enthält nach dem Trimmen mindestens ein Zeichen und vor dem Trimmen höchstens 160 UTF-16-Codeeinheiten. Ein unbekannter Bereich oder eine negative oder nicht ganzzahlige Seitenposition ist ungültig. Eine positive Position benötigt einen gewählten Bereich.
+- Die Ergebnisgruppen behalten ihre Herkunft. Exakte Kennungen stehen innerhalb der Gruppe vor Präfixen und übrigen Teiltreffern. Katalogpositionen beziehen sich auf die vollständige unsortierte Parameterliste der aktiven Variante. Die Trefferseite kann von der Editorseite abweichen.
+- Eine Texteingabe öffnet kein Ziel. Bei mehreren Treffern ist eine Auswahl erforderlich. Synthetische Ziele übernehmen keine lokalen Projektkennungen. Fremde Projekte dürfen erst nach expliziter Auswahl in einem eigenen Tab geöffnet werden.
+- Ein gezielt ausgewählter Beleg ist durch den gesamten Ereignishash bestimmt. Anzeige und Druck verwenden dieselbe Gleichheitsprüfung. Ein Kommentar, der den Hash nur zitiert, gehört weiterhin zur Volltextsuche.

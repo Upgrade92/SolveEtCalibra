@@ -486,11 +486,11 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
   const data = initial ? first : (loaded ?? previous ?? first)
   const { rows: visible, detail: current, total, offset: start } = data
   const size = pageSize
-  const scroll = useRef(false)
+  const scroll = useRef(!!saved?.selected)
   useEffect(() => {
     if (!waiting && current && scroll.current && current.key === selected) {
       scroll.current = false
-      document.querySelector('.detail')?.scrollIntoView({ block: 'start' })
+      document.querySelector('.ws-tool:not([hidden]) .detail')?.scrollIntoView({ block: 'start' })
     }
   }, [current, selected, waiting])
   const reset = () => {

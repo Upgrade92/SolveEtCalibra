@@ -317,6 +317,9 @@ export function createSession(
       case 'open':
         check(r.projectId === undefined || r.projectId === projects?.entry.id, 'STALE')
         return viewOf(active)
+      case 'workspaceSearch':
+        check(projects, 'FORBIDDEN')
+        return active.workspaceSearch(r, projects)
       case 'projects':
         check(projects, 'FORBIDDEN')
         return projects.list()
@@ -490,9 +493,9 @@ export function createSession(
       case 'warnings':
         return active.warnings(r.offset)
       case 'audit':
-        return active.audit(r.search, r.offset)
+        return active.audit(r.search, r.offset, r.exact)
       case 'print':
-        return active.print(r.search)
+        return active.print(r.search, r.exact)
       case 'evidence':
         return active.evidence(r.hash)
       case 'permissions':

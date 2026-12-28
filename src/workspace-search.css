@@ -1,0 +1,406 @@
+/* Header entry stays available in both the workspace and the compact editor. */
+.shell header .finder-toggle {
+  background: #f6f9fc;
+  color: #40556d;
+  padding: 0 10px;
+  min-height: 36px;
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 9px;
+}
+.shell header .finder-toggle:hover {
+  border-color: #087a70;
+  color: #00665d;
+}
+.shell header .finder-toggle + .ws-import,
+.shell header .finder-toggle + .language-switch {
+  margin-left: 0;
+}
+.finder-toggle svg,
+.finder-input svg {
+  color: #006f63;
+}
+.finder-toggle span {
+  text-align: left;
+  min-width: 76px;
+}
+.finder-toggle kbd,
+.finder-foot kbd {
+  padding: 3px 6px;
+  font:
+    500 11px/1.1 'IBM Plex Mono',
+    monospace;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid #d5dfe8;
+  color: #4e6178;
+  white-space: nowrap;
+}
+.finder-back {
+  margin: 0 0 15px;
+  color: #00685e;
+}
+dialog.finder {
+  width: min(680px, 95vw);
+  margin: min(10vh, 84px) auto auto;
+  max-height: 84dvh;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px #09233f4a;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.finder[open] {
+  display: flex;
+  flex-direction: column;
+}
+.finder-top,
+.finder-input,
+.finder-scope,
+.finder-context,
+.finder-foot,
+.finder-pages,
+.finder-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+.finder-top {
+  padding: 16px 21px 12px;
+}
+.finder-top h2 {
+  margin-right: auto;
+  font-size: 19px;
+}
+.finder-input {
+  position: relative;
+  margin: 0 22px;
+}
+.finder-input svg {
+  position: absolute;
+  left: 15px;
+  width: 19px;
+  height: 19px;
+}
+.finder-input input {
+  margin: 0;
+  padding: 12px 14px 12px 44px;
+  font-size: 16px;
+  border-color: #94a9bb;
+  border-radius: 10px;
+}
+.finder-input input:focus {
+  border-color: #007568;
+  box-shadow: 0 0 0 3px #d4efeb;
+  outline: none;
+}
+.finder-input input::placeholder {
+  color: #5d7186;
+}
+.finder-scope {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 14px 21px 12px;
+}
+.finder-scope button,
+.finder-body h3 button {
+  background: white;
+  border: none;
+  box-shadow: none;
+  padding: 0 8px;
+  min-height: 30px;
+  font-size: 12px;
+  color: #435871;
+}
+.finder-scope button[aria-pressed='true'],
+.finder-scope button[aria-pressed='true']:hover {
+  color: white;
+  background: #066c61;
+}
+.finder-context {
+  padding: 8px 23px;
+  color: #485f77;
+  background: #f5f8fc;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  border-block: 1px solid var(--line);
+}
+.finder-context svg,
+.finder-action svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.finder-body {
+  overflow: auto;
+  min-height: 132px;
+  padding: 6px 12px 13px;
+  scroll-padding: 8px;
+}
+.finder-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #50647c;
+  min-height: 36px;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.finder-body h3 span {
+  background: #ecf1f6;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.finder-body h3 button {
+  margin-left: auto;
+  color: #00675e;
+}
+.finder-body section + section {
+  margin-top: 7px;
+  border-top: 1px solid #e2e8ef;
+  padding-top: 5px;
+}
+.finder-body .finder-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: flex-start;
+  background: white;
+  line-height: 1.45;
+  box-shadow: none;
+  gap: 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.finder-body .finder-row:hover,
+.finder-body .finder-row:focus-visible {
+  background: #effaf8;
+  border-color: #b5dfd9;
+}
+.finder-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: #007367;
+  background: #e4f6f3;
+  border-radius: 9px;
+}
+.finder-symbol svg {
+  width: 18px;
+  height: 18px;
+}
+.finder-examples .finder-symbol {
+  background: #eef1ff;
+  color: #4e51b8;
+}
+.finder-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.finder-text small {
+  font-size: 12px;
+  font-weight: 450;
+  color: #50657d;
+}
+.finder-action {
+  margin-left: auto;
+  justify-content: flex-end;
+  color: #006b5f;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+}
+.finder-pages {
+  font-size: 12px;
+  padding: 9px 10px 0;
+  justify-content: space-between;
+}
+.finder-hints {
+  padding: 18px 10px;
+  color: #435871;
+  font-size: 13px;
+}
+.finder-hints p {
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.55;
+}
+.finder-hints h3 {
+  padding-inline: 0;
+  color: var(--ink);
+}
+.finder-hints div {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.finder-hints button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 12px;
+  min-height: 32px;
+}
+.finder-hints svg {
+  width: 14px;
+  color: #006f63;
+}
+.finder-foot {
+  padding: 12px 22px;
+  font-size: 12px;
+  color: #435871;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+}
+.finder-foot kbd:not(:first-child) {
+  margin-left: 9px;
+}
+@media (max-width: 1190px) {
+  .shell:not(.ws-home) .finder-toggle span,
+  .shell:not(.ws-home) .finder-toggle kbd {
+    display: none;
+  }
+}
+@media (max-width: 825px) {
+  .finder-toggle span,
+  .finder-toggle kbd {
+    display: none;
+  }
+  .shell header .finder-toggle {
+    padding: 0;
+    width: 34px;
+  }
+}
+@media (max-width: 600px) {
+  dialog.finder {
+    margin: 3dvh auto auto;
+    max-height: 94dvh;
+    border-radius: 13px;
+  }
+  .finder-top {
+    padding: 11px 12px;
+  }
+  .finder-top h2 {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .finder-input {
+    margin: 0 12px;
+  }
+  .finder-input input {
+    padding: 10px 6px 10px 32px;
+    font-size: 14px;
+  }
+  .finder-input svg {
+    left: 9px;
+    width: 16px;
+  }
+  .finder-scope {
+    padding: 10px 11px;
+    gap: 4px;
+  }
+  .finder-scope button {
+    padding: 0 7px;
+  }
+  .finder-context {
+    padding: 6px 14px;
+    font-size: 11px;
+  }
+  .finder-body {
+    padding-inline: 7px;
+  }
+  .finder-body .finder-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 9px;
+    padding: 8px;
+  }
+  .finder-symbol {
+    width: 30px;
+    height: 30px;
+  }
+  .finder-action {
+    grid-column: 2;
+    margin: 0;
+    justify-content: flex-start;
+  }
+  .finder-foot {
+    display: none;
+  }
+  .finder-pages button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}
+@media (max-width: 550px) {
+  .shell:not(.ws-home) header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px 9px;
+    height: auto;
+    padding-block: 7px;
+  }
+  .shell:not(.ws-home) header > div:first-child {
+    grid-column: 1/-1;
+  }
+  .shell:not(.ws-home) header .finder-toggle {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .shell:not(.ws-home) header .language-switch {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .shell:not(.ws-home) header .role.selectbox {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .shell:not(.ws-home) header .role.selectbox select {
+    width: auto;
+    max-width: 100%;
+    color: var(--ink);
+    padding: 0 22px 0 35px;
+  }
+}
+@media (max-width: 480px) {
+  .shell.ws-home header .finder-toggle {
+    padding: 0;
+    width: 30px;
+    min-height: 32px;
+  }
+}
+@media (max-width: 375px) {
+  .shell.ws-home header {
+    padding: 0 4px;
+    gap: 3px;
+  }
+  .shell.ws-home header .finder-toggle {
+    border: none;
+    background: none;
+    width: 25px;
+  }
+  .shell.ws-home header > div:first-child {
+    gap: 2px;
+  }
+  .shell.ws-home header h1 {
+    font-size: 15px;
+  }
+}
+@media print {
+  dialog.finder[open],
+  .finder-back {
+    display: none;
+  }
+}

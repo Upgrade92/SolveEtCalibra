@@ -89,9 +89,10 @@
     "P4.31",
     "P4.32",
     "P4.33",
-    "UX.01"
+    "UX.01",
+    "UX.02"
   ],
-  "next_task": "UX.02 tests/workspace-search.test.ts",
+  "next_task": "UX.03 e2e/accessibility.spec.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -102,5 +103,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add a bilingual task-based workspace and preserve calibration drafts"
+  "last_commit_message": "feat: search the active workspace and open scoped results without losing drafts"
 }

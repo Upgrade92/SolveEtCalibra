@@ -1,0 +1,24 @@
+import { english } from './i18n/messages'
+import { destinations, type Destination } from './workspace-home'
+
+// Only fixed guide metadata is searchable. A sample is never merged with a local hit.
+export const exampleTags: Record<Destination, string> = {
+  'Ein Auftrag, zwei Fahrzeugstände': 'CR-291 · BENCH-02 · Serie_01 · Winter_02',
+  Winterversuch: 'Serie_01 · Winter_02 · THM_01 · ECM_01 · TCM_01',
+  Nachweisindex: 'E7 · SUMS · ISO 26262',
+  Pilotversuch: 'E7 · CR-291',
+  Qualifizierungsvorlagen: 'E7 · CR-291 · ISO 26262',
+  Pilotübergabe: 'E8 · CR-291 · OBS-01',
+  Pilotarchiv: 'E8 · CR-291 · OBS-01',
+  'API-Vertrag': 'E6 · REST · OpenAPI',
+  'Antwortfolgen prüfen': 'E6 · API',
+  'Wiederanlauf prüfen': 'E6 · Recovery',
+  'ALM-Ereignisse prüfen': 'E7 · Jira · Codebeamer',
+  'Kalibrierdaten im Rundlauf': 'E7 · CDFX',
+}
+export function searchExamples(term: string) {
+  const q = term.trim().toLowerCase()
+  return (Object.keys(destinations) as Destination[]).filter(
+    (key) => q && [key, english[key], exampleTags[key]].some((s) => s.toLowerCase().includes(q)),
+  )
+}

@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.02 · Übergreifende Suche und kontextabhängige Aktionen
+
+[Anleitung](WORKSPACE.md#werkstatt-durchsuchen) · [Modultests](../tests/workspace-search.test.ts) · [Browserfälle](../e2e/workspace-search.spec.ts) · [Produktplan](PRODUCT_ROADMAP.md)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 629 von 629 Fällen in 41 Dateien bestanden. Acht neue Fälle für Suche, Projektgrenzen und Nachweiszuordnung. |
+| `npm run check:contract -- --maxWorkers=2` | Die 388 Vertragsfälle in elf Dateien sind Bestandteil der Gesamtsuite und bestanden auch separat. |
+| `npm run build` | TypeScript, Vite, Offline-Dateien und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 117 von 117 Browserfällen bestanden. Sieben neue Fälle für Suche, Abbruch, Rückkehr, Projekte, Aufträge, Nachweise, Tastatur, Sprache und Offline-Betrieb. |
+| Darstellung | Auf Deutsch und Englisch wurden Arbeitsplatz, Suche nach `CR-291` und Fachansicht bei je 24 Breiten von 320 bis 1440 CSS-Pixeln auf horizontalen Überlauf geprüft. Alle 144 Kombinationen blieben innerhalb der Seitenbreite. |
+| Unabhängige Gegenproben | Die neun Python-Prüfer von E6 bis E8 sowie die Byte- und Adressvergleiche für HEX und S-Record bestanden. Formatierung, lokale Verweise, SQLite-DDL, Fremdschlüssel und die Zuordnung aller acht Invarianten in vier Dokumenten geprüft. |
+
+**Gezielter Belegaufruf.** In einem späteren Kommentar wurde der vollständige SHA-256-Wert eines älteren Ereignisses zitiert. Die anfängliche Volltextabfrage lieferte beide Stellen. Mit der gezielten Auswahl erhalten Audit-Log und Druck genau das angeforderte Ereignis. Eine unabhängige Volltextsuche liefert weiter beide Treffer. Ein Prüfstandsbericht ist über Berichts-ID und Dateiprüfwert auffindbar. Sein späterer Widerruf bleibt ein eigenes Ereignis.
+
+**Entwürfe und Tastatur.** Die erneute Auswahl des gerade bearbeiteten Parameters zeigte zunächst den gespeicherten Wert in einer zweiten Ansicht. Die Suche verwendet jetzt die bereits geöffnete Eingabe. Zwei Entwürfe blieben bei der Rückkehr über einen Beleg und zwei Parameteransichten getrennt. Auch ein angefangener Auftrag blieb erhalten. Chromium leerte bei Escape zunächst nur das Suchfeld. Jetzt schließt ein Tastendruck den Dialog und gibt den Fokus zurück. Bei der Adresssuche `0x` stehen `FuelPressure` auf Trefferseite zwei und `FanStart` auf Seite drei. Die Gegenprobe prüft beide Seiten.
+
+**Zusatzversuch mit 50.000 Einträgen.** Für eine lokale Browsermessung wurde der A2L-Block aus [scripts/measure.mjs](../scripts/measure.mjs) mit `MATRIX_DIM 50000` als Variante `Test50000` geladen. Die Anfrage `Probe` lieferte eine Gesamtzahl von 50.000 und vier sichtbare Zeilen. `T[49999]` lieferte genau einen Treffer mit Editorposition 49.992 am Seitenanfang. Der Editor zeigte `T[49999]`, die Rückkehr wieder `T[0]`. Die als UTF-8-JSON gemessenen Antwortinhalte des Workers umfassten 378 und 133 Bytes. Diese Einzelmessung erfasst weder den Speicherbedarf des Workers noch Netzwerkverkehr oder eine Laufzeitgarantie.
+
+Die Ergebnisse gelten für die synthetischen Testdaten in Chromium. Die eigenständige Prüfung mit assistiven Technologien folgt in UX.03.
+
 ## UX.01 · Arbeitsplatz und Fachansicht
 
 [Arbeitsplatz](WORKSPACE.md) · [Modultests](../tests/workspace-home.test.ts) · [Browsertests](../e2e/workspace-home.spec.ts) · [Produktplan](PRODUCT_ROADMAP.md)

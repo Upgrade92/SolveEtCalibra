@@ -1,12 +1,15 @@
 import { benchReasons } from './i18n/series'
 import { useI18n, LanguageSwitch } from './i18n'
 import { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
+import { SearchButton, WorkspaceSearch } from './WorkspaceSearch'
+import type { SearchHit } from './workspace-search'
 import { WorkspaceHome, WorkspaceNav } from './WorkspaceHome'
 import { lastAreaKey, resumePage, startsAtHome } from './workspace-home'
 import type { VariantStatus } from './overview'
 import {
   Activity,
   House,
+  ArrowLeft,
   ListChecks,
   ArrowLeftRight,
   LayoutDashboard,
@@ -78,6 +81,14 @@ const nav = {
   'Audit-Log': FileClock,
   Zugriffsrechte: Users,
 }
+const resultPages = {
+  parameter: 'Kalibrierdaten',
+  task: 'Aufgaben',
+  project: 'Projektübersicht',
+  evidence: 'Audit-Log',
+} as const satisfies Record<SearchHit['kind'], Page>
+type Jump = { hit: SearchHit; from: Page | 'Arbeitsplatz'; draft: EditorDraft }
+
 export default function App() {
   const { tr, roles, errorText, linkTo, projectName, originalTitle } = useI18n()
 
@@ -101,7 +112,7 @@ export default function App() {
   const content = useRef<HTMLElement>(null)
   const [alternatives, setAlternatives] = useState<ProjectEntry[]>([])
   const [view, setView] = useState<View>(),
-    [page, setPage] = useState<Page>(() =>
+    [basePage, setPage] = useState<Page>(() =>
       home && projectId
         ? resumePage(projectId, (key) => localStorage.getItem(key))
         : 'Kalibrierdaten',
@@ -115,6 +126,9 @@ export default function App() {
     [updateReady, showUpdate] = useState(false),
     [open, setOpen] = useState(false)
   const [taskLink, link] = useState<TaskLink>()
+  const [jumps, setJumps] = useState<Jump[]>([])
+  const lastJump = jumps.at(-1)
+  const page = lastJump ? resultPages[lastJump.hit.kind] : basePage
   const draft = useMemo<EditorDraft>(() => ({}), [view?.v, view?.hash, taskLink?.id])
   function focusContent() {
     setOpen(false)
@@ -128,10 +142,50 @@ export default function App() {
     setOpen(false)
     requestAnimationFrame(() => menuButton.current?.focus())
   }
+  // Search is a temporary visit. Keep the originating form mounted and its task binding intact.
+  function visitResult(hit: SearchHit) {
+    if (busy || (hit.kind === 'project' && !hit.active)) return
+    const activeDraft = lastJump?.draft ?? draft
+    if (
+      page === 'Kalibrierdaten' &&
+      hit.kind === 'parameter' &&
+      activeDraft.value?.key === hit.id
+    ) {
+      setModal(null)
+      setHome(false)
+      focusContent()
+      return
+    }
+    const resultDraft: EditorDraft =
+      hit.kind === 'parameter'
+        ? {
+            catalogue: {
+              selected: hit.id,
+              offset: hit.offset,
+              query: '',
+              filter: '',
+              sorted: false,
+            },
+          }
+        : {}
+    setJumps((previous) => [
+      ...previous,
+      { hit, from: home ? 'Arbeitsplatz' : page, draft: resultDraft },
+    ])
+    setModal(null)
+    setHome(false)
+    focusContent()
+  }
+  function returnFromSearch() {
+    setJumps((previous) => previous.slice(0, -1))
+    setHome(lastJump?.from === 'Arbeitsplatz')
+    focusContent()
+  }
   function enter(pg: Page, task?: TaskLink, filter?: VariantStatus, allTasks = false) {
+    setJumps([])
     link(task)
     // A dashboard shortcut applies its filter again. Resume keeps the mounted selection.
-    if (home || pg !== page)
+    if (home || lastJump || pg !== page)
       setEntry((previous) => ({ visit: previous.visit + 1, filter, projectTasks: allTasks }))
     setPage(pg)
     setVisited(true)
@@ -150,7 +204,7 @@ export default function App() {
   const openArea = (pg: Page, filter?: VariantStatus) =>
     enter(pg, undefined, filter, pg === 'Aufgaben')
   const resumeArea = () => {
-    if (!visited) go(page)
+    if (!visited && !lastJump) go(page)
     else {
       setHome(false)
       focusContent()
@@ -175,6 +229,14 @@ export default function App() {
     setError('')
     try {
       const next = await request(req)
+      if (lastJump && (view?.tip !== next.tip || view?.v !== next.v)) {
+        // Result positions and editing rights belong to the previous snapshot.
+        setJumps([])
+        setPage(page)
+        setVisited(true)
+        setEntry((e) => ({ visit: e.visit + 1 }))
+        link(undefined)
+      }
       if (req.op === 'select') link(undefined)
       setView(next)
       setModal(null)
@@ -483,6 +545,7 @@ export default function App() {
                 </>
               )}
             </div>
+            <SearchButton blocked={open || !!modal} />
             {home && (
               <button
                 className="ws-import"
@@ -524,6 +587,12 @@ export default function App() {
             </div>
           </header>
           <main id="content" ref={content} tabIndex={-1}>
+            {!home && lastJump && (
+              <button className="finder-back" onClick={returnFromSearch} disabled={busy}>
+                <ArrowLeft />
+                {tr('Zurück zu')} {tr(lastJump.from)}
+              </button>
+            )}
             {!home && (
               <div className="titlebar">
                 <div>
@@ -602,46 +671,66 @@ export default function App() {
             )}
             {home && (
               <WorkspaceHome
-                resume={visited || page !== 'Kalibrierdaten' ? page : undefined}
+                resume={visited || lastJump || page !== 'Kalibrierdaten' ? page : undefined}
                 resumeArea={resumeArea}
                 openArea={openArea}
               />
             )}
             {visited && (
-              <div className="ws-tool" hidden={home}>
-                {page === 'Projektübersicht' ? (
+              <div className="ws-tool" hidden={home || !!lastJump}>
+                {basePage === 'Projektübersicht' ? (
                   <Overview key={entry.visit} initialStatus={entry.filter} />
-                ) : page === 'Fahrzeug' ? (
+                ) : basePage === 'Fahrzeug' ? (
                   <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
                     <Vehicle />
                   </Suspense>
-                ) : page === 'Variantenserien' || page === 'Aufgaben' || page === 'Vorlagen' ? (
+                ) : basePage === 'Variantenserien' ||
+                  basePage === 'Aufgaben' ||
+                  basePage === 'Vorlagen' ? (
                   <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
-                    {page === 'Variantenserien' ? (
+                    {basePage === 'Variantenserien' ? (
                       <SeriesDesk key={v} />
-                    ) : page === 'Aufgaben' ? (
+                    ) : basePage === 'Aufgaben' ? (
                       <Tasks key={entry.visit} projectWide={entry.projectTasks} />
                     ) : (
                       <TemplateLibrary />
                     )}
                   </Suspense>
-                ) : page === 'Vergleich' ? (
+                ) : basePage === 'Vergleich' ? (
                   <Comparison key={v + view.tip} />
-                ) : page === 'Kalibrierdaten' ? (
+                ) : basePage === 'Kalibrierdaten' ? (
                   <>
                     <Workbench key={v + a.schema} draft={draft} />
                     <DemoIndex />
                   </>
-                ) : page === 'Audit-Log' ? (
+                ) : basePage === 'Audit-Log' ? (
                   <Audit key={view.tip} />
                 ) : (
-                  <Workflow key={v + page + user + view.tip} page={page} />
+                  <Workflow key={v + basePage + user + view.tip} page={basePage} />
                 )}
               </div>
             )}
+            {jumps.map(({ hit, draft }, i) => (
+              <div key={i} className="ws-tool" hidden={home || i !== jumps.length - 1}>
+                <Context.Provider value={{ ...context, taskLink: undefined }}>
+                  <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+                    {hit.kind === 'parameter' ? (
+                      <Workbench draft={draft} />
+                    ) : hit.kind === 'task' ? (
+                      <Tasks focus={hit.id} />
+                    ) : hit.kind === 'evidence' ? (
+                      <Audit initialHash={hit.id} />
+                    ) : (
+                      <Overview />
+                    )}
+                  </Suspense>
+                </Context.Provider>
+              </div>
+            ))}
             <SourceLinks contract={!home} />
           </main>
         </div>
+        {modal === 'Suche' && <WorkspaceSearch open={visitResult} />}
         {modal === 'Datenschutz' && (
           <Dialog title={tr('Daten & Datenschutz')}>
             <div className="info">
