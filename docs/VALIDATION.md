@@ -1,6 +1,29 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 27.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## P4.31 · E7 Qualifizierungsvorlagen für den Pilotfall
+
+[Vorlagen öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=de) · [Prüfplan und Anleitung](QUALIFICATION_KIT.md) · [Grenzen des Betreiberpiloten](OEM_PILOT.md)
+
+| Prüfung | Lokaler Befund am 28.12.2026 |
+| --- | --- |
+| `npm run check:contract` | 318 von 318 Fällen in neun Dateien bestanden, darunter [42 neue Tests](../tests/qualification-kit.test.ts). |
+| `npm test` | 546 von 546 Fällen in 37 Dateien im getrennten Gesamtlauf mit `npm test -- --maxWorkers=1` bestanden. |
+| `npm run --silent check:kit -- …` | [Beispiel](../examples/e7/qualification-kit.json) vollständig mit 7/7 und Exitcode 0. [Leere Vorlage](../examples/e7/qualification-template.json) mit Exitcode 2, fehlendes Dateiargument mit Exitcode 1. |
+| `python3 scripts/check-kit.py` | Der [zweite Leser](../scripts/check-kit.py) rekonstruiert für sieben Prüfpaare alle 14 Beobachtungen und bestätigt die Prüfsummen von Eingaben und Ergebnissen ohne den TypeScript-Prüfer. |
+| Frühere Profile | E4 mit HEX und S-Record sowie die Python-Prüfer für E6, ALM, Austausch, Nachweisindex, Änderungsauftrag und Pilotübung bestanden. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX 1.5 mit 135 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e` | 91 von 91 Browserfällen auf dem Produktionsbuild bestanden, davon [sechs neue](../e2e/qualification-kit.spec.ts). |
+| Struktur | Prettier für die geänderten Programmdateien, acht Invarianten in vier Dokumenten, lokale Verweise, SQLite-DDL, Fremdschlüssel und `git diff --check` bestanden. |
+
+**Gegenproben.** Für jede der sieben Anforderungen wurde einzeln die Analyse entfernt, der Beleg entfernt, ein fremder Beleg zugeordnet, die Gegenprobe als bestanden eingetragen oder die Prüfsumme des Kontrollberichts ersetzt. Alle 35 Veränderungen stoppten das Paket. Genau die betroffene Zeile fiel aus, sechs blieben prüfbar. Bei `REQ-07` scheitert auch der richtige Code `REVOKED` mit dem falschen Bericht `BENCH-01` anstelle von `BENCH-02`.
+
+**Änderung und Übernahme.** Alle sieben Paare können stimmen, obwohl die Bewertung der Änderung fehlt. Bei der Übernahme einer früheren Bewertung sperren auch eine nachträglich selbst berechnete Basis und der unverändert kopierte Begründungstext für die Wiederholungsprüfung. Der Prüfer erkennt erforderliche Einträge und feste Zuordnungen. Die fachliche Beurteilung der Texte bleibt offen. `independentReview`, `tcl` und `approval` bleiben leer.
+
+**Browser.** Die Berichte aller sechs Beispieldatensätze entsprachen nach dem JSON-Einlesen den CLI-Ergebnissen. Leere und ausgefüllte Vorlage ließen sich bytegleich exportieren. Getrennte DE- und EN-Eingaben blieben beim Sprachwechsel und beim Ergänzen von Beispieltexten erhalten. Die Prüfungen deckten Wiederöffnung, fehlerhafte und zu große Dateien, Offline-Einstieg und den unveränderten Werkstattentwurf ab. Bei 16 Fensterbreiten von 320 bis 1.440 Pixeln gab es nach Korrektur des Umbruchs bei der Datensatzauswahl keinen horizontalen Überlauf.
+
+**Lokale Testläufe.** Beim ersten parallelen Gesamtlauf überschritten sechs Tests in `check-project`, `change-trace` und `qualification-kit` die fünf Sekunden. Beim Lauf mit einem Testprozess neben Chromium betraf dies noch zwei CLI-Tests in `check-project`. Der anschließende Lauf mit einem Testprozess ohne parallelen Browserlauf bestand vollständig. Die Zeitlimits und die geprüften Bedingungen blieben unverändert.
 
 ## P4.30 · E7 Sechs Prüffallpaare für den Pilotversuch
 

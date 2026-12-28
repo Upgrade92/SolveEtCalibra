@@ -57,3 +57,7 @@ Der optionale [Python-Prüfer](../scripts/check-pilot.py) benötigt `jsonschema`
 Die Ansicht zeigt die Sollbefunde erst nach zwei passenden Abgaben. Der öffentliche Quellcode, die Sollwertdatei und die Beispiele sind einsehbar. Das Verfahren kann weder geheime Prüfungsaufgaben noch unabhängige Identitäten, authentische Zeiten oder nachträglich unveränderte Selbstauskünfte garantieren.
 
 Die Übung vergleicht zwei Darstellungen synthetischer Kurzfälle in derselben Anwendung. Die Einzelansicht simuliert getrennte Quellen. Für den [Betreiberpilot](OEM_PILOT.md) sind ein reales Referenzverfahren, eigene bisher unbekannte Fälle, separat verwahrte Sollbefunde, freigegebene Originale und eine unabhängige Durchführung und Zeitmessung erforderlich. Reale Daten bleiben in der Betreiberumgebung.
+
+## Von der Teamübung zur Werkzeugbewertung
+
+Über **Qualifizierungsvorlagen** gelangst du auf der Startseite zum [lesenden Referenzfall CR-291](QUALIFICATION_KIT.md). Dort geht es um die Fehlererkennung des Werkzeugs. Die sieben Prüfpaare verwenden eine gemeinsame Positivkontrolle. Sie enthalten keine Zuordnung der zwölf Übungsfälle zu den Sollbefunden und übernehmen keine Teamzeiten.

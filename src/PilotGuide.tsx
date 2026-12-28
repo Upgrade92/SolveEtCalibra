@@ -557,6 +557,11 @@ export default function PilotGuide() {
         <Overview t={t} start={update} review={() => showReview(true)} />
       )}
       <p className="contract-note">{t.privacy}</p>
+      {!run && !review && (
+        <div className="source-links">
+          <a href={linkTo('./?contract=e7&kit=1')}>{tr('Qualifizierungsvorlagen')}</a>
+        </div>
+      )}
       <SourceLinks contract={false} />
     </main>
   )

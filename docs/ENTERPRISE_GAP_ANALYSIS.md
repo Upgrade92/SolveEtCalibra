@@ -1,6 +1,6 @@
 # Was muss eine Fahrzeugfreigabe nachweisen?
 
-Analyse vom 22.12.2026 · fortgeschrieben am 27.12.2026 · [Ausgangsstand 60f6e8a](https://github.com/Upgrade92/SolveEtCalibra/tree/60f6e8ab8e17abc33ba1c931a5ce57e1c14bf803) · [Umsetzungsplan](PRODUCT_ROADMAP.md) · [Prüfprotokoll](VALIDATION.md)
+Analyse vom 22.12.2026 · fortgeschrieben am 28.12.2026 · [Ausgangsstand 60f6e8a](https://github.com/Upgrade92/SolveEtCalibra/tree/60f6e8ab8e17abc33ba1c931a5ce57e1c14bf803) · [Umsetzungsplan](PRODUCT_ROADMAP.md) · [Prüfprotokoll](VALIDATION.md)
 
 Ein Kalibrierverantwortlicher muss bei der Übergabe eines Winterversuchs erklären können, welche Steuergeräte zum vereinbarten Fahrzeug gehören, welche Kalibrierungen sich geändert haben und auf welchen Revisionen die Prüfentscheidungen beruhen. Ein zweites Team soll dieselbe Zuordnung nach weiteren Änderungen selbst reproduzieren können. Diese Produkthypothese prüfen wir zuerst an künstlichen Daten.
 
@@ -129,3 +129,9 @@ Für G08 und G18 trennt [P4.28](QUALIFICATION_EVIDENCE.md) den Werkzeugtest von 
 ## E7 · Was die Teamübung belegt
 
 [P4.30](PILOT_CASES.md) zeigt für G18, dass sich Positivkontrollen und Gegenproben mit identischen Prüfregeln an zwei Teams verteilen und vollständig einschließlich aller Abbrüche auswerten lassen. Der Fallsatz ist öffentlich. Beide Ansichten laufen im selben Browserprodukt. Offen bleiben die unabhängige Werkzeugbewertung, ein geschützter Prüfplan beim Betreiber und der Vergleich gegen dessen heutigen Ablauf mit unbekannten Originalfällen. Die [Abnahmekriterien](OEM_PILOT.md) bleiben unverändert.
+
+## G18 · Werkzeugbewertung des lesenden Pilotfalls
+
+Mit [P4.31](QUALIFICATION_KIT.md) lässt sich für sieben konkrete Fehlwirkungen nachprüfen, welcher Test sie aufdecken soll und ob die Wiederholung denselben Befund liefert. Eine Abweichung im Prüfbericht bleibt erkennbar, auch wenn der Fehlercode stimmt. Die Aussage gilt für die mitgelieferten synthetischen Eingaben.
+
+Offen bleiben insbesondere die Auswahl repräsentativer Daten des Betreibers, eine unabhängige fachliche Beurteilung der Fehlererkennung, die Bewertung der eingesetzten Werkzeugversion und der Nachweis im vorgesehenen Zielsystem. Die [Pilotübergabe](OEM_PILOT.md) benötigt diese Entscheidungen zusätzlich zu einem vollständigen Beispielpaket.

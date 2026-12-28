@@ -238,3 +238,15 @@ Der [zweite Leser](../scripts/check-trace.py) prüft XML, Prüfsummen, Rohwertä
 | [Browser](../e2e/pilot-cases.spec.ts) | Beide Teams durch alle Fälle führen. Ohne vollständiges Paar keine Lösungen anzeigen. Bei Fehler und Abbruch Bericht mit CLI vergleichen. Den korrekten Musterlauf, Offline-Aufruf, Sprachwechsel, Neuladen und einen ungültigen Zwischenstand prüfen. Werkstattentwurf erhalten. |
 
 Der [Betreiberpilot](OEM_PILOT.md) benötigt separat verwahrte, unabhängige Sollwerte und reale Vergleichsverfahren. Die öffentlich bekannten Fälle eignen sich zur Probe des Ablaufs.
+
+## P4.31 · Qualifizierungsvorlagen für den Pilotfall
+
+| Prüfung | Erwartung |
+| --- | --- |
+| [Fester Plan](../contracts/e7/qualification-plan.json) | Werkzeugversion, Einsatzgrenze, Archiv, Prüfvorgaben und Quellstände separat prüfen. Fehlende und doppelte Zuordnungen erkennen. |
+| [Vertragstests](../tests/qualification-kit.test.ts) | Je Anforderung Analyse oder Beleg entfernen, Beleg vertauschen, Gegenprobe irrtümlich bestätigen und Kontrollbericht ersetzen. Genau die betroffene Zeile sperren. Falsches Feld trotz gleichem Ergebniscode erkennen. |
+| Änderungsbewertung | Unbegründete Übernahme, fehlender Anwendungsfall, Kopie der früheren Wiederholungsbegründung und neu berechnete Ersatzbasis stoppen. Kein automatischer TCL oder Freigabestatus. |
+| [Browser](../e2e/qualification-kit.spec.ts) | Sechs Datensätze mit CLI vergleichen. Entwurf in beiden Sprachen bearbeiten, Texte erhalten, Belege neu erzeugen, Datei öffnen und die Ausgabe bei ungültiger Eingabe entfernen. Ersten Offline-Aufruf und Sprachwechsel bei 320 Pixeln prüfen. |
+| [Zweiter Leser](../scripts/check-kit.py) | Die festen Beispiele mit Python nachrechnen. Die vollständigen Ergebnisse der Kontrolle und des Widerrufs sowie die sechs abweichenden Eingaben und zugehörigen Berichte gegen die 14 Beobachtungen vergleichen. |
+
+Die Tests kontrollieren [Vollständigkeit und Zuordnung](QUALIFICATION_KIT.md). Inhaltliche Begründung, Unabhängigkeit und reales Einsatzumfeld sind separat zu prüfen.

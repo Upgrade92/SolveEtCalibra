@@ -8,6 +8,14 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
+## Qualification kit for the pilot case
+
+[Open the kit](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=en) · [Blank template](examples/e7/qualification-template.json) · [Completed example](examples/e7/qualification-kit.json) · [Test plan](contracts/e7/qualification-plan.json)
+
+Select **Incorrect finding** to see how `REQ-07` catches a reference to `BENCH-01` when the withdrawn report is `BENCH-02`. The other six pairs remain available for review. Choose **Fill in template** to document scope, impact, error detection and changes. **Run test pairs** generates fresh evidence from the synthetic `CR-291` case. Save the kit and report locally or check the downloaded JSON with `npm run --silent check:kit -- qualification-draft.json`.
+
+This exercise checks completeness. Independent assessment, the Tool Confidence Level and release approval remain open.
+
 ## Compare teams across twelve cases
 
 [Open the pilot trial](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&pilot=1&lang=en) · [Trial protocol in German](docs/PILOT_CASES.md) · [Tests](tests/pilot-cases.test.ts)

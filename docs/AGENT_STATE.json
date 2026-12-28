@@ -85,9 +85,10 @@
     "P4.27",
     "P4.28",
     "P4.29",
-    "P4.30"
+    "P4.30",
+    "P4.31"
   ],
-  "next_task": "P4.31 tests/qualification-kit.test.ts",
+  "next_task": "P4.32 tests/pilot-handoff.test.ts",
   "active_invariants_verified": {
     "INV-01": true,
     "INV-02": true,
@@ -98,5 +99,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: run six E7 pilot case pairs with two teams and deferred scoring"
+  "last_commit_message": "feat: replay seven E7 qualification pairs and review bilingual pilot templates"
 }

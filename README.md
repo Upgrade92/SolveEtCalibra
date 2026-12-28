@@ -8,6 +8,14 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
+## Qualifizierungsvorlagen für den Pilotfall
+
+[Paket öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&kit=1&lang=de) · [Leere Vorlage](examples/e7/qualification-template.json) · [Ausgefülltes Beispiel](examples/e7/qualification-kit.json) · [Prüfanleitung](docs/QUALIFICATION_KIT.md)
+
+Wie lässt sich zeigen, dass der Prüfer einen falschen Stand erkennt? Wähle **Falscher Befund**. Bei `REQ-07` siehst du, wie sich der eingetragene Bericht `BENCH-01` vom widerrufenen `BENCH-02` unterscheidet. Sechs Prüfpaare bleiben nachvollziehbar. Das Gesamtpaket ist gesperrt.
+
+Mit **Vorlage ausfüllen** beschreibst du Einsatzgrenzen, Auswirkungen, Fehlererkennung und die Bewertung einer Änderung. **Prüfpaare ausführen** erzeugt die sieben Belege aus dem synthetischen Auftrag `CR-291`. Paket und Bericht kannst du lokal speichern. Die Prüfung bestätigt die Vollständigkeit des Beispiels. Unabhängige Beurteilung, TCL und Freigabe bleiben offen.
+
 ## Zwölf Fälle im Teamvergleich
 
 [Pilotversuch starten](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&pilot=1&lang=de) · [Ablauf und Auswertung](docs/PILOT_CASES.md) · [Abnahmebogen für Betreiber](docs/OEM_PILOT.md)

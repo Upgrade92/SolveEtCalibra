@@ -82,3 +82,7 @@ Die optionale Gegenprobe `python3 scripts/check-trace.py` benötigt das Python-P
 **Grenze des Nachweises.** Beide CDFX-Dateien verwenden das lokale Profil SEC-CDFX/1. Der Rückimport wurde aus synthetischen Beobachtungen mit dem lokalen Schreiber erstellt. Das Beispiel enthält eine fiktive Quellrevision, einen Text als Softwareartefakt und vorgegebene Prüferkennungen. Ein echter Gegenimport, signierte Originale und die fachliche Gegenprüfung im [Betreiberpilot](OEM_PILOT.md) stehen aus. Die Demo erteilt keine Fahrzeugfreigabe.
 
 **Weiter mit zwei Teams.** Der [Pilotversuch](PILOT_CASES.md) übt die Zuordnung mit zwölf separaten Kurzfällen. Die Angaben aus CR-291 gelten nur für diesen Referenzfall. Fahrzeuge und Stände in jedem Kurzfall neu aus der dortigen Stückliste bestimmen.
+
+## Den Prüfer selbst überprüfen
+
+Die [Qualifizierungsvorlagen](QUALIFICATION_KIT.md) nutzen sieben Paarungen aus diesem Referenzfall. [Fallgenerator](../contracts/e7/change-cases.ts) und [Prüfer](../contracts/e7/change-trace.ts) sind für beide Ansichten identisch. Für die Vollständigkeit des Werkzeugtests zählen bei einer Gegenprobe sowohl der erwartete Stopp als auch sein konkreter Grund und das betroffene Feld.

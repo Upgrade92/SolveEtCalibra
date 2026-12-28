@@ -227,6 +227,9 @@ export default function QualificationGuide() {
           <p>{t.intro}</p>
         </div>
         <div className="contract-links">
+          <a className="trace-link" href={linkTo('./?contract=e7&kit=1')}>
+            {tr('Qualifizierungsvorlagen')} <ArrowRight />
+          </a>
           <a className="trace-link" href={linkTo('./?contract=e7&trace=1')}>
             {tr('Ein Auftrag, zwei Fahrzeugstände')} <ArrowRight />
           </a>

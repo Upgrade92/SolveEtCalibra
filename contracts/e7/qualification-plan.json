@@ -1,0 +1,104 @@
+{
+  "profile": "orion-kit/1",
+  "version": 1,
+  "tool": {
+    "name": "SolveEtCalibra",
+    "version": "0.1.0",
+    "configuration": "orion-cold/1",
+    "mode": "read-only",
+    "orderId": "CR-291",
+    "orderVersion": 3
+  },
+  "traceSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+  "rulesSha256": "b185be9483705c9a742b39e1bd95de039915a286db4ed87ff658435e20c0506e",
+  "sources": {
+    "change-trace.ts": "6f0693ef5480301909d310688b0b0fbc4bcdd61f1002b14f38417ab679508352",
+    "change-cases.ts": "4585272d9b7407b17ee4ed66e979abf976a95d8059303abeba7f1bfebe832ab8"
+  },
+  "cases": [
+    {
+      "requirement": "REQ-01",
+      "effect": "FX-01",
+      "control": "CTL-01",
+      "challenge": "NEG-01",
+      "evidence": "EV-01",
+      "scenario": "scope",
+      "expected": {
+        "code": "SCOPE",
+        "field": "EgrLimit"
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "effect": "FX-02",
+      "control": "CTL-02",
+      "challenge": "NEG-02",
+      "evidence": "EV-02",
+      "scenario": "build",
+      "expected": {
+        "code": "BUILD",
+        "field": "build"
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "effect": "FX-03",
+      "control": "CTL-03",
+      "challenge": "NEG-03",
+      "evidence": "EV-03",
+      "scenario": "later",
+      "expected": {
+        "code": "IMPORT",
+        "field": "exchange"
+      }
+    },
+    {
+      "requirement": "REQ-04",
+      "effect": "FX-04",
+      "control": "CTL-04",
+      "challenge": "NEG-04",
+      "evidence": "EV-04",
+      "scenario": "foreign",
+      "expected": {
+        "code": "CONTEXT",
+        "field": "project"
+      }
+    },
+    {
+      "requirement": "REQ-05",
+      "effect": "FX-05",
+      "control": "CTL-05",
+      "challenge": "NEG-05",
+      "evidence": "EV-05",
+      "scenario": "axes",
+      "expected": {
+        "code": "AXES",
+        "field": "StartSpeed[0]"
+      }
+    },
+    {
+      "requirement": "REQ-06",
+      "effect": "FX-06",
+      "control": "CTL-06",
+      "challenge": "NEG-06",
+      "evidence": "EV-06",
+      "scenario": "raw",
+      "expected": {
+        "code": "RAW",
+        "field": "Mode"
+      }
+    },
+    {
+      "requirement": "REQ-07",
+      "effect": "FX-07",
+      "control": "CTL-07",
+      "challenge": "NEG-07",
+      "evidence": "EV-07",
+      "scenario": "revoked",
+      "expected": {
+        "code": "REVOKED",
+        "field": "BENCH-02"
+      }
+    }
+  ]
+}

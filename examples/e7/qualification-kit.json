@@ -1,0 +1,347 @@
+{
+  "format": "solve-et-calibra/qualification-kit/1",
+  "profile": "orion-kit/1",
+  "tool": {
+    "name": "SolveEtCalibra",
+    "version": "0.1.0",
+    "configuration": "orion-cold/1",
+    "mode": "read-only",
+    "orderId": "CR-291",
+    "orderVersion": 3
+  },
+  "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+  "assessment": {
+    "use": {
+      "de": "Für CR-291 die Belegkette von Serie_01 nach Winter_02 anhand des archivierten Projekts OrionCold lesend nachspielen.",
+      "en": "Replay the CR-291 evidence chain from Serie_01 to Winter_02 using the archived OrionCold project in read-only mode."
+    },
+    "limits": {
+      "de": "Nur der feste Datensatz und das Profil SEC-CDFX/1. Kein Schreibzugriff, kein Steuergerät und keine Freigabeentscheidung.",
+      "en": "Only the fixed data set and SEC-CDFX/1 profile. No writes, ECU access or release decisions."
+    },
+    "impact": {
+      "de": "Ein falsch bestätigter Stand könnte eine nötige Nachprüfung verdecken. Das Team nutzt den Bericht nur als Hinweis für eine getrennte Prüfung der Originale.",
+      "en": "A false confirmation could hide a necessary recheck. The team uses the report only to guide a separate review of the originals."
+    },
+    "detection": {
+      "de": "Eine zweite Person muss Stückliste, Rohwerte und Prüfstandsbericht an den Originalen gegenprüfen. Die synthetische Wiederholung zeigt die erkannten Fälle. Gemeinsame Fehler in Eingaben und Sollwerten können unentdeckt bleiben.",
+      "en": "A second reviewer must compare the bill of materials, raw values and bench report with the originals. Synthetic replay shows which cases are detected. Shared errors in inputs and expectations can go unnoticed."
+    },
+    "method": {
+      "de": "Jede Anforderung auf denselben gültigen Stand zurückführen. Dann genau eine Abweichung oder den späteren Widerruf prüfen und die Berichte mit dem getrennten Plan vergleichen.",
+      "en": "Trace each requirement to the same valid baseline. Then test one deviation or the later revocation and compare the reports with the separate plan."
+    },
+    "criteria": {
+      "de": "Sieben vollständige Paare mit richtigem Status und Feld. Die Historie bleibt beim Widerruf erhalten und nur B und C benötigen eine erneute Prüfung.",
+      "en": "Seven complete pairs with the expected status and field. Revocation preserves history and requires rechecking B and C only."
+    }
+  },
+  "change": {
+    "action": "retest",
+    "summary": {
+      "de": "Die Einzelprüfung CR-291 wird um eine gemeinsame Auswertung der sieben Fehlwirkungen erweitert.",
+      "en": "A combined assessment of seven failure effects extends the individual CR-291 check."
+    },
+    "reason": {
+      "de": "Der bisherige Einzelbericht deckt die Zuordnung von Anforderungen und Gegenproben nicht ab. Alle sieben Prüfpaare neu ausführen.",
+      "en": "The earlier individual report did not link requirements and challenges. Repeat all seven pairs."
+    },
+    "affected": [
+      "REQ-01",
+      "REQ-02",
+      "REQ-03",
+      "REQ-04",
+      "REQ-05",
+      "REQ-06",
+      "REQ-07"
+    ],
+    "previousBasisSha256": null
+  },
+  "analysis": [
+    {
+      "requirement": "REQ-01",
+      "effect": "FX-01",
+      "control": "CTL-01",
+      "challenge": "NEG-01",
+      "evidence": "EV-01",
+      "title": {
+        "de": "Nur IdleSpeed und den vereinbarten StartSpeed-Punkt zulassen.",
+        "en": "Allow only IdleSpeed and the specified StartSpeed point."
+      },
+      "failure": {
+        "de": "Eine zusätzliche Änderung von EgrLimit könnte unbemerkt in die Bewertung eingehen.",
+        "en": "An additional EgrLimit change could enter the review unnoticed."
+      },
+      "detection": {
+        "de": "Alle sieben Rohwerte vergleichen. Eine Änderung von 35 auf 36 % muss vor der Fahrzeugzuordnung stoppen.",
+        "en": "Compare all seven raw values. A change from 35 to 36% must stop the check before vehicle assignment."
+      }
+    },
+    {
+      "requirement": "REQ-02",
+      "effect": "FX-02",
+      "control": "CTL-02",
+      "challenge": "NEG-02",
+      "evidence": "EV-02",
+      "title": {
+        "de": "Den geprüften Softwarestand eindeutig zuordnen.",
+        "en": "Identify the tested software build."
+      },
+      "failure": {
+        "de": "Gleiche RXSWIN kann einen Austausch der ECM-Software verdecken.",
+        "en": "An unchanged RXSWIN can conceal a different ECM software build."
+      },
+      "detection": {
+        "de": "Build, A2L und Softwareartefakt abgleichen. ECM-SW-8 anstelle von ECM-SW-7 muss auffallen.",
+        "en": "Check the build, A2L and software artifact. Detect ECM-SW-8 in place of ECM-SW-7."
+      }
+    },
+    {
+      "requirement": "REQ-03",
+      "effect": "FX-03",
+      "control": "CTL-03",
+      "challenge": "NEG-03",
+      "evidence": "EV-03",
+      "title": {
+        "de": "Die Rückmeldung an den historischen Import binden.",
+        "en": "Bind the return to the historical import."
+      },
+      "failure": {
+        "de": "Eine spätere Importversion könnte den damaligen Prüflauf ersetzen.",
+        "en": "A later import version could replace the original test run."
+      },
+      "detection": {
+        "de": "IMP-291 und Version 2 gemeinsam prüfen. Version 3 muss bei identischer Revision stoppen.",
+        "en": "Check IMP-291 together with version 2. Reject version 3 even for the same revision."
+      }
+    },
+    {
+      "requirement": "REQ-04",
+      "effect": "FX-04",
+      "control": "CTL-04",
+      "challenge": "NEG-04",
+      "evidence": "EV-04",
+      "title": {
+        "de": "Projekt und Mandant über den Rückweg erhalten.",
+        "en": "Preserve project and tenant across the return."
+      },
+      "failure": {
+        "de": "Das Team könnte eine Rückmeldung aus einem fremden Projekt übernehmen.",
+        "en": "The team could accept a return from a different project."
+      },
+      "detection": {
+        "de": "OrionCold auf beiden Seiten prüfen. Eine Rückmeldung aus OrionOther muss die Zuordnung stoppen.",
+        "en": "Verify OrionCold on both sides. A return from OrionOther must stop the assignment."
+      }
+    },
+    {
+      "requirement": "REQ-05",
+      "effect": "FX-05",
+      "control": "CTL-05",
+      "challenge": "NEG-05",
+      "evidence": "EV-05",
+      "title": {
+        "de": "Die Reihenfolge der Kennfeldachsen erhalten.",
+        "en": "Keep the map axes in the original order."
+      },
+      "failure": {
+        "de": "Ein plausibler Wert von 1.050 rpm könnte zum falschen Betriebspunkt gehören.",
+        "en": "A plausible value of 1,050 rpm could belong to the wrong operating point."
+      },
+      "detection": {
+        "de": "Bei StartSpeed[0] zuerst −20 °C, dann 10 V prüfen. Die umgekehrte Reihenfolge muss auffallen.",
+        "en": "Check −20 °C followed by 10 V at StartSpeed[0]. Detect the reversed order."
+      }
+    },
+    {
+      "requirement": "REQ-06",
+      "effect": "FX-06",
+      "control": "CTL-06",
+      "challenge": "NEG-06",
+      "evidence": "EV-06",
+      "title": {
+        "de": "Den Rohwert hinter dem Anzeigetext abgleichen.",
+        "en": "Compare the raw value behind the label."
+      },
+      "failure": {
+        "de": "Der Text „Cold“ könnte eine Änderung der Betriebsart verdecken.",
+        "en": "The label “Cold” could mask a change of mode."
+      },
+      "detection": {
+        "de": "Mode in CDFX und Rückmeldung vergleichen. 11 anstelle von 10 muss trotz gleichem Text stoppen.",
+        "en": "Compare Mode in CDFX and the return. Reject 11 in place of 10 even with an identical label."
+      }
+    },
+    {
+      "requirement": "REQ-07",
+      "effect": "FX-07",
+      "control": "CTL-07",
+      "challenge": "NEG-07",
+      "evidence": "EV-07",
+      "title": {
+        "de": "Nach einem Widerruf nur die betroffenen Fahrzeuge erneut prüfen.",
+        "en": "Recheck only affected vehicles after revocation."
+      },
+      "failure": {
+        "de": "Ein widerrufener Bericht könnte weitergelten oder den Serienstand fälschlich sperren.",
+        "en": "A withdrawn report could remain in use or incorrectly block the production baseline."
+      },
+      "detection": {
+        "de": "Historie unverändert nachspielen. Der Widerruf von BENCH-02 muss genau B und C treffen. A bleibt auf Serie_01.",
+        "en": "Replay the unchanged history. Revoking BENCH-02 must affect exactly B and C. A remains on Serie_01."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-01",
+      "version": 1,
+      "requirement": "REQ-01",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-01",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-01",
+        "code": "SCOPE",
+        "field": "EgrLimit",
+        "inputSha256": "d25be917956f7dce0e444cdd42c7d876d1af2fcae8cc4d5c82f544f10701bd5a",
+        "reportSha256": "6eaaf2b7292c4939af29b9b2cadab8bb416a0c966f438008338d2a787b1a5f8b"
+      }
+    },
+    {
+      "id": "EV-02",
+      "version": 1,
+      "requirement": "REQ-02",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-02",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-02",
+        "code": "BUILD",
+        "field": "build",
+        "inputSha256": "6c3c1354c1fb0f7a20707ae5fd80d777a52d0cd37ce2f546af6725fdeb5bf24a",
+        "reportSha256": "766c2cd421a34636af985ac63691d03c6d9fb28f51c24df00a041feaf61be965"
+      }
+    },
+    {
+      "id": "EV-03",
+      "version": 1,
+      "requirement": "REQ-03",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-03",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-03",
+        "code": "IMPORT",
+        "field": "exchange",
+        "inputSha256": "fd2877e3df8efebd79cb897e28f5f7a30fce332d697f27abff27d14c772843a5",
+        "reportSha256": "00429eee1a020e5f21c6d1be8fa9254660f5bb6d3b3760b90080aa4b6391a69f"
+      }
+    },
+    {
+      "id": "EV-04",
+      "version": 1,
+      "requirement": "REQ-04",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-04",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-04",
+        "code": "CONTEXT",
+        "field": "project",
+        "inputSha256": "545d3fc6443898b541a7f76c930eb0be1ce21d6d4988e429c246f7f3842a4ed9",
+        "reportSha256": "89cee26a0b181f5da2c69f9d373cf87f179989ea8e3dc10fbf387e23e1cae14b"
+      }
+    },
+    {
+      "id": "EV-05",
+      "version": 1,
+      "requirement": "REQ-05",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-05",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-05",
+        "code": "AXES",
+        "field": "StartSpeed[0]",
+        "inputSha256": "501bd621d1594398c94a21bac6e67578595c95a7dc721ba2c0a3e5825c6e1531",
+        "reportSha256": "f01b414c6c599276635efcf23242a94911622450d963fe7860012c8e0a938413"
+      }
+    },
+    {
+      "id": "EV-06",
+      "version": 1,
+      "requirement": "REQ-06",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-06",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-06",
+        "code": "RAW",
+        "field": "Mode",
+        "inputSha256": "e923e2fabbe637f564d9433992ca60ac10e49d49cba73e14b0784c113afd867b",
+        "reportSha256": "9719af3dba45f7149af2b92f3bbc1e83f3ddd1d135ff333d9f5e7b2f81c3b91b"
+      }
+    },
+    {
+      "id": "EV-07",
+      "version": 1,
+      "requirement": "REQ-07",
+      "toolVersion": "0.1.0",
+      "planSha256": "55eed1033c1c3f3cdd1888dcf2e0d6c3d27a8fa03b875fd2635d5d693442e066",
+      "control": {
+        "test": "CTL-07",
+        "code": "ACCEPT",
+        "field": "CR-291",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "dd2d3d147750635910bdf83dde88bed920e3a68943ef6c8b30cf707cf383b9c4"
+      },
+      "challenge": {
+        "test": "NEG-07",
+        "code": "REVOKED",
+        "field": "BENCH-02",
+        "inputSha256": "84fe62fcef578d26bdcdf46f84e8acba896cb82a92552bbeada836b790e2a9be",
+        "reportSha256": "787206ca89f6392a97749e5a146387253fbefd3caacd34638300c1d7055004a5"
+      }
+    }
+  ],
+  "independentReview": null,
+  "tcl": null,
+  "approval": null
+}

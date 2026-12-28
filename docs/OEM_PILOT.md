@@ -35,6 +35,10 @@ Jeder Verweis führt innerhalb desselben Mandanten und Projekts zum Original und
 
 **Auftragsgrenze.** Für `CR-291` die vollständigen Rohdatensätze vergleichen. Zulässig sind IdleSpeed und StartSpeed bei −20 °C und 10 V mit Zielwerten von 750 bis 1.100 rpm einschließlich. Schon eine zusätzliche Änderung von EgrLimit um einen Prozentpunkt muss den Nachweis stoppen. [Referenzlauf und Gegenproben](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=de)
 
+## Vor der Beauftragung des unabhängigen Teams
+
+Mit den [Qualifizierungsvorlagen](QUALIFICATION_KIT.md) lassen sich Auftragsgrenze, Fehlwirkungen und erwartete Ergebnisse vorab durchspielen. Das öffentliche Beispiel gilt nur für den synthetischen Auftrag `CR-291`. Für den konkreten Pilotversuch dokumentiert der Betreiber separat, welche Anforderungen durch eigene Originalfälle, unabhängige Sollwerte und Gegenprüfungen abgedeckt sind. Die verantwortliche Stelle bewertet offene Auswirkungen, Fehlererkennung und die zulässige Nutzung der Ergebnisse. Ein vollständiges Beispielpaket setzt keinen der folgenden Abnahmepunkte auf bestanden.
+
 ## Abnahmebogen für den lesenden Pilotversuch
 
 **Vorab festlegen.** Fachbereich und unabhängige Qualitätssicherung vereinbaren Zielwerkzeug, Versionen, Datenrechte, Referenzverfahren und Messziele. Der Betreiber bestimmt Aufbewahrung, Zugriff, Rückgabe und Löschung. Ohne nutzbares Zielwerkzeug oder unabhängige Sollbefunde bleibt es bei der synthetischen Erprobung. P4.29 zeigt einen Referenzlauf und elf benannte Gegenproben. [P4.30](PILOT_CASES.md) stellt die sechs Fallpaare für eine öffentliche Probe mit zwei Ansichten bereit. Die Zeitwerte der Musterabgaben sind konstruiert. Für den eigentlichen Versuch eigene, unveröffentlichte Fälle und einen vorab getrennt hinterlegten Lösungsschlüssel verwenden. Den heutigen Kundenprozess im vorgesehenen Zielwerkzeug unabhängig messen. Alle vier Messgrößen unten bleiben bis dahin offen.
