@@ -320,6 +320,14 @@ Der [E7-Referenzfall](CHANGE_TRACE.md), die [Übergabe](PILOT_HANDOFF.md) und di
 
 Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-demos.mjs --check` bleiben getrennte Gegenproben. Vor einer fachlichen Bewertung zusätzlich die [manuellen Prüfungen](ACCESSIBILITY.md) im Zielbrowser durchführen. Der Erstnutzungstest UX.06 benötigt neue Personen.
 
+## A2L.01 · Mehrere Dateien vor INV-02
+
+1. [Auflösung](../tests/a2l-includes.test.ts) mit [Einzeldatei](../examples/e4/bench.a2l) und [Dateisatz](../examples/a2l) vergleichen. Parameter, Achsen, Adressen, Rohwerte und Nachbarbytes müssen übereinstimmen. CDFX muss bei einer abweichenden A2L-Prüfsumme stoppen.
+2. Quellen umordnen und gemeinsam genutzte Fragmente in zwei Modulen prüfen. Gleiche Dateinamen in verschiedenen Verzeichnissen, fehlende, doppelte, unbenutzte oder zyklische Quellen, offene Blöcke, Pfadausbrüche, fehlerhaftes UTF-8 und überschrittene Budgets separat testen.
+3. [Projekt und Replay](../tests/a2l-project.test.ts) über JSON, SQLite und CLI prüfen. Alle Originalbytes, auch BOM und CRLF, müssen erhalten bleiben. Vertauschte Einträge oder ein geänderter Text mit altem Dateihash müssen scheitern.
+4. [Browser](../e2e/a2l-includes.spec.ts) in DE und EN mit mehrstufiger Auswahl, Beibehaltung offener Eingaben nach Fehler, Neuladen und Originaldownload sowie bei 320 CSS-Pixeln prüfen.
+5. [Gegenprüfung](../scripts/check-exchange.mjs) mit `npm run check:exchange` für beide Beschreibungen wiederholen. Unabhängige Sollwerte und Bildleser kontrollieren Nutzdaten und Fremdbytes. Ein unabhängiger A2L-Import im realen Zielwerkzeug steht für E7.1 aus.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

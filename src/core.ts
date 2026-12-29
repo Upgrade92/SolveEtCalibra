@@ -7,6 +7,7 @@ import {
   type GroupRights,
 } from './taskPolicy'
 import { z } from 'zod'
+import { openA2LSet, sourceSet, type LocalSource, type SourceSet } from './a2l-includes'
 import {
   benchPolicy,
   benchReport,
@@ -51,7 +52,7 @@ export const roles = {
 export type User = keyof typeof roles
 const id = z.string().refine(safe),
   keys = z.array(id).max(100000),
-  source = z.string().max(8000000)
+  source = z.union([z.string().max(8000000), sourceSet])
 const { attributes, label } = annotationSchema.shape
 const command = z.discriminatedUnion('kind', [
   createTask,
@@ -500,12 +501,29 @@ function immutable<T>(x: T): T {
   return x
 }
 type SchemaTarget = { kind: 'create'; v: string; xcu: string } | { kind: 'migrate'; v: string }
-type ParsedImport = { data: Schema; changes: (previous: Schema) => SchemaDelta }
+type ParsedImport = {
+  input: string | SourceSet
+  data: Schema
+  changes: (previous: Schema) => SchemaDelta
+}
 
 // The only route for a pre-parsed schema is this closure. Neither a message nor
 // a journal entry may supply its own parameter dictionary or classification.
 export function prepareSchema(source: string) {
-  const data = parseA2L(source)
+  return prepare(source, parseA2L(source))
+}
+export async function prepareIncludes(root: string, files: LocalSource[], module?: string) {
+  const result = await openA2LSet(root, files, module)
+  if (result.kind === 'modules') return result
+  return { kind: 'schema' as const, prepared: prepare(result.source, result.data) }
+}
+async function readSchema(input: string | SourceSet) {
+  if (typeof input === 'string') return parseA2L(input)
+  const resolved = await openA2LSet(input.files[0]!.path, input.files, input.module)
+  check(resolved.kind === 'schema', 'SCHEMA')
+  return resolved.data
+}
+function prepare(source: string | SourceSet, data: Schema) {
   let cached: { previous: Schema; delta: SchemaDelta } | undefined
   function changes(previous: Schema) {
     if (cached?.previous === previous) return cached.delta
@@ -515,9 +533,10 @@ export function prepareSchema(source: string) {
   }
   return {
     count: Object.keys(data.params).length,
+    provenance: data.provenance && immutable(data.provenance),
     changes,
     commit: (p: Project, target: SchemaTarget, user: User, note: string, at: string) =>
-      execute(p, { ...target, source }, user, note, at, { data, changes }),
+      execute(p, { ...target, source }, user, note, at, { input: source, data, changes }),
   }
 }
 
@@ -551,7 +570,7 @@ async function execute(
     supervisor = user === 'admin' || user === 'pilot'
   if (prepared)
     check(
-      (cmd.kind === 'create' || cmd.kind === 'migrate') && cmd.source === prepared.data.source,
+      (input.kind === 'create' || input.kind === 'migrate') && input.source === prepared.input,
       'SCHEMA',
     )
   const q = {
@@ -594,7 +613,7 @@ async function execute(
     case 'create':
       check(supervisor, 'FORBIDDEN')
       check(!p.variants[cmd.v], 'DUPLICATE')
-      newSchema = prepared?.data ?? parseA2L(cmd.source)
+      newSchema = prepared?.data ?? (await readSchema(cmd.source))
       makeRevision = true
       break
     case 'branch':
@@ -697,8 +716,12 @@ async function execute(
     case 'migrate': {
       check(supervisor, 'FORBIDDEN')
       const s = schema(p, current!)
-      check(s.source !== cmd.source, 'NO_CHANGE')
-      newSchema = prepared?.data ?? parseA2L(cmd.source)
+      newSchema = prepared?.data ?? (await readSchema(cmd.source))
+      check(
+        s.source !== newSchema.source ||
+          canonical(s.provenance ?? null) !== canonical(newSchema.provenance ?? null),
+        'NO_CHANGE',
+      )
       changes = prepared ? prepared.changes(s) : diff(s, newSchema)
       for (const k of new Set([...Object.keys(s.params), ...Object.keys(newSchema.params)])) {
         if (regulated(s.params[k], meta[k]) || regulated(newSchema.params[k], meta[k]))

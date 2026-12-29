@@ -14,6 +14,7 @@ import type { DiffQuery, DiffPage, revisions } from './differences'
 import type { OverviewQuery, overview } from './overview'
 import type { Command, User, MergeResult, Event } from './core'
 import type { Param, coordinates } from './formats'
+import type { LocalSource, SourceSite, SourceTrace } from './a2l-includes'
 
 export type Output = 'cdfx' | 'a2l' | 'hex' | 's19' | 'sqlite' | 'json' | 'audit' | 'csv' | 'md'
 export type Transfer = { name: string; bytes: Uint8Array<ArrayBuffer>; hash: string }
@@ -31,6 +32,7 @@ export type Row = Pick<Param, 'key' | 'title' | 'addr' | 'unit'> & {
 }
 export type Detail = Row &
   Pick<Param, 'type' | 'min' | 'max' | 'factor' | 'offset'> & {
+    origin?: SourceSite
     raw?: number
     tabular: boolean
     verbal?: boolean
@@ -67,7 +69,7 @@ export type View = {
   storage: string
   tip: string
   hash: string
-  software: { name: string; version: string; example: boolean }
+  software: { name: string; version: string; example: boolean; provenance?: SourceTrace }
   variants: Record<
     string,
     {
@@ -97,7 +99,13 @@ export type Comparison = PageData<[string, MergeResult['conflicts'][string]]> & 
 }
 export type ImportResult =
   | { kind: 'modules'; ticket: number; modules: string[] }
-  | { kind: 'schema' | 'values'; ticket: number; count: number; metadata?: number }
+  | {
+      kind: 'schema' | 'values'
+      ticket: number
+      count: number
+      metadata?: number
+      provenance?: SourceTrace
+    }
   | { kind: 'snapshot'; ticket: number; count: number; snapshot: string }
 export type SchemaAction = 'add' | 'new' | 'migrate'
 type Context = { v: string; expected: string }
@@ -187,6 +195,8 @@ export type Request =
   | CreateProject
   | ({ op: 'preparePatch'; file: File; keys: string[]; unsigned: boolean; user: User } & Context)
   | ({ op: 'patchFile'; ticket: number; source: string; user: User } & Context)
+  | ({ op: 'importSet'; root: string; files: LocalSource[]; module?: string } & Context)
+  | ({ op: 'original'; index: number } & Context)
   | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
       Context)
   | { op: 'discard'; ticket: number }
@@ -205,6 +215,8 @@ export type Replies = Record<StateRequest['op'], View> & {
   createProject: ProjectEntry
   recoverProject: ProjectEntry
   recoverExample: ProjectEntry
+  importSet: ImportResult
+  original: Transfer
   import: ImportResult
   discard: boolean
   export: Transfer

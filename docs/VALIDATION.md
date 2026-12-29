@@ -2,6 +2,26 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.01 · Lokale Dateisätze mit `/include`
+
+[Anleitung und Grenzen](A2L_INCLUDES.md) · [Auflösung](../tests/a2l-includes.test.ts) · [Projekt und Replay](../tests/a2l-project.test.ts) · [Browserfälle](../e2e/a2l-includes.spec.ts) · [Gegenprüfung](../scripts/check-exchange.mjs)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 683 von 683 Tests in 47 Dateien bestanden. 33 neue Fälle prüfen unter anderem verschachtelte Fragmente, Quellorte im zweiten Modul, doppelte und mehrdeutige Pfade, falsche Zeichenkodierung, Grenzwerte und abgewiesene Eingaben. |
+| Referenzfall | Die [vier Quellen](../examples/a2l) und die [E4-Einzeldatei](../examples/e4/bench.a2l) ergeben dieselben elf Parameter und Adressen. `Torque[4]` enthält nach Import von `values.hex` den Rohwert 300. Die Deklaration führt zu `parameters.inc`, Zeile 1. CDFX mit abweichender A2L-Prüfsumme wird abgewiesen. |
+| `npm run check:exchange` | Python und GNU Binutils bestätigten für beide Beschreibungen in HEX und S19 jeweils 20 Kalibrierbytes sowie sechs Bytes vor und nach dem Patch. Die beiden Nachbarbytes blieben erhalten. |
+| Projekt | Vorschau ohne Originaltext, Rollenprüfung und Verfall alter Vorschau-IDs bestanden. Replay, JSON, SQLite und CLI geprüft. Originaldownload einschließlich UTF-8-BOM und CRLF bytegleich. Geänderter Text mit altem Dateihash und vertauschte Originaleinträge wurden abgewiesen. |
+| `npm run record:learning` | Alle sechs Folgen mit 69 Kapiteln durchlaufen. Aktualisiert sind die beiden Folgen mit geänderten Quelldateien. Die übrigen vier behalten bei identischem Quellnachweis ihre bisherigen Aufnahmen. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Lernfolgen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 160 von 160 Browserfällen bestanden. Vier neue Fälle prüfen Vorschau, Ordner, Modulwahl, Erhalt des offenen Entwurfs nach Fehler, Neuladen und Downloads. Im englischen Importdialog bei 320 CSS-Pixeln meldete axe-core keine Verstöße in den geprüften Regeln. Kein horizontaler Überlauf. |
+| Offline-Zusatzprobe | In einem frischen Chromium-Profil nach Bereitschaft des Service Workers die Netzwerkverbindung abgeschaltet und die App neu geladen. Beispiel und HEX importiert, nochmals neu geladen, `Torque[4]` mit Rohwert 300 in `parameters.inc`, Zeile 1 gefunden. Alle vier Originaldownloads stimmten byteweise mit den Beispieldateien überein. |
+| Weitere Prüfungen | Alle neun Python-Prüfer zu E6 bis E8, Prettier, acht Invarianten in vier Dokumenten, lokale Verweise und SQLite-DDL bestanden. |
+
+**Vorläufe.** Der erste Modultest fand noch keinen Resolver. Im ersten Browserlauf erfasste der Selektor für xCU auch die Zielauswahl. Ein zweiter Test mischte Dateipfade und Speicherpuffer in einer Dateiauswahl. Nach präziser Feldwahl und einheitlicher Übergabe der Testdateien bestanden alle vier Fälle im gezielten Lauf. Nach einer Unterbrechung wurde der gesamte Browserlauf von vorn gestartet.
+
+**Abnahmegrenze.** Die Ergebnisse gelten für das beschriebene lokale Profil und synthetische Eingaben. Eine unabhängige A2L-Auswertung mit freigegebenem Korpus in einer benannten Version von INCA oder CANape bleibt für E7.1 offen. Für `#include` ist kein Lieferantenprofil belegt. UX.06 bleibt zurückgestellt, 0 von 5 Feldsitzungen.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 [Beispiel und Bedienung](WORKSPACE.md#das-neue-beispiel-öffnen) · [Fachliche Gegenproben](../tests/workshop.test.ts) · [Browserfälle](../e2e/workshop.spec.ts) · [Zugänglichkeit](../e2e/accessibility.spec.ts)

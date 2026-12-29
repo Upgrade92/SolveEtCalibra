@@ -150,6 +150,8 @@ Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nac
 | `templateUsage` | Name, Version, Kategorie und Position | Zähler, bis zu zwölf Übernahmen, aktuelle Varianten oder Fahrzeugstände mit je bis zu drei Beispielschlüsseln |
 | `templateReport` | Name und Version | Vollständige Zuordnungen für alle drei Kategorien als JSON mit separater Prüfsumme |
 | `import` | Lokale Datei und ggf. Modul | Modulauswahl oder Vorschau-ID, Art, Anzahl und ggf. Projektname |
+| `importSet` | Hauptpfad, Liste aus relativem Pfad und File, ggf. Modul | Modulauswahl oder Schemavorschau mit ID, Anzahl, Dateihashes, Quellorten und Einbindungsfolge |
+| `original` | Index im Dateisatz des aktiven Schemas | Originalbytes, Dateiname ohne Verzeichnisse und geprüfte SHA-256 |
 | `confirm`, `discard` | Vorschau-ID und für die Übernahme Aktion und Ziel | Gespeicherte Übersicht oder Bestätigung des Verwerfens |
 | `merge` | Quellvariante und Position | Anzahl eindeutiger Werte, Konfliktzahl und bis zu 40 Konflikte. Das Kommando prüft die Entscheidungen erneut |
 | `export` | Format | Dateiname, SHA-256 und übertragener ArrayBuffer |
@@ -263,6 +265,16 @@ Die [A2L-Auflösung](../src/formats.ts) liest gemeinsame Achsen vor ihren Verbra
 [Patch-Kopien](../src/patch.ts) verwenden denselben flüchtigen Vorschauplatz. `preparePatch` prüft Pilotrolle, freigegebenen Kopf, bestätigte Abdeckung, Dateigrenzen und Parameterliste. Die UI erhält die SHA-256-Werte beider Dateien und Änderungszahlen. `patchFile` verlangt den aktuellen Projektstand, dieselbe Variante, die Vorschau-ID, Pilotrolle und den Hash des Originals. Erst dann überträgt der Worker einmalig die Kopie. Alternativ verwirft `discard` den Auftrag. Eine neue Vorschau, ein Variantenwechsel oder ein gespeicherter Projektstand entwertet die vorherige Vorschau. Die Bilder sind kein Teil des Journals oder Offline-Caches der Benutzerprojekte. Die vier öffentlichen Beispieldateien gehören zum statischen Build.
 
 [Profil, Bedienung und fachliche Grenzen](EXCHANGE_PROFILE.md)
+
+## A2L.01 · Dateisatz und Herkunft
+
+[Bedienung und Grenzen](A2L_INCLUDES.md) · [Auflösung](../src/a2l-includes.ts) · [Worker-Sitzung](../src/session.ts)
+
+Die UI liefert ausschließlich explizit ausgewählte Dateien. Der Worker verwirft die letzte Vorschau vor der Auflösung. Der Scanner in `formats.ts` erkennt Anweisungen außerhalb von Kommentaren und Zeichenketten und validiert die Blockgrenzen jedes Fragments. Er liest keinen Pfad vom Betriebssystem. Der Resolver folgt relativen Pfaden in Quellreihenfolge und führt eine Tabelle der Originale, einen aktiven Pfadstapel und eine Liste aller Verweise. Beide Größenbudgets gelten auch bei mehrfach verwendeten Bibliotheken.
+
+Zu jedem eingesetzten Textabschnitt bleibt während des Imports ein Verweis auf den ursprünglichen Zeilen- und Spaltenanfang erhalten. Die Positionen von Modul, `CHARACTERISTIC` und `AXIS_PTS` werden vor dem Entfernen anderer Module bestimmt. Die Vorschau enthält Metadaten. Die Originaltexte verbleiben bis zur Bestätigung im Worker.
+
+Im Journal akzeptieren `create` und `migrate` weiterhin den einzelnen Quelltext. Alternativ tragen sie das Profil `A2L.01`, das ausgewählte Modul und die Originale samt Pfad und SHA-256 in der Reihenfolge des ersten Besuchs. Die Hauptdatei steht zuerst. Replay rekonstruiert Einbindungen, aktive Parameter und Quellorte aus den Originalen und prüft Reihenfolge und Hashes. Eine Änderung der Herkunft kann auch bei identischem expandiertem Text eine neue Schemarevision begründen. Projektion, A2L-Ausgabe und CDFX verwenden das ausgewählte Modul. Der Download eines Originals folgt der Schemarevision der aktiven Variante.
 
 ## E5 · Lokale Serien und Prüfstandsberichte
 

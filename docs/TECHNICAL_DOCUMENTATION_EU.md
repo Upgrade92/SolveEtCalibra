@@ -59,6 +59,12 @@ E2 trennt die Speicheradressen mehrerer Projekte innerhalb eines Browserprofils.
 
 Alle Projekte teilen die Speicherquote und die Zugriffsgrenze der Origin. Das Löschen der Websitedaten kann sämtliche lokalen Stände entfernen. Sicherungsdateien und getrennt verwahrte Prüfsummen je Projekt sind erforderlich, wenn die Daten erhalten bleiben sollen. Die lokale ID kann in Verlauf und Lesezeichen des Browsers stehen. Der Praxisbetrieb erfordert separate Vorgaben für die Aufbewahrung, Zugriffskontrolle und Wiederherstellung. [Abnahme und offene Grenzen](VALIDATION.md).
 
+## A2L.01 · Verantwortlicher Umgang mit Dateisätzen
+
+Nur freigegebene Quellen in einem eigenen Ordner verwenden. Die [lokale Auflösung](A2L_INCLUDES.md) folgt ausschließlich Verweisen innerhalb der Auswahl. Relative Pfade, Kommentare, Originaltexte und weitere Module des verwendeten Satzes werden bei Bestätigung Teil des Projektverlaufs. Projektkopien, JSON- und SQLite-Sicherungen sowie vollständige Audit-JSON-Dateien sind entsprechend zu behandeln. Vor einer Weitergabe Umfang und Empfängerkreis prüfen. Auch ein späterer Schemawechsel entfernt den früheren Eintrag nicht.
+
+Die Vorschau benennt das aktive Modul und die lokalen Prüfsummen. Eine unabhängige Referenz zur Herkunft und der Abgleich der Adressen im Zielwerkzeug bleiben Aufgabe des Betreibers. Für die Wiederherstellung ist eine Version mit Unterstützung für A2L.01 erforderlich. Die vorliegenden synthetischen Fälle belegen keine allgemeine ASAM-Konformität.
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

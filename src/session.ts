@@ -16,6 +16,7 @@ import {
   apply,
   getTemplate,
   prepareSchema,
+  prepareIncludes,
   empty,
   inputs,
   merge,
@@ -153,6 +154,31 @@ export function createSession(
   async function commit(cmd: Command, user: User, note: string) {
     const next = await apply(p, cmd, user, note, new Date().toISOString())
     return save(next, cmd.kind === 'branch' ? cmd.id : 'v' in cmd ? cmd.v : current)
+  }
+  async function previewSet(r: Extract<Request, { op: 'importSet' }>): Promise<ImportResult> {
+    staged = undefined
+    const ticket = ++serial
+    const result = await prepareIncludes(r.root, r.files, r.module)
+    if (result.kind === 'modules') return { ...result, ticket }
+    const { prepared } = result
+    staged = { kind: 'schema', ticket, prepared }
+    return { kind: 'schema', ticket, count: prepared.count, provenance: prepared.provenance }
+  }
+  async function original(index: number): Promise<Transfer> {
+    const schemaId = head(p, current).schema
+    const cmd = p.log.find((e) => e.hash === schemaId)?.cmd
+    check(
+      cmd &&
+        (cmd.kind === 'create' || cmd.kind === 'migrate') &&
+        typeof cmd.source !== 'string' &&
+        Number.isInteger(index),
+      'UNKNOWN',
+    )
+    const entry = cmd.source.files[index]
+    check(entry, 'UNKNOWN')
+    const bytes = new TextEncoder().encode(entry.text)
+    check((await sha(bytes)) === entry.sha256, 'HASH')
+    return { name: entry.path.split('/').at(-1)!, bytes, hash: entry.sha256 }
   }
   async function preview(f: File, module?: string): Promise<ImportResult> {
     staged = undefined
@@ -439,6 +465,10 @@ export function createSession(
         staged = undefined
         return result
       }
+      case 'importSet':
+        return previewSet(r)
+      case 'original':
+        return original(r.index)
       case 'import':
         return preview(r.file, r.module)
       case 'confirm':

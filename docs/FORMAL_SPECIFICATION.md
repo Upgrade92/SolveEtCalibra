@@ -38,6 +38,12 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 **Fehler** SCHEMA, ADDRESS, CHECKSUM, FORMAT, TYPE. Unbekannte Ablageformen ohne belegbare Adressgrenzen werden gesperrt.
 
+### A2L.01 · Auflösung vor der Adresszuordnung
+
+Für einen [Dateisatz](A2L_INCLUDES.md) ist die Hauptdatei die Wurzel. Jede Kante führt zu genau einer gelieferten Datei relativ zur einbindenden Datei. Alle Dateien müssen erreichbar sein. Gleiche Pfade auch bei unterschiedlicher Großschreibung, Verlassen der Wurzel, ein Ziel im aktiven Pfadstapel oder Überschreiten eines Budgets sperren die Vorschau. Mehrfach besuchte Dateien sind zulässig, sofern jeder Verweis dem passenden Kontext und dem Lesebudget entspricht.
+
+Für jede Quelle gilt `sha256 = SHA256(UTF8(Originaltext))` einschließlich eines vorhandenen BOM. Jede Einbindung wird in Quellreihenfolge mit genau einem LF davor und danach eingesetzt. Ein führendes BOM wird dabei entfernt. Die Deklaration jedes aktiven Parameters verweist auf die Datei und die einbasierte Position seines ursprünglichen Blocks. Für mehrere Module ist genau eines auszuwählen. Die Intervallprüfung und die CDFX-Bindung beziehen sich auf dieses aufgelöste Schema. Ein Fehler erzeugt weder eine Revision noch eine verwendbare Vorschau-ID. Replay muss aus den gespeicherten Originalen dieselbe Reihenfolge, die Prüfsummen und das Schema reproduzieren.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Der Speicherindex j hat die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

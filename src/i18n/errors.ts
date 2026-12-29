@@ -1,6 +1,18 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  A2L_LIMIT: 'Zu viele oder zu große A2L-Quellen. Grenzen für Größe, Anzahl und Tiefe prüfen.',
+  A2L_PATH: 'Nur eindeutige relative Pfade innerhalb des gewählten Dateisatzes sind zulässig.',
+  A2L_DUPLICATE: 'Dateiname mehrfach vergeben. Groß- und Kleinschreibung prüfen.',
+  A2L_UNUSED: 'Diese Datei wird nicht verwendet. Hauptdatei oder Auswahl prüfen.',
+  A2L_MISSING:
+    'Eine A2L-Quelle fehlt. Hauptdatei und alle eingebundenen Dateien gemeinsam auswählen.',
+  A2L_CYCLE: 'Zyklischer Verweis zwischen A2L-Dateien.',
+  A2L_INCLUDE: 'Nach /include wird ein eindeutiger Dateiname erwartet.',
+  A2L_DIALECT:
+    'Für #include fehlt ein bestätigtes Lieferantenprofil. Nur /include wird unterstützt.',
+  A2L_SCOPE: 'Nur vollständige Blöcke im passenden Projekt oder Modul einbinden.',
+  A2L_ENCODING: 'Die A2L-Quelle enthält ungültiges UTF-8.',
   CDF: 'Die Datei entspricht nicht dem unveränderten CDFX-Profil 1.',
   CDF_META: 'Der Import würde vorhandene Kennzeichnungen oder Attribute entfernen.',
   CDF_SCOPE: 'CDFX-Profil 1 benötigt dieselbe xCU, dieselbe A2L und unterstützte Dimensionen.',

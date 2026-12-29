@@ -168,6 +168,7 @@ export function projectView(p: Project, v: string, storage: string) {
       }
       data.detail = {
         ...row(d),
+        ...(s.locations ? { origin: s.locations[d.grid?.name ?? d.key] } : {}),
         min,
         max,
         type,
@@ -197,7 +198,12 @@ export function projectView(p: Project, v: string, storage: string) {
       v,
       storage,
       hash: r.hash,
-      software: { name: s.name, version: s.version, example: index.example },
+      software: {
+        name: s.name,
+        version: s.version,
+        example: index.example,
+        ...(s.provenance ? { provenance: s.provenance } : {}),
+      },
       variants: Object.fromEntries(
         Object.entries(p.variants).map(([k, a]) => [
           k,
@@ -255,7 +261,13 @@ export function projectView(p: Project, v: string, storage: string) {
     return JSON.stringify(
       {
         ...cmd,
-        ...('source' in cmd ? { source: undefined, software: p.schemas[e.hash]?.name } : {}),
+        ...('source' in cmd
+          ? {
+              source: undefined,
+              software: p.schemas[e.hash]?.name,
+              provenance: p.schemas[e.hash]?.provenance,
+            }
+          : {}),
         ...e.changes,
       },
       null,

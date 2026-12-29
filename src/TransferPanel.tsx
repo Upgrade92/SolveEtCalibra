@@ -1,4 +1,6 @@
 import { ActionButton } from './ActionButton'
+import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
+import { maxFiles } from './a2l-includes'
 import { useI18n, type Message } from './i18n'
 import { lazy, Suspense, useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
@@ -54,9 +56,21 @@ export function TransferPanel({
 }) {
   const { tr, errorText, named, projectName } = useI18n()
 
-  const { tip: expected, released, v, run, busy, user, go, project, name: journal } = useWorkspace()
+  const {
+    tip: expected,
+    released,
+    v,
+    run,
+    busy,
+    user,
+    go,
+    project,
+    name: journal,
+    software,
+  } = useWorkspace()
   const [data, setData] = useState<Exclude<ImportResult, { kind: 'modules' }>>(),
-    [file, setFile] = useState<File>(),
+    [file, setFile] = useState<Selection>(),
+    [folder, setFolder] = useState(false),
     [err, setErr] = useState(''),
     [note, setNote] = useState(''),
     [exported, setExport] = useState<Omit<Transfer, 'bytes'>>()
@@ -73,6 +87,7 @@ export function TransferPanel({
     [patchBusy, setPatchBusy] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
     [selected, setSelected] = useState('')
+  const picker = useRef<HTMLInputElement>(null)
   const seq = useRef(0),
     pendingTicket = useRef<number | undefined>(undefined)
   useEffect(
@@ -82,7 +97,10 @@ export function TransferPanel({
     },
     [],
   )
-  const parse = async (f?: File, module = '') => {
+  const allowSet = !separate || user === 'admin'
+  const set = file && !(file instanceof File) ? file : undefined
+  const roots = set?.files.filter((f) => /\.a2l$/i.test(f.path)) ?? []
+  const parse = async (f?: Selection, module = '') => {
     setSelected(module)
     if (!module) setModules([])
     const cur = ++seq.current
@@ -98,13 +116,23 @@ export function TransferPanel({
     setLoading(!!f)
     if (!f) return
     try {
+      if (folder && f instanceof File && !/\.a2l$/i.test(f.name)) throw Error('A2L_MISSING')
       if (
+        f instanceof File &&
         separate &&
         !/\.(json|sqlite)$/i.test(f.name) &&
         !(user === 'admin' && /\.a2l$/i.test(f.name))
       )
         throw Error('FORMAT')
-      const parsed = await request({ op: 'import', file: f, v, module, expected })
+      if (!(f instanceof File)) {
+        if (!allowSet) throw Error('FORBIDDEN')
+        if (f.files.length > maxFiles) throw Error('A2L_LIMIT')
+        if (!f.root) return
+      }
+      const parsed =
+        f instanceof File
+          ? await request({ op: 'import', file: f, v, module, expected })
+          : await request({ op: 'importSet', files: f.files, root: f.root, v, module, expected })
       if (cur === seq.current) {
         if (parsed.kind === 'modules') setModules(parsed.modules)
         else {
@@ -112,6 +140,7 @@ export function TransferPanel({
           setData(parsed)
         }
         if (module) setXcu(module)
+        else if (parsed.kind === 'schema' && parsed.provenance) setXcu(parsed.provenance.module)
       } else discard(parsed.ticket)
     } catch (e) {
       if (cur === seq.current) setErr(describe(e))
@@ -119,12 +148,15 @@ export function TransferPanel({
       if (cur === seq.current) setLoading(false)
     }
   }
-  async function download(format: Output) {
+  async function download(format: Output | number) {
     setLoading(true)
     setErr('')
     clear()
     try {
-      const output = await request({ op: 'export', format, v, expected })
+      const output =
+        typeof format === 'number'
+          ? await request({ op: 'original', index: format, v, expected })
+          : await request({ op: 'export', format, v, expected })
       save(output.name, output.bytes)
       setExport({ name: output.name, hash: output.hash })
     } catch (e) {
@@ -204,6 +236,7 @@ export function TransferPanel({
               </button>
             ))}
           </div>
+          {software.provenance && <Sources trace={software.provenance} download={download} />}
           {exported && <Checksum exported={exported} />}
           <details className="patch-open" onToggle={(e) => openPatch(e.currentTarget.open)}>
             <summary>{tr('HEX / S-Record · Bestehende Datei patchen')}</summary>
@@ -241,20 +274,59 @@ export function TransferPanel({
           )}
           <label className="file">
             <FileUp />
-            {tr('Lokale Datei auswählen')}
+            {folder ? tr('A2L-Ordner auswählen') : tr('Lokale Datei auswählen')}
             <input
+              ref={picker}
+              key={folder ? 'folder' : 'files'}
               type="file"
+              multiple={allowSet}
+              {...(folder ? { webkitdirectory: '' } : {})}
               disabled={saving || busy}
               accept={
                 separate
                   ? user === 'admin'
-                    ? '.a2l,.json,.sqlite'
+                    ? '.a2l,.inc,.a2li,.aml,.json,.sqlite'
                     : '.json,.sqlite'
-                  : '.a2l,.cdfx,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
+                  : '.a2l,.inc,.a2li,.aml,.cdfx,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
               }
-              onChange={(e) => parse(e.target.files?.[0])}
+              onChange={(e) => parse(e.target.files ? localFiles(e.target.files) : undefined)}
             />
           </label>
+          {allowSet && (
+            <IncludeOptions
+              folder={folder}
+              toggle={() => {
+                setFolder(!folder)
+                void parse()
+              }}
+              pick={(sample) => {
+                if (picker.current) picker.current.value = ''
+                setFolder(false)
+                setAction(separate ? 'new' : 'add')
+                setNote('')
+                void parse(sample)
+              }}
+            />
+          )}
+          {set &&
+            set.files.length <= maxFiles &&
+            (roots.length ? (
+              <label>
+                {tr('A2L-Hauptdatei')}
+                <select value={set.root} onChange={(e) => parse({ ...set, root: e.target.value })}>
+                  <option value="">{tr('Hauptdatei auswählen')}</option>
+                  {roots.map(({ path }, i) => (
+                    <option value={path} key={i}>
+                      {path}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <div role="alert" className="notice">
+                {tr('Die Auswahl enthält keine A2L-Hauptdatei.')}
+              </div>
+            ))}
           {!separate && !data && (
             <details className="patch-open">
               <summary>{tr('E4 · Beispieldateien')}</summary>
@@ -283,13 +355,17 @@ export function TransferPanel({
                   ))}
                 </select>
               </label>
-              <small>{tr('Nur das gewählte Modul und der Projektrahmen werden übernommen.')}</small>
+              {!set && (
+                <small>
+                  {tr('Nur das gewählte Modul und der Projektrahmen werden übernommen.')}
+                </small>
+              )}
             </>
           )}
           {loading && <p>{tr('Datei wird geprüft …')}</p>}
           {data && (
             <>
-              <div className="info">
+              <div className="info" role="status">
                 <ShieldCheck />
                 {data.kind === 'snapshot'
                   ? data.snapshot + ' · ' + data.count + tr(' Ereignisse')
@@ -321,6 +397,7 @@ export function TransferPanel({
               )}
               {data.kind === 'schema' && (
                 <>
+                  {data.provenance && <Sources trace={data.provenance} />}
                   {!separate && (
                     <label>
                       {tr('Schema verwenden')}
@@ -406,7 +483,7 @@ export function TransferPanel({
         </>
       )}
       {(error || err) && (
-        <div className="notice" role="alert">
+        <div className="notice a2l-error" role="alert">
           {errorText(err || error)}
         </div>
       )}

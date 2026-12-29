@@ -28,6 +28,12 @@ Die beiden `bench`-Abbilder enthalten absichtlich auch fremde Bytes. Sie gehöre
 | Patch | In beiden Originalen liegt ab `0xFFFD` die Folge `AB FF EE 11 22 CD`. Die Kopie enthält `AB 00 0A 00 14 CD`. Vier Bytes in drei Datensätzen ändern sich. Erstes und letztes Byte, Startinformationen und vorhandener S0-Header bleiben erhalten. |
 | Toleranz | Null Abweichung bei Adresse, Speicherbyte und darstellbarem Rohwert. Für CDFX gilt die reproduzierbare dezimale Darstellung des JavaScript-Zahlenwerts. Keine Rundung über Anzeigepräzision oder Ländereinstellungen. |
 
+## A2L.01 · Lokale Quellen für dasselbe Profil
+
+Das [Vier-Dateien-Beispiel](A2L_INCLUDES.md) zerlegt die Beschreibung dieses Prüfstands in `workshop.a2l`, `module.inc`, `scales.inc` und `parameters.inc`. Für beide Fassungen gelten die Sollwerte der Tabelle. Dasselbe `values.hex` befüllt beide Varianten. `npm run check:exchange` prüft beide Fassungen gegen dieselben festgelegten Bytes und Adressen.
+
+Die A2L-Ausgabe ist der expandierte Text des gewählten Moduls samt Projektrahmen. Die Einfügung von Zeilenumbrüchen und die Modulauswahl beeinflussen seine SHA-256. Für den CDFX-Rückimport ist genau dieser Text maßgeblich. Eine semantisch gleichwertige Einzeldatei mit anderer Prüfsumme ist kein zulässiges Rückimportziel. Die Originalprüfsummen sichern gesondert die gelieferten Dateien. Die bisherigen E4-Beispiele bleiben unverändert.
+
 ## A2L und Tabellen
 
 Die [Definitionen](../src/formats.ts) ergänzen das [bisherige Profil](../README.md#unterstütztes-datenprofil). `VALUE`, feste Blöcke und direkte Layouts bleiben unterstützt. Für `CURVE`, `MAP`, `CUBOID`, `CUBE_4` und `CUBE_5` müssen genau eine bis fünf Achsen mit positiver Länge vorliegen. Eine zusätzliche `MATRIX_DIM` muss in jeder Dimension mit den Achsen übereinstimmen. Eine identische Elementanzahl allein genügt nicht. Die Obergrenze beträgt 100.000 aufgelöste Werte.

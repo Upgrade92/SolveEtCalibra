@@ -1758,3 +1758,13 @@ button.reject:not([aria-disabled]):hover {
     flex-shrink: 0;
   }
 }
+.source-origin {
+  overflow-wrap: anywhere;
+  display: block;
+  color: #405b72;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.source-origin code {
+  white-space: normal;
+}

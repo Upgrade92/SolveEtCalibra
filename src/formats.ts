@@ -1,5 +1,6 @@
 import { check, serializeImage, type ImageData, type Format } from './image'
 export { decode, serializeImage, type Format } from './image'
+import type { SourceTrace, SourceSite } from './a2l-includes'
 export type Raw = Record<string, number>
 const widths = {
   UBYTE: 1,
@@ -48,6 +49,8 @@ export interface Param extends Scaling {
 }
 export interface Schema {
   source: string
+  provenance?: SourceTrace
+  locations?: Record<string, SourceSite>
   params: Record<string, Param>
   name: string
   version: string
@@ -64,12 +67,14 @@ type Block = {
   words: string[]
   children: Block[]
 }
-function tree(src: string) {
+type Include = { start: number; end: number; target: string; scope: string; module?: string }
+function tree(src: string, includes?: Include[]) {
   check(src.length <= 8_000_000 && !src.includes('\0'), 'SIZE')
   const root: Block = { start: 0, end: src.length, offsets: [], tag: '', children: [], words: [] },
     stack = [root]
   // Token boundaries survive quoted comment delimiters and doubled ASAP2 quotes.
-  const re = /\s+|\/\*[\s\S]*?\*\/|\/\/[^\n\r]*|"(?:[^"\\]|\\.|"")*"|\/begin\b|\/end\b|[^"\s/]+/gy
+  const re =
+    /\s+|\/\*[\s\S]*?\*\/|\/\/[^\n\r]*|"(?:[^"\\]|\\.|"")*"|\/begin\b|\/end\b|\/include\b|[^"\s/]+/gy
   let blockStart = 0,
     pending = '',
     i = 0,
@@ -81,7 +86,35 @@ function tree(src: string) {
     if (/^\s|^\/\*|^\/\//.test(token)) continue
     check(++n <= 900000 && stack.length <= 80, 'SIZE')
     const b = stack.at(-1)!
-    if (pending) {
+    check(!/^#(?:include\b|$)/i.test(token), 'A2L_DIALECT')
+    if (token === '/include') {
+      // Only a supplied set may expand directives. Keep quoted text and comments opaque.
+      check(includes, 'A2L_MISSING')
+      check(
+        !pending &&
+          (b === root ||
+            (b.words.length === 2 &&
+              ((b.tag === 'PROJECT' && stack.length === 2) ||
+                (b.tag === 'MODULE' &&
+                  (stack.length === 2 || (stack.length === 3 && stack[1]!.tag === 'PROJECT')))))),
+        'A2L_SCOPE',
+      )
+      const start = i - token.length
+      check(!start || /\s/.test(src[start - 1]!), 'A2L_INCLUDE')
+      const arg = /\s+(?:"([^"\r\n]+)"|([^\s"]+))(?=\s|$)/y
+      arg.lastIndex = i
+      const match = arg.exec(src)
+      check(match, 'A2L_INCLUDE')
+      i = re.lastIndex = arg.lastIndex
+      check(includes.length < 64, 'A2L_LIMIT')
+      includes.push({
+        start,
+        end: i,
+        target: match[1] ?? match[2]!,
+        scope: b.tag,
+        module: b.tag === 'MODULE' ? b.words[0] : undefined,
+      })
+    } else if (pending) {
       check(/^[A-Za-z_]\w*$/.test(token), 'SCHEMA')
       if (pending === '/begin') {
         const child: Block = {
@@ -110,6 +143,55 @@ function tree(src: string) {
   }
   check(!pending && stack.length === 1, 'SCHEMA')
   return root
+}
+const moduleBlocks = new Set([
+  'AXIS_PTS',
+  'CHARACTERISTIC',
+  'COMPU_METHOD',
+  'COMPU_TAB',
+  'COMPU_VTAB',
+  'COMPU_VTAB_RANGE',
+  'RECORD_LAYOUT',
+  'FUNCTION',
+  'MOD_COMMON',
+  'MOD_PAR',
+  'MEASUREMENT',
+  'GROUP',
+  'UNIT',
+  'IF_DATA',
+  'A2ML',
+])
+// Validate each fragment as a closed unit, before joining it to its parent.
+// An included file cannot close its caller’s blocks or inject partial field lists.
+export function scanA2LFile(source: string, scope: string) {
+  const includes: Include[] = []
+  const root = tree(source, includes)
+  if (!scope) {
+    check(root.children.length === 1 && root.children[0]?.tag === 'PROJECT', 'A2L_SCOPE')
+    check(root.children[0].words.length === 2, 'A2L_SCOPE')
+  } else {
+    check(!root.words.length, 'A2L_SCOPE')
+    for (const child of root.children) {
+      check(
+        scope === 'PROJECT'
+          ? ['MODULE', 'HEADER'].includes(child.tag)
+          : moduleBlocks.has(child.tag),
+        'A2L_SCOPE',
+      )
+    }
+  }
+  const top = scope ? root : root.children[0]!
+  if (scope !== 'MODULE') {
+    for (const child of top.children) {
+      check(child.tag === 'HEADER' || child.tag === 'MODULE', 'A2L_SCOPE')
+      if (child.tag === 'MODULE') check(child.words.length === 2, 'A2L_SCOPE')
+    }
+  }
+  for (const ref of includes) {
+    if (!ref.scope) ref.scope = scope
+    check(ref.scope === 'PROJECT' || ref.scope === 'MODULE', 'A2L_SCOPE')
+  }
+  return includes
 }
 const blocks = (b: Block, k: string) => b.children.filter((c) => c.tag === k)
 function single(b: Block, k: string) {
@@ -255,12 +337,31 @@ function modules(source: string) {
   }
   return list
 }
+// Keep declaration offsets in the expanded input before removing other modules.
+// Use the same parsed blocks for selection and the source map.
+export function expandedModule(source: string, selected?: string) {
+  const list = modules(source)
+  if (!selected && list.length > 1)
+    return { kind: 'modules' as const, modules: list.map((m) => m.words[0]!) }
+  const m = selected ? list.find((b) => b.words[0] === selected) : list[0]
+  check(m, 'SCHEMA')
+  return {
+    kind: 'selected' as const,
+    source: withoutPeers(source, list, m.words[0]!),
+    start: m.start,
+    parameters: m.children
+      .filter((b) => b.tag === 'CHARACTERISTIC' || b.tag === 'AXIS_PTS')
+      .map((b) => ({ name: b.words[0]!, start: b.start })),
+  }
+}
 export function moduleNames(source: string) {
   return modules(source).map((m) => m.words[0]!)
 }
 // A module defines its own address space. Keep the project header and all global comments.
 export function selectModule(source: string, name: string) {
-  const list = modules(source)
+  return withoutPeers(source, modules(source), name)
+}
+function withoutPeers(source: string, list: Block[], name: string) {
   check(
     list.some((m) => m.words[0] === name),
     'SCHEMA',

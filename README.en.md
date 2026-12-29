@@ -183,6 +183,16 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Load a multi-file A2L
+
+Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Multiple A2L files · /include → Preview four sample files**. Expect **11 parameters** in module `ECU`. Expand **Sources and checksums (4)** to trace each include and check the SHA-256 digests. Close the preview to leave the project unchanged.
+
+For your own data, select the master file and its fragments together. Use **Switch to folder selection** for nested paths. Choose the master and module if prompted. The importer resolves only supplied files and stops on missing, ambiguous, cyclic or unused sources. The local profile accepts up to 32 UTF-8 files, 8 MB, 16 levels and 64 includes. Vendor `#include` syntax is outside this profile.
+
+After import, inspect a parameter to find its original file, line and column. **Export → ASAM A2L** saves the expanded module. Use **Save original** for each source. Project backups and audit JSON contain all originals, including other modules.
+
+[Sample files](examples/a2l) · [Profile, examples and limits in German](docs/A2L_INCLUDES.md) · [Round-trip checks](tests/a2l-project.test.ts)
+
 ## Try the exchange workbench
 
 Open **Import → E4 · Sample files** in a project copy. As **Calibration Pilot**, add [bench.a2l](examples/e4/bench.a2l) as a new variant and import [values.hex](examples/e4/values.hex). Search for `Torque[4]`. The expected value is 300 Nm at 1,500 rpm and 30 °C.

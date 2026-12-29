@@ -1,4 +1,46 @@
 export const exchangeMessages = {
+  'Zu viele oder zu große A2L-Quellen. Grenzen für Größe, Anzahl und Tiefe prüfen.':
+    'A2L source limit exceeded. Check size, file count and include depth.',
+  'Nur eindeutige relative Pfade innerhalb des gewählten Dateisatzes sind zulässig.':
+    'Use unambiguous relative paths within the selected file set.',
+  'Dateiname mehrfach vergeben. Groß- und Kleinschreibung prüfen.':
+    'Duplicate file name. Check letter case.',
+  'Diese Datei wird nicht verwendet. Hauptdatei oder Auswahl prüfen.':
+    'This file is unused. Check the master file and the selection.',
+  'Eine A2L-Quelle fehlt. Hauptdatei und alle eingebundenen Dateien gemeinsam auswählen.':
+    'An A2L source is missing. Select the master file and all included files together.',
+  'Zyklischer Verweis zwischen A2L-Dateien.': 'Circular reference between A2L files.',
+  'Nach /include wird ein eindeutiger Dateiname erwartet.':
+    'Expected an unambiguous file name after /include.',
+  'Für #include fehlt ein bestätigtes Lieferantenprofil. Nur /include wird unterstützt.':
+    'No verified supplier profile for #include. Only /include is supported.',
+  'Nur vollständige Blöcke im passenden Projekt oder Modul einbinden.':
+    'Include complete blocks in the appropriate project or module.',
+  'Die A2L-Quelle enthält ungültiges UTF-8.': 'The A2L source contains invalid UTF-8.',
+  'Mehrere A2L-Dateien': 'Multiple A2L files',
+  'Hauptdatei und alle /include-Dateien zusammen auswählen. Bei Unterordnern den gemeinsamen Ordner wählen.':
+    'Select the master file and all /include files together. For nested paths, select their common folder.',
+  'A2L-Ordner auswählen': 'Select A2L folder',
+  'Einzelne Dateien auswählen': 'Select individual files',
+  'A2L-Hauptdatei': 'A2L master file',
+  'Hauptdatei auswählen': 'Select a master file',
+  'Nur die Parameter des gewählten Moduls werden aktiv. Das Journal speichert alle eingebundenen Originaldateien einschließlich anderer Module.':
+    'Only the selected module supplies active parameters. The journal stores all original files in the set, including other modules.',
+  'Zur Ordnerauswahl wechseln': 'Switch to folder selection',
+  'Quellen und Prüfsummen': 'Sources and checksums',
+  'Aufgelöste A2L': 'Expanded A2L',
+  'Original speichern': 'Save original',
+  Einbindungsfolge: 'Include order',
+  'A2L-Quelle': 'A2L source',
+  Zeile: 'Line',
+  Spalte: 'Column',
+  'Beispiel mit vier Dateien prüfen': 'Preview four sample files',
+  'Maximal 32 Dateien und 8 MB, 16 Ebenen und 64 Einbindungen. Nur lokale UTF-8-Dateien.':
+    'Up to 32 files and 8 MB, 16 levels and 64 includes. Local UTF-8 files only.',
+  'ASAM A2L speichert das aufgelöste Modul als Einzeldatei. Die Originale lassen sich hier einzeln sichern.':
+    'ASAM A2L saves the expanded module as one file. Save each original separately below.',
+  'A2L-Dateisatz': 'A2L file set',
+  'Die Auswahl enthält keine A2L-Hauptdatei.': 'The selection does not contain an A2L master file.',
   'Keine Statistik für Textwerte': 'No statistics for categorical values',
   'E4 · Beispieldateien': 'E4 · Sample files',
   'Zuerst bench.a2l, dann values.hex importieren. Die beiden bench-Abbilder dienen als Originale für eine Patch-Kopie.':

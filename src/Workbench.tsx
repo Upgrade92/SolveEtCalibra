@@ -313,6 +313,12 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
           <span className="pill">{def.type}</span>
         </div>
         <h2>{parameterTitle(def.key, def.title) || def.key}</h2>
+        {def.origin && (
+          <small className="source-origin">
+            {tr('A2L-Quelle')} · <code>{def.origin.path}</code> · {tr('Zeile')} {def.origin.line} ·{' '}
+            {tr('Spalte')} {def.origin.column}
+          </small>
+        )}
       </div>
       <div className="tabs">
         {(['Wert', 'Verlauf', 'Attribute'] as const).map((t) => (

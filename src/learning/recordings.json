@@ -3,15 +3,15 @@
     "id": "01",
     "file": "learn-01-getting-started.webm",
     "bytes": 1571646,
-    "sha256": "3e534c21b4034ddd8dfe8044ab9e500dc187f9ed748ab0020e81504ed424aab3",
-    "proof": "47245b83bb70f646246163473d8573e65691274114a48e7d66772605843317fb"
+    "sha256": "895824695fe4e91e7651c050730fe4f883b24a3dc3eee54208fe77cc30ebcf9c",
+    "proof": "1da33ff73a8d379decef173404e3c957f7a1b701b14b6498cb5764be278d59a2"
   },
   {
     "id": "02",
     "file": "learn-02-calibration-variants.webm",
-    "bytes": 1584602,
-    "sha256": "4818055e8b9602d2ba147f18c3e14c25bb22e31a621f31b088cc1939216f61cd",
-    "proof": "923997abc8eb9fec16ae3e1f71267aa227ff12b4b0c34f918a9865dba50954ba"
+    "bytes": 1598061,
+    "sha256": "72cda126e67fb07275e1e450b79134a3f846325f41d604e43a4a56290b8ae398",
+    "proof": "a1b5c03958ff758929f883de3019c62103f75c75ddc63e44a18c28bba38217b4"
   },
   {
     "id": "03",
