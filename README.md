@@ -30,6 +30,7 @@ Die Texte kannst du sofort lesen. **Video abspielen** lädt nur die aktuelle Fol
 - **Mit der Tastatur bearbeiten** – Nach einem Parametertreffer führt **Tab** zu **Zum ausgewählten Parameter**. Drücke **Eingabe**, um direkt zum Rohwert zu springen. **Escape** schließt einen Dialog und bringt dich zum Auslöser zurück. [Tastaturwege und Prüfgrenzen](docs/ACCESSIBILITY.md)
 - **Eine Sperre untersuchen** – Wähle **Gesperrte Varianten** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
 - **Den Ablauf kennenlernen** – **Winterversuch starten**, [**Änderung verfolgen**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=de) und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
+- **Eine Erstnutzung beobachten** – Gib der Testperson nur den [Arbeitsauftrag](https://upgrade92.github.io/SolveEtCalibra/?first-use=task&lang=de). Öffne die [Moderation](https://upgrade92.github.io/SolveEtCalibra/?first-use=observe&lang=de) auf einem anderen Bildschirm. Sie startet im Probelauf. Sichere das Protokoll lokal, bevor du den Tab schließt. Die [Feldprüfung mit fünf Personen](docs/FIRST_USE.md) steht aus.
 
 [Wegweiser für den Arbeitsplatz](docs/WORKSPACE.md) · [Produktplan](docs/PRODUCT_ROADMAP.md)
 

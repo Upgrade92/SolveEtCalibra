@@ -97,6 +97,7 @@
   ],
   "next_task": "UX.06 docs/FIRST_USE.md",
   "open_verifications": [
+    "UX.06 docs/FIRST_USE.md — Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
     "UX.04 docs/GUIDED_TRACE.md — Native Gegenprobe der Schrittwechsel und Belegdialoge im Einsatzumfeld",
     "UX.05 docs/LEARNING_CENTRE.md — Native Screenreader und Untertitelsteuerung in den Zielbrowsern prüfen"
@@ -111,5 +112,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: add six bilingual learning episodes with optional offline playback"
+  "last_commit_message": "feat: prepare bilingual first-use observations for CR-291"
 }

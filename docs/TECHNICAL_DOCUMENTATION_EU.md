@@ -166,3 +166,9 @@ Das [Lernzentrum](LEARNING_CENTRE.md) zeigt synthetische Übungen in englischer 
 Beim bewussten Abruf eines Videos kann der ausliefernde Host die angeforderte Datei erkennen. Es gibt keinen externen Videoplayer und keine Lernstandsübermittlung. **Offline speichern** nutzt den Speicher des Browsers. **Offline-Kopie löschen** entfernt dort nur die ausgewählte Folge. Exportierte WebM- und VTT-Dateien müssen separat verwaltet werden. Auf gemeinsam genutzten Geräten können andere Personen im selben Browserprofil die Kopien sehen.
 
 Die gemeinsam ausgelieferten Prüfwerte erkennen Abweichungen zur jeweiligen Aufnahme. Sie beglaubigen weder die Herkunft der Beispieldaten noch den Abschluss einer Schulung. Das Beobachtungsprotokoll der Erstnutzung und eine unabhängige fachliche oder betriebliche Freigabe bleiben getrennte Aufgaben.
+
+## UX.06 · Zweck und Grenzen der Erstnutzung
+
+Der [Beobachtungsablauf](FIRST_USE.md) untersucht, ob neue Fachanwender den Widerruf eines synthetischen Prüfstandsberichts verstehen. Die Moderation trägt ihre Beobachtungen selbst ein. Die App erfasst weder Bild noch Ton oder einen Klickverlauf der Testperson. Die Sprachwahl kann im Browser gespeichert werden. Das lokale JSON enthält die freiwillig heruntergeladenen Angaben einschließlich Freitext und Zeitmarken im Klartext. Keine Namen oder Kundeninformationen eintragen. Der Betreiber legt Zugriff, Aufbewahrung und Löschung außerhalb dieses Repositorys fest.
+
+Eine gültige Datei bestätigt die rechnerische Auswertung der angegebenen Sitzungen. Herkunft, Unabhängigkeit der Personen, Wahrheitsgehalt und fachliche Bewertung muss die Moderation separat prüfen. Die fünf Erstnutzungen stehen aus. Das interne Ziel erlaubt keine Aussage zur Serienfreigabe, Werkzeugqualifizierung, Barrierefreiheitskonformität oder Eignung einer Person.

@@ -111,3 +111,17 @@ Ein blockierter Schritt, verdeckter Fokus, eine unklare Wertzuordnung oder verlo
 | Bei fehlendem Speicher eine Folge sichern | Die Fehlermeldung ist als Warnung ausgezeichnet. Kapitel und Untertiteldatei sind weiterhin erreichbar. |
 
 Die Untertitel enthalten die Handlungsanweisung zum jeweiligen Bild. Es gibt keine Tonspur. Zusätzlich sind die Schritte als Text mit eigener Navigation verfügbar. Native Ansagen, die Bedienung der browserspezifischen Mediensteuerung und der echte Browserzoom müssen im Einsatzumfeld geprüft werden. Dabei auch kontrollieren, ob die Untertitel ein wichtiges Bedienelement im Bild verdecken oder die Kapitelansage mit der Sprachausgabe des Players kollidiert.
+
+## UX.06 · Arbeitsauftrag und Moderation
+
+Die [Anleitung zur Erstnutzung](FIRST_USE.md) verlinkt den neutralen Auftrag und die Moderation getrennt. Für die manuelle Gegenprobe ein leeres Profil und einen Probelauf verwenden.
+
+| Tastaturweg | Erwartung |
+| --- | --- |
+| **DE** oder **EN** wählen, Auftrag drucken und Druckvorschau schließen | Der Auftrag ist in der gewünschten Sprache lesbar. Die Druckansicht enthält keine Lösungs- oder Moderationshinweise. **Arbeitsplatz öffnen** kündigt den neuen Tab an. |
+| In der Moderation die Sprache des Auftrags abweichend von der Oberfläche wählen und **Zeitmessung starten** mit **Eingabe** aktivieren | Der Auftrag trägt seine eigene Sprachkennung. Der Fokus liegt auf der Überschrift der laufenden Sitzung. Die Stoppuhr unterbricht die Sprachausgabe nicht im Sekundentakt. |
+| **Irrweg**, **Erster Beleg**, anschließend **Antwort erhalten** oder **Abbruch erfassen** wählen | Jede Marke erscheint mit Zeit in der Liste. Die letzte wird als Status gemeldet. Die Überschrift der Auswertung erhält den Fokus. |
+| Eine falsche Freigabe auswählen, Befund ausfüllen und **Sitzung abschließen** aktivieren | Die Warnung ist als Text verfügbar. Der Fokus steht bei der nächsten Sitzung oder am Abschluss. Der Eintrag ist per Tastatur aufklappbar. |
+| Protokoll herunterladen und in einem leeren Tab einlesen | Erfolg oder Ablehnung ist als Text erkennbar. Beim erfolgreichen Laden liegt der Fokus auf der Überschrift der wiederaufgenommenen Reihe. |
+
+Vor dem Einsatz mit den vorgesehenen Screenreadern und echtem Browserzoom prüfen. Die automatisierten Kontrollen der Fokusposition und der Seitenstruktur ersetzen diese Gegenprobe nicht.

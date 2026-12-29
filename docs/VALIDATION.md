@@ -2,6 +2,29 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.06 · Erstnutzung für CR-291 vorbereiten
+
+**Feldprüfung offen · 0 von 5 Personen.** Diese Prüfung belegt den Ablauf und die Berechnung. Es liegen keine Erstnutzungsprotokolle vor. Die folgenden Probeläufe und Gegenbeispiele sind synthetisch und zählen nicht als fachliche Abnahme.
+
+[Moderationsanleitung](FIRST_USE.md) · [Wertung](../src/first-use/study.ts) · [Modultests](../tests/first-use.test.ts) · [Browserfälle](../e2e/first-use.spec.ts) · [Prüfer](../scripts/check-first-use.mjs)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| Modultests | `npm test -- --maxWorkers=1` bestand alle 644 Fälle in 44 Dateien. Sieben neue Fälle prüfen den unveränderten Aufgabentext, den Rückweg, die Belegzeit, Hilfe, Abbruch, falsche Freigaben, Dateifehler und die getrennte Wertung. |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Vertragsfällen in elf Dateien bestanden. In der Gesamtsuite enthalten. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Aufnahmen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Mit derselben synthetischen Commit-ID waren alle 118 Dateien in `dist` nach `npm ci --ignore-scripts` bytegleich. `npm audit --audit-level=high` meldete keine bekannten Schwachstellen. |
+| `npm run e2e -- --workers=2` | 148 von 150 beim ersten Gesamtlauf. Alle fünf neuen Fälle bestanden. Nach den unten beschriebenen Korrekturen liefen die drei Dateien für Erstnutzung, Vergleich und Lernzentrum mit einem Worker erneut. 21 von 21 bestanden, einschließlich der beiden zuvor fehlgeschlagenen Fälle. |
+| Arbeitsauftrag und Belege | Beide Aufträge als je eine A4-Seite mit neutralem Wortlaut ausgegeben. In zwei frischen Browserkontexten über den Arbeitsplatz und die geführte Änderung zu `DEC-291`, A, B und C sowie von C zurück zu `CR-291` und den beiden geänderten Werten navigiert. Der Weg war in beiden Sprachen ausführbar. |
+| Erfassung | Die Zeitmessung und Eingaben blieben beim Wechsel DE ↔ EN erhalten. Das private Protokoll ließ sich offline fortsetzen. Kurzberichte, abweichende Revisionen, übergroße Dateien und doppelte Kürzel wurden abgewiesen. Ohne feste Revision war nur ein Probelauf verfügbar. Bei einer kompletten synthetischen Übungsreihe über die Oberfläche stimmten der heruntergeladene Kurzbericht und die CLI-Berechnung aus dem vollständigen Protokoll exakt überein. Das Ergebnis blieb `practice`. |
+| Wertung | Vier selbstständige Lösungen vor Sitzung fünf bleiben offen. Eine von fünf Antworten mit Moderationshinweis ist mit dem Mindestziel vereinbar. Eine einzige falsche Freigabe von B, C oder beiden stoppt die Feldwertung selbst bei Abbruch. Fünf Übungseinträge bleiben ein Probelauf. |
+| CLI | Zwölf separate Aufrufe mit generierten Eingaben. Korrekte Exitcodes für Zielerreichung, verfehltes Ziel, unvollständige Reihe, zwei Stoppfälle, Probelauf, vorgegebene Wertung, Versionsmix, doppelte Schlüssel, ungültiges UTF-8, Größe und fehlenden Pfad. Keine Testnotizen, Browsernamen, Pfade oder Sitzungskürzel in der Ausgabe. |
+| Darstellung und Bedienung | Beide Sprachen, fünf Ansichten und 14 Breiten von 320 bis 1440 CSS-Pixeln. Kein horizontaler Überlauf in 140 Kombinationen. 20 zusätzliche axe-Prüfungen bei 320 und 1280 CSS-Pixeln ohne gemeldeten Verstoß. Zwei zu lange Optionsbezeichnungen im schmalen Auswahlfeld gekürzt und separat in beiden Sprachen nachgemessen. |
+| Gegenprüfungen | Neun Python-Prüfer zu E6 bis E8, `npm run check:exchange` für HEX und S-Record, Codeformatierung, lokale Verweise, SQLite-DDL, Fremdschlüssel und die acht Invarianten in den vier Kerndokumenten geprüft. |
+
+**Korrekturen und Wiederholungen.** Der neue Tastaturtest zeigte fehlenden Fokus nach dem Stoppen. Der Fokus folgt jetzt jedem Schrittwechsel. Ungültige und doppelte Sprachwerte bleiben vor dem Laden der Ansicht erhalten, damit die Routenprüfung sie abweisen kann. Im ersten Browsergesamtlauf überschritt der Klick auf **Vergleich** vier Sekunden. In der ersten Lernfolge kam **Tab** vor dem Fokuswechsel auf die Überschrift. Die Tests prüfen jetzt zuerst den geladenen Ausgangswert bzw. den Fokus auf **Calibration data**. Die Zeitgrenzen blieben bestehen. Zwei frühe Modultestläufe überschritten in je einem Fall von `check-project.test.ts` fünf Sekunden. Getrennt von den Browserprüfungen bestanden zunächst alle sieben CLI-Fälle und dann die gesamte Modulsuite mit unveränderten Zeitgrenzen.
+
+**Offene Nachweise.** Die Moderation muss fünf unterschiedliche Fachanwender und den gemeinsamen Teststand bestätigen, die tatsächlich gezeigten Belege prüfen und Befunde getrennt vom OEM-Pilot dokumentieren. Eine bestandene Dateiprüfung bestätigt diese Voraussetzungen nicht. Native Screenreader und Browserzoom bleiben im Zielumfeld zu prüfen.
+
 ## UX.05 · Lernzentrum mit sechs Folgen
 
 [Bedienung](LEARNING_CENTRE.md) · [Aufnahmen](demos/README.md) · [Modultests](../tests/learning-centre.test.ts) · [Browserfälle](../e2e/learning-centre.spec.ts) · [Zugänglichkeit](ACCESSIBILITY.md)

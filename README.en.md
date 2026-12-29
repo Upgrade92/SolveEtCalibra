@@ -30,6 +30,7 @@ Read the steps without fetching a video. **Play video** loads the selected episo
 - **Work by keyboard** – After opening a parameter result, press **Tab** and **Enter** on **Go to selected parameter**. The raw value field gives the parameter ID, physical limits and preview. **Escape** closes the current dialog and restores focus. [Keyboard guide and test scope](docs/ACCESSIBILITY.md#keyboard-guide)
 - **Investigate a block** – Select **Blocked variants** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
 - **Try a guided example** – **Start Winter Trial**, [**Trace a change**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
+- **Observe first use** – Share only the [assignment](https://upgrade92.github.io/SolveEtCalibra/?first-use=task&lang=en) with the participant. Open the [moderator view](https://upgrade92.github.io/SolveEtCalibra/?first-use=observe&lang=en) on a separate screen. It starts in rehearsal mode. Save the private record locally before closing the tab. The [five-person field test](docs/FIRST_USE.md#moderator-quick-start) is still pending.
 
 Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The original four guides use the German interface and have bilingual instructions.
 

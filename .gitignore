@@ -6,4 +6,6 @@ coverage/
 *.log
 sbom.cdx.json
 .env*
+# UX.06 observer notes and summaries belong outside the public repository.
+SolveEtCalibra-first-use-*.json
 .DS_Store

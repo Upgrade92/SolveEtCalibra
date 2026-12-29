@@ -319,3 +319,17 @@ Der [E7-Referenzfall](CHANGE_TRACE.md), die [Übergabe](PILOT_HANDOFF.md) und di
 | Ein ungültiger Link oder eine fremde Datei wird akzeptiert | Projektfragment, doppelte Folge, falsches Kapitel und ein Bit Differenz bei gleicher Dateilänge prüfen. Den Speicher bei 320 CSS-Pixeln sperren. | Stiller Rückfall, Speicherung oder Wiedergabe veränderter Bytes, nicht erreichbare Warnung oder verlorener Tastaturweg |
 
 Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-demos.mjs --check` bleiben getrennte Gegenproben. Vor einer fachlichen Bewertung zusätzlich die [manuellen Prüfungen](ACCESSIBILITY.md) im Zielbrowser durchführen. Der Erstnutzungstest UX.06 benötigt neue Personen.
+
+## UX.06 · Erstnutzung
+
+[Modultests](../tests/first-use.test.ts) und [Browserfälle](../e2e/first-use.spec.ts) verwenden ausschließlich synthetische Eingaben. Sie prüfen den Ablauf, ohne die [fünf Beobachtungen](FIRST_USE.md) vorwegzunehmen.
+
+| Risiko | Gegenprobe | Stoppbedingung |
+| --- | --- | --- |
+| Die Aufgabenstellung gibt den Weg vor | Beide Wortlaute mit dem Bogen vergleichen. Gedruckten Auftrag, Offline-Einstieg und Adresse des Arbeitsplatzes prüfen. Gemischte Routen ablehnen. | Fahrzeuglösung, geöffnete Anleitung, Videoabruf oder Projektzugriff beim Lesen |
+| Die Erfassung verändert den Befund | Aus der Tastaturbedienung zwischen DE und EN wechseln, dann offline sichern und neu laden. Nach der ersten Marke nochmals einen Beleg setzen. | Verlorene Zeitmarke, doppelte erste Marke, fehlender Fokus am nächsten Schritt oder verlorene Notiz |
+| Hilfe und Abbruch verfälschen die Quote | Produkthilfe, Moderationshinweis, fehlenden Beleg und Abbruch getrennt prüfen. Vierte und fünfte Antwort sowie eine falsche Freigabe mit Abbruch vergleichen. | Vorzeitiges Bestehen, fehlender Stopp, Probelauf als Feldbefund oder selbstständige Lösung trotz Hinweis |
+| Eine fremde Datei verändert die Reihe | Falsche Revision, zusätzliche Wertung, doppelte Kürzel, widersprüchliche Zeiten, ungültiges UTF-8 und Kurzbericht als Eingabe versuchen. | Eintrag übernommen oder personenbezogene Einzelangaben im Kurzbericht |
+| Der Stand ist nicht festgelegt | Ohne Versionsbindung die Sperre der Feldwahl prüfen. Im CI-Build die Bestätigung pro Sitzung, die Wiederaufnahme bis P5 und die vollständige Reihe prüfen. | Feldmodus ohne feste Revision oder Wechsel des Modus in einer laufenden Reihe |
+
+Vor einem Feldtermin die Bedienung mit einer Probereihe üben, den vollständigen Download mit `npm run --silent check:first-use -- /privat/protokoll.json` kontrollieren und in einem leeren Tab laden. Der Probelauf muss Exitcode 2 liefern. Danach eine neue Feldreihe beginnen. Die Wirkung von Hilfen und die fachliche Richtigkeit der gezeigten Belege bewertet eine Person.

@@ -1,0 +1,368 @@
+main.fu {
+  max-width: 1196px;
+  padding: 22px var(--pad) 36px;
+  overflow-wrap: anywhere;
+}
+.fu header,
+.fu-intro,
+.fu-actions,
+.fu-section,
+.fu h2,
+.fu .fu-kicker,
+.fu .fu-confirm,
+.fu-progress,
+.fu-clock span,
+.fu a.fu-open,
+.fu a.fu-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fu header {
+  font-size: 17px;
+  font-weight: 690;
+  letter-spacing: -0.7px;
+  margin-bottom: 32px;
+}
+.fu header img {
+  width: 32px;
+}
+.fu header .language-switch {
+  margin-left: auto;
+}
+.fu .fu-intro,
+.fu-section,
+.fu-progress {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.fu .fu-intro {
+  margin-bottom: 20px;
+  gap: 16px;
+}
+.fu h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 5px 0;
+}
+.fu p,
+.fu dd,
+.fu small {
+  line-height: 1.55;
+  color: var(--muted);
+}
+.fu p {
+  font-size: 14px;
+}
+.fu .fu-kicker {
+  color: #006961;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 710;
+  font-size: 12px;
+}
+.fu .fu-open,
+.fu .fu-start {
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--green);
+  border: 1px solid #c5d4de;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: white;
+  text-decoration: none;
+}
+.fu .fu-open:hover {
+  background: #e8f8f6;
+}
+.fu .fu-start {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
+}
+.fu .fu-start:hover {
+  background: #005e54;
+}
+.fu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.fu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+.fu-card {
+  padding: clamp(18px, 2.1vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: var(--box);
+  min-width: 0;
+}
+.fu h2 svg {
+  color: var(--green);
+}
+.fu-section {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.fu-section > span {
+  border-radius: 6px;
+  color: #0f526b;
+  background: #e8f4fa;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.fu-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.fu label {
+  font-size: 14px;
+}
+.fu label select,
+.fu textarea {
+  font-size: 14px;
+  border: 1px solid #7d91a5;
+}
+.fu select:disabled {
+  opacity: 1;
+  background: #eef2f6;
+}
+.fu button {
+  white-space: normal;
+  line-height: 1.4;
+  padding: 9px 14px;
+  min-height: 43px;
+  font-size: 14px;
+}
+.fu input[hidden] {
+  display: none;
+}
+.fu-actions {
+  flex-wrap: wrap;
+}
+.fu-actions button {
+  flex: 1;
+}
+.fu-note {
+  background: #eef6fa;
+  border-radius: 4px 10px 10px 4px;
+  border-left: 3px solid #177d79;
+  padding: 16px 19px;
+}
+.fu-note p {
+  color: #254360;
+  margin-top: 5px;
+}
+.fu-stats {
+  color: white;
+  background: #102840;
+  background-image: linear-gradient(115deg, #102840, #103d49);
+  border-color: #163148;
+}
+.fu .fu-stats h2 {
+  color: white;
+}
+.fu .fu-stats h2 svg,
+.fu .fu-stats b {
+  color: #87f4dd;
+}
+.fu .fu-stats p,
+.fu .fu-stats dt {
+  color: #d3e2ed;
+  font-size: 13px;
+}
+.fu-stats .fu-progress {
+  margin-top: 22px;
+  font-size: 14px;
+}
+.fu-bars {
+  display: flex;
+  gap: 5px;
+  margin: 9px 0 15px;
+}
+.fu-bars span {
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+  background: #486479;
+}
+.fu-bars [data-filled='true'] {
+  background: #79f1d8;
+}
+.fu-stats dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+}
+.fu-stats dd {
+  font-weight: 660;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.fu-result,
+.fu [role='alert'] {
+  border-radius: 9px;
+  font-weight: 620;
+  padding: 11px 14px;
+}
+.fu-result {
+  background: #204957;
+  margin: 14px 0 10px;
+  color: white;
+  border: 1px solid #628e97;
+}
+.fu .fu-result.reached {
+  color: #063930;
+  background: #99f5da;
+}
+.fu .fu-result.missed,
+.fu .fu-result.stopped,
+.fu [role='alert'] {
+  background: #ffebe5;
+  color: #8b2d16;
+}
+.fu [role='status'] + p {
+  margin-top: 5px;
+}
+.fu small {
+  font-size: 12px;
+}
+.fu small code {
+  font-family: 'IBM Plex Mono', monospace;
+}
+.fu-clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: #eaf7f5;
+  border-radius: 10px;
+  color: #005b52;
+}
+.fu-clock strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+.fu-list {
+  max-height: 200px;
+  overflow: auto;
+}
+.fu-list li {
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fu time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 18px;
+}
+.fu-history summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 610;
+}
+.fu-history details {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.fu-history dl > div {
+  margin-top: 9px;
+}
+.fu-history dt {
+  font-weight: 600;
+  font-size: 13px;
+}
+.fu-history dd {
+  white-space: pre-wrap;
+}
+.fu .fu-task {
+  max-width: 760px;
+  margin: clamp(40px, 10vh, 110px) auto;
+  padding: clamp(22px, 5vw, 56px);
+}
+.fu-task h1 {
+  margin-top: 12px;
+}
+.fu .fu-prompt {
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 22px 0 30px;
+}
+.fu .fu-task button {
+  flex: none;
+}
+.fu .fu-task .fu-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+@media (max-width: 850px) {
+  .fu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 590px) {
+  main.fu {
+    padding: 14px;
+  }
+  .fu .fu-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .fu header {
+    font-size: 15px;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .fu header img {
+    width: 26px;
+  }
+  .fu .fu-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .fu .fu-start {
+    justify-content: center;
+  }
+  .fu .fu-card {
+    padding: 16px;
+  }
+  .fu .fu-note {
+    padding: 13px;
+  }
+  .fu-clock strong {
+    font-size: 32px;
+  }
+  .fu label select,
+  .fu textarea {
+    font-size: 16px;
+  }
+}
+@media print {
+  .fu header,
+  .fu .fu-actions,
+  .fu .fu-grid,
+  .fu .fu-intro {
+    display: none;
+  }
+  .fu .fu-task {
+    margin: 0 auto;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}

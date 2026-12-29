@@ -59,6 +59,11 @@ for (const ep of episodes) {
         await target.scrollIntoViewIfNeeded()
         await expect(target).toBeInViewport()
         if (action) await action()
+        // The next Tab must start on the editor heading after the search dialog closes.
+        if (ep.id === '01' && ep.chapters[count]?.key === 'open')
+          await expect(
+            page.getByRole('heading', { level: 1, name: 'Calibration data' }),
+          ).toBeFocused()
         count++
       })
       expect(count).toBe(ep.chapters.length)

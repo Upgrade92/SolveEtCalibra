@@ -8,6 +8,7 @@ test('compare, swap, filter, export and select an ancestor without editing the a
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const select = (name: string) => page.getByLabel(name, { exact: true })
   await page.goto('./?view=editor')
+  await expect(select('Rohwert')).toHaveValue('800')
   await button('Vergleich').click({ timeout: 4000 })
   const row = page.locator('.diff-row')
   await expect(row).toHaveCount(3)

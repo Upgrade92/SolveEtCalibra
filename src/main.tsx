@@ -8,6 +8,7 @@ import './style.css'
 import './demos.css'
 import './i18n/language.css'
 
+const FirstUse = lazy(() => import('./first-use/FirstUse'))
 const LearningCentre = lazy(() => import('./learning/LearningCentre'))
 const App = lazy(() => import('./App'))
 const HandoffGuide = lazy(() => import('./HandoffGuide'))
@@ -33,7 +34,9 @@ createRoot(document.getElementById('root')!).render(
         </main>
       }
     >
-      {params.has('learn') ? (
+      {params.has('first-use') ? (
+        <FirstUse />
+      ) : params.has('learn') ? (
         <LearningCentre />
       ) : params.has('guide') ? (
         <GuidedTrace />

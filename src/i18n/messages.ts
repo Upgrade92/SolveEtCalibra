@@ -5,6 +5,8 @@ import { englishActions } from './actions'
 // German source messages double as compile-time checked keys. Never translate stored data.
 export const english = {
   Arbeitsplatz: 'Workspace',
+  Arbeitsauftrag: 'Assignment',
+  'Erstnutzung beobachten': 'Observe first use',
   'Werkstatt durchsuchen': 'Search workspace',
   'Bereich auswählen': 'Select a search scope',
   Suchbegriff: 'Search term',

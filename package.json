@@ -15,6 +15,7 @@
     "check:handoff": "node scripts/check-handoff.mjs",
     "check:archive": "node scripts/check-archive.mjs",
     "export:archive": "node scripts/export-archive.mjs",
+    "check:first-use": "node scripts/check-first-use.mjs",
     "check:pilot": "node scripts/check-pilot.mjs",
     "check:trace": "node scripts/check-trace.mjs",
     "check:qualification": "node scripts/check-qualification.mjs",
