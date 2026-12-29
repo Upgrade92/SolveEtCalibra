@@ -290,3 +290,18 @@ Für einen Tastaturvergleich in einem frischen Chromium-Profil die deutsche Star
 [Die sieben Playwright-Fälle](../e2e/accessibility.spec.ts) beginnen mit dem Tastaturweg am Arbeitsplatz. Sie prüfen sichtbaren Fokus, Lage im sichtbaren Bereich und die Abdeckung am Mittelpunkt. Bei zwei gleichzeitig montierten Editoren muss das aktive Rohwertfeld genau eine Beschriftung haben. **Escape**, **Schließen** und verschachtelte Rückkehr erhalten den richtigen Entwurf. Die Gegenproben umfassen das kompakte Menü mit Datenschutzdialog, eine erfolglose Suche, den Seitenwechsel der Ergebnisse, die falsche und korrigierte Zahl sowie zwei stark verkleinerte Fenster.
 
 Die automatische Prüfung verwendet axe-core mit den WCAG-Tags für A und AA bis 2.2. Sie schaltet keine einzelne Regel ab. Die Prüfung sichtbarer Fokusziele, der Sprachfolge und der fachlichen Verständlichkeit wird separat dokumentiert. Die [Nachspielanleitung](ACCESSIBILITY.md) enthält den englischen Fehlerfall, die deutsche Rückkehr, den Abgleich von DOM und Chromium-Zugänglichkeitsbaum sowie die offenen Prüfungen mit nativen Hilfsmitteln. Jede neue Kernstrecke erhält eine eigene Tastatur- und Screenreader-Gegenprobe. Blockierte Bedienung oder fehlerhafte Zuordnung stoppen die Abnahme.
+
+## UX.04 · Vom Auftrag zum Pilotarchiv
+
+[Bedienweg](GUIDED_TRACE.md) · [Modultests](../tests/guided-trace.test.ts) · [Browserfälle](../e2e/guided-trace.spec.ts)
+
+| Prüffrage | Vorgehen | Stopp bei |
+| --- | --- | --- |
+| Bleibt der Kontext eindeutig? | Aus einem Entwurf mit Rohwert `843` starten. Einen lokalen Auftrag mit dem Namen `CR-291` und das Beispiel getrennt suchen. Einen Direktlink mit fremdem Projekt, doppelter ID oder unbekanntem Schritt öffnen. | Vermischung von Arbeit und Beispiel, fehlende Eingabe nach Rückkehr oder Ergebnis im ungültigen Kontext |
+| Stammt der Beleg aus derselben Akte? | Prüfwert austauschen, Kontext wechseln und eine archivierte Datei bei neu berechnetem äußerem Prüfwert ändern. SHA-256 der angezeigten Belege separat berechnen. | Ergebnis trotz fehlender Bindung, falscher Zuordnung oder abweichender Bytes |
+| Ist die Dateifunktion geprüft? | `winter.cdfx` statt `return.cdfx` wählen. Zurückgehen, Sprache ändern und neu laden. Erst dann die Rückgabe prüfen. | Schritt 5 bis 8 mit falscher Datei erreichbar oder richtige Datei dauerhaft gesperrt |
+| Ist die historische Aussage stabil? | Von C und B zum Auftrag und zurück gehen. A als Gegenprobe wählen. Die Entscheidung vor und nach Widerruf vergleichen. | Auftragspfad für A, fehlende Nachprüfung für B oder C, nachträglich veränderte Freigabe |
+| Bleibt der Weg ohne Netz bedienbar? | Nach Aktivierung des Service Workers offline mit 320 CSS-Pixeln Breite starten. Jeden Schritt und Belegdialog per Tastatur bedienen. Heruntergeladenen Rückimport und Archiv byteweise mit den Originalen vergleichen. | Externer Datenbedarf, Fokusverlust, andere Bytes oder Datenbankzugriff der Übung |
+| Wie wird ein Wechsel angekündigt? | Die Statusregion mit `MutationObserver` beim Wechsel vom Auftrag zum Widerruf beobachten. Zusätzlich Tastatur und [virtuellen Screenreader](ACCESSIBILITY.md) in beiden Sprachen einsetzen. | Mehrfache DOM-Aktualisierung für dieselbe Meldung oder Verlust von Fahrzeug, Bericht oder Prüfbedarf |
+
+Der [E7-Referenzfall](CHANGE_TRACE.md), die [Übergabe](PILOT_HANDOFF.md) und die [Archivprüfung](PILOT_ARCHIVE.md) bleiben eigenständig prüfbar. Die Übung simuliert weder eine weitere Abnahme noch den Eingang einer Datei aus einem Zielwerkzeug.

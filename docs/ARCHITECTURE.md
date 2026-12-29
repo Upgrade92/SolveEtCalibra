@@ -377,3 +377,13 @@ Bei einem [Suchsprung](../src/App.tsx) merkt sich der Tab im jeweiligen Verlaufs
 [Der Editor](../src/Workbench.tsx) erzeugt eindeutige IDs für Vorschau, Bereich, Eingaben und Farbverlauf je Instanz. Dadurch bleiben Bezüge auch mit ausgeblendeten Entwürfen eindeutig. Der sichtbare Wert und die Feldbeschreibung reagieren sofort. Eine eigene Statusregion übernimmt die Vorschau nach 350 ms ohne Änderung. Die [Suche](../src/WorkspaceSearch.tsx) hält ihre Statusregion beim Ersetzen der Trefferliste im DOM. So können Trefferzahl, Anfangsposition, Leermeldung und Fehler ohne Fokuswechsel gelesen werden.
 
 Die Prüfhilfen laufen außerhalb der ausgelieferten Anwendung. Projektformat, Worker-Protokoll, Rechte und Journal bleiben unverändert. [Prüfumfang und offene Nachweise](ACCESSIBILITY.md)
+
+## UX.04 · Ein Archiv als Quelle der Führung
+
+[Die Route](../src/main.tsx) lädt [GuidedTrace](../src/GuidedTrace.tsx) für Links mit `guide` separat. Der Arbeitsplatz, **Pilot & Nachweise** und die Suche öffnen das Beispiel in einem eigenen Tab. Es verwendet weder die Projektverwaltung noch den SQLite-Worker. Die technische E7-Ansicht und die beiden E8-Ansichten bleiben eigene Ziele.
+
+[Das Lesemodell](../src/guided-trace.ts) prüft das eingebettete Archiv und den mitgelieferten Prüfwert mit `readPilotArchive`. Erst danach liest es die eingebettete `trace.json` für beide Zeitpunkte mit `readChangeTrace`. Es vergleicht Kontext, Auftragsversion, den vom Übergabepunkt `ORDER` erwarteten Hash, die kanonische historische Entscheidung und die aus den Fahrzeugpfaden ermittelte Nachprüfung. Ein unerwarteter Prüfstatus unterbricht die Darstellung. Der erwartete Widerruf ist dagegen Gegenstand von Schritt 6.
+
+Die Zuordnung von Schritten und Originaldateien liegt in `evidenceNames`. Die Vorschau darf Felder aus dem geprüften Dokument auswählen. Der Download encodiert den vollständigen, unveränderten Dateitext als UTF-8. Die Prüfsumme gilt für diese Bytes. Die [Sprachtexte](../src/i18n/guided-trace.ts) sind über den Schritttyp gekoppelt und gehen in keine Prüfsumme ein.
+
+Die URL enthält nur Übungskennung, Sprache und Navigationszustand. Ein Schrittwechsel erzeugt einen Eintrag in der Browserhistorie. Die Auswahl von Fahrzeug oder Datei ersetzt den aktuellen Eintrag. Der Rücksprung zum Auftrag trägt zusätzlich den Ursprung `vehicles` oder `withdrawal`. Bei einem Schrittwechsel schließt eine offene Belegansicht. Die Überschrift erhält den Fokus. Die Statusregion aktualisiert einen einzigen Textknoten.

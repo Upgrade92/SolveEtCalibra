@@ -1,6 +1,25 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 28.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## UX.04 · Geführte Änderung vom Auftrag zum Pilotarchiv
+
+[Anleitung](GUIDED_TRACE.md) · [Daten- und Kontextprüfung](../tests/guided-trace.test.ts) · [Browserfälle](../e2e/guided-trace.spec.ts) · [Tastatur und virtuelle Sprachausgabe](ACCESSIBILITY.md)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 633 von 633 Fällen in 42 Dateien bestanden. Vier neue Fälle prüfen die gemeinsame Akte, geänderte Bytes, einen abweichenden Prüfwert, Kontext und zulässige Wege. |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Vertragsfällen in elf Dateien bestanden. Die Fälle sind in der Gesamtsuite enthalten. |
+| `npm run build` | TypeScript, Vite, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Alle 99 Dateien in `dist` nach `npm ci --ignore-scripts` bytegleich. `npm audit --audit-level=high` meldete null bekannte Schwachstellen. |
+| `npm run e2e -- --workers=2` | 130 von 130 Browserfällen in 4,0 Minuten bestanden. Sechs neue Fälle prüfen Einstieg aus einer laufenden Bearbeitung, Belegverwechslung, Rückwärtssuche, Offline-Bedienung, Kontextfehler und Zugänglichkeit. |
+| Belegprüfung | Zusätzlich je Sprache alle 18 Belegschaltflächen für zwölf verschiedene Dateien geöffnet. Alle 36 Downloads stimmen byteweise mit den jeweiligen Originalen überein. Angezeigte SHA-256-Werte mit Node nachgerechnet. Escape stellte jeweils den Fokus wieder her. |
+| Bildschirm | Alle acht Schritte in DE und EN bei 13 Breiten von 320 bis 1440 CSS-Pixeln. Kein horizontaler Überlauf in 208 Kombinationen. Sichtkontrolle der Fahrzeug- und Archivansicht bei 320 Pixeln. |
+| axe-core 4.14.1 | Zusätzlich je acht Schritte, acht Belegdialoge und der gesperrte CDFX-Rückimport in DE bei 320 × 640 und EN bei 1280 × 900. Nach Korrektur keine automatischen Treffer in diesen 34 Zuständen für die gewählten WCAG-Regeln. |
+| Gegenprüfungen | Die neun Python-Prüfer zu E6 bis E8 und `npm run check:exchange` für HEX und S-Record bestanden. Formatierung des geänderten Codes, Verweise, SQLite-DDL, Fremdschlüssel und acht Invarianten in vier Dokumenten geprüft. |
+
+**Beobachtung und Korrektur.** Beim Wechsel zur richtigen Datei war die aktivierte Taste kurzzeitig zu hell. Der Hintergrund wechselt jetzt gleichzeitig mit der Schrift. Die virtuelle Sprachausgabe wiederholte den Status bei Schrittwechseln mehrfach. Die Statusregion erhält jetzt pro Wechsel einen neuen Text. Zwei gezielte Browserprüfungen sichern die Korrekturen ab. Die Prüfung mit nativen Hilfsmitteln und echtem Browserzoom ist weiterhin offen.
+
+**Geltungsbereich.** Der Werkstattentwurf `843` blieb im Ursprungstab erhalten. Die Offline-Führung öffnete in einem frischen Profil keine Projektdatenbank. Ein gemischter Link mit Projektkennung stoppte. `winter.cdfx` sperrte die weiteren Schritte trotz identischer Zellwerte. Mit `return.cdfx` stimmte der Rückimport. Der Widerruf von `BENCH-02` erfasste B und C. `DEC-291` blieb gleich. Die Wiederholung bestätigt die Konsistenz der synthetischen Akte anhand des mitgelieferten Prüfwerts. Unabhängige Herkunft, Betriebsfreigabe und Nachprüfung bleiben außerhalb der Übung.
 
 ## UX.03 · Zugänglichkeit von Arbeitsplatz, Suche und Editor
 

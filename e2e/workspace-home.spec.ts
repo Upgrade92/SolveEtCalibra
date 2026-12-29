@@ -16,10 +16,7 @@ test('UX.01 · fresh workspace separates project data from the three guided path
   await expect(page).toHaveTitle('SolveEtCalibra · Arbeitsplatz')
   await expect(page.getByRole('heading', { name: 'Orion GT', exact: true })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Arbeitsbereiche' })).toBeVisible()
-  await expect(link(page, 'Änderung verfolgen')).toHaveAttribute(
-    'href',
-    './?contract=e7&trace=1&lang=de',
-  )
+  await expect(link(page, 'Änderung verfolgen')).toHaveAttribute('href', './?guide=CR-291&lang=de')
   await expect(link(page, 'Winterversuch starten')).toHaveAttribute(
     'href',
     './?demo=winter&lang=de',
@@ -87,7 +84,7 @@ test('UX.01 · return to a live edit, including after switching languages and op
   const opening = page.waitForEvent('popup')
   await link(page, 'Trace a change').click()
   const guide = await opening
-  await expect(guide).toHaveURL(/contract=e7&trace=1&lang=en/)
+  await expect(guide).toHaveURL(/guide=CR-291&lang=en/)
   await guide.close()
   await action(page, 'Resume · Calibration data').click()
   await expect(page.getByLabel('Raw value', { exact: true })).toHaveValue('821')

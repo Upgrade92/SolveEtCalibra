@@ -9,7 +9,7 @@ Oben stehen das aktive Projekt, die Variante, das Steuergerät und die Parameter
 Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ + K**. Die Suche ist am Arbeitsplatz und in den Fachansichten verfügbar. Im Dialog siehst du das aktuelle Projekt, die Variante und die xCU. Über **DE | EN** kannst du die Sprache bei laufender Suche umschalten.
 
 1. Suche in **Orion GT → Basis** nach `StartSpeed`, `Startdrehzahl` oder `Cranking speed`. Alle drei führen zum selben Parameter. **Im Editor öffnen** springt auf die richtige Katalogseite.
-2. Suche nach `CR-291`. Unter **Synthetische Beispiele** findest du den Referenzfall. Gibt es im Projekt einen lokalen Auftrag mit diesem Namen, erscheint er gesondert unter **Aufträge**. Ein Journaleintrag dazu steht unter **Nachweise**. Die Treffer sind unabhängig voneinander.
+2. Suche nach `CR-291`. Unter **Synthetische Beispiele** öffnet **Geführte Änderung** die acht Schritte. **Ein Auftrag, zwei Fahrzeugstände** führt direkt zur technischen Prüfung des Referenzfalls. Gibt es im Projekt einen lokalen Auftrag mit diesem Namen, erscheint er gesondert unter **Aufträge**. Ein Journaleintrag dazu steht unter **Nachweise**. Die Treffer sind unabhängig voneinander.
 3. Grenze die Suche über die Bereichstasten ein. Pro lokaler Gruppe siehst du zunächst bis zu vier Treffer. Mit **Alle zeigen**, **Weiter** und **Zurück** blätterst du innerhalb der Gruppe.
 4. Mit **↑** und **↓** wählst du einen Treffer, mit **Eingabe** öffnest du ihn. Bei genau einem Treffer genügt **Eingabe** im Suchfeld. Bei mehreren setzt die erste Eingabetaste nur den Fokus auf den ersten Treffer. **Escape** schließt die Suche und gibt den Fokus zurück.
 
@@ -19,7 +19,7 @@ Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ +
 | Lokale Projekte | ID und Katalogname. Im geöffneten Projekt zusätzlich der Projektname. | Das aktive Projekt führt in die Übersicht. Andere Einträge öffnen im neuen Tab. Der Eintrag allein bestätigt keine erfolgreiche Wiederherstellung. |
 | Aufträge | ID, Titel, Gruppe und Variante aller Aufgaben im aktiven Projekt, einschließlich abgeschlossener Aufgaben. | Die Aufgabenliste zeigt den gewählten Auftrag projektweit. Die aktive Variante und die Rolle bleiben erhalten. |
 | Nachweise | Lokales Journal, unter anderem Ereignisse, Kommentare, IDs und SHA-256. Gebundene Prüfstandsberichte sind über ihre Kennung und ihren Prüfwert auffindbar. | Der gewählte Beleg wird im Audit-Log aufgeklappt. Auch der Druck bezieht sich auf diesen Hash. Eine geänderte Suchanfrage wechselt wieder zur Volltextsuche. |
-| Beispiele | Die zwölf festen Einstiege in Winterversuch und E6 bis E8 mit deutschen und englischen Titeln sowie ausgewählten Beispiel-IDs. | Der getrennte Tab übernimmt die Sprache. Er erhält weder die Suchanfrage noch den lokalen Projektverweis. |
+| Beispiele | Die festen Einstiege in Winterversuch, geführte Änderung und E6 bis E8 mit deutschen und englischen Titeln sowie ausgewählten Beispiel-IDs. | Der getrennte Tab übernimmt die Sprache. Er erhält weder die Suchanfrage noch den lokalen Projektverweis. |
 
 **Entwürfe erhalten.** Kehr mit **Zurück zu …** schrittweise zum Ausgangsformular zurück. Das funktioniert auch über mehrere Suchtreffer hinweg. Eine normale Bereichswahl über die Seitenleiste beendet diese Folge. Speichere vor einem Wechsel von Variante, Projekt oder Revision und vor einem Neuladen. Eine Suche speichert keine Entwürfe auf dem Datenträger und ändert keinen Freigabestatus.
 
@@ -46,7 +46,7 @@ Die drei Beispiele starten in einem eigenen Tab. Der Link übernimmt die Sprache
 | Einstieg | Was lässt sich daran zeigen? |
 | --- | --- |
 | [Winterversuch starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=de) | Fünf Steuergeräte zu einem Fahrzeugstand verbinden und das Manifest prüfen. |
-| [Änderung verfolgen](CHANGE_TRACE.md) | Vom Auftrag `CR-291` über den Rückimport bis zu den betroffenen Fahrzeugständen gelangen. |
+| [Änderung verfolgen](GUIDED_TRACE.md) | Von `CR-291` über den CDFX-Rückimport zu den Fahrzeugen, zum Widerruf und zum Pilotarchiv gelangen. Von B oder C zum Auftrag und zurück springen. |
 | [Pilotarchiv prüfen](PILOT_ARCHIVE.md) | Die Übergabe anhand des Archivs und eines getrennt erhaltenen Prüfwerts wiederholen. |
 
 Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für die geprüfte Akte. Eine Entscheidung zu deinem geöffneten Projekt entsteht dadurch nicht.
@@ -58,7 +58,7 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Varianten | Vergleich, Verzweigen und Zusammenführen, Variantenserien, Vorlagen |
 | Fahrzeug | Fahrzeugkonfiguration und Komponenten |
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
-| Pilot & Nachweise | Referenzauftrag, Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
+| Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse und Kalibrierdaten im Rundlauf |
 | Lernzentrum | Winterversuch und [vier Videoanleitungen](demos/README.md) mit zweisprachiger Schrittfolge |
 

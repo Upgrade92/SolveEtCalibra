@@ -6,6 +6,8 @@
 
 Dieser lesende Vorversuch nutzt ausschließlich das synthetische Profil `orion-handoff/1`. Er folgt `CR-291` v3 im Projekt `OrionCold` des Mandanten `DEMO-EU` von `Serie_01` bis `Winter_02` am Build `BLD-291`. Das führende Kundensystem wird niemals angesprochen. Die Rolle im Bogen bezeichnet eine Zuständigkeit im Beispiel. Sie bestätigt keine Identität.
 
+Die [geführte Übung](GUIDED_TRACE.md) zeigt in Schritt 7 den vollständigen Beispielfall und den weiter offenen Prüfbedarf an B und C.
+
 ## Einen Bogen ausfüllen
 
 1. **Bogen ausfüllen** öffnet einen persönlichen Entwurf im Tab. Die sechs Prüfungen und die Abweichung sind zunächst offen. Klappe einen Pflichtpunkt auf, um Einsatzgrenze, Zuständigkeit, Version und erwarteten Beleg zu sehen.

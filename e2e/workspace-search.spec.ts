@@ -78,6 +78,10 @@ test('UX.02 · distinguish a real order and its audit trail from a synthetic CR-
   await expect(page.getByRole('heading', { name: 'CR-291 lokal' })).toBeVisible()
   await button(page, 'Arbeitsplatz').click()
   await search(page, 'CR-291')
+  await expect(popup(page).getByRole('link', { name: /Geführte Änderung/ })).toHaveAttribute(
+    'href',
+    './?guide=CR-291',
+  )
   await expect(
     popup(page).getByRole('link', { name: /Ein Auftrag, zwei Fahrzeugstände/ }),
   ).toHaveAttribute('href', './?contract=e7&trace=1')

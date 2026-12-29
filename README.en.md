@@ -14,9 +14,17 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 - **Find a specific item** – Press **Ctrl + K** or **⌘ + K** and try `StartSpeed`, `Startdrehzahl` or `CR-291`. Use the arrow keys to choose a hit, Enter to open it and Escape to cancel. **Back to …** returns to the previous form with its draft intact. Parameter results cover the active variant. Work orders and evidence cover the active project. Other projects appear by catalogue name and ID only. Those projects and synthetic examples open in separate tabs after selection.
 - **Work by keyboard** – After opening a parameter result, press **Tab** and **Enter** on **Go to selected parameter**. The raw value field gives the parameter ID, physical limits and preview. **Escape** closes the current dialog and restores focus. [Keyboard guide and test scope](docs/ACCESSIBILITY.md#keyboard-guide)
 - **Investigate a block** – Select **Blocked variants** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
-- **Try a guided example** – **Start Winter Trial**, **Trace a change** and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
+- **Try a guided example** – **Start Winter Trial**, [**Trace a change**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
 
 Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The four videos use the German interface with step-by-step instructions in both languages.
+
+## Why do two vehicles need another review?
+
+[Trace a change](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) · [Go to revocation](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&step=withdrawal&vehicle=C&lang=en) · [Keyboard walkthrough](docs/GUIDED_TRACE.md#english-walkthrough)
+
+Follow cold-start order `CR-291` through two value changes to the pilot archive. In step 4, choose **Try winter.cdfx**. All seven values match, but this is the outgoing file. Choose **Check return.cdfx** to continue.
+
+In step 6, select **Vehicle C**, open the order and return to the vehicle. Revoking `BENCH-02` affects B and C. A still uses the earlier revision. Replaying the archive reproduces the original decision and leaves the new review open.
 
 ## Verify a pilot archive in a fresh session
 

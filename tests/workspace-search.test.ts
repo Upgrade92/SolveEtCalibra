@@ -97,6 +97,8 @@ describe('UX.02 · workspace search', () => {
     for (const text of ['Task created', 'Aufgabe angelegt'])
       expect((await find(text, { group: 'evidence' }))[0]?.items[0]?.id).toBe(tip(p))
     expect(searchExamples('cr-291')).toContain('Ein Auftrag, zwei Fahrzeugstände')
+    expect(searchExamples('cr-291')).toContain('Geführte Änderung')
+    expect(searchExamples('IMP-291')).toEqual(['Geführte Änderung'])
     expect(searchExamples('Pilotarchiv')).toEqual(searchExamples('Pilot archive'))
     expect(searchExamples('Pilot archive')).toContain('Pilotarchiv')
     expect(await session({ op: 'open' })).toMatchObject({ v, tip: tip(p) })

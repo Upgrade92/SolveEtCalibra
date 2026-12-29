@@ -14,9 +14,17 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 - **Direkt zum Treffer springen** – Drücke **Strg + K** oder **⌘ + K** und suche nach `StartSpeed`, `Cranking speed` oder `CR-291`. Die [Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) zeigt Variante, Herkunft und Aktion. **Zurück zu …** bringt dich zum laufenden Entwurf. Andere Projekte und synthetische Beispiele öffnen erst nach Auswahl in einem eigenen Tab.
 - **Mit der Tastatur bearbeiten** – Nach einem Parametertreffer führt **Tab** zu **Zum ausgewählten Parameter**. Drücke **Eingabe**, um direkt zum Rohwert zu springen. **Escape** schließt einen Dialog und bringt dich zum Auslöser zurück. [Tastaturwege und Prüfgrenzen](docs/ACCESSIBILITY.md)
 - **Eine Sperre untersuchen** – Wähle **Gesperrte Varianten** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
-- **Den Ablauf kennenlernen** – **Winterversuch starten**, **Änderung verfolgen** und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
+- **Den Ablauf kennenlernen** – **Winterversuch starten**, [**Änderung verfolgen**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=de) und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
 
 [Wegweiser für den Arbeitsplatz](docs/WORKSPACE.md) · [Produktplan](docs/PRODUCT_ROADMAP.md)
+
+## Warum müssen zwei Fahrzeuge erneut geprüft werden?
+
+[Änderung verfolgen](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=de) · [Direkt zum Widerruf](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&step=withdrawal&vehicle=C&lang=de) · [Alle acht Schritte und Belege](docs/GUIDED_TRACE.md)
+
+Folge dem Kaltstartauftrag `CR-291` durch zwei Wertänderungen bis zum Pilotarchiv. Teste in Schritt 4 `winter.cdfx` als Rückimport. Die sieben Werte stimmen, doch die Datei ist die Ausgabe. Wähle **return.cdfx prüfen**, um weiterzugehen.
+
+Wähle in Schritt 6 **Fahrzeug C** und öffne den Auftrag. Auf dem Rückweg siehst du, warum der Widerruf von `BENCH-02` nur B und C betrifft. A fährt mit der alten Revision. Die Archivprüfung bestätigt die damalige Entscheidung. Die Nachprüfung bleibt offen.
 
 ## Pilotarchiv in einer zweiten Sitzung prüfen
 

@@ -3,6 +3,7 @@ import { destinations, type Destination } from './workspace-home'
 
 // Only fixed guide metadata is searchable. A sample is never merged with a local hit.
 export const exampleTags: Record<Destination, string> = {
+  'Geführte Änderung': 'CR-291 · IMP-291 · BENCH-02 · DEC-291',
   'Ein Auftrag, zwei Fahrzeugstände': 'CR-291 · BENCH-02 · Serie_01 · Winter_02',
   Winterversuch: 'Serie_01 · Winter_02 · THM_01 · ECM_01 · TCM_01',
   Nachweisindex: 'E7 · SUMS · ISO 26262',

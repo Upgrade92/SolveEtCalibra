@@ -13,6 +13,7 @@ const HandoffGuide = lazy(() => import('./HandoffGuide'))
 const ArchiveGuide = lazy(() => import('./ArchiveGuide'))
 const KitGuide = lazy(() => import('./KitGuide'))
 const PilotGuide = lazy(() => import('./PilotGuide'))
+const GuidedTrace = lazy(() => import('./GuidedTrace'))
 const ChangeGuide = lazy(() => import('./ChangeGuide'))
 const QualificationGuide = lazy(() => import('./QualificationGuide'))
 const RoundtripGuide = lazy(() => import('./RoundtripGuide'))
@@ -31,7 +32,9 @@ createRoot(document.getElementById('root')!).render(
         </main>
       }
     >
-      {film !== null ? (
+      {params.has('guide') ? (
+        <GuidedTrace />
+      ) : film !== null ? (
         <DemoGuide id={film} />
       ) : params.get('contract') === 'e8' ? (
         params.get('archive') === '1' ? (

@@ -152,3 +152,9 @@ Die Anwendung schreibt Suchtext und Suchverlauf weder in die Projektdatei noch i
 Die Bedienung von Arbeitsplatz, Suche, ausgewähltem Parameter und Werkstattdialogen wurde mit synthetischen Daten in Chromium geprüft. Die Anwendung berücksichtigt reduzierte Bewegung und erzwungene Systemfarben. Bereichsverletzungen werden als Text und am Feld kenntlich. Fokus und Statusansagen verändern weder die Kalibrierung noch die fachlichen Freigabekriterien.
 
 Das [Prüfprotokoll](ACCESSIBILITY.md) unterscheidet automatisierte Regelprüfungen, Tastatur- und Sichtkontrolle, manuell ausgewertete virtuelle Sprachausgabe und die noch ausstehende native Prüfung. WCAG 2.2 AA bleibt ein Entwicklungsziel. Für Aussagen über eine bestimmte Arbeitsumgebung sind reale Hilfstechnologien, Browserzoom und die dort genutzten Abläufe gesondert zu prüfen.
+
+## UX.04 · Geltungsbereich der geführten Übung
+
+Die [Übung zu CR-291](GUIDED_TRACE.md) verarbeitet ausschließlich mitgelieferte Beispieldaten. Der separate Tab liest keine Datenbank eines lokalen Projekts. Seine Adresse kann Sprache, Schritt, Fahrzeug, Belegwahl und Rücksprungziel enthalten. Die Werkstatt speichert die Sprache wie bei den übrigen Ansichten. Ein ausdrücklich angeforderter Download enthält die ausgewählte synthetische Originaldatei.
+
+Archiv und Prüfwert werden zusammen ausgeliefert. Die Prüfung belegt Konsistenz und Wiederholbarkeit für diese Auslieferung. Sie bestätigt weder eine unabhängige Herkunft noch eine Identität. Die Anzeige trennt die frühere Entscheidung vom späteren Widerruf und lässt den Prüfbedarf von B und C offen. Der Ablauf erteilt keine Betriebsfreigabe. Die Grenzen der [Zugänglichkeitsprüfung](ACCESSIBILITY.md) gelten auch hier.

@@ -77,6 +77,16 @@ Die [Reflow-Prüfung](https://www.w3.org/TR/WCAG22/#reflow) verwendete **640 × 
 
 Für den ergänzenden Breitentest bei 800 CSS-Pixeln Höhe den Arbeitsplatz, die Suche nach `CR-291` und den Direkteinstieg `?view=editor` öffnen. Nach dem Laden der Schriften `scrollWidth` mit `clientWidth` von Dokument, Kopfbereich und geöffnetem Suchdialog vergleichen. Kontrollieren, dass die sichtbaren Bedienelemente der Kopfzeile innerhalb des Fensters liegen. Geprüft wurden 320, 340, 360, 375, 390, 412, 480, 539, 580, 600, 640, 680, 715, 768, 820, 826, 900, 990, 991, 1024, 1136, 1191, 1210, 1280, 1366 und 1440 CSS-Pixel.
 
+## UX.04 · Geführte Änderung
+
+Am 29.12.2026 wurde die [Übung zu CR-291](GUIDED_TRACE.md) separat in Chromium 158.0.8127.0 mit der Tastatur und Guidepup Virtual Screen Reader 0.36.0 geprüft. Die Angaben stammen aus dem ausgewerteten Textprotokoll des virtuellen Screenreaders.
+
+- **Deutsch** · Mit **Tab** zu **04 CDFX-Rückimport**, dann **Eingabe**. Der Fokus springt auf die Frage. Beim ersten Durchgang gab es drei identische Statusmeldungen. Nach der Korrektur folgte auf die Überschrift genau einmal „Schritt 4 · Ist der Rückimport vollständig? · 7/7 Zellen bestätigt“. **winter.cdfx testen** meldete „Falscher Beleg · CDFX · IMP-291“. Nach Auswahl von **return.cdfx prüfen** wurden wieder sieben Zellen bestätigt.
+- **Belegdialog** · Beim Öffnen von **return.cdfx** wurden Dialog und **Schließen** gemeldet. **Escape** setzte den Fokus zurück auf **return.cdfx**. Der Browserfall prüft auch einen Schrittwechsel bei geöffnetem Dialog.
+- **English** · On **06 Revocation**, selecting A announced “Vehicle A · BENCH-01 · Unaffected” followed by “Review required · B, C”. Selecting C, pressing **Open order CR-291** and then **Return to vehicle C** restored step 6 with C and `BENCH-02` selected. Each action produced one status update.
+- **Kontrast** · Nach dem Wechsel zur richtigen CDFX-Datei war die Schrift auf **Weiter** sofort weiß, während der Hintergrund noch hell war. Der Übergang entfällt an dieser Taste. Der berechnete Kontrast der aktivierten Taste stieg im ersten Messpunkt von 1,26 zu 1 auf 6,07 zu 1. Der Browserfall prüft die Hintergrundfarbe direkt bei Freischaltung.
+- **Regressionstest** · Ein einzelner Textknoten in der Statusregion vermeidet mehrere Meldungen bei gleichzeitigem Wechsel von Nummer, Frage und Ergebnis. Der [Browserfall](../e2e/guided-trace.spec.ts) zählt die DOM-Änderungen. Er misst keine Audioausgabe.
+
 ## Offene Abnahme
 
 Für eine Freigabe mit nativem Screenreader bleiben folgende Prüfungen offen.

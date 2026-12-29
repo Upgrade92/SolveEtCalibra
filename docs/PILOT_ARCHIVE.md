@@ -2,6 +2,8 @@
 
 [Empfang auf Deutsch](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=de) · [Review in English](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=en) · [Abnahmebogen](PILOT_HANDOFF.md) · [Beispielarchiv](../examples/e8/pilot-archive.json) · [Vergleichswert](../examples/e8/pilot-archive.sha256)
 
+Die [geführte Übung](GUIDED_TRACE.md) zeigt in Schritt 8 das mitgelieferte Archiv. In der Empfangsansicht kannst du zusätzlich eine zurückgegebene Datei und den separat erhaltenen Prüfwert einlesen.
+
 **Kann ein zweites Team den Befund ohne das Projekt des ersten Teams wiederholen?** Das Beispiel folgt `CR-291` v3 im Projekt `DEMO-EU/OrionCold` von `Serie_01` bis `Winter_02` am Build `BLD-291`. Die zweite Sitzung prüft die gelieferten Dateien, wiederholt die Auswertung und vergleicht den neuen Bericht bytegenau mit dem gespeicherten Bericht.
 
 ## Den Unterschied in einer Minute sehen

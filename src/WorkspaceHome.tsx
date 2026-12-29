@@ -300,9 +300,9 @@ const paths = [
     'winter',
   ],
   [
-    'Ein Auftrag, zwei Fahrzeugstände',
+    'Geführte Änderung',
     'Änderung verfolgen',
-    'Vom Auftrag CR-291 bis zum Fahrzeugstand.',
+    'In acht Schritten von CR-291 bis zum Pilotarchiv.',
     Route,
     'trace',
   ],

@@ -2,6 +2,8 @@
 
 [Auf Deutsch öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=de) · [Open in English](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&trace=1&lang=en) · [Prüfplan](../contracts/e7/change-plan.json) · [Referenzfall](../examples/e7/cold/trace.json) · [JSON-Schema](../contracts/e7/change-trace.schema.json)
 
+Für den ersten Durchgang führt die [Übung in acht Schritten](GUIDED_TRACE.md) vom Auftrag bis zum Pilotarchiv. Hier lassen sich einzelne Zuordnungen und Gegenproben im Detail prüfen.
+
 ## Welches Fahrzeug muss zurück auf den Prüfstand?
 
 Der Auftrag `CR-291` in Version 3 betrifft den Kaltstart bei niedriger Batteriespannung. Am 12. Dezember 2026 prüft die fiktive Stelle `QA-07` den Stand `Winter_02`. Eine Woche später wird der vorgeschriebene Prüfstandsbericht `BENCH-02` widerrufen. **B und C müssen erneut geprüft werden. A bleibt auf dem Serienstand.** Die Zuordnung lässt sich am selben Datensatz in zwei Richtungen nachvollziehen.

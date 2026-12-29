@@ -49,7 +49,9 @@ export const english = {
   'Fortsetzen · {name}': 'Resume · {name}',
   'Synthetische Beispiele': 'Synthetic examples',
   'Änderung verfolgen': 'Trace a change',
-  'Vom Auftrag CR-291 bis zum Fahrzeugstand.': 'Follow CR-291 to the vehicle configuration.',
+  'Geführte Änderung': 'Guided change',
+  'In acht Schritten von CR-291 bis zum Pilotarchiv.':
+    'Follow CR-291 to the pilot archive in eight steps.',
   'Pilotarchiv prüfen': 'Check pilot archive',
   'Belege abgleichen und die Übergabe wiederholen.': 'Check the evidence and replay the handoff.',
   'Fünf Steuergeräte zu einem Fahrzeug verbinden.': 'Combine five control units in one vehicle.',
