@@ -849,3 +849,36 @@
     padding: 8px 7px;
   }
 }
+
+.ws-learn {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: #102a44;
+  color: #fff;
+  text-decoration: none;
+}
+.ws-learn:hover {
+  background: #16425b;
+}
+.ws-learn svg {
+  color: #81e7d4;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.ws-learn svg:last-child {
+  width: 18px;
+  margin-left: auto;
+}
+.ws-learn strong,
+.ws-learn small {
+  display: block;
+}
+.ws-learn small {
+  color: #c1d9e8;
+  font-size: 12px;
+  margin-top: 3px;
+}

@@ -20,7 +20,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 const num = (n) => String(n).padStart(2, '0')
 function time(seconds) {
   const ticks = Math.round(seconds * 100)
-  return '0:00:' + num(Math.floor(ticks / 100)) + '.' + num(ticks % 100)
+  return (
+    '0:' +
+    num(Math.floor(ticks / 6000)) +
+    ':' +
+    num(Math.floor(ticks / 100) % 60) +
+    '.' +
+    num(ticks % 100)
+  )
 }
 
 // libass renders the guide in its own 100 px band and animates the pointer
@@ -47,7 +54,12 @@ function overlay(film, targets) {
   const rect = (w, h) => 'm 0 0 l ' + w + ' 0 ' + w + ' ' + h + ' 0 ' + h + ' 0 0'
   event(0, film.duration, '\\move(-1280,96,0,96)\\p1' + mint, rect(1280, 4))
   event(0, film.duration, pos(126, 19) + '\\p1\\1c&H715441&', rect(2, 56))
-  event(0, film.duration, pos(26, 16) + '\\fs16\\b1\\fsp2' + mint, 'SCHRITT')
+  event(
+    0,
+    film.duration,
+    pos(26, 16) + '\\fs16\\b1\\fsp2' + mint,
+    film.english ? 'STEP' : 'SCHRITT',
+  )
   event(
     0,
     film.duration,
@@ -118,7 +130,11 @@ function overlay(film, targets) {
 }
 
 export async function render(dir, film, { frames, targets }) {
-  assert(film.duration >= 45 && film.duration <= 60)
+  assert(
+    film.english
+      ? film.duration >= 90 && film.duration <= 150
+      : film.duration >= 45 && film.duration <= 60,
+  )
   const list = frames.map(
     ({ name, time }, i) =>
       'file ' + name + '\nduration ' + ((frames[i + 1]?.time ?? film.duration) - time).toFixed(2),
@@ -145,7 +161,7 @@ export async function render(dir, film, { frames, targets }) {
       '-c:v',
       'libvpx-vp9',
       '-crf',
-      '26',
+      film.english ? '28' : '26',
       '-b:v',
       '0',
       '-deadline',
@@ -157,7 +173,8 @@ export async function render(dir, film, { frames, targets }) {
       '-threads',
       '4',
       '-g',
-      '80',
+      film.english ? '200' : '80',
+      ...(film.english ? ['-force_key_frames', film.chapters.map((c) => c.start).join(',')] : []),
       film.file,
     ],
     { cwd: dir, stdio: 'inherit' },

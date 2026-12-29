@@ -96,3 +96,18 @@ Für eine Freigabe mit nativem Screenreader bleiben folgende Prüfungen offen.
 - Weitere Arbeitsabläufe wie Vergleich, Freigabe, Fahrzeug, Nachweisansichten, Archiv und Videos einzeln mit Fachanwendern und ihren Hilfsmitteln prüfen. Für jede neue Kernstrecke eine eigene Tastaturfolge und ein Sprachprotokoll führen.
 
 Ein blockierter Schritt, verdeckter Fokus, eine unklare Wertzuordnung oder verlorene Eingaben stoppen die Abnahme des betroffenen Ablaufs. Fehler mit Ausgangszustand und Tastenfolge erfassen und den vollständigen Weg nach der Korrektur erneut durchlaufen.
+
+## UX.05 · Lernzentrum mit Tastatur und Untertiteln
+
+[Direkter Einstieg](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · [Anleitung](LEARNING_CENTRE.md) · [Browserfälle](../e2e/learning-centre.spec.ts)
+
+| Aktion | Erwartete Rückmeldung |
+| --- | --- |
+| Am Arbeitsplatz mit **Tab** zu **Lernzentrum öffnen** und **Eingabe** drücken | Der Link enthält den sichtbaren Hinweis auf sechs Folgen und kündigt einen neuen Tab an. Der ursprüngliche Tab behält den Entwurf. |
+| Eine Folge über die Liste oder auf schmalen Bildschirmen über die Auswahl **Folgen** aufrufen | Die Anleitung erscheint ohne Filmabruf. Das aktuelle Kapitel ist gekennzeichnet. Die Zeit steht vor dem Kapitelnamen. |
+| **Nächstes Kapitel** oder einen Kapiteltitel mit **Eingabe** aktivieren | Titel und Anweisung stehen zusammen in der Statusregion. Ein laufendes Video pausiert genau dort. Die erneute Auswahl startet den Abschnitt wieder am Anfang. |
+| **Video abspielen**, pausieren und **DE** oder **EN** wählen | Der Player behält seine Position. Nur die Untertitelspur der gewählten Sprache wird eingeblendet. Der englische Text im Bild bleibt erhalten. |
+| **Video schließen** aktivieren | Der Fokus kehrt zu **Video abspielen** zurück. Die Textanleitung bleibt bedienbar. |
+| Bei fehlendem Speicher eine Folge sichern | Die Fehlermeldung ist als Warnung ausgezeichnet. Kapitel und Untertiteldatei sind weiterhin erreichbar. |
+
+Die Untertitel enthalten die Handlungsanweisung zum jeweiligen Bild. Es gibt keine Tonspur. Zusätzlich sind die Schritte als Text mit eigener Navigation verfügbar. Native Ansagen, die Bedienung der browserspezifischen Mediensteuerung und der echte Browserzoom müssen im Einsatzumfeld geprüft werden. Dabei auch kontrollieren, ob die Untertitel ein wichtiges Bedienelement im Bild verdecken oder die Kapitelansage mit der Sprachausgabe des Players kollidiert.

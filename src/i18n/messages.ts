@@ -42,6 +42,9 @@ export const english = {
   'Pilot & Nachweise': 'Pilot & evidence',
   'Integration & API': 'Integration & API',
   Lernzentrum: 'Learning centre',
+  'Lernzentrum öffnen': 'Open learning centre',
+  '6 Folgen · Englische Oberfläche · Untertitel in DE und EN':
+    '6 episodes · English interface · Subtitles in DE and EN',
   'Verzweigen & zusammenführen': 'Branch & merge',
   'Fahrzeug konfigurieren': 'Configure vehicle',
   'Aktives Projekt': 'Active project',

@@ -2,11 +2,26 @@
 
 [DE](README.md) | **EN**
 
-[Open workspace](https://upgrade92.github.io/SolveEtCalibra/?lang=en) · [Go straight to the editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) · [Start the isolated Winter Trial](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=en) · [Watch the guides](https://upgrade92.github.io/SolveEtCalibra/?film=01&lang=en)
+[Open workspace](https://upgrade92.github.io/SolveEtCalibra/?lang=en) · [Go straight to the editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) · [Start the isolated Winter Trial](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=en) · [Open the learning centre](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en)
 
 SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L parameters, compare variants, resolve changes and follow a revision through review and release to a vehicle configuration.
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
+
+## Learning centre · Six episodes in 11 minutes 30 seconds
+
+[**Start with Orion GT**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en) or jump straight to a question. The silent recordings show the English interface. All 69 chapters include written instructions and subtitles in English and German.
+
+| Episode | Time | What to check |
+| --- | --- | --- |
+| [01 · Getting Started](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en) | 1:30 | Find `IdleSpeed` and return to an unfinished edit. |
+| [02 · Calibration & Variants](https://upgrade92.github.io/SolveEtCalibra/?learn=02&lang=en) | 2:00 | Compare Basis with Winter and inspect a preview for 200 variants. |
+| [03 · Vehicle Integration](https://upgrade92.github.io/SolveEtCalibra/?learn=03&lang=en) | 1:30 | Add the missing `THM_01` and check the Winter Trial manifest. |
+| [04 · Review & Release](https://upgrade92.github.io/SolveEtCalibra/?learn=04&lang=en) | 2:00 | Separate approval from release and read the SUMS audit trail. |
+| [05 · End-to-End Traceability](https://upgrade92.github.io/SolveEtCalibra/?learn=05&lang=en) | 2:30 | Find out why withdrawing `BENCH-02` affects B and C while A is unaffected. |
+| [06 · Pilot & Evidence](https://upgrade92.github.io/SolveEtCalibra/?learn=06&lang=en) | 2:00 | Spot a duplicate event, a unit mismatch and an unresolved finding in the returned archive. |
+
+Read the steps without fetching a video. **Play video** loads the selected episode. **Save offline** keeps it in this browser. You can also download the video and subtitles separately. [Playback and offline use](docs/LEARNING_CENTRE.md#english-quick-start) · [Four original guides](#four-short-guides)
 
 ## Where to start
 
@@ -16,7 +31,7 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 - **Investigate a block** – Select **Blocked variants** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
 - **Try a guided example** – **Start Winter Trial**, [**Trace a change**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
 
-Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The four videos use the German interface with step-by-step instructions in both languages.
+Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The original four guides use the German interface and have bilingual instructions.
 
 ## Why do two vehicles need another review?
 

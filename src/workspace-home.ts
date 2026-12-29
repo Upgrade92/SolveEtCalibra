@@ -10,6 +10,7 @@ export const areas = [
   'Pilot & Nachweise',
 ] as const satisfies readonly Message[]
 export const destinations = {
+  'Lernzentrum öffnen': './?learn=01',
   'API-Vertrag': './?contract=e6',
   'Antwortfolgen prüfen': './?contract=e6&trace=1',
   'Wiederanlauf prüfen': './?contract=e6&recovery=1',

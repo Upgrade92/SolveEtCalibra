@@ -1,8 +1,8 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `UX.05 e2e/learning-centre.spec.ts`
+**PHASE_4_HARDENING** · Nächster Schritt `UX.06 docs/FIRST_USE.md`
 
-**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. [Die geführte Änderung](docs/GUIDED_TRACE.md) verbindet `CR-291` mit dem geprüften Pilotarchiv. Als Nächstes erweitert UX.05 das Lernzentrum um sechs Folgen mit englischer Oberfläche und zweisprachiger Anleitung. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
+**Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. [Die geführte Änderung](docs/GUIDED_TRACE.md) verbindet `CR-291` mit dem geprüften Pilotarchiv. Das [Lernzentrum](docs/LEARNING_CENTRE.md) bietet sechs Folgen mit englischer Oberfläche sowie Kapitel und Untertitel in DE und EN. Als Nächstes die [Erstnutzung mit fünf neuen Fachanwendern](docs/FIRST_USE.md) beobachten. Der Bogen ist vorbereitet, Beobachtungen stehen aus. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
 ## Protokoll
 
@@ -189,3 +189,5 @@
 - **UX.03** [Zugänglichkeit](docs/ACCESSIBILITY.md) · Der Fokus führt von der Suche zum ausgewählten Parameter und aus Dialogen oder weiteren Suchsprüngen zurück zur Eingabe. Projekt und Trefferzahl, physikalischer Bereich und Eingabefehler sind für Hilfsmittel zugänglich. Sieben neue [Browserfälle](e2e/accessibility.spec.ts) und manuelle Prüfungen mit Guidepup decken den Kernweg ab. Der [Prüfbericht](docs/VALIDATION.md) grenzt die Ergebnisse von der offenen nativen Abnahme ab.
 
 - **UX.04** [Vom Auftrag zum Pilotarchiv](docs/GUIDED_TRACE.md) · Acht Schritte zeigen den geprüften Kaltstartauftrag in DE und EN. Die falsche CDFX-Datei sperrt den weiteren Weg. Die Rückwärtssuche trennt A von B und C. Die damalige Entscheidung bleibt nach dem Widerruf von `BENCH-02` nachvollziehbar. Die Archivprüfung lässt die Nachprüfung offen. [Modultests](tests/guided-trace.test.ts) · [Browserfälle](e2e/guided-trace.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).
+
+- **UX.05** [Lernzentrum](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · Sechs englische Folgen mit 69 zweisprachigen Kapiteln. Erst die Wahl einer Folge zum Abspielen oder Speichern lädt das Video. Kapitel, Untertitel, Offline-Kopien und Wiedergabe sind getrennt bedienbar. Die vier ursprünglichen Links bleiben gültig. [Modultests](tests/learning-centre.test.ts) · [Browserfälle](e2e/learning-centre.spec.ts) · [Aufnahme](docs/demos/README.md) · [Prüfprotokoll](docs/VALIDATION.md).

@@ -60,9 +60,13 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
 | Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse und Kalibrierdaten im Rundlauf |
-| Lernzentrum | Winterversuch und [vier Videoanleitungen](demos/README.md) mit zweisprachiger Schrittfolge |
+| Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
 
 **Zugriffsrechte** führt zur lokalen Rollenverwaltung. Die Vertragsansichten unter **Integration & API** veranschaulichen die Schnittstellen ohne Verbindung zu einem Unternehmensdienst.
+
+## Mit dem Lernzentrum üben
+
+**Lernzentrum öffnen** am Arbeitsplatz, im Menü oder in der Suche öffnet einen eigenen Tab. [Direkt zum Widerruf in Folge 05](https://upgrade92.github.io/SolveEtCalibra/?learn=05&chapter=withdrawal&lang=de). Der Kapitellink lädt nur die Anleitung. **Video abspielen** und **Offline speichern** laden die gewählte Folge auf Wunsch. Über **DE | EN** wechselst du auch die Untertitel. Für die Übungen in der lokalen Werkstatt ein separates Testprofil verwenden. Den ursprünglichen Tab für eine laufende Bearbeitung offen lassen.
 
 ## Mit der Tastatur
 

@@ -2,12 +2,40 @@ import { chromium } from '@playwright/test'
 import { build, preview } from 'vite'
 import { existsSync } from 'node:fs'
 import { render } from './demo-video.mjs'
-import { cp, mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import demos from '../src/demos.json' with { type: 'json' }
 import { scenes } from './demo-scenes.mjs'
+import { createHash } from 'node:crypto'
+import previous from '../src/learning/recordings.json' with { type: 'json' }
+import { playLesson } from './learning-scenes.mjs'
+import { episodes } from '../src/learning/episodes.ts'
+import { fingerprint } from './learning-proof.ts'
+import { checkLearning } from './check-learning.mjs'
+
+const learning = process.argv.includes('--learning')
+const check = process.argv.includes('--check')
+const options = process.argv.slice(2).filter((arg) => !['--learning', '--check'].includes(arg))
+assert(options.length <= 1, 'Expected one episode or no selection')
+const single = options[0]
+const selected = single ? episodes.filter((e) => single === '--episode=' + e.id) : episodes
+if (single) {
+  assert(learning && !check && selected.length === 1, 'Expected record:learning -- --episode=01…06')
+  // An individual recording may only replace one entry in an otherwise valid set.
+  checkLearning({ replacing: selected[0].id })
+  assert.equal(previous.filter((r) => r.id === selected[0].id).length, 1)
+}
+if (learning && check) checkLearning()
+const proofs = learning ? episodes.map(fingerprint) : []
+const films = learning
+  ? selected.map((e) => ({
+      ...e,
+      english: true,
+      chapters: e.chapters.map((c) => ({ ...c.en, start: c.start })),
+    }))
+  : demos
 
 // Capture actual UI states on a fixed timeline. Worker, download and CI delays
 // must never shorten reading time, hide controls or lengthen an individual clip.
@@ -15,7 +43,7 @@ const viewport = { width: 1280, height: 900 }
 async function capture(browser, url, film, dir) {
   const context = await browser.newContext({
     viewport,
-    locale: 'de-AT',
+    locale: learning ? 'en-GB' : 'de-AT',
     timezoneId: 'Europe/Vienna',
     serviceWorkers: 'block',
   })
@@ -28,7 +56,7 @@ async function capture(browser, url, film, dir) {
   async function frame(tab, time) {
     await tab.evaluate(() => document.fonts.ready.then(() => true))
     const name = 'frame-' + frames.length + '.png'
-    await tab.screenshot({ path: join(dir, name), animations: 'disabled' })
+    if (!check) await tab.screenshot({ path: join(dir, name), animations: 'disabled' })
     frames.push({ name, time })
   }
   async function take(locator, action) {
@@ -52,8 +80,16 @@ async function capture(browser, url, film, dir) {
     }
   }
   try {
-    await page.goto(url + (film.id === '01' ? '?demo=winter' : '?view=editor'))
-    await scenes[film.id](page, take)
+    if (learning) {
+      const episode = episodes.find((e) => e.id === film.id)
+      const route = new URL(episode.id === '06' ? './?contract=e7' : episode.practice, url)
+      route.searchParams.set('lang', 'en')
+      await page.goto(route.href)
+      await playLesson(page, episode, take)
+    } else {
+      await page.goto(url + (film.id === '01' ? '?demo=winter' : '?view=editor'))
+      await scenes[film.id](page, take)
+    }
     assert.equal(targets.length, film.chapters.length)
     assert.deepEqual(errors, [])
     return { frames, targets }
@@ -74,7 +110,7 @@ try {
     })
     try {
       const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
-      for (const film of demos) {
+      for (const film of films) {
         const path = join(dir, film.id)
         await mkdir(path)
         recordings.push(await capture(browser, url, film, path))
@@ -86,15 +122,36 @@ try {
     await server.close()
   }
 
-  for (const [i, film] of demos.entries()) {
-    await render(join(dir, film.id), film, recordings[i])
-  }
-  // Update published files only after all four paths and media checks passed.
-  const destinations = ['docs/demos']
-  if (existsSync('dist/index.html')) destinations.push('dist/demos')
-  for (const destination of destinations) {
-    await mkdir(destination, { recursive: true })
-    for (const { id, file } of demos) await cp(join(dir, id, file), join(destination, file))
+  if (!check) {
+    const records = []
+    for (const [i, film] of films.entries()) {
+      await render(join(dir, film.id), film, recordings[i])
+      if (learning) {
+        const bytes = await readFile(join(dir, film.id, film.file))
+        records.push({
+          id: film.id,
+          file: film.file,
+          bytes: bytes.length,
+          sha256: createHash('sha256').update(bytes).digest('hex'),
+          proof: proofs[episodes.indexOf(selected[i])],
+        })
+      }
+    }
+    if (learning)
+      assert.deepEqual(episodes.map(fingerprint), proofs, 'Examples changed during capture')
+    // Publish only after every scenario and media check has passed.
+    const destinations = ['docs/demos']
+    if (!learning && existsSync('dist/index.html')) destinations.push('dist/demos')
+    for (const destination of destinations) {
+      await mkdir(destination, { recursive: true })
+      for (const { id, file } of films) await cp(join(dir, id, file), join(destination, file))
+    }
+    if (learning) {
+      const updated = single
+        ? previous.map((r) => (r.id === records[0].id ? records[0] : r))
+        : records
+      await writeFile('src/learning/recordings.json', JSON.stringify(updated, null, 2) + '\n')
+    }
   }
 } finally {
   await rm(dir, { recursive: true, force: true })

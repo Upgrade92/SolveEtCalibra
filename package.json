@@ -30,6 +30,8 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "record:demos": "node scripts/record-demos.mjs",
+    "record:learning": "node scripts/record-demos.mjs --learning",
+    "check:learning": "node scripts/record-demos.mjs --learning --check",
     "format": "prettier --write src tests e2e scripts contracts/**/*.ts contracts/*.ts *.ts"
   },
   "dependencies": {

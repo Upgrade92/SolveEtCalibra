@@ -1,0 +1,91 @@
+import type { Language } from '../i18n/locale'
+
+const de = {
+  title: 'Lernzentrum',
+  workspace: 'Arbeitsplatz',
+  episodes: 'Folgen',
+  episode: 'Folge',
+  chapters: 'Kapitel',
+  guide: 'Schritt für Schritt',
+  prev: 'Vorheriges Kapitel',
+  next: 'Nächstes Kapitel',
+  play: 'Video abspielen',
+  offline: 'Offline speichern',
+  remove: 'Offline-Kopie löschen',
+  stored: 'Offline verfügbar',
+  ready: 'Video bereit',
+  fresh: 'Video wird erst auf Wunsch geladen.',
+  busy: 'Video wird geprüft …',
+  silent: 'Englische Oberfläche · Ohne Ton',
+  captions: 'Untertitel',
+  download: 'Video herunterladen',
+  legacy: 'Vier Kurzvideos',
+  old: 'Deutsche Oberfläche · Schrittanleitung in DE und EN',
+  try: 'Selbst ausprobieren',
+  open: 'Beispiel öffnen',
+  newTab: 'Öffnet in einem neuen Tab',
+  local:
+    'Öffne die Werkstatt für diese Übung in einem eigenen Testprofil. Der Link führt zum lokalen Projekt dieses Browsers.',
+  safe: 'Die Übung öffnet synthetische Daten in einem eigenen Tab. Dein lokales Projekt bleibt unverändert.',
+  stopped: 'Diese Folge ist gesperrt',
+  invalid:
+    'Der Link passt zu keiner gültigen Folge oder zu keinem Kapitel. Wähle eine Folge aus der Liste.',
+  stale:
+    'Die Aufnahme passt nicht mehr zur Anleitung oder zu den Beispieldaten. Eine geprüfte Neuaufnahme ist erforderlich.',
+  unavailable:
+    'Das Video ist nicht verfügbar. Lies die Schritte ohne Video oder versuche es mit einer Verbindung erneut.',
+  mismatch:
+    'Die Videodatei passt nicht zu dieser Folge. Lösche eine vorhandene Offline-Kopie und lade die Folge erneut.',
+  storage:
+    'Die Offline-Kopie konnte nicht verwaltet werden. Prüfe Speicherplatz und Browser-Einstellungen.',
+  removed: 'Offline-Kopie gelöscht.',
+  help: 'Die Offline-Kopie gilt für diesen Browser. Beim Löschen der Websitedaten geht sie verloren.',
+  unsupported: 'Dieses Video ist im Browser nicht abspielbar. Die Textanleitung bleibt verfügbar.',
+  intro: 'Synthetische Übungen',
+  stop: 'Video schließen',
+  sizeUnit: 'MB',
+}
+const en: typeof de = {
+  title: 'Learning centre',
+  workspace: 'Workspace',
+  episodes: 'Episodes',
+  episode: 'Episode',
+  chapters: 'Chapters',
+  guide: 'Step by step',
+  prev: 'Previous chapter',
+  next: 'Next chapter',
+  play: 'Play video',
+  offline: 'Save offline',
+  remove: 'Remove offline copy',
+  stored: 'Available offline',
+  ready: 'Video ready',
+  fresh: 'Video loads only on request.',
+  busy: 'Checking video…',
+  silent: 'English interface · No audio',
+  captions: 'Subtitles',
+  download: 'Download video',
+  legacy: 'Four short videos',
+  old: 'German interface · Instructions in DE and EN',
+  try: 'Try it yourself',
+  open: 'Open example',
+  newTab: 'Opens in a new tab',
+  local:
+    'Use a separate test profile for this exercise. This link opens the local project in this browser.',
+  safe: 'The exercise opens synthetic data in a separate tab and leaves your local project unchanged.',
+  stopped: 'This episode is blocked',
+  invalid:
+    'This link does not identify a valid episode and chapter. Choose an episode from the list.',
+  stale:
+    'The recording no longer matches the instructions or example data. It needs to be recorded and checked again.',
+  unavailable: 'Video unavailable. Follow the written steps or try again when connected.',
+  mismatch:
+    'The video file does not match this episode. Remove any saved copy and reload this episode.',
+  storage: 'Could not manage the offline copy. Check available space and browser settings.',
+  removed: 'Offline copy removed.',
+  help: 'The offline copy belongs to this browser. Clearing site data removes it.',
+  unsupported: 'This browser cannot play the video. The written guide is still available.',
+  intro: 'Synthetic exercises',
+  stop: 'Close video',
+  sizeUnit: 'MB',
+}
+export const copy: Record<Language, typeof de> = { de, en }

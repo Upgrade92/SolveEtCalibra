@@ -140,6 +140,7 @@ export function WorkspaceNav({
         'Lernzentrum',
         CirclePlay,
         <>
+          {external('Lernzentrum öffnen')}
           {external('Winterversuch')}
           {demos.map((f) => (
             <a
@@ -386,6 +387,20 @@ export function WorkspaceHome({ resume, openArea, resumeArea }: HomeActions) {
         <Status openArea={openArea} />
         <Recent />
       </div>
+      <a
+        className="ws-learn"
+        href={linkTo(destinations['Lernzentrum öffnen'])}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <CirclePlay />
+        <span>
+          <strong>{tr('Lernzentrum öffnen')}</strong>
+          <small>{tr('6 Folgen · Englische Oberfläche · Untertitel in DE und EN')}</small>
+          <span className="sr-only">{tr('Öffnet in einem neuen Tab')}</span>
+        </span>
+        <ArrowUpRight />
+      </a>
       <DemoIndex />
     </div>
   )

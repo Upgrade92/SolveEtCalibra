@@ -1,4 +1,21 @@
-# Die vier Kurzvideos neu aufnehmen
+# Aufnahmen für das Lernzentrum und die vier Kurzvideos
+
+## Lernzentrum · Englische Oberfläche
+
+[Schrittanleitung und Offline-Nutzung](../LEARNING_CENTRE.md) · [Deutsch](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · [English](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en)
+
+| Aufnahme | Dauer | Kapitel |
+| --- | ---: | ---: |
+| [Getting Started](learn-01-getting-started.webm) | 1:30 | 9 |
+| [Calibration & Variants](learn-02-calibration-variants.webm) | 2:00 | 12 |
+| [Vehicle Integration](learn-03-vehicle-integration.webm) | 1:30 | 9 |
+| [Review & Release](learn-04-review-release.webm) | 2:00 | 12 |
+| [End-to-End Traceability](learn-05-traceability.webm) | 2:30 | 15 |
+| [Pilot & Evidence](learn-06-pilot-evidence.webm) | 2:00 | 12 |
+
+Die WebM-Dateien enthalten das englische Bild mit Lesetext. Die [Zeitachse](../../src/learning/episodes.ts) liefert zusätzlich zwei WebVTT-Spuren für den Player und den separaten Download. Die [Szenen](../../scripts/learning-scenes.mjs) prüfen die fachlichen Ergebnisse mit Playwright. Pro Kapitel bleiben zehn Sekunden für Aktion und Ergebnis.
+
+## Vier Kurzvideos · Deutsche Oberfläche
 
 [Interaktive Anleitung](https://upgrade92.github.io/SolveEtCalibra/?film=01) · [Ablauf und Direktlinks](../../README.md#vier-kurzvideos-mit-interaktiver-schrittfolge) · [Prüfbericht](../VALIDATION.md)
 
@@ -17,10 +34,14 @@ Node.js 24 und npm wie für die Anwendung. Zusätzlich werden Chromium über Pla
 sudo apt-get install ffmpeg fonts-dejavu-core
 npm ci --ignore-scripts
 npx playwright install --with-deps chromium
+npm run record:learning
+npm run check:learning
 npm run record:demos
 npm run build
 npm run e2e
 ```
+
+Für eine einzelne geänderte Folge genügt etwa `npm run record:learning -- --episode=01`. Die übrigen fünf Aufnahmen müssen weiterhin zu ihren Beispielen passen. Nach jeder Aufnahme `npm run build` ausführen. `npm run check:learning` wiederholt alle sechs Abläufe ohne neue Videos zu schreiben. Für die vier deutschen Filme leistet `node scripts/record-demos.mjs --check` dieselbe Ablaufprüfung.
 
 Alternativ kann `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` auf ein vorhandenes kompatibles Chromium zeigen. Für den vierten Film muss OPFS verfügbar sein. Der normale Build und das Abspielen der eingecheckten Filme benötigen kein FFmpeg.
 
@@ -30,6 +51,6 @@ Die Aufnahme erfasst die echten Browserbilder vor und nach den Aktionen. Der [Vi
 
 ## Veröffentlichung
 
-Erst nach vier erfolgreichen Szenarien und Medienprüfungen schreibt der Recorder die Dateien in `docs/demos/` und bei vorhandenem Build zusätzlich in `dist/demos/`. Änderungen an Szenen, Zeitachse und Videos zusammen prüfen und versionieren. Vor Freigabe jede Einblendung, jeden Zielsprung und jede Schlussanzeige sichten. GitHub Actions prüft die eingecheckten Filme im Browser und veröffentlicht sie mit dem statischen Build. Die Videos werden aus dem Offline-Installationscache ausgenommen.
+Der Recorder schreibt erst nach allen gewählten Szenarien und Medienprüfungen in `docs/demos/`. Bei den vier Kurzvideos aktualisiert er zusätzlich ein vorhandenes `dist/demos/`. Die sechs Folgen erhalten im [Aufnahmeverzeichnis](../../src/learning/recordings.json) jeweils Dateigröße, SHA-256 und den [Prüfwert von Zeitachse, Szenen, Schnitt und ausgewählten Quellen](../../scripts/learning-proof.ts). Der Build prüft diese Angaben vor der Übernahme in `dist/demos/`. Bei einem Konflikt zuerst den abweichenden Schritt und das Beispiel abgleichen, dann neu aufnehmen. Eine manuelle Änderung des Prüfwerts ersetzt keine Aufnahme. Änderungen an Szenen, Zeitachse und Videos zusammen prüfen und versionieren. Vor Freigabe jede Einblendung, jeden Zielsprung und jede Schlussanzeige sichten. GitHub Actions prüft die eingecheckten Filme im Browser und veröffentlicht sie mit dem statischen Build. Die Videos werden aus dem Offline-Installationscache ausgenommen.
 
 Die Kapitel sind auch lesbar, wenn der Browser WebM/VP9 nicht unterstützt. Der Rollenwechsel demonstriert einen Ablauf mit Bezug zu UN ECE R156. Er liefert keine unabhängige Bestätigung der Identität oder der Konformität eines SUMS.

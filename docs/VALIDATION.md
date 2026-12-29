@@ -2,6 +2,28 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.05 · Lernzentrum mit sechs Folgen
+
+[Bedienung](LEARNING_CENTRE.md) · [Aufnahmen](demos/README.md) · [Modultests](../tests/learning-centre.test.ts) · [Browserfälle](../e2e/learning-centre.spec.ts) · [Zugänglichkeit](ACCESSIBILITY.md)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 637 von 637 Fällen in 43 Dateien bestanden. Vier neue Tests prüfen die sechs Aufnahmen, die Zeitachsen, geänderte Quellen und eindeutige Kapitellinks. |
+| `npm run check:contract -- --maxWorkers=2` | 388 von 388 Vertragsfällen in elf Dateien bestanden. In der Gesamtsuite enthalten. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Aufnahmen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Nach `npm ci --ignore-scripts` waren alle 110 Dateien in `dist` bytegleich. `npm audit --audit-level=high` meldete keine bekannten Schwachstellen. |
+| `npm run e2e -- --workers=2` | 145 von 145 Browserfällen in 13,4 Minuten bestanden. 15 neue Fälle prüfen den Einstieg aus einem Entwurf, die englischen Abläufe, Medien, Untertitel, Offline-Kopien, die textbasierte Nutzung und ungültige Verweise. |
+| `npm run record:learning` | Sechs stumme WebM-Dateien mit englischer Oberfläche, 1280 × 1000 Pixeln und 20 Bildern pro Sekunde erzeugt. Laufzeiten 90, 120, 90, 120, 150 und 120 Sekunden. Insgesamt 10 277 633 Byte. ffprobe bestätigte ein Schlüsselbild an jedem der 69 Kapitelanfänge. |
+| `npm run check:learning` | Alle 69 Ziele im englischen Browserablauf erreicht. `node scripts/record-demos.mjs --check` bestätigte zusätzlich die 50 Schritte der vier bisherigen Filme. Die vier ursprünglichen WebM-Dateien blieben unverändert. |
+| Kapitelgrenzen | Bei exakt 10 Sekunden zeigte Chromium zuerst zwei aufeinanderfolgende Untertitel zugleich. Jeder vorangehende Text endet jetzt eine Millisekunde vor der nächsten Kapitelzeit. Bei 138 Einzelsprüngen in DE und EN stimmten Zeit, Kapiteladresse und aktiver Text. Die erneute Auswahl desselben Kapitels setzt die Wiedergabe pausiert auf dessen Beginn. |
+| Offline und Integrität | Kein WebM-Abruf beim Einstieg oder Lesen. Jede der sechs Folgen nach gezieltem Speichern ohne Netz neu geladen und am letzten Kapitel abgespielt. Video und Untertitel separat verglichen. Eine gezielt veränderte Kopie von 01 wurde gesperrt. Beim Löschen blieb 06 offline abspielbar, der Text von 05 war ohne gespeichertes Video lesbar. |
+| Veraltete Quellen | In einer separaten Kopie je ein Bit in CDFX-Beispiel, Archiv, Arbeitsplatzcode und WebM geändert. Die Prüfung wies alle vier Abweichungen ab. Die Prüfung des geänderten CDFX-Beispiels stoppte den Offline-Build bei Folge 06. |
+| Bildschirm und Bedienung | Je sechs Folgen in beiden Sprachen bei 14 Breiten von 320 bis 1440 CSS-Pixeln. Kein horizontaler Überlauf in 168 Kombinationen. 36 zusätzliche axe-Prüfungen vor und während der Wiedergabe ohne gemeldete Verstöße. Nach der Korrektur des Arbeitsplatz-Links enthält sein zugänglicher Name auch die sichtbare Beschreibung. |
+| Gegenprüfungen | Neun Python-Prüfer zu E6 bis E8, `npm run check:exchange` für HEX und S-Record, Codeformatierung, lokale Verweise, SQLite-DDL, Fremdschlüssel und die acht Invarianten in den vier Kerndokumenten geprüft. |
+
+**Wiederholung unter Last.** Beim gleichzeitigen Lauf der Browser- und Modultests überschritten vier CLI-Fälle in `check-project.test.ts` und ein Fall in `pilot-archive.test.ts` die Zeitgrenzen von fünf bzw. 15 Sekunden. Im ersten getrennten Lauf überschritt noch ein CLI-Fall die Fünf-Sekunden-Grenze um 14 ms. Eine frische Kopie desselben Git-Baums im temporären Verzeichnis bestand alle 637 Fälle und die separate Vertragssuite mit unveränderten Zeitgrenzen.
+
+**Grenzen.** Synthetische Daten und lokal simulierte Rollen. Die Prüfsummen bestätigen die Übereinstimmung mit der Auslieferung. Die native Prüfung mit Screenreadern, den Mediensteuerungen der Zielbrowser und Browserzoom bleibt offen. Der [Beobachtungsbogen für UX.06](FIRST_USE.md) enthält keine Ergebnisse von Fachanwendern. Die automatisierten Prüfungen belegen weder Lernerfolg noch eine Betriebsfreigabe.
+
 ## UX.04 · Geführte Änderung vom Auftrag zum Pilotarchiv
 
 [Anleitung](GUIDED_TRACE.md) · [Daten- und Kontextprüfung](../tests/guided-trace.test.ts) · [Browserfälle](../e2e/guided-trace.spec.ts) · [Tastatur und virtuelle Sprachausgabe](ACCESSIBILITY.md)

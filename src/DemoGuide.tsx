@@ -91,6 +91,10 @@ export function DemoGuide({ id }: { id: string }) {
           {tr('Zur Werkstatt')} <ArrowRight />
         </a>
       </div>
+      <a href={linkTo('./?learn=01')} className="demo-link">
+        <CirclePlay />
+        {tr('Lernzentrum öffnen')}
+      </a>
       <h1>{tr('In einer Minute durch die Werkstatt')}</h1>
       <p>
         {tr(

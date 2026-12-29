@@ -48,35 +48,37 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     document.documentElement.lang = language
     const url = new URL(location.href)
-    const page = url.searchParams.has('guide')
-      ? 'Geführte Änderung'
-      : url.searchParams.has('film')
-        ? 'Videoanleitungen'
-        : url.searchParams.get('contract') === 'e8'
-          ? url.searchParams.get('archive') === '1'
-            ? 'Pilotarchiv'
-            : 'Pilotübergabe'
-          : url.searchParams.get('contract') === 'e7'
-            ? url.searchParams.get('kit') === '1'
-              ? 'Qualifizierungsvorlagen'
-              : url.searchParams.get('pilot') === '1'
-                ? 'Pilotversuch'
-                : url.searchParams.get('trace') === '1'
-                  ? 'Ein Auftrag, zwei Fahrzeugstände'
-                  : url.searchParams.get('evidence') === '1'
-                    ? 'Nachweisindex'
-                    : url.searchParams.get('roundtrip') === '1'
-                      ? 'Kalibrierdaten im Rundlauf'
-                      : 'ALM-Ereignisse prüfen'
-            : url.searchParams.get('contract') === 'e6'
-              ? url.searchParams.get('recovery') === '1'
-                ? 'Wiederanlauf prüfen'
-                : url.searchParams.get('trace') === '1'
-                  ? 'Antwortfolgen prüfen'
-                  : 'API-Vertrag'
-              : url.searchParams.get('demo') === 'winter'
-                ? 'Winterversuch'
-                : null
+    const page = url.searchParams.has('learn')
+      ? 'Lernzentrum'
+      : url.searchParams.has('guide')
+        ? 'Geführte Änderung'
+        : url.searchParams.has('film')
+          ? 'Videoanleitungen'
+          : url.searchParams.get('contract') === 'e8'
+            ? url.searchParams.get('archive') === '1'
+              ? 'Pilotarchiv'
+              : 'Pilotübergabe'
+            : url.searchParams.get('contract') === 'e7'
+              ? url.searchParams.get('kit') === '1'
+                ? 'Qualifizierungsvorlagen'
+                : url.searchParams.get('pilot') === '1'
+                  ? 'Pilotversuch'
+                  : url.searchParams.get('trace') === '1'
+                    ? 'Ein Auftrag, zwei Fahrzeugstände'
+                    : url.searchParams.get('evidence') === '1'
+                      ? 'Nachweisindex'
+                      : url.searchParams.get('roundtrip') === '1'
+                        ? 'Kalibrierdaten im Rundlauf'
+                        : 'ALM-Ereignisse prüfen'
+              : url.searchParams.get('contract') === 'e6'
+                ? url.searchParams.get('recovery') === '1'
+                  ? 'Wiederanlauf prüfen'
+                  : url.searchParams.get('trace') === '1'
+                    ? 'Antwortfolgen prüfen'
+                    : 'API-Vertrag'
+                : url.searchParams.get('demo') === 'winter'
+                  ? 'Winterversuch'
+                  : null
     if (page) document.title = originalTitle.replace(/Kalibrierdaten$/, tools.tr(page))
     if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
       url.searchParams.set('lang', language)

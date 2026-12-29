@@ -1,4 +1,6 @@
 import demos from '../src/demos.json' with { type: 'json' }
+import { episodes } from '../src/learning/episodes.ts'
+import { checkLearning } from './check-learning.mjs'
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const packages = [
@@ -74,5 +76,6 @@ self.addEventListener('fetch', event => {
 
 // Keep media out of the installation cache. Native video playback needs ranges.
 mkdirSync('dist/demos', { recursive: true })
-for (const { file } of demos)
+checkLearning()
+for (const { file } of [...demos, ...episodes])
   copyFileSync(new URL('../docs/demos/' + file, import.meta.url), 'dist/demos/' + file)

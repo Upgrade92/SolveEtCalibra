@@ -2,11 +2,26 @@
 
 **DE** | [EN](README.en.md)
 
-[Arbeitsplatz öffnen](https://upgrade92.github.io/SolveEtCalibra/?lang=de) · [Direkt zum Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
+[Arbeitsplatz öffnen](https://upgrade92.github.io/SolveEtCalibra/?lang=de) · [Lernzentrum](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · [Direkt zum Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
 
 Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt A2L-Struktur und Rohwerte, verwaltet Delta-Varianten und hält Änderungen bis zum Fahrzeugstand in einem SHA-256-Journal fest.
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
+
+## Lernzentrum · Sechs Folgen in 11 Minuten und 30 Sekunden
+
+[**Mit dem Einstieg beginnen**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) oder direkt zu einer Frage springen. Die Aufnahmen zeigen die englische Oberfläche ohne Ton. Alle 69 Schritte und Untertitel sind auf Deutsch und Englisch verfügbar.
+
+| Folge | Dauer | Was du am Beispiel prüfst |
+| --- | --- | --- |
+| [01 · Einstieg](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) | 1:30 | Wie finde ich `IdleSpeed` und kehre zur offenen Eingabe zurück? |
+| [02 · Kalibrierung & Varianten](https://upgrade92.github.io/SolveEtCalibra/?learn=02&lang=de) | 2:00 | Was ändert sich zwischen Basis und Winter, und wie kontrolliere ich eine Vorschau für 200 Varianten? |
+| [03 · Fahrzeugintegration](https://upgrade92.github.io/SolveEtCalibra/?learn=03&lang=de) | 1:30 | Warum fehlt `THM_01`, und passt das Manifest zum Winterversuch? |
+| [04 · Prüfung & Freigabe](https://upgrade92.github.io/SolveEtCalibra/?learn=04&lang=de) | 2:00 | Wer darf bestätigen, wer freigeben und was zeigt das SUMS-Journal? |
+| [05 · Änderungen nachvollziehen](https://upgrade92.github.io/SolveEtCalibra/?learn=05&lang=de) | 2:30 | Warum betrifft der Widerruf von `BENCH-02` die Fahrzeuge B und C, aber nicht A? |
+| [06 · Pilot & Nachweise](https://upgrade92.github.io/SolveEtCalibra/?learn=06&lang=de) | 2:00 | Wie erkenne ich doppelte Ereignisse, einen Einheitenfehler und eine offene Abweichung im Archiv? |
+
+Die Texte kannst du sofort lesen. **Video abspielen** lädt nur die aktuelle Folge. **Offline speichern** legt sie in diesem Browser ab. Für einen externen Player kannst du Video und Untertitel einzeln herunterladen. [Bedienung und Grenzen](docs/LEARNING_CENTRE.md) · [Vier Kurzvideos mit deutscher Oberfläche](#vier-kurzvideos-mit-interaktiver-schrittfolge)
 
 ## Wo möchtest du anfangen?
 
@@ -77,7 +92,7 @@ Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die optionale 
 
 **DE | EN** im Kopfbereich wechselt die Sprache auch im Winterversuch, in Dialogen und in den Videoanleitungen. [Deutsch](https://upgrade92.github.io/SolveEtCalibra/?lang=de) und [English](https://upgrade92.github.io/SolveEtCalibra/?lang=en) lassen sich direkt verlinken. Eine gültige Sprachangabe im Link hat Vorrang vor der im Browser gespeicherten Wahl. Ohne Vorgabe startet die Werkstatt auf Deutsch.
 
-Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfsummen. Bezeichner und eigene Eingaben bleiben im Original. Nur die 15 fest zugeordneten Beispielnotizen von Orion GT erhalten eine englische Lesefassung. Das Journal selbst bleibt unverändert. Alle 50 Kapitel sind in beiden Sprachen lesbar. Die eingeblendete Oberfläche der vier bestehenden Filme ist deutsch.
+Der Wechsel erhält offene Eingaben und ändert weder Projektdateien noch Prüfsummen. Bezeichner und eigene Eingaben bleiben im Original. Nur die 15 fest zugeordneten Beispielnotizen von Orion GT erhalten eine englische Lesefassung. Das Journal selbst bleibt unverändert. Die sechs englischen Folgen und die vier deutschen Kurzvideos haben zusammen 119 zweisprachige Kapitel.
 
 | Rollenmenü DE | Role menu EN |
 | --- | --- |
@@ -288,7 +303,7 @@ npm run e2e
 npm audit --audit-level=high
 ```
 
-Mit `npm run record:demos` lassen sich die vier Filme aus einer temporären Produktionsfassung neu erstellen. Dafür zusätzlich FFmpeg mit libass und libvpx, ffprobe und DejaVu Sans installieren. [Aufbau und Grenzen](docs/demos/README.md)
+`npm run check:learning` spielt alle 69 Schritte nach. `npm run record:learning` erzeugt die sechs Folgen neu, `npm run record:demos` die vier Kurzvideos. Dafür zusätzlich FFmpeg mit libass und libvpx, ffprobe und DejaVu Sans installieren. [Aufbau und Grenzen](docs/demos/README.md)
 
 Playwright prüft die gebaute Anwendung unter `/SolveEtCalibra/`. Für eine vorhandene Chromium-Installation kann PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH gesetzt werden. Das Testverfahren und die Ausführungsgrenzen stehen im [Prüfbericht](docs/VALIDATION.md).
 
