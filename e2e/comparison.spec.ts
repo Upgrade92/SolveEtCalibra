@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -9,7 +10,7 @@ test('compare, swap, filter, export and select an ancestor without editing the a
   const select = (name: string) => page.getByLabel(name, { exact: true })
   await page.goto('./?view=editor')
   await expect(select('Rohwert')).toHaveValue('800')
-  await button('Vergleich').click({ timeout: 4000 })
+  await navigate(page, 'Vergleich')
   const row = page.locator('.diff-row')
   await expect(row).toHaveCount(3)
   await expect(select('Variante A')).toHaveValue('Basis')
@@ -45,6 +46,6 @@ test('compare, swap, filter, export and select an ancestor without editing the a
   await expect(row).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await button('Menü').click()
-  await button('Kalibrierdaten').click()
+  await navigate(page, 'Kalibrierdaten')
   await expect(select('Rohwert')).toHaveValue('800')
 })

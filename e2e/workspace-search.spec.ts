@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 const button = (p: Page, name: string | RegExp) => p.getByRole('button', { name, exact: true })
 const popup = (p: Page) => p.getByRole('dialog')
@@ -52,7 +53,7 @@ test('UX.02 · exact journal event opens with its evidence and returns to a part
   page,
 }) => {
   await page.goto('./?view=editor')
-  await button(page, 'Aufgaben').click()
+  await navigate(page, 'Aufgaben')
   await button(page, 'Neue Aufgabe').click()
   await page.getByLabel('Titel', { exact: true }).fill('Entwurf Aufgabe')
   await search(page, 'Template created')
@@ -69,7 +70,7 @@ test('UX.02 · distinguish a real order and its audit trail from a synthetic CR-
   page,
 }) => {
   await page.goto('./?view=editor')
-  await button(page, 'Aufgaben').click()
+  await navigate(page, 'Aufgaben')
   await button(page, 'Neue Aufgabe').click()
   await page.getByLabel('Titel', { exact: true }).fill('CR-291 lokal')
   await page.getByLabel('Funktionsgruppe').selectOption('Motor')
@@ -134,7 +135,7 @@ test('UX.02 · bilingual offline search, pagination, stale replies and 320 px la
   await expect(popup(page).getByRole('button', { name: /IdleSpeed/ })).toBeVisible()
   await button(page, 'Next').click()
   await expect(popup(page).getByRole('button', { name: /FuelPressure/ })).toBeVisible()
-  await expect(popup(page).getByText('5–8 / 14')).toBeVisible()
+  await expect(popup(page).getByText('5–8 / 32')).toBeVisible()
   await button(page, 'Next').click()
   await expect(popup(page).getByRole('button', { name: /FanStart/ })).toBeVisible()
   await term(page).fill('Leerlaufdrehzahl')

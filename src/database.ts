@@ -2,6 +2,7 @@ import type { SqlJsStatic, Database } from 'sql.js'
 import { canonical, replay, roles, tip, validateInput, type Project, type Event } from './core'
 import { check } from './image'
 import ddl from './schema.sql?raw'
+import legacy from './schema-v1.sql?raw'
 
 export const MAX_BYTES = 64 * 1024 * 1024
 export const toJSON = (p: Project) => canonical({ version: 1, events: p.log, head: tip(p) })
@@ -17,7 +18,8 @@ export async function fromJSON(text: string) {
 export function toDB(SQL: SqlJsStatic, p: Project) {
   const db = new SQL.Database()
   try {
-    db.run(ddl)
+    // Preserve the canonical v1 byte layout until a rejection needs the extended index.
+    db.run(p.rejections ? ddl : legacy)
     db.run('BEGIN; PRAGMA defer_foreign_keys=ON;')
     for (const [id, role] of Object.entries(roles))
       db.run('INSERT INTO actor VALUES (?,?)', [id, role])
@@ -38,7 +40,7 @@ export function toDB(SQL: SqlJsStatic, p: Project) {
     }
     patch.free()
     for (const e of p.log) {
-      if (e.cmd.kind === 'approve' || e.cmd.kind === 'release')
+      if (e.cmd.kind === 'approve' || e.cmd.kind === 'reject' || e.cmd.kind === 'release')
         db.run('INSERT INTO decision VALUES (?,?,?)', [e.hash, e.parent, e.cmd.kind])
       if (e.cmd.kind === 'vehicle') {
         db.run('INSERT INTO vehicle VALUES (?,?)', [e.cmd.id, e.hash])
@@ -67,7 +69,9 @@ export async function fromDB(SQL: SqlJsStatic, bytes: Uint8Array) {
   const events: Event[] = []
   try {
     db.run('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON;')
-    standard.run(ddl)
+    const version = db.exec('PRAGMA user_version')[0]?.values[0]?.[0]
+    check(version === 1 || version === 2, 'SCHEMA')
+    standard.run(version === 1 ? legacy : ddl)
     check(definition(db) === definition(standard), 'SCHEMA')
     check(db.exec('PRAGMA quick_check(1)')[0]?.values[0]?.[0] === 'ok', 'FORMAT')
     const rows = db.prepare('SELECT body FROM journal ORDER BY seq LIMIT 50001')

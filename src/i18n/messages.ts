@@ -291,8 +291,8 @@ export const english = {
   'Keine passenden Varianten.': 'No matching variants.',
   'Alle zeigen': 'Show all',
   'Varianten werden geprüft …': 'Checking variants…',
-  'Jede Variante zählt einmal. Ein offenes Review oder ein Befund sperrt die Freigabe. Die Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.':
-    'Each variant counts once. An open review or a finding blocks release. This overview evaluates current revisions against their own limits and histories.',
+  'Jede Variante zählt einmal. Offene und abgelehnte Reviews sowie Befunde sperren die Freigabe. Die Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.':
+    'Each variant counts once. Pending reviews, rejected reviews and findings block release. This overview evaluates current revisions against their own limits and histories.',
 
   // PeerBoard
   'Im Vergleichsbereich': 'Within peer range',
@@ -788,6 +788,19 @@ export const english = {
   'Nur der Calibration Pilot kann einen vollständigen Stand ohne Befunde freigeben. Die Rollen sind lokal simuliert.':
     'Only the Calibration Pilot can release a complete revision with no findings. Roles are simulated locally.',
   'Review bestätigen': 'Confirm review',
+  'Review ablehnen': 'Reject review',
+  'Diese Revision wurde abgelehnt. Bitte eine Korrektur zur erneuten Prüfung einreichen.':
+    'This revision was rejected. Submit a correction for another review.',
+  Kennlinie: 'Curve',
+  Kennfeld: 'Map',
+  'Orion GT als Beispiel anlegen': 'Create Orion GT sample',
+  'Beispiel speichern': 'Save sample',
+  'Neues Orion-GT-Beispiel mit Kennlinie, Kennfeld und vier Aufgaben. Das aktive Projekt bleibt unverändert.':
+    'Create a fresh Orion GT sample with a curve, a map and four tasks. The active project stays unchanged.',
+  'Korrektur bearbeiten': 'Edit correction',
+  'Die Ablehnung sperrt diese Revision in allen Varianten. Eine Änderung erfordert ein neues Review.':
+    'Rejection blocks this revision across all variants. Any change requires another review.',
+  'Abgelehnt am': 'Rejected on',
   'Stand freigeben': 'Release revision',
   'Stand freigegeben': 'Revision released',
   'Varianten im Projekt': 'Project variants',

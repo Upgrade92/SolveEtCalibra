@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n } from './i18n'
 import { useId, useState, useEffect, useRef, useLayoutEffect } from 'react'
 import {
@@ -187,7 +188,8 @@ function Metadata({ def, draft }: { def: Detail; draft: EditorDraft }) {
       {can && (
         <>
           <Note value={note} change={setNote} />
-          <button
+          <ActionButton
+            why={busy ? 'busy' : !note.trim() ? 'note' : 'attr'}
             className="primary"
             disabled={!note.trim() || busy || new Set(attrs.map((a) => a[0])).size !== attrs.length}
             onClick={() =>
@@ -204,7 +206,7 @@ function Metadata({ def, draft }: { def: Detail; draft: EditorDraft }) {
             }
           >
             {tr('Attribute speichern')}
-          </button>
+          </ActionButton>
         </>
       )}
     </div>
@@ -456,7 +458,20 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
             {can ? (
               <>
                 <Note value={note} change={setNote} />
-                <button
+                <ActionButton
+                  why={
+                    busy
+                      ? 'busy'
+                      : label
+                        ? 'verbal'
+                        : edited === undefined ||
+                            !Number.isFinite(edited) ||
+                            !Number.isFinite(candidate)
+                          ? 'numeric'
+                          : edited === x
+                            ? 'changed'
+                            : 'note'
+                  }
                   disabled={
                     busy ||
                     !!label ||
@@ -471,7 +486,7 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                 >
                   <Check />
                   {tr('Änderung speichern')}
-                </button>
+                </ActionButton>
               </>
             ) : (
               <div className="info">
@@ -500,7 +515,7 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
   const { tr, format, parameters } = useI18n()
   const { parameterTitle, groupName } = useSampleLabels()
 
-  const { hash, first, groups, taskLink, go } = useWorkspace()
+  const { hash, first, groups, software, taskLink, go } = useWorkspace()
   const saved = draft.catalogue
   const [query, setQuery] = useState(saved?.query ?? ''),
     [filter, setFilter] = useState(saved?.filter ?? taskLink?.group ?? ''),
@@ -580,6 +595,78 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
               </select>
             </div>
           </div>
+          {software.example && !taskLink && groups.includes('Kuehlkurve') && (
+            <div className="grid-shortcuts">
+              {(
+                [
+                  ['Kuehlkurve', tr('Kennlinie'), 'FanDuty'],
+                  ['Fahrpedal', tr('Kennfeld'), 'TorqueMap'],
+                ] as const
+              ).map(([group, type, id]) => (
+                <button
+                  key={group}
+                  aria-pressed={filter === group && !search}
+                  onClick={() => {
+                    setFilter(filter === group && !search ? '' : group)
+                    setQuery('')
+                    reset()
+                  }}
+                >
+                  {type} · {id}
+                </button>
+              ))}
+            </div>
+          )}
+          {data.preview && (
+            <div className="cell-preview">
+              <table>
+                <caption>
+                  {data.preview.name} · {data.preview.unit} ·{' '}
+                  {data.preview.axes
+                    .map((axis) => axis[0]?.input + ' (' + axis[0]?.unit + ')')
+                    .join(' × ')}
+                </caption>
+                <thead>
+                  <tr>
+                    {data.preview.axes[1] && <td />}
+                    {data.preview.axes[0]!.map((a) => (
+                      <th key={a.index} scope="col">
+                        {a.value === undefined ? '–' : format(a.value)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.preview.cells.map((row, y) => {
+                    const axis = data.preview!.axes[1]?.[y]
+                    return (
+                      <tr key={y}>
+                        {axis && (
+                          <th scope="row">{axis.value === undefined ? '–' : format(axis.value)}</th>
+                        )}
+                        {row.map((cell) => (
+                          <td key={cell.key}>
+                            <button
+                              aria-pressed={current?.key === cell.key}
+                              title={cell.key}
+                              disabled={waiting}
+                              onClick={() => {
+                                setSelected(cell.key)
+                                setOffset(Math.floor(cell.position / size) * size)
+                              }}
+                            >
+                              <span className="sr-only">{cell.key} · </span>
+                              {cell.value === undefined ? '–' : format(cell.value)}
+                            </button>
+                          </td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
           {filter && (
             <button
               className="reset"
@@ -669,7 +756,8 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
               {total ? start + 1 : 0}–{Math.min(start + size, total)} {tr('von')} {total}
             </small>
             <div className="flex gap-2">
-              <button
+              <ActionButton
+                why={waiting ? 'busy' : 'first'}
                 aria-label={tr('Zurück')}
                 disabled={waiting || !start}
                 onClick={() => {
@@ -678,8 +766,9 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
                 }}
               >
                 <ChevronLeft />
-              </button>
-              <button
+              </ActionButton>
+              <ActionButton
+                why={waiting ? 'busy' : 'last'}
                 aria-label={tr('Weiter')}
                 disabled={waiting || start + size >= total}
                 onClick={() => {
@@ -688,7 +777,7 @@ export function Workbench({ draft }: { draft: EditorDraft }) {
                 }}
               >
                 <ChevronRight />
-              </button>
+              </ActionButton>
             </div>
           </div>
         </section>

@@ -22,7 +22,7 @@ describe('project overview', () => {
     })
     expect(result.items.map((x) => x.variant)).toEqual(['Basis', 'Winter', 'Getriebe'])
     expect(result.items[0]).toMatchObject({
-      total: 14,
+      total: 32,
       missing: 0,
       flagged: 0,
       review: true,

@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -73,7 +74,7 @@ test('E4 · released selection, original coverage and offline patch preview on a
   await page.goto('./?view=editor&lang=de')
   await load(page, 'bench.a2l')
   await load(page, 'values.hex')
-  await btn(page, 'Prüfung').click()
+  await navigate(page, 'Prüfung')
   await field(page, 'Kommentar').fill('Synthetic')
   await btn(page, 'Stand freigeben').click()
   await expect(page.getByText('Stand freigegeben')).toBeVisible()

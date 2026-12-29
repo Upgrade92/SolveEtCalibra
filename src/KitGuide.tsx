@@ -483,7 +483,7 @@ export default function KitGuide() {
           {tr('Ein Auftrag, zwei Fahrzeugstände')} <ArrowRight />
         </a>
       </div>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

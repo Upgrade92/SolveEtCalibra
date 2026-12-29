@@ -216,7 +216,7 @@ export default function AlmGuide() {
         <ShieldCheck />
         {t.notice}
       </p>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

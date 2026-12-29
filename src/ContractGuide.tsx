@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -116,23 +117,25 @@ export default function ContractGuide() {
               {t[name]}
             </h2>
             <div>
-              <button
+              <ActionButton
+                why={'firstStep'}
                 className="icon"
                 aria-label={tr('Zurück')}
                 disabled={!index}
                 onClick={() => select(index - 1)}
               >
                 <ArrowLeft />
-              </button>
+              </ActionButton>
               {count}
-              <button
+              <ActionButton
+                why={'lastStep'}
                 className="icon"
                 aria-label={tr('Weiter')}
                 disabled={index === steps.length - 1}
                 onClick={() => select(index + 1)}
               >
                 <ArrowRight />
-              </button>
+              </ActionButton>
             </div>
           </div>
           <p>{t[description]}</p>
@@ -165,7 +168,7 @@ export default function ContractGuide() {
         <ShieldCheck />
         {t.notice}
       </p>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

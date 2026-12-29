@@ -1,7 +1,7 @@
 import { roles as identifiers, type User } from '../core'
 import { primary, type ProjectEntry } from '../projects'
 import { english, type Message } from './messages'
-import { translatedNote } from './samples'
+import { translatedNote, translatedTask } from './samples'
 import { errors } from './errors'
 
 export type Language = 'de' | 'en'
@@ -61,6 +61,8 @@ export function translator(language: Language) {
     language,
     tr,
     errorText,
+    taskTitle: (task: { created: string; title: string }) =>
+      language === 'en' ? translatedTask(task) : task.title,
     displayNote: (event: { hash: string; note: string }) =>
       language === 'en' ? translatedNote(event) : event.note,
     roles: language === 'de' ? germanRoles : identifiers,

@@ -47,7 +47,19 @@ export type CatalogueQuery = {
   offset?: number
   sorted?: boolean
 }
-export type Catalogue = { rows: Row[]; detail?: Detail; offset: number; total: number }
+export type CellPreview = {
+  name: string
+  unit: string
+  axes: ReturnType<typeof coordinates>[]
+  cells: { key: string; value?: number; position: number }[][]
+}
+export type Catalogue = {
+  preview?: CellPreview
+  rows: Row[]
+  detail?: Detail
+  offset: number
+  total: number
+}
 export type View = {
   project?: ProjectEntry
   name: string
@@ -67,6 +79,7 @@ export type View = {
       released: boolean
     }
   >
+  rejection?: Pick<Event, 'hash' | 'note' | 'at'>
   approved: boolean
   released: boolean
   benchBlocked?: Exclude<BenchReason, 'PASS'>
@@ -165,6 +178,7 @@ export type Read =
 export type CreateProject = { op: 'createProject'; label: string } & Context &
   (
     | { source: 'copy' }
+    | { source: 'sample' }
     | { source: 'snapshot'; ticket: number }
     | ({ source: 'schema'; ticket: number; xcu: string; id: string } & Actor)
   )

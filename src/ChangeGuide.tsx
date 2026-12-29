@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useState, useMemo, useEffect } from 'react'
 import {
   ArrowLeft,
@@ -288,7 +289,8 @@ export default function ChangeGuide() {
             <FileJson />
             {t.download}
           </button>
-          <button
+          <ActionButton
+            why={'evidence'}
             className="primary"
             disabled={!report}
             onClick={() =>
@@ -301,7 +303,7 @@ export default function ChangeGuide() {
           >
             <Download />
             {t.report}
-          </button>
+          </ActionButton>
         </div>
       </div>
       <div className="contract-layout">
@@ -395,7 +397,7 @@ export default function ChangeGuide() {
         <ShieldCheck />
         {t.notice}
       </p>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

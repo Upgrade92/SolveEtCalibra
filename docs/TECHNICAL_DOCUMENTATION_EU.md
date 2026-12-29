@@ -18,7 +18,7 @@ KI-unterstützte Erstellung von Entwurf, Code und Tests. Die Ausführung verwend
 | INV-04 | punktweiser Dreiwegevergleich | Pilot entscheidet Konflikte |
 | INV-05 | Mengenoperationen und Typgleichheit | offene Werte neu kalibrieren |
 | INV-06 | Grenze, Z-Score, Quartile | Stichprobe und Messkontext beurteilen |
-| INV-07 | CB Warning und Review am Hash | Authority prüft, Pilot gibt frei |
+| INV-07 | CB Warning, Bestätigung oder Ablehnung am Hash | Prüfstelle entscheidet mit Kommentar. Der Pilot darf einen abgelehnten Stand nicht freigeben. |
 | INV-08 | Fold über feste Vorgänger | Basis vor Verzweigung wählen |
 
 ## 3–5 · Aufsicht, Leistung und Risiken
@@ -166,6 +166,12 @@ Das [Lernzentrum](LEARNING_CENTRE.md) zeigt synthetische Übungen in englischer 
 Beim bewussten Abruf eines Videos kann der ausliefernde Host die angeforderte Datei erkennen. Es gibt keinen externen Videoplayer und keine Lernstandsübermittlung. **Offline speichern** nutzt den Speicher des Browsers. **Offline-Kopie löschen** entfernt dort nur die ausgewählte Folge. Exportierte WebM- und VTT-Dateien müssen separat verwaltet werden. Auf gemeinsam genutzten Geräten können andere Personen im selben Browserprofil die Kopien sehen.
 
 Die gemeinsam ausgelieferten Prüfwerte erkennen Abweichungen zur jeweiligen Aufnahme. Sie beglaubigen weder die Herkunft der Beispieldaten noch den Abschluss einer Schulung. Das Beobachtungsprotokoll der Erstnutzung und eine unabhängige fachliche oder betriebliche Freigabe bleiben getrennte Aufgaben.
+
+## Werkstatt · Begründete Entscheidungen und Vorführdaten
+
+Die lokale Prüfstelle kann eine offene Reviewpflicht für den aktuellen Revisionshash bestätigen oder die Revision mit Begründung ablehnen. Der zweite Weg sperrt alle gleichlautenden Hashes. Erst eine Änderung mit neuer Prüfung eröffnet eine Freigabemöglichkeit. Ein Abschluss auf der Aufgabenliste ist eine eigene Entscheidung. Die lokale Rollenwahl belegt keine Identität. Kommentare sind Teil des Journals und exportierter Berichte. Vor dem Teilen sind sie auf vertrauliche Angaben zu prüfen.
+
+Das erweiterte synthetische Orion GT wird bei einer neuen Installation angelegt oder als eigenes Projekt gespeichert. Eigene Daten bleiben getrennt. Für die neuen Revisionshashes gelten separate [Beispielbelege](INTEGRATION_RULES.md). Projekte mit Ablehnungen benötigen einen Leser mit Unterstützung für das erweiterte Journal und beim SQLite-Import für Formatversion 2.
 
 ## UX.06 · Zweck und Grenzen der Erstnutzung
 

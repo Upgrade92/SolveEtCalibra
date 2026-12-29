@@ -86,6 +86,7 @@ test('E6 · the workbench opens the contract in its own tab and keeps the unsave
   await page.goto('./?view=editor&lang=en')
   const note = page.getByRole('textbox', { name: 'Comment', exact: true })
   await note.fill('Keep this local')
+  await page.getByRole('button', { name: 'Integration & API', exact: true }).click()
   const next = context.waitForEvent('page')
   await page.getByRole('link', { name: 'API contract' }).click()
   const guide = await next

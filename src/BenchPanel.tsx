@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useState } from 'react'
 import { Download, ClipboardCheck } from 'lucide-react'
 import { useWorkspace, useRead, save, short } from './workspace'
@@ -111,7 +112,16 @@ export default function BenchPanel() {
                     onChange={(e) => setDigest(e.target.value.trim().toLowerCase())}
                   />
                 </label>
-                <button
+                <ActionButton
+                  why={
+                    busy
+                      ? 'busy'
+                      : !file
+                        ? 'file'
+                        : !/^[a-f0-9]{64}$/.test(digest)
+                          ? 'digest'
+                          : 'note'
+                  }
                   className="primary"
                   disabled={!file || !note.trim() || busy || !/^[a-f0-9]{64}$/.test(digest)}
                   onClick={() =>
@@ -119,14 +129,15 @@ export default function BenchPanel() {
                   }
                 >
                   {tr('Bericht binden')}
-                </button>
+                </ActionButton>
                 {evidence && !evidence.revoked && (
-                  <button
+                  <ActionButton
+                    why={busy ? 'busy' : 'note'}
                     disabled={busy || !note.trim()}
                     onClick={() => commit({ kind: 'revokeBench', id: evidence.id, v }, note)}
                   >
                     {tr('Bericht widerrufen')} · {evidence.id}
-                  </button>
+                  </ActionButton>
                 )}
               </>
             )}
@@ -155,12 +166,13 @@ export default function BenchPanel() {
                 onChange={(e) => setSetup(e.target.value)}
               />
             </label>
-            <button
+            <ActionButton
+              why={busy ? 'busy' : !bench || !setup ? 'setup' : 'note'}
               disabled={busy || !bench || !setup || !note.trim()}
               onClick={() => commit({ kind: 'benchPolicy', v, version, bench, setup }, note)}
             >
               {tr('Prüfvorgabe aktivieren')}
-            </button>
+            </ActionButton>
           </div>
         </details>
       )}

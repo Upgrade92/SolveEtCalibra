@@ -98,7 +98,7 @@
       {
         "start": 25,
         "label": "Quellzweig öffnen",
-        "instruction": "Öffne Varianten und kontrolliere Winter als Quelle für den Dreiwege-Merge."
+        "instruction": "Öffne Varianten → Verzweigen & zusammenführen und prüfe die Quelle Winter."
       },
       {
         "start": 29,
@@ -147,7 +147,7 @@
       {
         "start": 5,
         "label": "Prüfung öffnen",
-        "instruction": "Öffne die Prüfung für Basis und kontrolliere die CB Warning."
+        "instruction": "Öffne Prüfen & Freigeben → Prüfung und kontrolliere die CB Warning für Basis."
       },
       {
         "start": 10,

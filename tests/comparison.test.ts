@@ -22,7 +22,7 @@ describe('read-only comparison', () => {
       q = compare(p, 'Basis', 'Winter')
     const result = await run(q)
     expect(result.counts).toEqual({
-      all: 14,
+      all: 32,
       changed: 3,
       values: 2,
       metadata: 1,
@@ -59,7 +59,7 @@ describe('read-only comparison', () => {
       variant: 'Winter',
       offset: 0,
     })
-    expect(list.items.map((x) => x.variant)).toEqual(['Winter', 'Basis', 'Basis', 'Basis'])
+    expect(list.items.map((x) => x.variant)).toEqual(['Winter', 'Basis', 'Basis', 'Basis', 'Basis'])
     const base = list.items[1]!.hash
     expect(base).toBe(p.variants.Winter!.base)
     expect(

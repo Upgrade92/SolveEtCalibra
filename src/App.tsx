@@ -8,15 +8,7 @@ import { lastAreaKey, resumePage, startsAtHome } from './workspace-home'
 import type { VariantStatus } from './overview'
 import {
   Activity,
-  House,
   ArrowLeft,
-  ListChecks,
-  ArrowLeftRight,
-  LayoutDashboard,
-  Files,
-  Archive,
-  Layers,
-  CarFront,
   Check,
   ChevronDown,
   ChevronRight,
@@ -24,16 +16,12 @@ import {
   Cpu,
   Database,
   Download,
-  FileClock,
   Folder,
   GitBranch,
   LockKeyhole,
   Menu,
   PanelLeftClose,
-  ShieldCheck,
-  SlidersHorizontal,
   Upload,
-  Users,
   X,
 } from 'lucide-react'
 import { type User, type Command } from './core'
@@ -67,20 +55,6 @@ const Tasks = lazy(() => import('./TaskBoard').then((m) => ({ default: m.Tasks }
 const TemplateLibrary = lazy(() =>
   import('./TemplateLibrary').then((m) => ({ default: m.TemplateLibrary })),
 )
-const nav = {
-  Projektübersicht: LayoutDashboard,
-  Kalibrierdaten: SlidersHorizontal,
-  Vergleich: ArrowLeftRight,
-  Varianten: GitBranch,
-  Komponenten: Archive,
-  Variantenserien: Layers,
-  Vorlagen: Files,
-  Fahrzeug: CarFront,
-  Aufgaben: ListChecks,
-  Prüfung: ShieldCheck,
-  'Audit-Log': FileClock,
-  Zugriffsrechte: Users,
-}
 const resultPages = {
   parameter: 'Kalibrierdaten',
   task: 'Aufgaben',
@@ -320,8 +294,8 @@ export default function App() {
     )
   const { v, storage, variants, software: s } = view,
     a = variants[v]!
-  const pending = view.pending && !view.approved,
-    flags = view.findingCount + Number(pending) + Number(!!view.benchBlocked)
+  const pending = view.pending && !view.approved && !view.rejection,
+    flags = view.findingCount + Number(pending || !!view.rejection) + Number(!!view.benchBlocked)
   const commit = (cmd: Command, note: string) =>
     run({ op: 'apply', cmd, note, user, expected: view.tip })
   const switchTo = (v: string) => {
@@ -439,43 +413,16 @@ export default function App() {
               <PanelLeftClose />
             </button>
           </div>
-          {home ? (
-            <WorkspaceNav focusHome={focusContent} closeMenu={closeMenu} />
-          ) : (
-            <nav aria-label={tr('Arbeitsbereiche')}>
-              <button
-                className="ws-back"
-                onClick={() => {
-                  setHome(true)
-                  focusContent()
-                }}
-              >
-                <House />
-                {tr('Arbeitsplatz')}
-              </button>
-              {(Object.keys(nav) as Page[]).map((pg, i) => {
-                const Icon = nav[pg]
-                return (
-                  <div key={pg}>
-                    {(i === 0 || pg === 'Aufgaben') && (
-                      <div className="eyebrow">
-                        {i === 0 ? tr('Arbeitsbereich') : tr('Verwaltung')}
-                      </div>
-                    )}
-                    <button
-                      aria-describedby={pg === 'Prüfung' && flags > 0 ? 'issue-count' : undefined}
-                      aria-current={page === pg ? 'page' : undefined}
-                      onClick={() => go(pg)}
-                    >
-                      <Icon />
-                      {tr(pg)}
-                    </button>
-                    {pg === 'Prüfung' && flags > 0 && <b id="issue-count">{flags}</b>}
-                  </div>
-                )
-              })}
-            </nav>
-          )}
+          <WorkspaceNav
+            key={home ? 'home' : page}
+            current={home ? undefined : page}
+            issues={flags}
+            focusHome={() => {
+              setHome(true)
+              focusContent()
+            }}
+            closeMenu={closeMenu}
+          />
           <div className="sidefoot">
             <div className="storage">
               <Database />
@@ -532,7 +479,7 @@ export default function App() {
                     </span>
                     <ChevronDown />
                   </button>
-                  <div className="selectbox">
+                  <div className="variant selectbox" title={v + ' · ' + a.xcu}>
                     <GitBranch />
                     <select
                       aria-label={tr('Aktive Variante')}
@@ -565,7 +512,7 @@ export default function App() {
               </button>
             )}
             <LanguageSwitch />
-            <div className="role selectbox">
+            <div className="role selectbox" title={roles[user]}>
               <span className="avatar">
                 {user === 'pilot'
                   ? 'CP'
@@ -624,16 +571,22 @@ export default function App() {
                       <span>·</span>
                       {s.name}
                       {s.version && ' v' + s.version}.a2l<span>·</span>
-                      <strong className={'state ' + (pending || view.benchBlocked ? 'amber' : '')}>
-                        {view.benchBlocked
-                          ? tr(benchReasons[view.benchBlocked])
-                          : pending
-                            ? tr('Review offen')
-                            : view.released
-                              ? tr('Freigegeben')
-                              : view.approved
-                                ? tr('Geprüft')
-                                : tr('Festgeschrieben')}
+                      <strong
+                        className={
+                          'state ' + (pending || view.rejection || view.benchBlocked ? 'amber' : '')
+                        }
+                      >
+                        {view.rejection
+                          ? tr('Review abgelehnt')
+                          : view.benchBlocked
+                            ? tr(benchReasons[view.benchBlocked])
+                            : pending
+                              ? tr('Review offen')
+                              : view.released
+                                ? tr('Freigegeben')
+                                : view.approved
+                                  ? tr('Geprüft')
+                                  : tr('Festgeschrieben')}
                       </strong>
                     </div>
                   ) : (
@@ -747,7 +700,7 @@ export default function App() {
                 </Context.Provider>
               </div>
             ))}
-            <SourceLinks contract={!home} />
+            <SourceLinks />
           </main>
         </div>
         {modal === 'Suche' && <WorkspaceSearch open={visitResult} />}

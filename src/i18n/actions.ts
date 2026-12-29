@@ -10,6 +10,7 @@ export const englishActions = {
   'Integrationsmodell aktiviert': 'Integration model activated',
   Freigegeben: 'Released',
   'Review bestätigt': 'Review confirmed',
+  'Review abgelehnt': 'Review rejected',
   'Aufgabe angelegt': 'Task created',
   'Aufgabe neu zugewiesen': 'Task reassigned',
   'Aufgabenstatus geändert': 'Task status changed',

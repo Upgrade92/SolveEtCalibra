@@ -594,7 +594,7 @@ export default function HandoffGuide() {
           {tr('Ein Auftrag, zwei Fahrzeugstände')}
         </a>
       </div>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

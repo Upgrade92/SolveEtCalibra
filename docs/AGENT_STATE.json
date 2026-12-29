@@ -93,7 +93,8 @@
     "UX.02",
     "UX.03",
     "UX.04",
-    "UX.05"
+    "UX.05",
+    "UX.05a"
   ],
   "next_task": "UX.06 docs/FIRST_USE.md",
   "open_verifications": [
@@ -112,5 +113,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: prepare bilingual first-use observations for CR-291"
+  "last_commit_message": "feat: unify workshop navigation, explain blocked actions and support reasoned review rejection in Orion GT"
 }

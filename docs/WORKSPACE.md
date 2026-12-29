@@ -4,6 +4,23 @@
 
 Oben stehen das aktive Projekt, die Variante, das Steuergerät und die Parameterzahl. Beim ersten Start ist das Beispiel Orion GT geladen. Prüfe diese Angaben, bevor du Werte bearbeitest. Über **Projekte** wählst du eine lokale Kopie. **Import** öffnet die Dateiauswahl und die zugehörigen Prüfungen.
 
+## Das neue Beispiel öffnen
+
+Bei einem neuen Browserprofil öffnet sich die aktuelle Fassung von Orion GT. Ein vorhandener Arbeitsstand bleibt unverändert. Wähle **Projekte → Orion GT als Beispiel anlegen**, vergib einen eindeutigen Namen und wähle **Beispiel speichern → In neuem Tab öffnen**. **Kopie anlegen** übernimmt hingegen die tatsächlich gespeicherten Werte und den bisherigen Verlauf.
+
+| Beispiel | Wo finde ich es? | Was lässt sich prüfen? |
+| --- | --- | --- |
+| 14 Einzelwerte, 6 Lüfterwerte und 12 Drehmomentzellen | **Kalibrieren → Kalibrierdaten**, Variante **Basis** | Eine Zelle in **Kennfeld · TorqueMap** auswählen. 4000 rpm und 100 % entsprechen `TorqueMap[10]` mit 335 Nm. Ein zweiter Klick auf die Kennfeldtaste hebt den Filter auf. |
+| Sechs Getriebewerte | Oben **Getriebe · TCM_01** wählen | Schaltpunkte und weitere Parameter des freigegebenen Stands prüfen. |
+| Drei laufende und ein abgeschlossener Auftrag | **Prüfen & Freigeben → Aufgaben → Gesamtes Projekt** | `GT-101` ist offen, `GT-102` in Arbeit, `GT-103` zur Prüfung eingereicht und `GT-104` erledigt. Der Arbeitsplatz zählt die ersten drei. |
+
+### Ein Review ablehnen
+
+1. Im unveränderten Beispiel **Basis · ECM_01** wählen. Über **Prüfen & Freigeben → Prüfung** den Hinweis zu `EgrLimit` lesen.
+2. Als **Prüfstelle** im Feld **Kommentar** den konkreten Mangel beschreiben und **Review ablehnen** wählen. Datum, Rolle, Begründung und die Kurzkennung des Eintrags erscheinen an der gesperrten Revision. Ein weiteres Bestätigen, Ablehnen oder Freigeben dieses Hashs ist gesperrt.
+3. **Korrektur bearbeiten** wählen. Mit Schreibrechten den betroffenen Wert oder die Attribute korrigieren und die Änderung begründen. Das neue Review unter **Prüfung** beurteilt den neuen Hash. Die Freigabe erfordert danach den Kalibrierpiloten und die übrigen Freigabebedingungen.
+4. Über **Prüfen & Freigeben → Audit-Log** nach **Review abgelehnt** suchen. Die Entscheidung bleibt auch nach einer späteren Freigabe der Korrektur sichtbar. Eine Aufgabe zurückzugeben oder abzuschließen ändert das Review der Revision nicht.
+
 ## Werkstatt durchsuchen
 
 Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ + K**. Die Suche ist am Arbeitsplatz und in den Fachansichten verfügbar. Im Dialog siehst du das aktuelle Projekt, die Variante und die xCU. Über **DE | EN** kannst du die Sprache bei laufender Suche umschalten.
@@ -34,7 +51,7 @@ Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ +
 
 ### Wie unterbreche ich eine Bearbeitung?
 
-- Wähle **Kalibrierung öffnen** oder **Kalibrieren → Kalibrierdaten**. Die kompakte Seitenleiste der Fachansicht bietet direkten Zugriff auf die Werkzeuge.
+- Wähle **Kalibrierung öffnen** oder **Kalibrieren → Kalibrierdaten**. Dieselben Gruppen bleiben beim Wechsel in ein Werkzeug erhalten. Die aktive Gruppe öffnet sich automatisch und das aktuelle Ziel ist markiert. Unten stehen nur Quellcode, Lizenz und Drittanbieterhinweise.
 - Kehre über **Arbeitsplatz** zurück. Du kannst die Sprache wechseln oder ein Beispiel öffnen. **Fortsetzen** bringt dich zur zuletzt besuchten Fachansicht.
 - Der Editor hält die aktuelle Auswahl, den eingegebenen Wert und den Kommentar im Tab, auch bei einem Abstecher in die Projektübersicht. Das gilt für denselben Parameter, dieselbe Variante, Revision und Aufgabe. Speichere vor einem Kontextwechsel, dem Neuladen oder Schließen des Tabs. Ein Entwurf ist keine Sicherung.
 - Beim nächsten Start merkt sich der Browser je Projekt den zuletzt geöffneten Bereich, sofern lokale Einstellungen verfügbar sind. Der Direkteinstieg `?view=editor` und bestehende Projektlinks mit `#project=…` öffnen die Fachansicht. Die Sprache wählst du über **DE | EN**.
@@ -55,7 +72,8 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 
 | Bereich | Ziele |
 | --- | --- |
-| Varianten | Vergleich, Verzweigen und Zusammenführen, Variantenserien, Vorlagen |
+| Kalibrieren | Kalibrierdaten und Projektübersicht |
+| Varianten | Vergleich, Verzweigen & zusammenführen, Variantenserien, Vorlagen |
 | Fahrzeug | Fahrzeugkonfiguration und Komponenten |
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
 | Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
@@ -76,6 +94,6 @@ Nach einem Parametertreffer gelangst du mit **Tab** zu **Zum ausgewählten Param
 
 Mit **Umschalt + Tab** gelangst du über die Reiter zu **Zurück zum Seitenanfang**. Drücke **Eingabe** und bei einem Suchsprung nochmals **Umschalt + Tab** für **Zurück zu …**. Ist das Ausgangsfeld noch vorhanden und bedienbar, erhält es den Fokus zurück. Andernfalls liegt der Fokus auf der Seitenüberschrift.
 
-**Escape** schließt zuerst den aktuellen Dialog. Bei **Daten & Datenschutz** im mobilen Menü erreichst du wieder dessen Aufrufer. Ein zweites **Escape** schließt das Menü. Ein laufender gesperrter Import behält seinen Schutz vor vorzeitigem Schließen.
+**Escape** blendet einen offenen Sperrhinweis aus. Ein weiteres **Escape** schließt den aktuellen Dialog. Bei **Daten & Datenschutz** im mobilen Menü erreichst du wieder dessen Aufrufer. Ein zweites **Escape** schließt das Menü. Ein laufender gesperrter Import behält seinen Schutz vor vorzeitigem Schließen.
 
 [Schrittfolge zum Nachspielen und geprüfter Umfang](ACCESSIBILITY.md)

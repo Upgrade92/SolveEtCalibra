@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n } from './i18n'
 import { useState } from 'react'
 import {
@@ -83,7 +84,7 @@ export function ProjectPanel({ error }: { error: string }) {
 
   const { project, name, storage, modal, tip, v, busy } = useWorkspace()
   const entries = useRead({ op: 'projects' })
-  const [copy, setCopy] = useState(false),
+  const [copy, setCopy] = useState<'copy' | 'sample'>(),
     [label, setLabel] = useState('')
   const [selected, select] = useState<ProjectEntry>(),
     [saving, setSaving] = useState(false)
@@ -92,10 +93,11 @@ export function ProjectPanel({ error }: { error: string }) {
   const other = entries?.filter((row) => row.id !== project?.id)
   const rows = other?.filter((row) => row.label.toLowerCase().includes(search.trim().toLowerCase()))
   async function duplicate() {
+    if (!copy) return
     setSaving(true)
     warn('')
     try {
-      select(await request({ op: 'createProject', source: 'copy', label, v, expected: tip }))
+      select(await request({ op: 'createProject', source: copy, label, v, expected: tip }))
     } catch (e) {
       warn(describe(e))
     } finally {
@@ -105,7 +107,7 @@ export function ProjectPanel({ error }: { error: string }) {
   return (
     <Dialog title={tr('Lokale Projekte')} locked={saving}>
       {selected ? (
-        <Destination entry={selected} created={copy} />
+        <Destination entry={selected} created={!!copy} />
       ) : (
         <>
           <div className="project-current">
@@ -126,37 +128,52 @@ export function ProjectPanel({ error }: { error: string }) {
           {copy ? (
             <>
               <p>
-                {tr(
-                  'Die Kopie enthält den gespeicherten Stand mit allen Varianten und dem vollständigen Verlauf. Offene Eingaben bleiben hier. Der lokale Name gilt nur in diesem Browserprofil.',
-                )}
+                {copy === 'sample'
+                  ? tr(
+                      'Neues Orion-GT-Beispiel mit Kennlinie, Kennfeld und vier Aufgaben. Das aktive Projekt bleibt unverändert.',
+                    )
+                  : tr(
+                      'Die Kopie enthält den gespeicherten Stand mit allen Varianten und dem vollständigen Verlauf. Offene Eingaben bleiben hier. Der lokale Name gilt nur in diesem Browserprofil.',
+                    )}
               </p>
               <LocalLabel label={label} change={setLabel} />
               <div className="project-actions">
                 <button
                   onClick={() => {
                     warn('')
-                    setCopy(false)
+                    setCopy(undefined)
+                    setLabel('')
                   }}
                   disabled={saving}
                 >
                   {tr('Zurück')}
                 </button>
-                <button
+                <ActionButton
+                  why={busy || saving ? 'busy' : 'name'}
                   className="primary"
                   onClick={duplicate}
                   disabled={busy || saving || !label.trim()}
                 >
                   <Copy />
-                  {tr('Kopie speichern')}
-                </button>
+                  {copy === 'sample' ? tr('Beispiel speichern') : tr('Kopie speichern')}
+                </ActionButton>
               </div>
             </>
           ) : (
             <>
               <div className="project-actions">
-                <button className="primary" onClick={() => setCopy(true)}>
+                <button className="primary" onClick={() => setCopy('copy')}>
                   <Copy />
                   {tr('Kopie anlegen')}
+                </button>
+                <button
+                  onClick={() => {
+                    setCopy('sample')
+                    setLabel('Orion GT · Demo')
+                  }}
+                >
+                  <Folder />
+                  {tr('Orion GT als Beispiel anlegen')}
                 </button>
                 <button onClick={() => modal('Export')}>
                   <Download />
@@ -307,7 +324,8 @@ export function ProjectRecovery({
               </label>
             )}
             <LocalLabel label={label} change={setLabel} />
-            <button
+            <ActionButton
+              why={active === 'backup' && !file ? 'file' : 'name'}
               className="primary"
               disabled={(active === 'backup' && !file) || !label.trim()}
               onClick={recover}
@@ -315,7 +333,7 @@ export function ProjectRecovery({
               {active === 'example'
                 ? tr('Beispiel speichern und öffnen')
                 : tr('Prüfen und als neues Projekt öffnen')}
-            </button>
+            </ActionButton>
             <button
               onClick={() => {
                 setActive(undefined)

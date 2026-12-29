@@ -171,8 +171,9 @@ test('E8 · opening the handoff does not change an unsaved workbench input', asy
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Still working')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const opened = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'Pilot handoff' }).click()
+  await page.getByRole('link', { name: /^Pilot handoff.*Opens in a new tab$/ }).click()
   const tab = await opened
   await expect(tab.getByRole('status')).toContainText('Exercise file complete')
   await tab.close()

@@ -225,7 +225,7 @@ export default function RecoveryGuide() {
         <ShieldCheck />
         {t.notice}
       </p>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

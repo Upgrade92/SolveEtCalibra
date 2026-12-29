@@ -97,6 +97,16 @@ Für eine Freigabe mit nativem Screenreader bleiben folgende Prüfungen offen.
 
 Ein blockierter Schritt, verdeckter Fokus, eine unklare Wertzuordnung oder verlorene Eingaben stoppen die Abnahme des betroffenen Ablaufs. Fehler mit Ausgangszustand und Tastenfolge erfassen und den vollständigen Weg nach der Korrektur erneut durchlaufen.
 
+## Ergänzung zur Werkstatt · 29.12.2026
+
+Die aktive Fachseite trägt `aria-current="page"`. Die zugehörige Gruppe ist beim Wechsel geöffnet. Rollen und Varianten bleiben native Auswahlfelder mit zugänglichem Namen. In Chromium können die Optionen wachsen und mehrzeilig umbrechen. Bei anderen Browsern kann das Betriebssystem die geöffnete Liste zeichnen.
+
+Gesperrte Schaltflächen mit Bedienhinweis sind über **Tab** erreichbar. Der Status `aria-disabled` bleibt gesetzt, bis die Voraussetzung erfüllt ist. Die zugängliche Beschreibung nennt zum Beispiel die erforderliche Rolle oder den fehlenden Kommentar. Bei Fokus, Zeigerkontakt oder Antippen erscheint der Hinweis. **Escape** schließt ihn. Ein gesperrter Klick oder **Eingabe** führt die Aktion nicht aus. Während kurzer Ladevorgänge können Bedienelemente vollständig deaktiviert bleiben.
+
+**Gegenprobe** · Im frischen Orion GT **Prüfen & Freigeben → Prüfung** öffnen. Als Pilot **Review ablehnen** fokussieren. Der Hinweis verweist auf die Prüfstelle. Als Prüfstelle denselben Schritt bei leerem Kommentar wiederholen. Der Hinweis verlangt jetzt eine Begründung. Erst nach Eingabe ist eine Entscheidung möglich. Mit einem schmalen Bildschirm zusätzlich die geöffnete Liste langer Namen und die Position der Hilfe prüfen. [Automatisierte Fälle](../e2e/workshop.spec.ts). Native Screenreader bleiben Teil der manuellen Abnahme.
+
+Bei 320 CSS-Pixeln die englische Rolle **Type Approval Authority** wählen und **Review & release → Tasks** öffnen. Die Suche und die Rollenwahl müssen einzeln erreichbar bleiben. Der Filter **Unfinished 3** muss seinen Text einschließlich der Anzahl als zugänglichen Namen haben. Auf der Tastatur lassen sich die Auswahlfelder mit **Escape** schließen.
+
 ## UX.05 · Lernzentrum mit Tastatur und Untertiteln
 
 [Direkter Einstieg](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · [Anleitung](LEARNING_CENTRE.md) · [Browserfälle](../e2e/learning-centre.spec.ts)

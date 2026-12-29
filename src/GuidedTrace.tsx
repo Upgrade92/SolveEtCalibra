@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
@@ -431,14 +432,15 @@ function Lesson(props: Panel) {
     <div className="gt-layout">
       <nav className="gt-rail" aria-label={t.route}>
         {steps.map((s, i) => (
-          <button
+          <ActionButton
+            why={'evidence'}
             key={s}
             onClick={() => visit(s)}
             aria-current={step === s ? 'step' : undefined}
             disabled={!canVisit(s)}
           >
             <span>{stepNumber(i)}</span> {t.lessons[s].label}
-          </button>
+          </ActionButton>
         ))}
       </nav>
       <article className="gt-card" aria-labelledby="gt-heading">
@@ -514,10 +516,15 @@ function Lesson(props: Panel) {
             </button>
           )}
           {after ? (
-            <button className="primary" disabled={!canVisit(after)} onClick={() => visit(after)}>
+            <ActionButton
+              why={'evidence'}
+              className="primary"
+              disabled={!canVisit(after)}
+              onClick={() => visit(after)}
+            >
               {t.next} · {t.lessons[after].label}
               <ArrowRight />
-            </button>
+            </ActionButton>
           ) : (
             <button
               className="primary"
@@ -634,7 +641,7 @@ export default function GuidedTrace() {
           <Lesson data={result} pos={pos} t={t} move={move} />
         </>
       )}
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

@@ -1,3 +1,5 @@
+import { hints } from './i18n/hints'
+import { ActionButton } from './ActionButton'
 import { useI18n, type Message } from './i18n'
 import { useEffect, useState } from 'react'
 import {
@@ -122,13 +124,16 @@ function Editor({ base, finish }: { base?: Entry; finish: (saved: boolean) => vo
         <button disabled={busy} onClick={() => finish(false)}>
           {tr('Abbrechen')}
         </button>
-        <button
+        <ActionButton
+          why={
+            busy ? 'busy' : !id.trim() ? 'identifier' : !copy && !keys.length ? 'select' : 'note'
+          }
           className="primary"
           onClick={submit}
           disabled={busy || !id.trim() || !note.trim() || (!copy && !keys.length)}
         >
           {base ? tr('Version speichern') : tr('Vorlage speichern')}
-        </button>
+        </ActionButton>
       </div>
     </section>
   )
@@ -298,7 +303,8 @@ function Preview({ entry: t }: { entry: Entry }) {
             <Note value={note} change={setNote} />
           </>
         )}
-        <button
+        <ActionButton
+          why={busy ? 'busy' : !result?.eligible ? 'template' : 'note'}
           className="primary"
           disabled={!result?.eligible || busy || !note.trim()}
           onClick={() =>
@@ -315,7 +321,7 @@ function Preview({ entry: t }: { entry: Entry }) {
           }
         >
           {tr('Vorlage übernehmen')} <ArrowRight />
-        </button>
+        </ActionButton>
       </div>
     </div>
   )
@@ -439,13 +445,14 @@ function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
           </h2>
           <p>{displayNote(t)}</p>
         </div>
-        <button
+        <ActionButton
+          why={busy ? 'busy' : !['admin', 'pilot'].includes(user) ? 'role' : 'sameUnit'}
           disabled={busy || !['admin', 'pilot'].includes(user) || variants[v]!.xcu !== t.xcu}
           onClick={revise}
         >
           <Plus />
           {tr('Neue Version')}
-        </button>
+        </ActionButton>
       </div>
       <div className="template-route">
         <div>
@@ -503,7 +510,7 @@ function Detail({ entry: t, revise }: { entry: Entry; revise: () => void }) {
 }
 
 export function TemplateLibrary() {
-  const { tr, parameters } = useI18n()
+  const { tr, parameters, language } = useI18n()
 
   const { v, user, tip, busy } = useWorkspace()
   const [search, find] = useState(''),
@@ -534,7 +541,8 @@ export function TemplateLibrary() {
       <section className="card template-list" aria-label={tr('Bibliothek')}>
         <div className="cardhead">
           <h2>{tr('Bibliothek')}</h2>
-          <button
+          <ActionButton
+            why={busy ? 'busy' : !canCreate ? 'role' : 'draft'}
             className="primary"
             aria-label={tr('Neue Vorlage')}
             onClick={() => edit({})}
@@ -542,7 +550,7 @@ export function TemplateLibrary() {
           >
             <Plus />
             {tr('Neu')}
-          </button>
+          </ActionButton>
         </div>
         <div className="search">
           <Search />
@@ -550,6 +558,7 @@ export function TemplateLibrary() {
             aria-label={tr('Vorlagen suchen')}
             placeholder={tr('Vorlagen suchen …')}
             value={search}
+            title={draft ? hints.draft[language === 'de' ? 0 : 1] : undefined}
             disabled={!!draft}
             onChange={(e) => {
               showPage(0)
@@ -559,7 +568,8 @@ export function TemplateLibrary() {
         </div>
         <div className="template-choices" key={offset + search}>
           {items.map((t) => (
-            <button
+            <ActionButton
+              why={'draft'}
               key={t.hash}
               aria-label={t.id + ' · v' + t.version}
               disabled={!!draft}
@@ -573,7 +583,7 @@ export function TemplateLibrary() {
               <small>
                 {t.v} · {t.xcu} · {t.count} {parameters(t.count)}
               </small>
-            </button>
+            </ActionButton>
           ))}
           {total === 0 && (
             <p>{search ? tr('Keine passenden Versionen.') : tr('Noch keine Vorlagen.')}</p>

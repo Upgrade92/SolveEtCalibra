@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect } from '@playwright/test'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
@@ -86,7 +87,8 @@ test('a complete update reaches new tabs without discarding an open draft or old
     await fresh.goto(url)
     await fresh.getByRole('button', { name: 'Kalibrierung öffnen' }).click()
     await expect(fresh).toHaveTitle('SolveEtCalibra · Kalibrierdaten')
-    await expect(fresh.getByRole('button', { name: 'Aufgaben', exact: true })).toBeVisible()
+    await navigate(fresh, 'Aufgaben')
+    await expect(fresh.getByRole('heading', { name: 'Aufgaben', level: 1 })).toBeVisible()
     expect(await page.evaluate(async () => (await fetch('./assets/previous.txt')).text())).toBe(
       'previous',
     )

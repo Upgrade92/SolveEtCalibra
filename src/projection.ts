@@ -138,6 +138,34 @@ export function projectView(p: Project, v: string, storage: string) {
     const data: Catalogue = { offset: start, total: matching.length, rows: visible.map(row) }
     if (d) {
       const { key, min, max, type, factor, offset } = d
+      // Only a complete, small, numeric curve or map fits the interactive preview.
+      const grid = d.grid
+      if (
+        grid &&
+        ['MAP', 'CURVE'].includes(grid.kind) &&
+        grid.axes.length === grid.dimensions.length &&
+        grid.dimensions.every((n) => n > 0 && n <= 6) &&
+        matching.length === grid.dimensions.reduce((a, b) => a * b, 1) &&
+        matching.every((m) => m.grid?.name === grid.name && !m.table)
+      ) {
+        const axes = grid.dimensions.map(() => [] as ReturnType<typeof coordinates>)
+        const cells = Array.from(
+          { length: grid.dimensions[1] ?? 1 },
+          () => [] as { key: string; value?: number; position: number }[],
+        )
+        matching.forEach((m, position) => {
+          const coords = coordinates(m, raw)
+          coords.forEach((axis, i) => {
+            axes[i]![axis.index] = axis
+          })
+          cells[coords[1]?.index ?? 0]![coords[0]!.index] = {
+            key: m.key,
+            value: row(m).value,
+            position,
+          }
+        })
+        data.preview = { name: grid.name, unit: d.unit, axes, cells }
+      }
       data.detail = {
         ...row(d),
         min,
@@ -181,6 +209,7 @@ export function projectView(p: Project, v: string, storage: string) {
           },
         ]),
       ),
+      rejection: p.rejections?.[r.hash],
       approved: p.approved.includes(r.hash),
       released: released.has(r.hash) && benchAllows(p, v, day),
       ...(bench && bench !== 'PASS' ? { benchBlocked: bench } : {}),

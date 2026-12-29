@@ -42,7 +42,7 @@ import {
 } from './formats'
 import type { ProjectEntry } from './projects'
 import { check } from './image'
-import { audit, winterExample } from './reports'
+import { audit, demo, winterExample } from './reports'
 import { page, projectView } from './projection'
 import type {
   Request,
@@ -226,6 +226,7 @@ export function createSession(
   async function createProject(r: Extract<Request, { op: 'createProject' }>) {
     check(projects, 'FORBIDDEN')
     if (r.source === 'copy') return projects.create(r.label, p)
+    if (r.source === 'sample') return projects.create(r.label, await demo())
     check(staged && staged.ticket === r.ticket, 'STALE')
     let next: Project
     if (r.source === 'snapshot') {

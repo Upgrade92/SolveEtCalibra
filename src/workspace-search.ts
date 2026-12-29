@@ -3,12 +3,13 @@ import type { Param } from './formats'
 import { check } from './image'
 import { primary, type ProjectEntry } from './projects'
 import { address, pageSize } from './protocol'
+import { translatedTask } from './i18n/samples'
 import type { TaskStatus } from './taskPolicy'
 
 export type SearchHit =
   | { kind: 'parameter'; id: string; title: string; address: string; offset: number }
   | ({ kind: 'project'; active: boolean } & ProjectEntry)
-  | { kind: 'task'; id: string; title: string; v: string; status: TaskStatus }
+  | { kind: 'task'; id: string; created: string; title: string; v: string; status: TaskStatus }
   | {
       kind: 'evidence'
       id: string
@@ -104,12 +105,19 @@ export async function searchWorkspace(
   if (wants('task')) {
     const rows = Object.values(p.tasks)
       .reverse()
-      .filter((t) => [t.id, t.title, t.group, t.v].some(contains))
+      .filter((t) => [t.id, t.title, translatedTask(t), t.group, t.v].some(contains))
     collect(
       'task',
       rows,
       (t) => t.id,
-      (t) => ({ kind: 'task', id: t.id, title: t.title, v: t.v, status: t.status }),
+      (t) => ({
+        kind: 'task',
+        id: t.id,
+        created: t.created,
+        title: t.title,
+        v: t.v,
+        status: t.status,
+      }),
     )
   }
   if (wants('evidence')) {

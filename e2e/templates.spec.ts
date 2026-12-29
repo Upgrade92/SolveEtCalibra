@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -7,7 +8,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const comment = (page: Page) => page.getByLabel('Kommentar', { exact: true })
 async function open(page: Page) {
   await page.goto('./?view=editor')
-  await button(page, 'Vorlagen').click({ timeout: 5000 })
+  await navigate(page, 'Vorlagen')
   await expect(page.getByRole('heading', { name: 'Kaltstart · v1' })).toBeVisible()
 }
 test('preview respects role, xCU and filters, then tracks the confirmed values into a release', async ({
@@ -37,7 +38,7 @@ test('preview respects role, xCU and filters, then tracks the confirmed values i
   await button(page, 'Verwendung').click()
   await expect(button(page, 'Übernahmen')).toContainText('1')
   await expect(button(page, 'Aktive Varianten')).toContainText('1')
-  await button(page, 'Prüfung').click()
+  await navigate(page, 'Prüfung')
   await page.getByLabel('Rolle').selectOption('authority')
   await comment(page).fill('Freigabe prüfen')
   await button(page, 'Review bestätigen').click()
@@ -46,7 +47,7 @@ test('preview respects role, xCU and filters, then tracks the confirmed values i
   await comment(page).fill('OK')
   await button(page, 'Stand freigeben').click()
   await expect(page.getByText('Stand freigegeben')).toBeVisible()
-  await button(page, 'Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   await page.getByLabel('Fahrzeug-ID').fill('Nord')
   await page.getByRole('checkbox', { name: 'Basis' }).check()
   await page.getByRole('checkbox', { name: 'Getriebe' }).check()
@@ -54,7 +55,7 @@ test('preview respects role, xCU and filters, then tracks the confirmed values i
   await button(page, 'Fahrzeug bündeln').click()
   await expect(page.getByRole('heading', { name: 'Nord' })).toBeVisible()
   await page.reload()
-  await button(page, 'Vorlagen').click()
+  await navigate(page, 'Vorlagen')
   await button(page, 'Verwendung').click()
   await button(page, 'Fahrzeugstände').click()
   await expect(page.getByText('Nord', { exact: true })).toBeVisible()
@@ -94,7 +95,7 @@ test('creates two versions from different variants and reopens the older version
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await button(page, 'Menü').click()
-  await button(page, 'Vorlagen').click()
+  await navigate(page, 'Vorlagen')
   await page.getByLabel('Vorlagen suchen').fill('Motor')
   await button(page, 'Motor · v1').click()
   await expect(page.getByRole('heading', { name: 'Motor · v1' })).toBeVisible()
@@ -119,7 +120,7 @@ async function restore(page: Page, project: Project) {
   await modal.getByRole('checkbox').check()
   await button(page, 'Import übernehmen').click()
   await expect(modal).toHaveCount(0)
-  await button(page, 'Vorlagen').click()
+  await navigate(page, 'Vorlagen')
   return buffer
 }
 test('legacy snapshot opens with an empty library and a role change closes the draft', async ({

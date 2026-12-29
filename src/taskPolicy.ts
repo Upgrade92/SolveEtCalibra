@@ -34,6 +34,7 @@ export type Owner = z.infer<typeof owner>
 export type TaskCommand = z.infer<typeof createTask | typeof assignTask | typeof taskAction>
 export type Action = z.infer<typeof taskAction>['action'] | 'assign'
 export type Task = Omit<z.infer<typeof createTask>, 'kind'> & {
+  created: string
   origin: string
   submitted?: string
   status: TaskStatus
@@ -92,7 +93,7 @@ export function transition(
   user: User,
   rev: string,
   group: GroupRights,
-): Omit<Task, 'hash' | 'at' | 'user' | 'note'> {
+): Omit<Task, 'created' | 'hash' | 'at' | 'user' | 'note'> {
   if (cmd.kind === 'createTask') {
     check(manager(user), 'FORBIDDEN')
     check(!previous, 'DUPLICATE')

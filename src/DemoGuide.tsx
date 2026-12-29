@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n, LanguageSwitch } from './i18n'
 import { useRef, useState } from 'react'
 import {
@@ -140,21 +141,23 @@ export function DemoGuide({ id }: { id: string }) {
         <section className="demo-steps">
           <h2>{tr('Schritt für Schritt')}</h2>
           <div className="demo-controls">
-            <button
+            <ActionButton
+              why={'firstStep'}
               disabled={!chapter}
               onClick={() => seek(chapter - 1)}
               aria-label={tr('Vorheriger Schritt')}
             >
               <ArrowLeft />
-            </button>
+            </ActionButton>
             {chapter + 1} {tr('von')} {film.chapters.length}
-            <button
+            <ActionButton
+              why={'lastStep'}
               disabled={chapter === film.chapters.length - 1}
               onClick={() => seek(chapter + 1)}
               aria-label={tr('Nächster Schritt')}
             >
               <ArrowRight />
-            </button>
+            </ActionButton>
           </div>
           <div aria-live="polite">
             <strong>{step.label}</strong>

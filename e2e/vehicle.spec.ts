@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -27,7 +28,7 @@ test('isolated winter trial catches missing xCU, changed files and replays offli
   })
   await context.setOffline(true)
   await page.reload()
-  await btn(page, 'Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   await btn(page, 'Winterversuch').click()
   await expect(page.getByText('Fehlt · THM_01')).toBeVisible()
   const open = btn(page, 'Nachweis ansehen')
@@ -81,7 +82,7 @@ test('preflight keeps filtered blockers, enforces reference membership and persi
   page,
 }) => {
   await page.goto('./?view=editor')
-  await btn(page, 'Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   const save = btn(page, 'Fahrzeug bündeln')
   await box(page, 'Basis').check()
   await box(page, 'Winter').check()
@@ -100,7 +101,7 @@ test('preflight keeps filtered blockers, enforces reference membership and persi
   await field(page, 'Kommentar').fill('Geprüft')
   await btn(page, 'Stand freigeben').click()
   await expect(page.getByText('Stand freigegeben')).toBeVisible()
-  await btn(page, 'Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   await box(page, 'Basis').check()
   await box(page, 'Getriebe').check()
   await field(page, 'Fahrzeug-ID').fill('R1')
@@ -120,7 +121,7 @@ test('preflight keeps filtered blockers, enforces reference membership and persi
   const first = await readFile(await download(page, 'Manifest speichern'), 'utf8')
   expect(JSON.parse(first).baseline.id).toBe('R1')
   await page.reload()
-  await btn(page, 'Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   await btn(page, 'Nachweise').click()
   await expect(page.getByRole('heading', { name: 'R2', exact: true })).toBeVisible()
   expect(await readFile(await download(page, 'Manifest speichern'), 'utf8')).toBe(first)

@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -5,7 +6,7 @@ const field = (page: Page, name: string) => page.getByLabel(name, { exact: true 
 const role = (p: Page, user: string) => field(p, 'Rolle').selectOption(user)
 async function create(page: Page) {
   await page.goto('./?view=editor')
-  await button(page, 'Aufgaben').click({ timeout: 5000 })
+  await navigate(page, 'Aufgaben')
   await button(page, 'Neue Aufgabe').click()
   await field(page, 'Titel').fill('Kaltstart prüfen')
   await field(page, 'Funktionsgruppe').selectOption('Thermik')
@@ -45,7 +46,7 @@ test('takes a task from assignment through resubmission while the separate vehic
   await field(page, 'Kommentar').fill('Korrektur nach Einreichung')
   await button(page, 'Änderung speichern').click()
   await expect(page.getByText('Korrektur nach Einreichung')).toBeVisible()
-  await button(page, 'Zurück zu A-001').click()
+  await button(page, 'Zurück zu A-005').click()
   await role(page, 'authority')
   await expect(page.getByText(/Stand hat sich seit der Einreichung geändert/)).toBeVisible()
   await expect(field(page, 'Nächster Schritt').locator('option[value=accept]')).toHaveCount(0)
@@ -55,10 +56,11 @@ test('takes a task from assignment through resubmission while the separate vehic
   await role(page, 'authority')
   await advance(page, 'accept', 'Aufgabe abschließen', 'Aufgabenprüfung abgeschlossen', 'Erledigt')
   await page.reload()
-  await button(page, 'Aufgaben').click()
+  await navigate(page, 'Aufgaben')
+  await page.getByRole('button', { name: /^A-005 / }).click()
   await expect(page.getByText('Aufgabenprüfung abgeschlossen', { exact: true })).toBeVisible()
   await expect(page.getByText('Erstes Ergebnis', { exact: true })).toBeVisible()
-  await button(page, 'Prüfung').click()
+  await navigate(page, 'Prüfung')
   await role(page, 'authority')
   await expect(button(page, 'Review bestätigen')).toBeVisible()
 })
@@ -89,7 +91,8 @@ test('escalation, reassignment, project search and offline mobile task history',
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await button(page, 'Menü').click()
-  await button(page, 'Aufgaben').click()
+  await navigate(page, 'Aufgaben')
+  await page.getByRole('button', { name: /^A-005 / }).click()
   await expect(page.getByText('Pilot übernimmt', { exact: true })).toBeVisible()
   await expect(page.getByText('Prüfstand fehlt', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)

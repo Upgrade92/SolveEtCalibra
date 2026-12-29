@@ -20,6 +20,13 @@ const box = [
   ['ShiftUp', 'Hochschalten', 'rpm', 900, 5500, 3200, 'Getriebe'],
   ['ShiftDown', 'Zurückschalten', 'rpm', 700, 2400, 1250, 'Getriebe'],
 ] as const
+const gears = [
+  ...box,
+  ['ShiftSport', 'Sport-Schaltpunkt', 'rpm', 1800, 6200, 4600, 'Getriebe'],
+  ['LockupSpeed', 'Wandlerüberbrückung', 'km/h', 20, 130, 62, 'Getriebe'],
+  ['GearOilMax', 'Getriebeölgrenze', '°C', 85, 145, 118, 'Thermik'],
+  ['ClutchFill', 'Kupplungsfüllzeit', 'ms', 60, 350, 155, 'Getriebe'],
+] as const
 function a2l(
   unit: string,
   items: readonly (readonly [string, string, string, number, number, number, string])[],
@@ -47,11 +54,41 @@ function a2l(
     '/end PROJECT',
   ].join('\n')
 }
-const exampleSources = new Set([a2l('ECM_01', sample), a2l('TCM_01', box)])
+// Keep the versioned winter exercise and benchmark fixtures independent of the editable sample.
+const engineSource = a2l('ECM_01', sample).replace(
+  '/end MODULE',
+  `
+/begin COMPU_METHOD Celsius "" LINEAR "%4.0" "°C" COEFFS_LINEAR 1 0 /end COMPU_METHOD
+/begin COMPU_METHOD Speed "" LINEAR "%4.0" "rpm" COEFFS_LINEAR 1 0 /end COMPU_METHOD
+/begin COMPU_METHOD Percent "" LINEAR "%4.0" "%" COEFFS_LINEAR 1 0 /end COMPU_METHOD
+/begin CHARACTERISTIC FanDuty "Lüfteransteuerung" CURVE 0x1040 Word 0 NO_COMPU_METHOD 0 100 PHYS_UNIT "%" MATRIX_DIM 6
+/begin AXIS_DESCR FIX_AXIS CoolantTemp Celsius 6 70 120 FIX_AXIS_PAR_DIST 70 10 6 /end AXIS_DESCR
+/end CHARACTERISTIC
+/begin CHARACTERISTIC TorqueMap "Drehmomentanforderung" MAP 0x1060 Word 0 NO_COMPU_METHOD 0 400 PHYS_UNIT "Nm" MATRIX_DIM 4 3
+/begin AXIS_DESCR FIX_AXIS EngineSpeed Speed 4 1000 5500 FIX_AXIS_PAR_DIST 1000 1500 4 /end AXIS_DESCR
+/begin AXIS_DESCR FIX_AXIS Accelerator Percent 3 0 100 FIX_AXIS_PAR_DIST 0 50 3 /end AXIS_DESCR
+/end CHARACTERISTIC
+/begin FUNCTION Kuehlkurve "" /begin DEF_CHARACTERISTIC FanDuty /end DEF_CHARACTERISTIC /end FUNCTION
+/begin FUNCTION Fahrpedal "" /begin DEF_CHARACTERISTIC TorqueMap /end DEF_CHARACTERISTIC /end FUNCTION
+/end MODULE`,
+)
+const transmissionSource = a2l('TCM_01', gears)
+const exampleSources = new Set([
+  a2l('ECM_01', sample),
+  a2l('TCM_01', box),
+  engineSource,
+  transmissionSource,
+])
+const cells = (id: string, values: number[]) =>
+  Object.fromEntries(values.map((x, i) => [id + '[' + i + ']', x]))
+const gridValues = {
+  ...cells('FanDuty', [0, 10, 24, 46, 74, 100]),
+  ...cells('TorqueMap', [0, 0, 0, 0, 80, 155, 168, 127, 148, 290, 335, 265]),
+}
 export function isExampleSource(source: string) {
   return exampleSources.has(source)
 }
-export async function demo(withTemplate = true) {
+export async function demo(extended = true) {
   let p = empty()
   const step = async (cmd: Command, note: string, user: User = 'pilot') => {
     p = await apply(
@@ -65,18 +102,59 @@ export async function demo(withTemplate = true) {
   const v = 'Basis'
   await step({ kind: 'rename', name: 'Orion GT' }, 'Beispielprojekt initialisiert', 'admin')
   await step(
-    { kind: 'create', xcu: 'ECM_01', v, source: a2l('ECM_01', sample) },
+    { kind: 'create', xcu: 'ECM_01', v, source: extended ? engineSource : a2l('ECM_01', sample) },
     'Motorsteuerung · Software 3.4',
   )
   await step(
     {
       kind: 'write',
       v,
-      patch: { ...Object.fromEntries(sample.map((a) => [a[0], a[5]])), IdleSpeed: 760 },
+      patch: {
+        ...Object.fromEntries(sample.map((a) => [a[0], a[5]])),
+        IdleSpeed: 760,
+        ...(extended
+          ? { ...gridValues, TorqueLimit: 320, BoostTarget: 1750, FuelPressure: 170, FanStart: 102 }
+          : {}),
+      },
     },
     'Referenzwerte importiert',
   )
-  await step({ kind: 'write', v, patch: { IdleSpeed: 780 } }, 'Warmlauf abgestimmt')
+  await step(
+    {
+      kind: 'write',
+      v,
+      patch: {
+        IdleSpeed: 780,
+        ...(extended
+          ? {
+              TorqueLimit: 330,
+              BoostTarget: 1800,
+              FuelPressure: 175,
+              FanStart: 100,
+              'FanDuty[3]': 49,
+              'TorqueMap[6]': 172,
+            }
+          : {}),
+      },
+    },
+    'Warmlauf abgestimmt',
+  )
+  if (extended)
+    await step(
+      {
+        kind: 'write',
+        v,
+        patch: {
+          TorqueLimit: 340,
+          BoostTarget: 1850,
+          FuelPressure: 180,
+          FanStart: 98,
+          'FanDuty[3]': 52,
+          'TorqueMap[6]': 176,
+        },
+      },
+      'Ladedruck, Drehmoment und Kühlkurve abgestimmt',
+    )
   await step({ kind: 'release', v }, 'Referenzstand geprüft')
   await step({ kind: 'branch', v, id: 'Winter' }, 'Variante für Kaltstart')
   await step(
@@ -99,11 +177,20 @@ export async function demo(withTemplate = true) {
     'Kühlstrategie sichern',
   )
   await step(
-    { kind: 'create', xcu: 'TCM_01', v: 'Getriebe', source: a2l('TCM_01', box) },
+    {
+      kind: 'create',
+      xcu: 'TCM_01',
+      v: 'Getriebe',
+      source: extended ? transmissionSource : a2l('TCM_01', box),
+    },
     'Getriebesteuerung',
   )
   await step(
-    { kind: 'write', v: 'Getriebe', patch: { ShiftUp: 3200, ShiftDown: 1250 } },
+    {
+      kind: 'write',
+      v: 'Getriebe',
+      patch: Object.fromEntries((extended ? gears : box).map((a) => [a[0], a[5]])),
+    },
     'Schaltpunkte importiert',
   )
   await step({ kind: 'release', v: 'Getriebe' }, 'Schaltpunkte geprüft')
@@ -112,7 +199,7 @@ export async function demo(withTemplate = true) {
     'Motor und Ladedruck zugewiesen',
     'admin',
   )
-  if (withTemplate)
+  if (extended)
     await step(
       {
         kind: 'template',
@@ -123,6 +210,63 @@ export async function demo(withTemplate = true) {
       },
       'Leerlauf und Startdrehzahl für den Kaltstart',
     )
+  if (extended) {
+    // All four examples follow the same permission checks and transitions as a manual assignment.
+    const add = async (
+      id: string,
+      variant: string,
+      group: string,
+      owner: 'pilot' | 'engineer',
+      title: string,
+      note: string,
+    ) => step({ kind: 'createTask', v: variant, id, group, owner, title }, note)
+    const advance = async (id: string, action: 'start' | 'submit' | 'accept', note: string) => {
+      const task = p.tasks[id]!
+      await step(
+        { kind: 'taskAction', id, v: task.v, task: task.hash, action },
+        note,
+        action === 'accept' ? 'authority' : task.owner,
+      )
+    }
+    await add(
+      'GT-104',
+      'Getriebe',
+      'Getriebe',
+      'pilot',
+      'Schaltpunkte abgleichen',
+      'Hoch- und Rückschaltpunkt im Referenzstand abgleichen.',
+    )
+    await advance('GT-104', 'start', 'Schaltpunkte ausgewählt.')
+    await advance('GT-104', 'submit', 'Schaltpunkte bei 3200 und 1250 rpm geprüft.')
+    await advance('GT-104', 'accept', 'Abgleich der Schaltpunkte nachvollzogen.')
+    await add(
+      'GT-103',
+      v,
+      'Abgas',
+      'pilot',
+      'Abgasgrenze dokumentieren',
+      'Zuordnung von EgrLimit und RXSWIN dokumentieren.',
+    )
+    await advance('GT-103', 'start', 'Prüfattribute geöffnet.')
+    await advance('GT-103', 'submit', 'RXSWIN und R83 sind hinterlegt. Bitte die Zuordnung prüfen.')
+    await add(
+      'GT-102',
+      v,
+      'Kuehlkurve',
+      'pilot',
+      'Lüfterkennlinie prüfen',
+      'Lüfteransteuerung zwischen 90 und 110 °C vergleichen.',
+    )
+    await advance('GT-102', 'start', 'Sechs Stützstellen der Kühlkurve ausgewählt.')
+    await add(
+      'GT-101',
+      v,
+      'Motor',
+      'engineer',
+      'Startdrehzahl abgleichen',
+      'StartSpeed zwischen Basis und Winter vergleichen.',
+    )
+  }
   return p
 }
 // No import, persistence or role switch in the user's project. The example is made
@@ -211,6 +355,7 @@ export const actions = {
   use: 'Komponente angewendet',
   grant: 'Rechte geändert',
   approve: 'Review bestätigt',
+  reject: 'Review abgelehnt',
   release: 'Freigegeben',
   integration: 'Integrationsmodell aktiviert',
   vehicle: 'Fahrzeug gebündelt',

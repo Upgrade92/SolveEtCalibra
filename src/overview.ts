@@ -19,6 +19,7 @@ export interface VariantSummary {
   version: string
   status: VariantStatus
   review: boolean
+  rejected?: boolean
   bench?: BenchReason
   total: number
   missing: number
@@ -44,10 +45,12 @@ export function summarize(p: Project): VariantSummary[] {
       if (flags.includes('MISSING')) missing++
       else flagged++
     }
-    const review = r.pending && !approved.has(r.hash)
+    const rejected = !!p.rejections?.[r.hash]
+    const review = r.pending && !approved.has(r.hash) && !rejected
     const bench = benchStatus(p, variant, day)?.reason
     const row: VariantSummary = {
       ...(bench ? { bench } : {}),
+      ...(rejected ? { rejected: true } : {}),
       variant,
       xcu,
       head: r.hash,
@@ -59,7 +62,7 @@ export function summarize(p: Project): VariantSummary[] {
       flagged,
       review,
       status:
-        missing || flagged || review || (bench && bench !== 'PASS')
+        missing || flagged || review || rejected || (bench && bench !== 'PASS')
           ? 'blocked'
           : released.has(r.hash)
             ? 'released'

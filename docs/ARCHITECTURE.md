@@ -52,7 +52,11 @@ Vite baut mit relativen Asset-URLs. HTTPS oder localhost für Web Crypto, persis
 
 ## Persistenzvertrag
 
-Die normative DDL steht unten. Jeder Snapshot bildet ein Projekt ab. Ein nummeriertes Journal enthält vollständige, typgeprüfte Kommandos, Benutzerkennung, Zeitpunkt, Begründung, Warnung und Vorgänger. Die Projektionen dienen Abfragen und sind aus dem Journal reproduzierbar. Die Hashfolge ordnet auch Operationen über xCU-Grenzen hinweg. Ein fachlicher Vorgänger verweist zusätzlich auf die konkrete Basisrevision. Das Schema steht nur beim Anlegen oder Wechsel im Kommando. Eine Delta-Revision persistiert nur die veränderten Rohwerte. Der effektive Stand wird für die Anzeige aufgelöst.
+Die DDL unten entspricht [Version 2](../src/schema.sql). Ohne Ablehnung verwenden Lesen und Schreiben weiterhin die [kanonische Version 1](../src/schema-v1.sql). Erst die erste Ablehnung benötigt Version 2 und den um `reject` erweiterten Index `decision`. Beim Einlesen muss die DDL zur Versionsnummer passen. Danach rekonstruiert der Worker das Projekt aus dem Journal und verlangt ein bytegleiches SQLite-Abbild. Eine manipulierte Tabellenzeile, ein unpassender Versionswechsel oder eine unzulässige Entscheidung führen zum Abbruch. Ältere Clients können Projekte mit Ablehnungen nicht lesen.
+
+`approve` und `reject` sind Entscheidungen der Prüfstelle für eine offene, bislang unentschiedene Revision. Der physische Stand bleibt gleich. Die Projektion `rejections` verweist je Revisionshash auf das Ereignis mit Zeitpunkt und Begründung. Ein abgelehnter Hash ist für alle Varianten gesperrt. Folgerevisionen erben die Pflicht zur erneuten Prüfung. Die CLI kennzeichnet die Sperre mit `rejected: true` und gibt den Kommentar nicht aus.
+
+Jeder Snapshot bildet ein Projekt ab. Ein nummeriertes Journal enthält vollständige, typgeprüfte Kommandos, Benutzerkennung, Zeitpunkt, Begründung, Warnung und Vorgänger. Die Projektionen dienen Abfragen und sind aus dem Journal reproduzierbar. Die Hashfolge ordnet auch Operationen über xCU-Grenzen hinweg. Ein fachlicher Vorgänger verweist zusätzlich auf die konkrete Basisrevision. Das Schema steht nur beim Anlegen oder Wechsel im Kommando. Eine Delta-Revision persistiert nur die veränderten Rohwerte. Der effektive Stand wird für die Anzeige aufgelöst.
 
 ```mermaid
 erDiagram
@@ -69,13 +73,13 @@ erDiagram
 
 ```sql
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=1;
+PRAGMA user_version=2;
 CREATE TABLE actor(id TEXT PRIMARY KEY, role TEXT NOT NULL) STRICT;
 CREATE TABLE journal(seq INTEGER PRIMARY KEY, hash TEXT UNIQUE NOT NULL, actor TEXT NOT NULL REFERENCES actor(id), body TEXT NOT NULL, warning INTEGER NOT NULL CHECK(warning IN (0,1))) STRICT;
 CREATE TABLE variant(id TEXT PRIMARY KEY, xcu TEXT NOT NULL, base TEXT REFERENCES revision(hash)) STRICT;
 CREATE TABLE revision(hash TEXT PRIMARY KEY REFERENCES journal(hash), variant TEXT NOT NULL REFERENCES variant(id), parent TEXT REFERENCES revision(hash), schema_id TEXT NOT NULL REFERENCES journal(hash)) STRICT;
 CREATE TABLE patch(rev TEXT REFERENCES revision(hash), parameter TEXT, raw REAL NOT NULL, PRIMARY KEY(rev,parameter)) STRICT;
-CREATE TABLE decision(id TEXT PRIMARY KEY REFERENCES journal(hash), rev TEXT NOT NULL REFERENCES revision(hash), kind TEXT NOT NULL CHECK(kind IN ('approve','release'))) STRICT;
+CREATE TABLE decision(id TEXT PRIMARY KEY REFERENCES journal(hash), rev TEXT NOT NULL REFERENCES revision(hash), kind TEXT NOT NULL CHECK(kind IN ('approve','reject','release'))) STRICT;
 CREATE TABLE vehicle(id TEXT PRIMARY KEY, event TEXT NOT NULL REFERENCES journal(hash)) STRICT;
 CREATE TABLE member(vehicle TEXT REFERENCES vehicle(id), xcu TEXT, rev TEXT NOT NULL REFERENCES revision(hash), PRIMARY KEY(vehicle,xcu)) STRICT;
 CREATE TRIGGER immutable_update BEFORE UPDATE ON journal BEGIN SELECT RAISE(ABORT,'IMMUTABLE'); END;
@@ -121,7 +125,7 @@ Der Client vergibt eine fortlaufende ID. Der Worker verarbeitet die Anfragen nac
 | `recoverExample` | Nur nach fehlgeschlagenem Start der Werkstatt, lesbarem Verzeichnis und ausdrücklicher Auswahl eines freien lokalen Namens | Neues synthetisches Projekt unter eigener ID, ohne Zugriff zum Schreiben auf die ursprüngliche Datei |
 | `recoverProject` | Nach Fehler beim Öffnen des Arbeitsprojekts und lesbarem Verzeichnis, freier lokaler Name und JSON- oder SQLite-Datei | Prüfung und Neuanlage mit eigener ID ohne Überschreiben des beschädigten Standes. Im Beispiel und bei intakter Sitzung gesperrt |
 | `projects` | Aktive Variante und erwarteter Endhash | Lokale Adressen und Namen, ohne Projektinhalte |
-| `createProject` | Name, erwarteter Stand und Kopie oder gültige Importvorschau, bei A2L zusätzlich Administrator, Kommentar, Variante und xCU | Neue Adresse erst nach erfolgreicher Speicherung. Aktive Sitzung bleibt unverändert |
+| `createProject` | Name, erwarteter Stand und Kopie, neues Beispiel oder gültige Importvorschau, bei A2L zusätzlich Administrator, Kommentar, Variante und xCU | Neue Adresse erst nach erfolgreicher Speicherung. Aktive Sitzung bleibt unverändert |
 | `open`, `select` | Start mit optionaler Projekt-ID oder Varianten-ID | Lokaler Eintrag, Speicherart, Projektname, Variantenübersicht, Softwarestand, Hashes, Freigabestatus, Zähler, Gruppen und erste Seite |
 | `apply` | Akteur, Begründung, typisiertes Kommando und erwarteter Endhash | Aktualisierte Übersicht nach erfolgreichem Speichern |
 | `overview` | xCU, Status, Suchbegriff, Position | Zähler der gefilterten Grundmenge und bis zu zwölf Varianten mit Prüfstatus |
@@ -185,13 +189,15 @@ stateDiagram-v2
   [*] --> DRAFT
   DRAFT --> COMMITTED: gültige Änderung und Kommentar
   COMMITTED --> REVIEW_REQUIRED: offener CB-Hinweis
-  REVIEW_REQUIRED --> APPROVED: Authority für diesen Hash
+  REVIEW_REQUIRED --> APPROVED: Prüfstelle bestätigt
+  REVIEW_REQUIRED --> REJECTED: Prüfstelle lehnt mit Begründung ab
+  REJECTED --> [*]
   COMMITTED --> RELEASED: Pilot und Prüfung bestanden
   APPROVED --> RELEASED: Pilot und Prüfung bestanden
   RELEASED --> [*]
 ```
 
-DRAFT ist ein flüchtiger Vorschlag. Die Statusanzeige entsteht aus unveränderlichen Ereignissen. Eine weitere Bearbeitung beginnt einen neuen Entwurf mit Verweis auf den Vorgänger. Unvollständige Werte und Prüfbefunde sperren die Freigabe. Ein Fahrzeug referenziert feste freigegebene Hashes je xCU.
+Die Zustände beziehen sich auf einen einzelnen Hash. Von einem abgelehnten Stand aus erzeugt eine Korrektur einen neuen Hash mit eigener Prüfpflicht. DRAFT ist ein flüchtiger Vorschlag. Die Statusanzeige entsteht aus unveränderlichen Ereignissen. Eine weitere Bearbeitung beginnt einen neuen Entwurf mit Verweis auf den Vorgänger. Unvollständige Werte und Prüfbefunde sperren die Freigabe. Ein Fahrzeug referenziert feste freigegebene Hashes je xCU.
 
 ## Merge
 
@@ -359,6 +365,14 @@ Die [CLI](PILOT_ARCHIVE.md) verwendet dieselben Funktionen für Export und Prüf
 [WorkspaceHome](../src/WorkspaceHome.tsx) verwendet die vorhandenen lesenden Worker-Abfragen `overview`, `tasks` und `audit` im aktiven Projekt. [Bereiche und Ziele](../src/workspace-home.ts) definieren die erlaubten lokalen Seiten und die unabhängigen Beispiele. Die isolierten Ziele erhalten ihre Sprachwahl über die URL. Das Projektfragment bleibt im Ursprungstab. Der Einstieg benötigt keinen WebM-Abruf.
 
 Die letzte explizit gewählte Fachansicht steht je Projekt als bekannter Seitenschlüssel in `localStorage`. Bei einem fehlenden oder ungültigen Eintrag oder gesperrtem Speicher ist der Einstieg **Kalibrierdaten**. Der aktuelle Editorentwurf lebt ausschließlich im Arbeitsspeicher. [Workbench](../src/Workbench.tsx) ordnet die Eingaben dem Parameter zu. Variante, Revisionshash und Aufgabenkontext begrenzen die Wiederverwendung. Datenbankschema, Journal, Freigaben und Exporte bleiben unverändert.
+
+### Gemeinsame Navigation und Beispielprojekt
+
+`WorkspaceNav` bildet am Arbeitsplatz und auf allen Fachseiten dieselben Ziele ab. Die gewählte Seite bestimmt die beim Einstieg geöffnete Gruppe und `aria-current`. [SourceLinks](../src/SourceLinks.tsx) enthält auf allen Seiten nur die Links zu Quellcode, Lizenz und Drittanbieterhinweisen. [ActionButton](../src/ActionButton.tsx) erklärt mit [zweisprachigen Hinweisen](../src/i18n/hints.ts) den jeweiligen Sperrgrund und unterdrückt die Aktion. Die Prüfungen im Worker bleiben verbindlich.
+
+Das erweiterte Projekt wird nur im leeren Stammspeicher oder über `createProject` mit `source: 'sample'` unter einer neuen Projekt-ID erzeugt. `source: 'copy'` kopiert weiterhin das aktive Projekt. Die Hashes der Erstellungsereignisse ordnen die englischen Beispieltexte zu. Eigene Aufträge mit denselben IDs bleiben unverändert.
+
+Der Worker liefert eine Matrix nur für vollständige Treffer einer einzelnen numerischen Kennlinie oder eines Kennfeldes ohne Umrechnungstabelle, mit vorhandenen Achsen und höchstens sechs Zellen je Dimension. Die Achsenposition folgt dem Layout. Die Auswahl folgt dem Schlüssel und der tatsächlichen Position im gefilterten und sortierten Ergebnis. Die Daten bleiben auch bei einem Sprung auf die zweite Katalogseite adressgebunden.
 
 ## UX.02 · Suche im aktiven Kontext
 

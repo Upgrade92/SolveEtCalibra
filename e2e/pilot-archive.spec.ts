@@ -151,8 +151,9 @@ test('E8 · the workbench opens the archive separately without touching the curr
   await page.goto('./?view=editor&lang=en')
   const input = page.getByRole('textbox', { name: 'Comment', exact: true })
   await input.fill('My local edit')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const opening = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'Pilot archive', exact: true }).click()
+  await page.getByRole('link', { name: /^Pilot archive.*Opens in a new tab$/ }).click()
   const target = await opening
   await expect(target).toHaveTitle('SolveEtCalibra · Pilot archive')
   await expect(target.getByRole('status')).toContainText('12/12')

@@ -38,7 +38,7 @@ export async function playLesson(page, episode, take) {
 
 async function start(page, visit, click) {
   const project = page.getByRole('region', { name: 'Orion GT' })
-  await expect(project).toContainText(/Basis.*ECM_01.*14/)
+  await expect(project).toContainText(/Basis.*ECM_01.*32/)
   await visit('context', project)
   const search = page.getByRole('searchbox', { name: 'Search term' })
   await click('search', /^Search workspace/, () => expect(search).toBeFocused())
@@ -51,6 +51,7 @@ async function start(page, visit, click) {
     await result.click()
     await expect(raw(page)).toHaveValue('800')
   })
+  await expect(page.getByRole('heading', { name: 'Calibration data', level: 1 })).toBeFocused()
   await page.keyboard.press('Tab')
   const jump = button(page, 'Go to selected parameter')
   await expect(jump).toBeFocused()
@@ -66,6 +67,7 @@ async function start(page, visit, click) {
 
 async function variants(page, visit, click) {
   const delta = page.locator('.diff-row').filter({ hasText: 'IdleSpeed' })
+  await button(page, 'Variants').click()
   await click('compare', 'Comparison', () => expect(delta).toContainText('+100 rpm'))
   await expect(field(page, 'Variant A')).toHaveValue('Basis')
   await expect(field(page, 'Variant B')).toHaveValue('Winter')
@@ -90,6 +92,7 @@ async function variants(page, visit, click) {
     expect(button(page, /^Projects/)).toContainText('Fleet training'),
   )
   const batch = button(page, 'Commit entire batch · 200')
+  await button(page, 'Variants').click()
   await click('preview', 'Variant series', () => expect(batch).toBeDisabled())
   const first = page.locator('.series-entry summary').first()
   await expect(first).toContainText('GT_001')
@@ -145,6 +148,7 @@ async function winter(page, visit, click) {
 async function review(page, visit, click) {
   const select = (user) => visit(user, role(page), () => role(page).selectOption(user))
   await select('engineer')
+  await button(page, 'Review & release').click()
   await click('review', 'Review', () =>
     expect(page.locator('.history').first()).toContainText('EgrLimit'),
   )
@@ -165,7 +169,7 @@ async function review(page, visit, click) {
   )
   const entry = page.locator('.audit details').filter({ hasText: decision })
   await click('audit', 'Audit log', async () => {
-    await expect(page.getByText(/SUMS audit/)).toBeVisible()
+    await expect(page.getByRole('heading', { name: /SUMS audit/ })).toBeVisible()
     await expect(page.locator('.audit details').filter({ hasText: reason })).toContainText(
       'Type Approval Authority',
     )

@@ -148,8 +148,11 @@ test('E7 · standalone trace keeps a workbench draft intact', async ({ page, con
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Working on the baseline')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const open = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'One order, two vehicle configurations' }).click()
+  await page
+    .getByRole('link', { name: /^One order, two vehicle configurations.*Opens in a new tab$/ })
+    .click()
   const guide = await open
   await expect(guide.getByRole('status')).toContainText('Order traced · CR-291')
   await guide.close()

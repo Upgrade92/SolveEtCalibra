@@ -367,7 +367,7 @@ export default function QualificationGuide() {
         <ShieldCheck />
         {t.notice}
       </p>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

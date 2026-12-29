@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { benchReasons } from './i18n/series'
 import { useI18n } from './i18n'
 import { useState } from 'react'
@@ -325,7 +326,24 @@ function Selection({
               {user !== 'pilot' && <p>{tr('Nur der Calibration Pilot kann bündeln.')}</p>}
             </>
           )}
-          <button className="primary" disabled={example ? !plan?.ready : !allowed} onClick={submit}>
+          <ActionButton
+            why={
+              example
+                ? 'thermal'
+                : busy
+                  ? 'busy'
+                  : user !== 'pilot'
+                    ? 'vehicleRole'
+                    : !plan?.ready
+                      ? 'vehicle'
+                      : !safe(id) || conflict
+                        ? 'identifier'
+                        : 'note'
+            }
+            className="primary"
+            disabled={example ? !plan?.ready : !allowed}
+            onClick={submit}
+          >
             {example ? (
               <>
                 <FileCheck2 />
@@ -337,7 +355,7 @@ function Selection({
                 {tr('Fahrzeug bündeln')}
               </>
             )}
-          </button>
+          </ActionButton>
           {!plan?.integration && (
             <small>
               {tr(

@@ -44,16 +44,34 @@ import './workspace-home.css'
 
 type Area = (typeof areas)[number] | 'Integration & API' | 'Lernzentrum'
 
+const sections: Partial<Record<Page, Area>> = {
+  Kalibrierdaten: areas[1],
+  Projektübersicht: areas[1],
+  Vergleich: areas[2],
+  Varianten: areas[2],
+  Variantenserien: areas[2],
+  Vorlagen: areas[2],
+  Fahrzeug: areas[3],
+  Komponenten: areas[3],
+  Aufgaben: areas[4],
+  Prüfung: areas[4],
+  'Audit-Log': areas[4],
+}
 export function WorkspaceNav({
+  current,
+  issues,
   focusHome,
   closeMenu,
 }: {
+  current?: Page
+  issues: number
   focusHome: () => void
   closeMenu: () => void
 }) {
   const { tr, linkTo, demos } = useI18n()
   const { go } = useWorkspace()
-  const [expanded, expand] = useState<Area>()
+  const active = current && sections[current]
+  const [expanded, expand] = useState<Area | undefined>(active)
   const section = (name: Area, Icon: LucideIcon, children: ReactNode) => {
     const shown = expanded === name
     const id = 'nav-' + name.replaceAll(' ', '-').replace('&', 'and')
@@ -61,11 +79,19 @@ export function WorkspaceNav({
       <div key={name}>
         <button
           aria-expanded={shown}
+          data-active={active === name || undefined}
+          aria-describedby={name === areas[4] && issues ? 'issue-count' : undefined}
           aria-controls={id}
           onClick={() => expand(shown ? undefined : name)}
         >
           <Icon />
           {tr(name)}
+          {name === areas[4] && issues > 0 && (
+            <span id="issue-count" aria-hidden="true">
+              {issues}
+              <span className="sr-only"> {tr('Prüfbefunde')}</span>
+            </span>
+          )}
           <ChevronDown className="ws-caret" />
         </button>
         <div hidden={!shown} id={id} className="ws-subnav">
@@ -89,12 +115,14 @@ export function WorkspaceNav({
     )
   }
   const local = (page: Page, title: Message = page) => (
-    <button onClick={() => go(page)}>{tr(title)}</button>
+    <button aria-current={page === current ? 'page' : undefined} onClick={() => go(page)}>
+      {tr(title)}
+    </button>
   )
   return (
     <nav className="ws-nav" aria-label={tr('Arbeitsbereiche')}>
       <div className="eyebrow">{tr('Arbeitsbereiche')}</div>
-      <button aria-current="page" onClick={focusHome}>
+      <button aria-current={current ? undefined : 'page'} onClick={focusHome}>
         <LayoutDashboard />
         {tr(areas[0])}
       </button>
@@ -157,7 +185,10 @@ export function WorkspaceNav({
           ))}
         </>,
       )}
-      <button onClick={() => go('Zugriffsrechte')}>
+      <button
+        aria-current={current === 'Zugriffsrechte' ? 'page' : undefined}
+        onClick={() => go('Zugriffsrechte')}
+      >
         <Users />
         {tr('Zugriffsrechte')}
       </button>

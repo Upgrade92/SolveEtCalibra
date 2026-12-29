@@ -1,5 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 import axe from 'axe-core'
+import { navigate } from './navigation'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const raw = (page: Page) => page.getByRole('spinbutton', { name: /^(Rohwert|Raw value)$/ })
@@ -33,7 +34,10 @@ async function find(page: Page, query: string) {
   const hit = page.getByRole('dialog').getByRole('button', { name: new RegExp(query) })
   await expect(hit).toBeVisible()
   await expect(page.getByRole('dialog').getByRole('status')).toContainText(
-    /(Treffer insgesamt|Total results) 1/,
+    // The sample also has an evidence entry mentioning StartSpeed.
+    query === 'StartSpeed'
+      ? /(Treffer insgesamt|Total results) 2/
+      : /(Treffer insgesamt|Total results) 1/,
   )
   await page.keyboard.press('ArrowDown')
   await focused(hit)
@@ -199,7 +203,7 @@ test('UX.03 · search status stays mounted for misses, results and paging', asyn
   await expect(region).toContainText('No matches. Try')
   await term.fill('0x')
   await dialog.getByRole('button', { name: 'Parameters', exact: true }).click()
-  await expect(region).toContainText('Total results 14')
+  await expect(region).toContainText('Total results 32')
   await dialog.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(region).toContainText('From result 5')
   expect(await original.evaluate((el) => el.isConnected)).toBe(true)
@@ -242,4 +246,16 @@ test('UX.03 · automated accessibility checks on the workspace, search, editor a
     await audit(page)
     await page.keyboard.press('Escape')
   }
+})
+
+test('workshop · task counts and the long English role stay accessible at 320 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.goto('./?view=editor&lang=en')
+  await page.locator('header .role select').selectOption('authority')
+  await navigate(page, 'Tasks')
+  await expect(page.locator('.task-choices button')).toHaveCount(3)
+  await expect(button(page, 'Unfinished 3')).toBeVisible()
+  await audit(page)
 })

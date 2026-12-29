@@ -364,6 +364,7 @@ dialog.finder[open] {
   .shell:not(.ws-home) header .role.selectbox {
     grid-column: 1;
     grid-row: 2;
+    max-width: 100%;
     justify-self: start;
   }
   .shell:not(.ws-home) header .role.selectbox select {
@@ -371,6 +372,15 @@ dialog.finder[open] {
     max-width: 100%;
     color: var(--ink);
     padding: 0 22px 0 35px;
+  }
+}
+@media (max-width: 364px) {
+  /* Leave the full role name and search target usable even with a long English label. */
+  .shell:not(.ws-home) header .role.selectbox .avatar {
+    display: none;
+  }
+  .shell:not(.ws-home) header .role.selectbox select {
+    padding-inline: 0 20px;
   }
 }
 @media (max-width: 480px) {

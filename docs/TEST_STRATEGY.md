@@ -10,7 +10,7 @@ Jede Zeile benennt genau eine Invariante. Für jede gibt es eine ausführbare Un
 | INV-04 | U04 drei Merge-Fälle, Pilot | P04 Zweigtausch, Partitionierung | I04 Commit mit Konfliktentscheidung | E04 Zweige zusammenführen |
 | INV-05 | U05 Klassen und Adressumzug | P05 Wertübernahme trotz Umzug | I05 Entfernen und Wiedereinführen | E05 Software wechseln |
 | INV-06 | U06 Grenzen, Stichprobe, Streuung | P06 beliebige Grenzverletzung | I06 Release mit Befund abweisen | E06 Befund anzeigen |
-| INV-07 | U07 Warnung, Sperre und Freigabe | P07 geänderte geschützte Werte | I07 Prüfpflicht über Nachfolger und Fahrzeug | E07 Rolle für Review wechseln |
+| INV-07 | U07 Warnung, Ablehnung, Sperre und Freigabe | P07 geänderte geschützte Werte | I07 Prüfpflicht über Nachfolger und Fahrzeug | E07 Rolle wechseln, ablehnen und Korrektur neu prüfen |
 | INV-08 | U08 feste Basis, sparsamer Patch | P08 beliebige Änderungsfolgen | I08 verzweigte Historie erneut öffnen | E08 Variante anlegen |
 
 ## Arbeitsabläufe zwischen Browser und Worker
@@ -319,6 +319,12 @@ Der [E7-Referenzfall](CHANGE_TRACE.md), die [Übergabe](PILOT_HANDOFF.md) und di
 | Ein ungültiger Link oder eine fremde Datei wird akzeptiert | Projektfragment, doppelte Folge, falsches Kapitel und ein Bit Differenz bei gleicher Dateilänge prüfen. Den Speicher bei 320 CSS-Pixeln sperren. | Stiller Rückfall, Speicherung oder Wiedergabe veränderter Bytes, nicht erreichbare Warnung oder verlorener Tastaturweg |
 
 Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-demos.mjs --check` bleiben getrennte Gegenproben. Vor einer fachlichen Bewertung zusätzlich die [manuellen Prüfungen](ACCESSIBILITY.md) im Zielbrowser durchführen. Der Erstnutzungstest UX.06 benötigt neue Personen.
+
+## UX.05a · Werkstatt vor der Feldprüfung
+
+- [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.
+- Die Zellen einer spaltenweise abgelegten Matrix müssen unabhängig von Suchreihenfolge und Speicherindex an den physischen Achsen liegen. Eine unvollständige Trefferliste darf keine vollständige Matrix vortäuschen.
+- [Browserfälle](../e2e/workshop.spec.ts) prüfen Gruppen und Fußzeile, Menübreiten, Zeiger, Fokus, Escape, Touch, erneutes Laden, Audit-Suche und die Trennung von Eingabeentwurf und Beispielprojekt. Die Oberfläche bleibt zweisprachig. Die Sperre gilt unabhängig davon, ob die Schaltfläche angezeigt wird.
 
 ## UX.06 · Erstnutzung
 

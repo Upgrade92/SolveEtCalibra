@@ -23,6 +23,16 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 Die Texte kannst du sofort lesen. **Video abspielen** lädt nur die aktuelle Folge. **Offline speichern** legt sie in diesem Browser ab. Für einen externen Player kannst du Video und Untertitel einzeln herunterladen. [Bedienung und Grenzen](docs/LEARNING_CENTRE.md) · [Vier Kurzvideos mit deutscher Oberfläche](#vier-kurzvideos-mit-interaktiver-schrittfolge)
 
+## Orion GT ausprobieren
+
+Über **Projekte → Orion GT als Beispiel anlegen** erhältst du auch mit einem älteren Arbeitsstand ein eigenes, frisches Beispiel. Gib ihm einen lokalen Namen und öffne es im neuen Tab. Vorhandene Projekte bleiben erhalten.
+
+- Unter **Kalibrieren → Kalibrierdaten** siehst du 32 Werte im Motorsteuergerät. Öffne **Kennfeld · TorqueMap** und wähle bei 4000 rpm und 100 % Fahrpedal die Zelle mit 335 Nm. Der Editor springt zu `TorqueMap[10]`. **Kennlinie · FanDuty** zeigt sechs Lüfterwerte.
+- Unter **Prüfen & Freigeben → Aufgaben → Gesamtes Projekt** findest du vier Aufträge vom offenen Kaltstartabgleich bis zum erledigten Getriebevergleich.
+- Unter **Prüfen & Freigeben → Prüfung** entscheidet die **Prüfstelle** mit Kommentar über das offene Review von **Basis**. **Review ablehnen** sperrt diese Revision in allen Varianten. Eine Korrektur erzeugt eine neue Revision, die wieder geprüft werden muss. Die ursprüngliche Begründung bleibt im Audit-Log.
+
+Bei einer gesperrten Aktion zeigt ein Hinweis, welche Voraussetzung fehlt. Bewege den Zeiger darüber, fokussiere die Taste mit **Tab** oder tippe sie an. **Escape** schließt den Hinweis.
+
 ## Wo möchtest du anfangen?
 
 - **Am eigenen Projekt arbeiten** – Öffne die Kalibrierung oder wähle unter **Projekte** eine lokale Kopie. Über **Arbeitsplatz** und **Fortsetzen** kehrst du im selben Tab zur laufenden Bearbeitung zurück.
@@ -197,7 +207,7 @@ Zwei einzeln zugelassene Softwarestände können zusammen gesperrt sein. Unter *
 
 1. Eine **Kopie des unveränderten Orion-GT-Beispiels** öffnen. Unter **Prüfung** als **Prüfstelle** das Review für Basis begründen und bestätigen. Anschließend als **Kalibrierpilot** die Revision mit Kommentar freigeben.
 2. Unter **Fahrzeug** als **Prüfstelle** die Integrationsregeln öffnen. [Beispielmodell](examples/e3/orion-model.json) laden, Zuordnungen prüfen, Aktivierung begründen und bestätigen. Das Modell ist ab jetzt für alle neuen Bündelungen dieses Projekts verbindlich. Ein Wechsel erfordert eine höhere Version für dasselbe Ziel.
-3. Als **Kalibrierpilot** die Varianten **Basis** und **Getriebe** wählen. Über **Istbeleg laden** das [unzulässige Paar](examples/e3/orion-blocked.json) prüfen. Die Regel `GT-01` sperrt die Kombination. Den [zulässigen Istbeleg](examples/e3/orion-pass.json) laden. Das Prüfprotokoll nennt die geprüften Revisionen.
+3. Als **Kalibrierpilot** die Varianten **Basis** und **Getriebe** wählen. Über **Istbeleg laden** das [unzulässige Paar](examples/e3/workshop-blocked.json) prüfen. Die Regel `GT-01` sperrt die Kombination. Den [zulässigen Istbeleg](examples/e3/workshop-pass.json) laden. Das Prüfprotokoll nennt die geprüften Revisionen.
 4. Eine neue Fahrzeug-ID und einen Kommentar eingeben, bündeln und das Manifest speichern. Für eigene Stände die **Istvorlage für Auswahl** mit unabhängig erhobenen Daten vervollständigen. Die Werkstatt liest keine Fahrzeughardware aus.
 
 [Modellformat, Sperren und CLI-Prüfung](docs/INTEGRATION_RULES.md) · Für eine fachliche Freigabe fehlen ein extern bestätigtes Modell und vertrauenswürdige Istbelege.
@@ -235,9 +245,9 @@ Für eigene Daten unter **Fahrzeug → Neuer Stand** mindestens zwei freigegeben
 1. Auf dem Arbeitsplatz **Projektübersicht** neben **Gespeicherte Varianten** öffnen. Im unveränderten Beispiel Orion GT fehlen keine Werte. Bei **Basis** ist ein Review offen, **Winter** ist freigabebereit und **Getriebe** ist freigegeben. Die Statuskarten und die Legende filtern die Liste. Über einen Variantennamen lassen sich die Kalibrierdaten direkt öffnen.
 2. Unter **Vergleich** die Stände Basis und Winter wählen. Winter hat 100 rpm mehr Leerlaufdrehzahl und 60 rpm mehr Startdrehzahl. Bei EgrLimit unterscheiden sich die Metadaten. Die Zeile aufklappen, um die Änderungen zu sehen. Für einen Zeitvergleich dieselbe Variante auf beiden Seiten wählen und unter **Stand** einen Vorgänger auswählen.
 3. **Vergleich als CSV** exportiert alle Treffer des aktuellen Filters mit beiden Revisionshashes und bietet die Prüfsumme getrennt an. Metadaten können vertrauliche Inhalte enthalten. Beide Stände bleiben unverändert.
-4. Zum Bearbeiten unter **Kalibrierdaten** in Basis die Leerlaufdrehzahl auswählen, einen Rohwert und eine Begründung eintragen und speichern. Unter **Varianten** den Winterzweig zusammenführen. Als Calibration Pilot eine Konfliktseite wählen und die Entscheidung begründen.
+4. Zum Bearbeiten unter **Kalibrierdaten** in Basis die Leerlaufdrehzahl auswählen, einen Rohwert und eine Begründung eintragen und speichern. Unter **Varianten → Verzweigen & zusammenführen** den Winterzweig zusammenführen. Als Calibration Pilot eine Konfliktseite wählen und die Entscheidung begründen.
 5. In **Prüfung** die CB Warning lesen. Im Rollenmenü zur Type Approval Authority wechseln und nach Prüfung den konkreten Stand bestätigen. Zurück als Calibration Pilot den befundfreien Stand freigeben. Änderungen lösen eine erneute Prüfung aus.
-6. Unter **Fahrzeug** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Das **Audit-Log** zeigt den lokalen SUMS-Prüfverlauf. **Druck / PDF** bereitet alle gefilterten Einträge auf.
+6. Unter **Fahrzeug → Fahrzeug konfigurieren** eine ID angeben und die freigegebenen Motor- und Getriebestände bündeln. Unter **Export** das Projekt und die Prüfsumme getrennt sichern. Das **Audit-Log** zeigt den lokalen SUMS-Prüfverlauf. **Druck / PDF** bereitet alle gefilterten Einträge auf.
 
 Für eigene Daten zuerst über **Import** eine A2L-Datei auswählen. Eine weitere xCU anlegen, den aktiven Stand migrieren oder als Administrator ein neues Projekt beginnen. Erst danach HEX oder S-Record auswählen. Bei einer Migration die Klassen ADDED, REMOVED und TYPE_CHANGED kontrollieren. Für reine Wertänderungen gelten die zugewiesenen Parameter- und Gruppenrechte. Ein neues A2L-Projekt erhält eine eigene Ablage.
 
@@ -326,7 +336,7 @@ Der Prüfer validiert die gesamte Ereigniskette und spielt auch bei einer Varian
 | 1 | Aufruf oder Datei ungültig, Journalprüfung fehlgeschlagen, Projekt leer, Variante unbekannt oder Prüfer nicht verfügbar |
 | 2 | Gültiges Projekt, mindestens eine Variante verfehlt die Regel |
 
-Die Standardausgabe enthält genau ein JSON-Objekt mit `version` und `ok`. Bei gültigen Eingaben folgen `policy`, der Journal-Endhash `head` und `variants` mit Status, Befundzahlen, Reviewpflicht und Ergebnis `passed` je Stand. Andernfalls benennt `error` die Fehlerklasse. Die öffentliche CI testet diese Schnittstelle mit synthetischen Projekten. Interne Varianten- und xCU-Kennungen sowie Hashes gehören in geschützte Protokolle. Ein lokal gespeicherter Freigabevermerk belegt keine Identität.
+Die Standardausgabe enthält genau ein JSON-Objekt mit `version` und `ok`. Bei gültigen Eingaben folgen `policy`, der Journal-Endhash `head` und `variants` mit Status, Befundzahlen, Reviewpflicht und Ergebnis `passed` je Stand. Nur bei einer Ablehnung kommt `rejected: true` hinzu. Die Begründung bleibt im Projekt und seinen Audit-Ausgaben. Andernfalls benennt `error` die Fehlerklasse. Die öffentliche CI testet diese Schnittstelle mit synthetischen Projekten. Interne Varianten- und xCU-Kennungen sowie Hashes gehören in geschützte Protokolle. Ein lokal gespeicherter Freigabevermerk belegt keine Identität.
 
 ### Einen früheren Fahrzeugstand unabhängig vom aktuellen Zweig prüfen
 

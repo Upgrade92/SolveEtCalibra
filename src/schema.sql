@@ -1,11 +1,11 @@
 PRAGMA foreign_keys=ON;
-PRAGMA user_version=1;
+PRAGMA user_version=2;
 CREATE TABLE actor(id TEXT PRIMARY KEY, role TEXT NOT NULL) STRICT;
 CREATE TABLE journal(seq INTEGER PRIMARY KEY, hash TEXT UNIQUE NOT NULL, actor TEXT NOT NULL REFERENCES actor(id), body TEXT NOT NULL, warning INTEGER NOT NULL CHECK(warning IN (0,1))) STRICT;
 CREATE TABLE variant(id TEXT PRIMARY KEY, xcu TEXT NOT NULL, base TEXT REFERENCES revision(hash)) STRICT;
 CREATE TABLE revision(hash TEXT PRIMARY KEY REFERENCES journal(hash), variant TEXT NOT NULL REFERENCES variant(id), parent TEXT REFERENCES revision(hash), schema_id TEXT NOT NULL REFERENCES journal(hash)) STRICT;
 CREATE TABLE patch(rev TEXT REFERENCES revision(hash), parameter TEXT, raw REAL NOT NULL, PRIMARY KEY(rev,parameter)) STRICT;
-CREATE TABLE decision(id TEXT PRIMARY KEY REFERENCES journal(hash), rev TEXT NOT NULL REFERENCES revision(hash), kind TEXT NOT NULL CHECK(kind IN ('approve','release'))) STRICT;
+CREATE TABLE decision(id TEXT PRIMARY KEY REFERENCES journal(hash), rev TEXT NOT NULL REFERENCES revision(hash), kind TEXT NOT NULL CHECK(kind IN ('approve','reject','release'))) STRICT;
 CREATE TABLE vehicle(id TEXT PRIMARY KEY, event TEXT NOT NULL REFERENCES journal(hash)) STRICT;
 CREATE TABLE member(vehicle TEXT REFERENCES vehicle(id), xcu TEXT, rev TEXT NOT NULL REFERENCES revision(hash), PRIMARY KEY(vehicle,xcu)) STRICT;
 CREATE TRIGGER immutable_update BEFORE UPDATE ON journal BEGIN SELECT RAISE(ABORT,'IMMUTABLE'); END;

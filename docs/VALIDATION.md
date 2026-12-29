@@ -2,6 +2,27 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.05a · Werkstatt vor der Feldprüfung
+
+[Beispiel und Bedienung](WORKSPACE.md#das-neue-beispiel-öffnen) · [Fachliche Gegenproben](../tests/workshop.test.ts) · [Browserfälle](../e2e/workshop.spec.ts) · [Zugänglichkeit](../e2e/accessibility.spec.ts)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 650 von 650 Tests in 45 Dateien bestanden. Sechs neue Fälle prüfen Rolle, Pflichtbegründung, veraltete Anfragen, Sperre über Varianten hinweg, erneutes Review nach einer Korrektur, Wiederherstellung, Beispieldaten, Achsen und Revisionsbindung. |
+| Review und Projektdaten | Die Ablehnung bleibt nach dem Neuladen und dem Rückimport aus JSON und SQLite erhalten. Ein geänderter Kommentar oder eine umgeschriebene Entscheidung wird erkannt. Die CLI meldet die Sperre ohne Freitext. Das bisherige SQLite-Schema ist bytegleich erhalten. Erst die Ablehnung erfordert Version 2. |
+| Aktualisierung des Bestands | In einem isolierten Browserprofil mit dem bisherigen Stand [2fca3f6](https://github.com/Upgrade92/SolveEtCalibra/commit/2fca3f6f66a540657083401af5dacf348cf86977) `IdleSpeed` auf 857 gesetzt und gespeichert. Unter derselben lokalen Adresse die neue Version geladen und einen Entwurf mit 861 angelegt. Nach Öffnen des neuen Beispiels mit zwölf Kennfeldzellen in einem eigenen Tab blieben der Entwurf und sein Kommentar im ursprünglichen Tab erhalten. Die SHA-256-Prüfsumme der gespeicherten OPFS-Projektdatei war vor und nach dem Wechsel identisch. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Lernfolgen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. TypeScript und Prettier nach der letzten Teständerung erneut geprüft. |
+| `npm run record:learning` und `npm run record:demos` | Sechs englische Folgen mit 69 Kapiteln und vier deutsche Kurzvideos mit 50 Kapiteln neu aufgenommen. `ffprobe` bestätigte jeweils 1280 × 1000 Pixel, 90 bis 150 Sekunden für die Folgen und 51 bis 56 Sekunden für die Kurzvideos. Dateigröße und SHA-256 aller Lernfolgen stimmen mit dem Verzeichnis überein. |
+| `npm run e2e -- --workers=2` | 156 von 156 Browserfällen bestanden. Geprüft sind unter anderem die gruppierte Navigation, die kurze Fußzeile, Bedienhinweise per Tastatur und Touch, die Ablehnung mit anschließender Korrektur, die direkte Zellwahl, Aufgabenfilter sowie die Trennung von Entwurf und neuem Beispiel. |
+| Zugänglichkeit | `axe-core` in DE und EN bei 320 und 1280 CSS-Pixeln für Kennfeld, offenes Review, abgelehnte Revision und Aufgaben. Alle 16 Kombinationen ohne gemeldeten Verstoß und ohne horizontalen Seitenüberlauf. Die geöffnete Auswahl mit langem Variantennamen wurde bei 320, 390, 600, 995 und 1440 Pixeln geprüft. |
+| Weitere Gegenproben | `npm run check:exchange` bestätigte in HEX und S19 jeweils 20 Kalibrierbytes sowie sechs Bytes vor und nach dem Patch. Die neun Python-Prüfer für die Vertragsbeispiele, der Abgleich der acht Invarianten in vier Dokumenten, die internen Verweise und die SQLite-DDL bestanden. |
+
+**Befunde aus den Vorläufen.** Die erste Modulprüfung zeigte einen fehlenden historischen Vorlagenschritt im E6-Beispiel und einen Fehler beim Vergleich von WebVTT-Text mit `&`. Die historische Vorlage ist wieder Teil des Vertragsfalls, die Anzeige wird gegen den dekodierten Text geprüft. Das erweiterte Beispiel besitzt eigene E3-Belege.
+
+Im ersten Browserlauf bestanden 147 von 155 Fällen. Drei Tests suchten Verweise noch in der alten Fußzeile, ein Test beobachtete nur das native `disabled` und die Prüfung eines Untertitels berücksichtigte die Kodierung nicht. Zwei Pilotabläufe erkannten eine fehlende Formularübermittlung. Die Bestätigung ist wieder eine explizite Absendeaktion. Die Prüfung langer Namen startet nach der Variantenanlage am Kopf der Seite. Die zusätzliche Sicht- und Zugänglichkeitsprüfung führte zu getrennten Flächen für Rollenwahl und Suche sowie zu lesbaren Aufgabenanzahlen für Hilfsmittel. Ein weiterer Browserfall sichert diese Korrekturen.
+
+**Abnahmegrenze.** Die Rollen sind lokal simuliert. Native Screenreader, echter Browserzoom und die fünf beobachteten Erstnutzungen für UX.06 bleiben offen. Bisher liegen 0 von 5 Beobachtungsprotokollen vor.
+
 ## UX.06 · Erstnutzung für CR-291 vorbereiten
 
 **Feldprüfung offen · 0 von 5 Personen.** Diese Prüfung belegt den Ablauf und die Berechnung. Es liegen keine Erstnutzungsprotokolle vor. Die folgenden Probeläufe und Gegenbeispiele sind synthetisch und zählen nicht als fachliche Abnahme.

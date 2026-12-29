@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { benchReasons } from './i18n/series'
 import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
@@ -34,20 +35,22 @@ export function Pager({
         {total ? offset + 1 : 0}–{Math.min(offset + size, total)} {tr('von')} {total}
       </small>
       <div className="flex gap-2">
-        <button
+        <ActionButton
+          why={'first'}
           aria-label={tr('Zurück')}
           disabled={offset === 0}
           onClick={() => change(Math.max(0, offset - size))}
         >
           <ChevronLeft />
-        </button>
-        <button
+        </ActionButton>
+        <ActionButton
+          why={'last'}
           aria-label={tr('Weiter')}
           disabled={offset + size >= total}
           onClick={() => change(offset + size)}
         >
           <ChevronRight />
-        </button>
+        </ActionButton>
       </div>
     </div>
   )
@@ -255,6 +258,7 @@ export function Overview({ initialStatus = 'all' }: { initialStatus?: StatusFilt
                   </div>
                   <div>
                     <span className={'state ' + row.status}>{tr(states[row.status])}</span>
+                    {row.rejected && <small>{tr('Review abgelehnt')}</small>}
                     {row.review && <small>{tr('Review offen')}</small>}
                     {row.bench && row.bench !== 'PASS' && (
                       <small>{tr(benchReasons[row.bench])}</small>
@@ -292,7 +296,7 @@ export function Overview({ initialStatus = 'all' }: { initialStatus?: StatusFilt
       </section>
       <p className="board-note">
         {tr(
-          'Jede Variante zählt einmal. Ein offenes Review oder ein Befund sperrt die Freigabe. Die Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.',
+          'Jede Variante zählt einmal. Offene und abgelehnte Reviews sowie Befunde sperren die Freigabe. Die Übersicht prüft die aktuellen Stände nach ihren eigenen Grenzen und Verläufen.',
         )}
       </p>
     </div>

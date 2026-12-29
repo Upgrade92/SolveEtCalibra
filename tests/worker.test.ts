@@ -31,11 +31,11 @@ it('limits pages, preserves stable order, resolves filtering and returns no hidd
     history: [780, 760],
     last: { note: 'Leerlauf stabilisiert' },
   })
-  expect(view.total).toBe(14)
+  expect(view.total).toBe(32)
   expect(view.pending).toBe(true)
   expect(JSON.stringify(view)).not.toContain('ASAP2_VERSION')
   const last = await run({ op: 'catalogue', ...state, offset: 8 })
-  expect(last.rows).toHaveLength(6)
+  expect(last.rows).toHaveLength(8)
   expect(last.detail?.key).toBe('FanStart')
   const protectedRows = await run({ op: 'catalogue', ...state, filter: '*' })
   expect(protectedRows.rows.map((r) => r.key)).toEqual(['EgrLimit'])

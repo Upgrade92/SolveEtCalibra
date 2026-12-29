@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import {
   ArrowRight,
@@ -79,7 +80,7 @@ export function SearchButton({ blocked }: { blocked: boolean }) {
 type Open = (hit: SearchHit) => void
 
 function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
-  const { tr, linkTo, projectName, stamp } = useI18n()
+  const { tr, linkTo, projectName, stamp, taskTitle } = useI18n()
   const { name, v, variants, modal } = useWorkspace()
   const { parameterTitle } = useSampleLabels()
   const kind = typeof hit === 'string' ? 'example' : hit.kind
@@ -105,7 +106,7 @@ function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
       .join(' · ')
     action = tr('Im Editor öffnen')
   } else if (hit.kind === 'task') {
-    title = hit.id + ' · ' + hit.title
+    title = hit.id + ' · ' + taskTitle(hit)
     info = hit.v + ' · ' + tr(taskStates[hit.status])
     action = tr('Auftrag öffnen')
   } else {
@@ -354,23 +355,25 @@ export function WorkspaceSearch({
                 ))}
                 {scope !== 'all' && (g.total > searchPageSize || offset > 0) && (
                   <div className="finder-pages">
-                    <button
+                    <ActionButton
+                      why={'first'}
                       disabled={!offset}
                       onClick={() => reset(scope, query, Math.max(0, offset - searchPageSize))}
                     >
                       <ChevronLeft />
                       {tr('Zurück')}
-                    </button>
+                    </ActionButton>
                     <span>
                       {offset + 1}–{offset + g.items.length} / {g.total}
                     </span>
-                    <button
+                    <ActionButton
+                      why={'last'}
                       disabled={offset + g.items.length >= g.total}
                       onClick={() => reset(scope, query, offset + searchPageSize)}
                     >
                       {tr('Weiter')}
                       <ChevronRight />
-                    </button>
+                    </ActionButton>
                   </div>
                 )}
               </section>

@@ -2,43 +2,43 @@
   {
     "id": "01",
     "file": "learn-01-getting-started.webm",
-    "bytes": 1571226,
-    "sha256": "5c7390ea359e7934e5fed54554ed10e19d114d010e1e9d80bb950a90449f1261",
-    "proof": "91b949bd7f7536bec62702e0435e506ae1d0aeb198b6856819c03c07ad9506c6"
+    "bytes": 1571646,
+    "sha256": "3e534c21b4034ddd8dfe8044ab9e500dc187f9ed748ab0020e81504ed424aab3",
+    "proof": "47245b83bb70f646246163473d8573e65691274114a48e7d66772605843317fb"
   },
   {
     "id": "02",
     "file": "learn-02-calibration-variants.webm",
-    "bytes": 1603718,
-    "sha256": "1d963551942affefe631b660c74481d6dce6127a78d02ae1d60085fecb44603c",
-    "proof": "69fb900bac5f177f9de7f7c4665354a6a61a19a4b89f0cadbe19202b4263f454"
+    "bytes": 1584602,
+    "sha256": "4818055e8b9602d2ba147f18c3e14c25bb22e31a621f31b088cc1939216f61cd",
+    "proof": "923997abc8eb9fec16ae3e1f71267aa227ff12b4b0c34f918a9865dba50954ba"
   },
   {
     "id": "03",
     "file": "learn-03-vehicle-integration.webm",
-    "bytes": 1247564,
-    "sha256": "25079908b89319c3cb2461e99455479eb93437c02823eefb0f0003befd41ae6b",
-    "proof": "d3f4fe07ec3694b535f1a3ef924fa67de294474b81ece0aa257d34ab24f265c7"
+    "bytes": 1201803,
+    "sha256": "a1222ebba919a3844482074be2ace76b25ab773b51705d7b156b89bac87d6886",
+    "proof": "15a20f2c8a25306a65b13551fd79e01ce9abdf4e600afd69c5f71b3081a52ca6"
   },
   {
     "id": "04",
     "file": "learn-04-review-release.webm",
-    "bytes": 1730881,
-    "sha256": "124d96d3c76778252e298c48505516922d145874e21107dccf68bf2bca77a770",
-    "proof": "d5487098b363da73c9f647745783072c6b1c8ef5a2f3803532240a130f4f172e"
+    "bytes": 1670693,
+    "sha256": "38e08d6c0e6f0033956c6ea71f1942a262a6108f49bc30fd677bd9fc3cf87bdc",
+    "proof": "c189e74ce5c27ad759726d03cd8521d03a9db5917c41663d8677032702d62c7c"
   },
   {
     "id": "05",
     "file": "learn-05-traceability.webm",
-    "bytes": 2439131,
-    "sha256": "4eafac08381f07fb425537e421299d9e36546ab91e76bcde9706d6f199de497a",
-    "proof": "2eef73715b782a0d4145f24bd705eca9871ce04cf178263718c7a694934a0b31"
+    "bytes": 2440062,
+    "sha256": "4555f759691310ff8d2bb8e5c04a2b4c14fda7fbbac5b8f0261cb6749743628b",
+    "proof": "653b1a11775135fc546429fd8d5c01ed63a8b661ec3364a5e9193d6c22a31494"
   },
   {
     "id": "06",
     "file": "learn-06-pilot-evidence.webm",
     "bytes": 1685113,
-    "sha256": "81bea48fdd741ae40ef999bb7d97c6ec130da802f430c5d1987b4408289fa199",
-    "proof": "0c15ca42e960e9ba4ba54862096934bd85c1636afacaf8348683ecec0f1da9cd"
+    "sha256": "94bfb1c30b3f75eb760afb3d185f58b8a7116872c9c0632ceb4ec8bcbc053460",
+    "proof": "5317ea30fb7db979a85b9a4c458eb5e55cbae85b35e7bd98d432b6fb9f7aad69"
   }
 ]

@@ -39,7 +39,9 @@ describe('UX.05 · reproducible learning episodes', () => {
           expect(line.instruction.trim().length).toBeGreaterThan(12)
           expect(line.instruction).not.toContain('-->')
           expect(c.start).toBe(i * 10)
-          expect(cues[i]).toBe(
+          // Check escaped WebVTT markup as well as the actual text the user reads.
+          expect(cues[i]).not.toMatch(/&(?!amp;|lt;)|</)
+          expect(cues[i]!.replaceAll('&lt;', '<').replaceAll('&amp;', '&')).toBe(
             c.key + '\n' + stamp(i * 10) + '.000 --> ' + end + '\n' + line.instruction,
           )
           expect(c.de.instruction).not.toBe(c.en.instruction)

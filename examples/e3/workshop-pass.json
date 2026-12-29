@@ -1,0 +1,24 @@
+{
+  "family": "Orion",
+  "vehicleType": "GT",
+  "market": "EU",
+  "modelSha256": "0c9c9660ae695654a956b145480e4bf44033000c483224906149d9511d9b39e3",
+  "units": [
+    {
+      "xcu": "ECM_01",
+      "revision": "334d005fee6684bba82014a5e12f1d897757ab441d3f92015ec56bc332f6de85",
+      "hardware": "ECM_01-H1",
+      "software": "ECM_01-SW1",
+      "sha256": "fe9123f427e5251f371c8732df27a90f2a08cfdcdd73a0e944a9543507ec2bc3",
+      "rxswin": "OR-GT-001"
+    },
+    {
+      "xcu": "TCM_01",
+      "revision": "203710806305d21c0c8bddecd81408b1121f44e352e2cf882f8fe6bc94bf01cf",
+      "hardware": "TCM_01-H1",
+      "software": "TCM_01-SW1",
+      "sha256": "df7ce7b33c2bf65ee8276a04732b5c83753e1c2ab3610f7e5d8fa3122d0df41d",
+      "rxswin": "SIM-TCM_01-SW1"
+    }
+  ]
+}

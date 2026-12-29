@@ -615,7 +615,7 @@ export default function FirstUse() {
           <h1>{t.invalid}</h1>
         </div>
       )}
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

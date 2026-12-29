@@ -165,8 +165,9 @@ test('E7 · workbench opens the independent evidence view without losing a draft
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Keep this comment')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const opened = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'Evidence index', exact: true }).click()
+  await page.getByRole('link', { name: /^Evidence index.*Opens in a new tab$/ }).click()
   const guide = await opened
   await expect(guide.getByRole('status')).toContainText('5/5 valid references')
   await expect(guide).toHaveURL(/\?contract=e7&evidence=1&lang=en$/)

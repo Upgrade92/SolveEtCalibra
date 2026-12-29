@@ -133,8 +133,9 @@ test('E7 · workbench launches an isolated kit while preserving unsaved input', 
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Keep this draft')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const open = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'Qualification kit' }).click()
+  await page.getByRole('link', { name: /^Qualification kit.*Opens in a new tab$/ }).click()
   const guide = await open
   await expect(guide.getByRole('status')).toContainText('7/7')
   await guide.close()

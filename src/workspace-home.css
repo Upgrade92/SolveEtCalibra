@@ -41,12 +41,6 @@
 .ws-tool:not([hidden]) {
   display: contents;
 }
-.ws-back {
-  margin-top: 7px;
-}
-.ws-back + div .eyebrow {
-  margin-top: 18px;
-}
 .ws-nav .eyebrow {
   margin-top: 26px;
   margin-bottom: 12px;
@@ -61,6 +55,20 @@
   min-height: 43px;
   white-space: normal;
   text-align: left;
+}
+.ws-nav button[data-active]:not([aria-expanded='true']) {
+  color: #85ecd6;
+  background: #173c40;
+}
+.ws-nav button[data-active] > svg {
+  color: #85ecd6;
+}
+.ws-nav button:has(#issue-count) {
+  gap: 6px;
+  padding-inline: 11px;
+}
+.ws-nav #issue-count + .ws-caret {
+  margin-left: 0;
 }
 .ws-nav button[aria-expanded='true'] {
   background: #20354e;

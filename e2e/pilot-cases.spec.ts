@@ -172,8 +172,9 @@ test('E7 · workbench draft survives a new pilot tab, invalid saved runs cannot 
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Do not lose this draft')
+  await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
   const open = context.waitForEvent('page')
-  await page.getByRole('link', { name: 'Pilot trial' }).click()
+  await page.getByRole('link', { name: /^Pilot trial.*Opens in a new tab$/ }).click()
   const guide = await open
   await expect(button(guide, 'Open first case')).toBeVisible()
   await guide.evaluate(() => sessionStorage.setItem('SolveEtCalibra.pilot.v1', '{}'))

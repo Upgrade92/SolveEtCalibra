@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n, type Message } from './i18n'
 import { lazy, Suspense, useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
@@ -378,7 +379,16 @@ export function TransferPanel({
                 </label>
               )}
               {!snapshot && <Note value={note} change={setNote} />}
-              <button
+              <ActionButton
+                why={
+                  saving || busy
+                    ? 'busy'
+                    : replace && !ok
+                      ? 'backup'
+                      : creating && !name.trim()
+                        ? 'name'
+                        : 'note'
+                }
                 className="primary"
                 onClick={apply}
                 disabled={
@@ -390,7 +400,7 @@ export function TransferPanel({
                 }
               >
                 {tr('Import übernehmen')}
-              </button>
+              </ActionButton>
             </>
           )}
         </>

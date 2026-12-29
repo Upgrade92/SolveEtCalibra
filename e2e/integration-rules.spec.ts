@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import model from '../examples/e3/orion-model.json' with { type: 'json' }
@@ -9,7 +10,7 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
   const btn = (name: string) => page.getByRole('button', { name, exact: true })
   const field = (name: string) => page.getByLabel(name, { exact: true })
   await page.goto('./?view=editor&lang=de')
-  await btn('Prüfung').click()
+  await navigate(page, 'Prüfung')
   await field('Rolle').selectOption('authority')
   await field('Kommentar').fill('Basis geprüft')
   await btn('Review bestätigen').click()
@@ -18,7 +19,7 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
   await field('Kommentar').fill('Versuch')
   await btn('Stand freigeben').click()
   await expect(page.getByText('Stand freigegeben')).toBeVisible()
-  await btn('Fahrzeug').click()
+  await navigate(page, 'Fahrzeug')
   await page.locator('.integration-panel > summary').click()
   await expect(field('Modell laden')).toHaveCount(0)
   await field('Rolle').selectOption('authority')
@@ -40,14 +41,14 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
   await field('Fahrzeug-ID').fill('GT_EU')
   await field('Kommentar').fill('Synthetische Messung')
   await expect(btn('Fahrzeug bündeln')).toBeDisabled()
-  await field('Istbeleg laden').setInputFiles('examples/e3/orion-blocked.json')
+  await field('Istbeleg laden').setInputFiles('examples/e3/workshop-blocked.json')
   await expect(page.locator('.integration-result .vh-status')).toContainText('GT-01')
   await expect(btn('Fahrzeug bündeln')).toBeDisabled()
   await btn('EN').click()
   await expect(
     page.getByText('This combination is prohibited.', { exact: false }).first(),
   ).toBeVisible()
-  await field('Load evidence').setInputFiles('examples/e3/orion-pass.json')
+  await field('Load evidence').setInputFiles('examples/e3/workshop-pass.json')
   await expect(page.getByText('Integration checks passed')).toBeVisible()
   await field('Load evidence').setInputFiles({
     name: 'empty.json',
@@ -56,7 +57,7 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
   })
   await expect(page.getByRole('alert')).toContainText('FORMAT')
   await expect(btn('Create vehicle configuration')).toBeDisabled()
-  await field('Load evidence').setInputFiles('examples/e3/orion-pass.json')
+  await field('Load evidence').setInputFiles('examples/e3/workshop-pass.json')
   await btn('Create vehicle configuration').click()
   await expect(page.getByRole('heading', { name: 'GT_EU' })).toBeVisible()
   const download = page.waitForEvent('download')
@@ -71,7 +72,7 @@ test('E3 · authority pins the model, pilot resolves a blocked pair and restores
   })
   await context.setOffline(true)
   await page.reload()
-  await btn('Vehicle').click()
+  await navigate(page, 'Vehicle')
   await btn('Evidence').click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator('.vh-proof .integration-result summary').click()

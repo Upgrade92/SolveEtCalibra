@@ -23,6 +23,16 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 Read the steps without fetching a video. **Play video** loads the selected episode. **Save offline** keeps it in this browser. You can also download the video and subtitles separately. [Playback and offline use](docs/LEARNING_CENTRE.md#english-quick-start) · [Four original guides](#four-short-guides)
 
+## Try the Orion GT sample
+
+Select **Projects → Create Orion GT sample**, choose a local name and open it in a new tab. Your existing projects stay intact. This also works if you started with an earlier sample.
+
+- **Calibrate → Calibration data** shows 32 engine values. Open **Map · TorqueMap** and select 335 Nm at 4000 rpm and 100% pedal position. This opens `TorqueMap[10]` in the editor. **Curve · FanDuty** shows six cooling fan values.
+- **Review & release → Tasks** shows three tasks in **Basis**. Select **Entire project** to see the completed transmission task as well.
+- Under **Review & release → Review**, choose **Type Approval Authority** and explain your decision in the comment. **Reject review** blocks the exact revision on every branch using it. A correction requires a new review. The previous decision and its reason remain in the audit log.
+
+Hover, focus or tap a disabled action to find out what is missing. **Escape** dismisses the hint.
+
 ## Where to start
 
 - **Work on a project** – Choose **Open calibration** or pick a local copy under **Projects**. Use **Workspace** and **Resume** to return to an edit in the same tab. Save before reloading or changing variants. Only the last area is remembered for each project.
@@ -89,11 +99,11 @@ npm run --silent check:trace -- --after-revocation examples/e7/cold/trace.json
 
 The second command deliberately returns exit code `2` with `REVOKED`. The optional second reader `python3 scripts/check-trace.py` needs `jsonschema`. The exercise grants no real vehicle approval.
 
-## Try Orion GT
+## Compare variants and export a backup
 
 1. From the workspace choose **Calibrate → Calibration data** with **Basis** selected. Check `IdleSpeed` and its raw value of 800 rpm in the fresh example.
-2. Open **Comparison** and compare **Basis** with **Winter**. The winter value is 100 rpm higher. Return to **Calibration data** to make an edit and explain it in the comment.
-3. Open **Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
+2. Open **Variants → Comparison** and compare **Basis** with **Winter**. The winter value is 100 rpm higher. Return to **Calibration data** to make an edit and explain it in the comment.
+3. Open **Review & release → Audit log** to inspect the revision, its predecessor and its SHA-256 hash. **Print / PDF** includes all entries matching your search.
 4. Choose **Export → Project as JSON** or **Project as SQLite** to save the complete history. Keep the checksum separately. A local copy shares the same browser storage.
 
 ## Explore the API contract across two sites
@@ -187,8 +197,8 @@ Open **Import → E4 · Sample files** in a project copy. As **Calibration Pilot
 Use a fresh copy of the Orion GT example. Under **Review**, confirm the review for **Basis** as **Type Approval Authority**, then release it as **Calibration Pilot**. Each decision needs a comment.
 
 1. Open **Vehicle → New configuration → Integration rules** as **Type Approval Authority**. Load the [sample model](examples/e3/orion-model.json), inspect its rules and give a reason for activation. Activation binds every new vehicle in this project. Only a higher version for the same target can replace it.
-2. Switch to **Calibration Pilot**. Select **Basis** and **Getriebe**. Load the [blocked pair](examples/e3/orion-blocked.json). Rule `GT-01` prohibits combining those two software releases.
-3. Load the [allowed pair](examples/e3/orion-pass.json), enter a vehicle ID and comment, then create the configuration. Save its manifest and export the project as JSON. For CI, use `--model-sha256` with the independently approved model digest. [Format and CLI example (DE)](docs/INTEGRATION_RULES.md)
+2. Switch to **Calibration Pilot**. Select **Basis** and **Getriebe**. Load the [blocked pair](examples/e3/workshop-blocked.json). Rule `GT-01` prohibits combining those two software releases.
+3. Load the [allowed pair](examples/e3/workshop-pass.json), enter a vehicle ID and comment, then create the configuration. Save its manifest and export the project as JSON. For CI, use `--model-sha256` with the independently approved model digest. [Format and CLI example (DE)](docs/INTEGRATION_RULES.md)
 
 The sample uses synthetic measurements. The workbench compares submitted evidence with the model. It does not read hardware or verify deployment on a vehicle.
 

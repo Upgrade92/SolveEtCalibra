@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -14,7 +15,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
 }) => {
   test.setTimeout(90000)
   await page.goto('./?view=editor&lang=de')
-  await btn(page, 'Variantenserien').click()
+  await navigate(page, 'Variantenserien')
   const file = await download(page, 'Beispiel mit 200 Varianten')
   await btn(page, 'Import').click()
   await page
@@ -25,7 +26,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
   await btn(page, 'Import übernehmen').click()
   await btn(page, 'Hier wechseln').click()
   await expect(btn(page, /^Projekte\b/)).toContainText('Flotte')
-  await btn(page, 'Variantenserien').click()
+  await navigate(page, 'Variantenserien')
   const submit = btn(page, 'Serie gemeinsam buchen · 200')
   await expect(submit).toBeDisabled()
   await expect(page.locator('.series-desk')).toContainText('Fehlalarme 1')
@@ -44,7 +45,7 @@ test('E5 · 200 variants, every preview page, atomic confirmation and offline re
   })
   await context.setOffline(true)
   await page.reload()
-  await btn(page, 'Variantenserien').click()
+  await navigate(page, 'Variantenserien')
   await btn(page, 'EN').click()
   await expect(page.locator('.series-numbers')).toContainText('Unchanged200')
   await page.setViewportSize({ width: 390, height: 844 })
@@ -56,7 +57,7 @@ test('E5 · authority sets the rule and binds an exact report, then revokes it',
 }) => {
   await page.goto('./?view=editor&lang=de')
   await field(page, 'Rolle').selectOption('authority')
-  await btn(page, 'Variantenserien').click()
+  await navigate(page, 'Variantenserien')
   const selectedRule = page.getByRole('combobox', { name: 'Aktive Regel', exact: true })
   for (const id of ['Warm', 'Cold']) {
     if (id === 'Cold') await selectedRule.selectOption('')
@@ -74,7 +75,7 @@ test('E5 · authority sets the rule and binds an exact report, then revokes it',
   await expect(selectedRule).toHaveValue('Cold')
   await expect(page.locator('.series-desk')).toContainText('Regel-ID · Cold')
   await field(page, 'Rolle').selectOption('authority')
-  await btn(page, 'Prüfung').click()
+  await navigate(page, 'Prüfung')
   await field(page, 'Kommentar').fill('Review')
   await btn(page, 'Review bestätigen').click()
   await page.getByText('Berichtspflicht einrichten').click()

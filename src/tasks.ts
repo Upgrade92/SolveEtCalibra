@@ -1,4 +1,5 @@
 import { head, roles, taskGroup, type Project, type User } from './core'
+import { translatedTask } from './i18n/samples'
 import { safe } from './formats'
 import { check } from './image'
 import { page } from './projection'
@@ -62,7 +63,10 @@ export function taskList(p: Project, v: string, q: TaskQuery) {
       if ((!project && t.v !== v) || (mine && !responsibility(t, user))) return false
       if (
         query &&
-        ![t.id, t.v, t.group, t.title, roles[t.owner]].join(' ').toLowerCase().includes(query)
+        ![t.id, t.v, t.group, t.title, translatedTask(t), roles[t.owner]]
+          .join(' ')
+          .toLowerCase()
+          .includes(query)
       )
         return false
       counts.all++
@@ -83,6 +87,7 @@ export function taskList(p: Project, v: string, q: TaskQuery) {
     items: batch.items.map((t) => ({
       id: t.id,
       title: t.title,
+      created: t.created,
       owner: t.owner,
       v: t.v,
       status: t.status,

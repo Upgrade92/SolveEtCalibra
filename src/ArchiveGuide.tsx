@@ -442,7 +442,7 @@ export default function ArchiveGuide() {
         </details>
       </section>
       <div className="kit-footer">{t.privacy}</div>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

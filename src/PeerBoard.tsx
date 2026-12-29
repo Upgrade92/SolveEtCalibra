@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
 import { ChevronDown, Search, ListChecks } from 'lucide-react'
@@ -276,15 +277,20 @@ export function PeerBoard() {
                   onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
-              <button
+              <ActionButton
+                why={'empty'}
                 disabled={!visible.length}
                 onClick={() => update([...new Set([...selected, ...visible])])}
               >
                 {tr('Alle Treffer wählen')}
-              </button>
-              <button disabled={!selected.length} onClick={() => update([])}>
+              </ActionButton>
+              <ActionButton
+                why={'selection'}
+                disabled={!selected.length}
+                onClick={() => update([])}
+              >
                 {tr('Auswahl leeren')}
-              </button>
+              </ActionButton>
             </div>
             <div className="peer-choices">
               {visible.map((name) => (
@@ -309,13 +315,14 @@ export function PeerBoard() {
               <small>
                 {selected.length} {tr('von')} {candidates.length} {tr('Varianten ausgewählt')}
               </small>
-              <button
+              <ActionButton
+                why={!selected.length ? 'selection' : 'checked'}
                 className="primary"
                 disabled={!selected.length || checked}
                 onClick={() => show(true)}
               >
                 {tr('Gruppe prüfen')}
-              </button>
+              </ActionButton>
             </div>
           </>
         )}

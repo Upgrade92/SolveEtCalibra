@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -138,8 +139,8 @@ test('English navigation, audit filtering and the print view retain the chosen r
     'Review',
     'Access rights',
     'Audit log',
-  ]) {
-    await button(page, name).click()
+  ] as const) {
+    await navigate(page, name)
     await expect(page.locator('h1')).toHaveText(name)
   }
   await page.locator('.audit input[type=search]').fill('Values changed')

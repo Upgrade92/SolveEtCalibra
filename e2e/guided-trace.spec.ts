@@ -241,12 +241,12 @@ test('UX.04 · accessible navigation, impact and stop state', async ({ page }) =
   const background = await next(page).evaluateHandle((el) => {
     let first = ''
     const observer = new MutationObserver(() => {
-      if (!el.hasAttribute('disabled')) {
+      if (!el.matches(':disabled,[aria-disabled="true"]')) {
         first = getComputedStyle(el).backgroundColor
         observer.disconnect()
       }
     })
-    observer.observe(el, { attributes: true, attributeFilter: ['disabled'] })
+    observer.observe(el, { attributes: true, attributeFilter: ['disabled', 'aria-disabled'] })
     return () => first
   })
   await button(page, 'Check return.cdfx').press('Enter')

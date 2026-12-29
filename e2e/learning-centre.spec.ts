@@ -108,7 +108,8 @@ for (const ep of episodes) {
           return [
             track?.language,
             track?.cues?.length,
-            ...Array.from(track?.activeCues ?? [], (c) => (c as VTTCue).text),
+            // Compare the browser's decoded caption. The download below checks the exact encoded WebVTT.
+            ...Array.from(track?.activeCues ?? [], (c) => (c as VTTCue).getCueAsHTML().textContent),
           ]
         })
       await expect.poll(captions).toEqual(['en', ep.chapters.length, last.en.instruction])

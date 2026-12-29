@@ -51,7 +51,7 @@ export const guides: Record<string, Guide> = {
       21: ['Save the revision', 'Save the change on the target branch. Winter remains unchanged.'],
       25: [
         'Open the source branch',
-        'Open Variants and check that Winter is the source for the three-way merge.',
+        'Open Variants → Branch & merge and check that Winter is the source.',
       ],
       29: [
         'Identify the conflict',
@@ -78,7 +78,10 @@ export const guides: Record<string, Guide> = {
         'Understand the roles',
         'Select Calibration Engineer. All roles in this example are simulated locally.',
       ],
-      5: ['Open the review', 'Open Review for Basis and inspect the CB Warning.'],
+      5: [
+        'Open the review',
+        'Open Review & release → Review and inspect the CB Warning for Basis.',
+      ],
       10: [
         'Check the release block',
         'A review is pending. The engineer cannot release the revision.',

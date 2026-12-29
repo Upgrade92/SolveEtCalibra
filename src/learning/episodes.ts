@@ -113,9 +113,9 @@ export const episodes = [
       [
         'compare',
         'Compare two variants',
-        'Open Comparison. Check that Basis and Winter both use ECM_01.',
+        'Open Variants → Comparison. Check that Basis and Winter both use ECM_01.',
         'Varianten vergleichen',
-        'Öffne Vergleich. Prüfe, dass Basis und Winter beide ECM_01 nutzen.',
+        'Öffne Varianten → Vergleich. Prüfe, dass Basis und Winter beide ECM_01 nutzen.',
       ],
       [
         'delta',
@@ -289,9 +289,9 @@ export const episodes = [
       [
         'review',
         'Open Review',
-        'Inspect the pending change to EgrLimit in Basis.',
+        'Under Review & release, open Review. Inspect EgrLimit in Basis.',
         'Prüfung öffnen',
-        'Prüfe die offene Änderung von EgrLimit in Basis.',
+        'Öffne Prüfen & Freigeben → Prüfung. Prüfe EgrLimit in Basis.',
       ],
       [
         'blocked',
@@ -310,9 +310,9 @@ export const episodes = [
       [
         'reason',
         'Record the review',
-        'Document what you checked before confirming the review.',
+        'Record the result. A rejection requires a reason and blocks this revision.',
         'Prüfung dokumentieren',
-        'Beschreibe vor der Bestätigung, was du geprüft hast.',
+        'Dokumentiere das Ergebnis. Eine Ablehnung braucht eine Begründung und sperrt diese Revision.',
       ],
       [
         'confirm',

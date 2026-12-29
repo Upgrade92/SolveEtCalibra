@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import {
   ArrowLeft,
@@ -284,23 +285,25 @@ function Lesson({
             {t.guide}
           </h2>
           <div className="lc-pager">
-            <button
+            <ActionButton
+              why="firstStep"
               aria-label={t.prev}
               disabled={chapter === 0}
               onClick={() => select(chapter - 1, true)}
             >
               <ArrowLeft />
-            </button>
+            </ActionButton>
             <span>
               {chapter + 1} / {episode.chapters.length}
             </span>
-            <button
+            <ActionButton
+              why="lastStep"
               aria-label={t.next}
               disabled={chapter === episode.chapters.length - 1}
               onClick={() => select(chapter + 1, true)}
             >
               <ArrowRight />
-            </button>
+            </ActionButton>
           </div>
         </div>
         <div className="lc-note" role="status" aria-atomic="true">
@@ -434,7 +437,7 @@ export default function LearningCentre() {
           ))}
         </div>
       </section>
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

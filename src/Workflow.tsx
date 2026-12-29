@@ -1,3 +1,5 @@
+import type { Hint } from './i18n/hints'
+import { ActionButton } from './ActionButton'
 import { useI18n } from './i18n'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import {
@@ -284,7 +286,18 @@ function Merger() {
                 </button>
               )}
               <Note value={note} change={setNote} />
-              <button
+              <ActionButton
+                why={
+                  busy
+                    ? 'busy'
+                    : user !== 'pilot' && !(user === 'admin' && !result.total)
+                      ? result.total
+                        ? 'conflictRole'
+                        : 'role'
+                      : Object.keys(choices).length !== result.total
+                        ? 'merge'
+                        : 'note'
+                }
                 className="primary"
                 disabled={
                   busy ||
@@ -295,7 +308,7 @@ function Merger() {
                 onClick={() => commit({ kind: 'merge', v, other, choices }, note)}
               >
                 {tr('Zusammenführen')}
-              </button>
+              </ActionButton>
             </>
           )}
         </>
@@ -378,18 +391,19 @@ function Permissions({ grants }: { grants: Replies['permissions'] }) {
       />
       <Keys title={parameters()} source="all" selected={keys} set={setKeys} />
       <Note value={note} change={setNote} />
-      <button
+      <ActionButton
+        why={busy ? 'busy' : user !== 'admin' ? 'admin' : 'note'}
         className="primary"
         disabled={busy || user !== 'admin' || !note.trim()}
         onClick={() => commit({ kind: 'grant', keys, groups }, note)}
       >
         {tr('Rechte speichern')}
-      </button>
+      </ActionButton>
     </>
   )
 }
 export function Workflow({ page }: { page: Page }) {
-  const { tr, roles, named, parameters } = useI18n()
+  const { tr, roles, named, parameters, stamp } = useI18n()
 
   const {
     v,
@@ -400,6 +414,8 @@ export function Workflow({ page }: { page: Page }) {
     variants: byName,
     hash,
     benchBlocked,
+    go,
+    rejection,
     pending: requiresReview,
     approved,
     released,
@@ -413,10 +429,11 @@ export function Workflow({ page }: { page: Page }) {
     [keys, setKeys] = useState<string[]>([]),
     [name, setName] = useState(projectName)
   const sup = user === 'admin' || user === 'pilot',
-    pending = requiresReview && !approved
-  const button = (text: string, cmd: Command, allow = true) => (
-    <button
-      className="primary"
+    pending = requiresReview && !approved && !rejection
+  const button = (text: string, cmd: Command, allow = true, why: Hint = 'role') => (
+    <ActionButton
+      why={busy ? 'busy' : !allow ? why : 'note'}
+      className={cmd.kind === 'reject' ? 'reject' : 'primary'}
       disabled={busy || !allow || !note.trim()}
       onClick={async () => {
         if (await commit(cmd, note)) {
@@ -426,7 +443,7 @@ export function Workflow({ page }: { page: Page }) {
       }}
     >
       {text}
-    </button>
+    </ActionButton>
   )
   const reason = <Note value={note} change={setNote} />
   const form = (title: string, body: ReactNode) => (
@@ -484,7 +501,12 @@ export function Workflow({ page }: { page: Page }) {
             </p>
             {input(tr('Variantenname'))}
             {reason}
-            {button(tr('Variante anlegen'), { kind: 'branch', v, id }, sup && !!id)}
+            {button(
+              tr('Variante anlegen'),
+              { kind: 'branch', v, id },
+              sup && !!id,
+              sup ? 'identifier' : 'role',
+            )}
           </>,
         )}
       </>
@@ -504,6 +526,24 @@ export function Workflow({ page }: { page: Page }) {
             <Check />
             {tr('Stand freigegeben')}
           </div>
+        ) : rejection ? (
+          <>
+            <div className="review-rejected" role="status">
+              <strong>{tr('Review abgelehnt')}</strong>
+              <small>
+                {tr('Abgelehnt am')} {stamp(rejection.at)} · {roles.authority} ·{' '}
+                <code>{short(rejection.hash)}</code>
+              </small>
+              <blockquote>{rejection.note}</blockquote>
+              {tr(
+                'Diese Revision wurde abgelehnt. Bitte eine Korrektur zur erneuten Prüfung einreichen.',
+              )}
+            </div>
+            <button onClick={() => go('Kalibrierdaten')}>{tr('Korrektur bearbeiten')}</button>
+            <ActionButton why="rejected" disabled>
+              {tr('Stand freigeben')}
+            </ActionButton>
+          </>
         ) : (
           <>
             {pending ? (
@@ -523,12 +563,36 @@ export function Workflow({ page }: { page: Page }) {
               )}
             </p>
             {reason}
-            {pending &&
-              button(tr('Review bestätigen'), { kind: 'approve', v }, user === 'authority')}
+            {pending && (
+              <>
+                {user === 'authority' && (
+                  <small>
+                    {tr(
+                      'Die Ablehnung sperrt diese Revision in allen Varianten. Eine Änderung erfordert ein neues Review.',
+                    )}
+                  </small>
+                )}
+                <div className="review-decisions">
+                  {button(
+                    tr('Review bestätigen'),
+                    { kind: 'approve', v },
+                    user === 'authority',
+                    'authority',
+                  )}
+                  {button(
+                    tr('Review ablehnen'),
+                    { kind: 'reject', v },
+                    user === 'authority',
+                    'authority',
+                  )}
+                </div>
+              </>
+            )}
             {button(
               tr('Stand freigeben'),
               { kind: 'release', v },
               user === 'pilot' && !pending && !findingCount && !benchBlocked,
+              pending ? 'review' : findingCount ? 'findings' : benchBlocked ? 'bench' : 'pilot',
             )}
           </>
         )}
@@ -555,6 +619,7 @@ export function Workflow({ page }: { page: Page }) {
               named('Auf {name} anwenden', v),
               { kind: 'use', v, id, version },
               user !== 'authority',
+              'grant',
             )}
           </div>
         ))}
@@ -572,6 +637,7 @@ export function Workflow({ page }: { page: Page }) {
           tr('Version speichern'),
           { kind: 'capture', v, id, keys },
           sup && !!id && !!keys.length,
+          !sup ? 'role' : !id ? 'identifier' : 'select',
         )}
       </>,
     )
@@ -610,6 +676,7 @@ export function Workflow({ page }: { page: Page }) {
           tr('Projekt umbenennen'),
           { kind: 'rename', name },
           user === 'admin' && name !== projectName,
+          user === 'admin' ? 'name' : 'admin',
         )}
       </>,
     )

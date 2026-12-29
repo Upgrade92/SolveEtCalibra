@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useState } from 'react'
 import { CheckCircle2, CircleAlert, Download, FileUp, ListChecks } from 'lucide-react'
 import { canonical, sha } from './core'
@@ -14,8 +15,10 @@ import { useI18n } from './i18n'
 import { reasons } from './i18n/integration'
 import { save, short, useWorkspace } from './workspace'
 import sample from '../examples/e3/orion-model.json'
-import blocked from '../examples/e3/orion-blocked.json'
-import allowed from '../examples/e3/orion-pass.json'
+import legacyBlocked from '../examples/e3/orion-blocked.json'
+import legacyAllowed from '../examples/e3/orion-pass.json'
+import workshopBlocked from '../examples/e3/workshop-blocked.json'
+import workshopAllowed from '../examples/e3/workshop-pass.json'
 
 function download(name: string, data: unknown) {
   save(name + '.json', new TextEncoder().encode(JSON.stringify(data, null, 2) + '\n'))
@@ -156,13 +159,14 @@ function Activation({ current }: { current: Policy | null }) {
               onChange={(e) => setNote(e.target.value)}
             />
           </label>
-          <button
+          <ActionButton
+            why={busy ? 'busy' : 'note'}
             className="primary"
             disabled={busy || !note.trim()}
             onClick={() => commit({ kind: 'integration', policy }, note)}
           >
             {tr('Modell aktivieren')}
-          </button>
+          </ActionButton>
         </>
       )}
     </div>
@@ -257,6 +261,10 @@ export function IntegrationPanel({
 }) {
   const { tr } = useI18n()
   const { user, variants } = useWorkspace()
+  // Both generations have fixed receipts. Never manufacture evidence for a modified revision.
+  const legacy = variants.Basis?.head === legacyAllowed.units[0]!.revision
+  const allowed = legacy ? legacyAllowed : workshopAllowed
+  const blocked = legacy ? legacyBlocked : workshopBlocked
   function template() {
     if (!policy) return
     const { family, vehicleType, market } = policy.model
@@ -327,10 +335,10 @@ export function IntegrationPanel({
                   'Istbeleg für die gewählten Revisionen laden. Die SHA-256-Werte bezeichnen Softwareartefakte. Die Werkstatt liest keine Fahrzeughardware aus.',
                 )}
               </p>
-              <button disabled={!selection.length} onClick={template}>
+              <ActionButton why={'selection'} disabled={!selection.length} onClick={template}>
                 <Download />
                 {tr('Istvorlage für Auswahl')}
-              </button>
+              </ActionButton>
               <LocalFile
                 title={tr('Istbeleg laden')}
                 read={async (value) => observationsSchema.parse(value)}

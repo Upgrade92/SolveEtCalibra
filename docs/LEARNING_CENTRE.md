@@ -33,6 +33,8 @@ Bei fehlendem Netz, gesperrtem Speicher oder fehlender VP9-Unterstützung bleibt
 
 Die [vier früheren Kurzvideos](https://upgrade92.github.io/SolveEtCalibra/?film=01&lang=de) mit deutscher Oberfläche und 50 zweisprachigen Kapiteln bleiben erreichbar. Alle Übungen verwenden synthetische Daten. Der lokale Rollenwechsel bestätigt keine Identität, die Archivprüfung erteilt keine Freigabe und das Manifest belegt keine Hardwarekompatibilität.
 
+Für die Gegenprobe zu Folge 04 lege über **Projekte → Orion GT als Beispiel anlegen** ein neues Projekt an. Wähle **Prüfen & Freigeben → Prüfung**. Eine begründete Ablehnung der Prüfstelle sperrt den aktuellen Stand. Folge 04 selbst zeigt den Weg zur Freigabe. [Ablauf der Gegenprobe](WORKSPACE.md#ein-review-ablehnen)
+
 ## English quick start
 
 [Choose an episode](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en) or [jump to the withdrawal of BENCH-02](https://upgrade92.github.io/SolveEtCalibra/?learn=05&chapter=withdrawal&lang=en). Compare vehicles A, B and C. Follow C back to the order and check the original decision. Only B and C require another review.

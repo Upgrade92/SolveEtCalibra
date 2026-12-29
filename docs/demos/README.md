@@ -26,6 +26,8 @@ Die WebM-Dateien enthalten das englische Bild mit Lesetext. Die [Zeitachse](../.
 | [Prüfung und SUMS-Audit](demo-03-sums-freigabe.webm) | 56 s | Der Engineer kann weder bestätigen noch freigeben. Getrennte Einträge belegen die simulierten Entscheidungen von Prüfstelle und Pilot. |
 | [Projektkopie und Wiederherstellung](demo-04-multi-projekt-recovery.webm) | 55 s | Zwei Tabs zeigen 819 und 824 rpm. Nach simuliertem Schaden erhält die Sicherung einen neuen Speicherort. Der erneute Export ist bytegleich, die defekte Stammdatei unverändert. |
 
+Alle zehn Aufnahmen zeigen die aktualisierte Werkstatt vom 29.12.2026. **Calibration & Variants** führt über die Gruppe **Variants** in den Vergleich. In **Review & Release** sind die beiden Entscheidungen der Prüfstelle sichtbar. Die Aufnahme folgt der Bestätigung. Der [Ablehnungsfall](../WORKSPACE.md#ein-review-ablehnen) kann separat im eigenen Orion-GT-Beispiel ausprobiert werden.
+
 ## Aufnahme
 
 Node.js 24 und npm wie für die Anwendung. Zusätzlich werden Chromium über Playwright, FFmpeg mit libass und libvpx-vp9, ffprobe und die Schrift DejaVu Sans benötigt. Beispiel für Debian oder Ubuntu aus dem Stammverzeichnis des Repositorys mit vorhandenen Systemabhängigkeiten oder mit Installationsrechten.

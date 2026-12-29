@@ -120,9 +120,9 @@ Diese optionale Auswertung ist ein Lesevorgang. Sie verändert weder die Stichpr
 
 **Vorbedingung** Regulierte Schlüssel tragen ein Schema-Kennzeichen oder entsprechende Attribute. Auch das Hinzufügen und Entfernen der Kennzeichnung ist prüfpflichtig.
 
-**Nachbedingung** Für regulierte Änderungen enthält dasselbe unveränderliche Ereignis eine CB Warning. Ein Nachfolger erbt offene Pflichten bis zu einer Freigabe. Ein neuer Hash verlangt dann erneut eine Entscheidung. Nur die Authority darf für den konkreten Hash genehmigen. Nur der Pilot darf nach INV-06 und erfüllter Prüfpflicht freigeben. Ein Fahrzeug bündelt ausschließlich freigegebene Hashes verschiedener xCUs. Warnungen bleiben nach Freigabe erhalten.
+**Nachbedingung** Für regulierte Änderungen enthält dasselbe unveränderliche Ereignis eine CB Warning. Ein Nachfolger erbt offene Pflichten bis zu einer Freigabe. Ein neuer Hash verlangt dann erneut eine Entscheidung. Nur die Prüfstelle darf für den konkreten Hash bestätigen oder ablehnen. Die Entscheidung erfordert eine offene Prüfpflicht und eine Begründung von höchstens 2000 Zeichen mit Inhalt nach dem Trimmen. Einmal entschieden, ist keine zweite Entscheidung für denselben Hash zulässig. Die Ablehnung verweist auf den geprüften Hash und lässt ihn unverändert. Alle Varianten auf genau diesem Hash bleiben gesperrt. Die erste echte Korrektur hat eine andere Revision mit offener Prüfpflicht. Der abgelehnte Vorgänger bleibt im Journal nachweisbar. Nur der Pilot darf nach INV-06 und erfüllter Prüfpflicht freigeben. Ein Fahrzeug bündelt ausschließlich freigegebene Hashes verschiedener xCUs. Warnungen bleiben nach Freigabe erhalten.
 
-**Fehler** REVIEW_REQUIRED, FORBIDDEN, RELEASED oder VEHICLE. Der Review ist eine interne Prozessregel.
+**Fehler** REVIEW_REQUIRED, REVIEW_REJECTED, COMMENT, FORBIDDEN, RELEASED oder VEHICLE. Der Review ist eine interne Prozessregel.
 
 ## INV-08 · Delta-Auflösung
 

@@ -70,6 +70,7 @@ async function merge(page, take) {
   const click = (name) => take(button(page, name), () => button(page, name).click())
   await expect(role(page)).toHaveValue('pilot')
   const idle = page.locator('.diff-row').filter({ hasText: 'IdleSpeed' })
+  await button(page, 'Varianten').click()
   await take(button(page, 'Vergleich'), async () => {
     await button(page, 'Vergleich').click()
     await expect(field(page, 'Variante A')).toHaveValue('Basis')
@@ -77,6 +78,7 @@ async function merge(page, take) {
     await expect(idle).toContainText('+100 rpm')
   })
   await take(idle)
+  await button(page, 'Kalibrieren').click()
   await click('Kalibrierdaten')
   await expect(raw(page)).toHaveValue('800')
   await take(raw(page), () => raw(page).fill('820'))
@@ -86,7 +88,8 @@ async function merge(page, take) {
     await button(page, 'Änderung speichern').click()
     await expect(page.getByText(reason).first()).toBeVisible()
   })
-  await click('Varianten')
+  await button(page, 'Varianten').click()
+  await click('Verzweigen & zusammenführen')
   await expect(page.getByRole('combobox', { name: 'Quellvariante' })).toHaveValue('Winter')
   const choice = page.getByLabel(/IdleSpeed · Basis 780/)
   await take(button(page, 'Vergleichen'), async () => {
@@ -102,6 +105,7 @@ async function merge(page, take) {
     await button(page, 'Zusammenführen').click()
     await expect(choice).toHaveCount(0)
   })
+  await button(page, 'Kalibrieren').click()
   await click('Kalibrierdaten')
   await expect(field(page, 'Aktive Variante')).toHaveValue('Basis')
   await expect(raw(page)).toHaveValue('900')
@@ -113,6 +117,7 @@ async function sums(page, take) {
   const review = button(page, 'Review bestätigen')
   const release = button(page, 'Stand freigeben')
   await select('engineer')
+  await button(page, 'Prüfen & Freigeben').click()
   await take(button(page, 'Prüfung'), async () => {
     await button(page, 'Prüfung').click()
     await expect(page.locator('.history').first()).toContainText('EgrLimit')
@@ -137,7 +142,7 @@ async function sums(page, take) {
   const entry = page.locator('.audit details').filter({ hasText: released })
   await take(button(page, 'Audit-Log'), async () => {
     await button(page, 'Audit-Log').click()
-    await expect(page.getByText(/SUMS-Audit/)).toBeVisible()
+    await expect(page.getByRole('heading', { name: /SUMS-Audit/ })).toBeVisible()
     await expect(page.locator('.audit details').filter({ hasText: approved })).toContainText(
       'Type Approval Authority',
     )

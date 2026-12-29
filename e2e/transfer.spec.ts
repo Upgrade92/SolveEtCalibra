@@ -1,3 +1,4 @@
+import { navigate } from './navigation'
 import { test, expect, type Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -90,12 +91,12 @@ test('query, sort, filter and pagination preserve the correct parameter after a 
 test('review findings and history are accessible beyond the first page', async ({ page }) => {
   await page.goto('./?view=editor')
   await source(page, 1500)
-  await button(page, 'Prüfung').click()
+  await navigate(page, 'Prüfung')
   await expect(page.getByText(/1500 Parameter · 1500 Befunde/)).toBeVisible()
   expect(await page.getByText('MISSING', { exact: true }).count()).toBeLessThanOrEqual(50)
   await button(page, 'Weitere Befunde').click()
   await expect(page.getByText('T[50]', { exact: true })).toBeVisible()
-  await button(page, 'Audit-Log').click()
+  await navigate(page, 'Audit-Log')
   await page.getByText('Schema angelegt · Neu', { exact: true }).click()
   await expect(page.getByText(/"software": "Load"/)).toBeVisible()
 })
@@ -146,14 +147,14 @@ test('on-demand permissions and component selection keep the assigned keys', asy
   await expect(page.getByRole('status')).toBeVisible()
   await expect(checkbox('FanStart')).toBeChecked()
   await expect(checkbox('BoostTarget')).toBeChecked()
-  await button(page, 'Komponenten').click()
+  await navigate(page, 'Komponenten')
   await page.getByLabel('Komponentenname').fill('Luefter')
   await checkbox('FanStart').check()
   await page.getByLabel('Kommentar').fill('Lüfterbaustein')
   await button(page, 'Version speichern').click()
   await expect(page.getByRole('heading', { name: 'Luefter · v1' })).toBeVisible()
   await page.getByLabel('Rolle').selectOption('engineer')
-  await button(page, 'Kalibrierdaten').click()
+  await navigate(page, 'Kalibrierdaten')
   await page.getByLabel('Parameter suchen').fill('FanStart')
   await expect(page.locator('.detail code').first()).toHaveText('FanStart')
   await expect(page.getByLabel('Rohwert', { exact: true })).toBeEnabled()
@@ -170,7 +171,7 @@ test('audit print loads evidence for the entire filtered selection then restores
     }
   })
   await page.goto('./?view=editor')
-  await button(page, 'Audit-Log').click()
+  await navigate(page, 'Audit-Log')
   await page.getByLabel('Historie durchsuchen').fill('Schema angelegt')
   await expect(page.locator('.audit details')).toHaveCount(2)
   await button(page, 'Druck / PDF').click()

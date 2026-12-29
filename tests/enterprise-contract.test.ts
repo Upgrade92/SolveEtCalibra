@@ -15,7 +15,20 @@ import observed from '../examples/e3/orion-pass.json'
 // Regenerate rather than trusting example checksums from the interface document.
 async function orion() {
   const at = '2026-03-01T10:00:00.000Z'
-  let p = await demo()
+  // The contract replays the original published project and receipt bytes.
+  let p = await apply(
+    await demo(false),
+    {
+      kind: 'template',
+      v: 'Winter',
+      id: 'Kaltstart',
+      scope: 'xcu',
+      keys: ['IdleSpeed', 'StartSpeed'],
+    },
+    'pilot',
+    'Leerlauf und Startdrehzahl für den Kaltstart',
+    '2026-01-19T09:30:00.000Z',
+  )
   p = await apply(p, { kind: 'approve', v: 'Basis' }, 'authority', 'Review', at)
   p = await apply(p, { kind: 'release', v: 'Basis' }, 'pilot', 'Release', at)
   p = await apply(

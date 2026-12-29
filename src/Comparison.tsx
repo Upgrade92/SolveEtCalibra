@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n, type Message } from './i18n'
 import { useState } from 'react'
 import { ArrowLeftRight, Download, Search, ShieldCheck } from 'lucide-react'
@@ -319,10 +320,15 @@ function Pair() {
               }}
             />
           </div>
-          <button className="primary" onClick={download} disabled={!result?.total || saving}>
+          <ActionButton
+            why={saving ? 'busy' : 'empty'}
+            className="primary"
+            onClick={download}
+            disabled={!result?.total || saving}
+          >
             <Download />
             {tr('Vergleich als CSV')}
-          </button>
+          </ActionButton>
         </div>
         <div className="diff-filters" aria-label={tr('Vergleich filtern')}>
           {(Object.keys(filters) as DiffFilter[]).map((k) => (

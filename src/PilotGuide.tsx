@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -139,14 +140,15 @@ function Overview({
             />
           </label>
           <small>{t.codeHelp}</small>
-          <button
+          <ActionButton
+            why={'trial'}
             className="primary"
             disabled={!trialCode.safeParse(trial).success}
             onClick={() => start({ deckSha256, team, trial, entries: [], openedAt: Date.now() })}
           >
             {t.start}
             <ArrowRight />
-          </button>
+          </ActionButton>
         </section>
       </div>
       <section className="card pt-review">
@@ -399,13 +401,15 @@ function Form({ t, run, record }: { t: PilotCopy; run: Run; record: (row: Entry)
         <small>{t.effortNote}</small>
       </details>
       {invalid && <p role="alert">{t.invalid}</p>}
-      <button
+      <ActionButton
+        why="decision"
+        type="submit"
         className="primary"
         disabled={!choice || (!abort && (!stand || !scope.length)) || (choice !== 'accept' && !why)}
       >
         {abort ? t.recordAbort : t.recordDecision}
         <ArrowRight />
-      </button>
+      </ActionButton>
     </form>
   )
 }
@@ -562,7 +566,7 @@ export default function PilotGuide() {
           <a href={linkTo('./?contract=e7&kit=1')}>{tr('Qualifizierungsvorlagen')}</a>
         </div>
       )}
-      <SourceLinks contract={false} />
+      <SourceLinks />
     </main>
   )
 }

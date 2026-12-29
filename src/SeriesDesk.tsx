@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useState } from 'react'
 import { Download, Layers, ShieldCheck } from 'lucide-react'
 import { useI18n } from './i18n'
@@ -151,7 +152,8 @@ function RuleEditor({
           </small>
         )}
         <Note value={note} change={setNote} />
-        <button
+        <ActionButton
+          why={busy ? 'busy' : !note.trim() ? 'note' : 'rule'}
           className="primary"
           disabled={
             busy ||
@@ -193,7 +195,7 @@ function RuleEditor({
         >
           <ShieldCheck />
           {tr('Regel aktivieren')}
-        </button>
+        </ActionButton>
       </div>
     </details>
   )
@@ -370,7 +372,18 @@ function Preview({ active }: { active: SeriesVersion }) {
                     <Note value={note} change={setNote} />
                   </>
                 )}
-                <button
+                <ActionButton
+                  why={
+                    busy
+                      ? 'busy'
+                      : !page.ready
+                        ? 'batch'
+                        : !page.complete
+                          ? 'pages'
+                          : !ok
+                            ? 'confirm'
+                            : 'note'
+                  }
                   className="primary"
                   disabled={!page.ready || !page.complete || !ok || !note.trim() || busy}
                   onClick={() =>
@@ -378,7 +391,7 @@ function Preview({ active }: { active: SeriesVersion }) {
                   }
                 >
                   {tr('Serie gemeinsam buchen')} · {n.changed}
-                </button>
+                </ActionButton>
               </>
             )}
           </section>

@@ -1,3 +1,5 @@
+import { hints as reasons } from './i18n/hints'
+import { ActionButton } from './ActionButton'
 import { useEffect, useState } from 'react'
 import { FileUp, Download } from 'lucide-react'
 import { useI18n } from './i18n'
@@ -5,7 +7,7 @@ import { describe, request, save, useRead, useWorkspace } from './workspace'
 import type { Replies } from './protocol'
 
 export default function PatchPanel({ locked }: { locked: (busy: boolean) => void }) {
-  const { tr, errorText } = useI18n()
+  const { tr, errorText, language } = useI18n()
   const { v, user, tip: expected, busy } = useWorkspace()
   const [file, setFile] = useState<File>(),
     [ids, setIds] = useState(''),
@@ -106,7 +108,14 @@ export default function PatchPanel({ locked }: { locked: (busy: boolean) => void
             </button>
           ))}
       </div>
-      <label className="patch-confirm">
+      <label
+        className="patch-confirm"
+        title={
+          !file || !keys.length
+            ? reasons[!file ? 'file' : 'select'][language === 'de' ? 0 : 1]
+            : undefined
+        }
+      >
         <input
           type="checkbox"
           checked={unsigned}
@@ -139,7 +148,8 @@ export default function PatchPanel({ locked }: { locked: (busy: boolean) => void
       {saved ? (
         <strong className="ok">{saved}</strong>
       ) : (
-        <button
+        <ActionButton
+          why={loading || busy ? 'busy' : !file ? 'file' : !keys.length ? 'select' : 'unsigned'}
           className="primary full"
           disabled={!file || !keys.length || !unsigned || busy || loading}
           onClick={handle}
@@ -150,7 +160,7 @@ export default function PatchPanel({ locked }: { locked: (busy: boolean) => void
             : plan
               ? tr('Geprüfte Kopie speichern')
               : tr('Änderungen prüfen')}
-        </button>
+        </ActionButton>
       )}
     </div>
   )

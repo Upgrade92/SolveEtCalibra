@@ -61,7 +61,7 @@ test('UX.01 · project totals lead to the filtered variants, task scope and jour
   await action(page, 'Arbeitsplatz').click()
   await action(page, /^Offene Aufgaben \d+$/).click()
   await expect(action(page, 'Gesamtes Projekt')).toHaveAttribute('aria-pressed', 'true')
-  await expect(action(page, 'Nicht abgeschlossen')).toHaveAttribute('aria-pressed', 'true')
+  await expect(action(page, /^Nicht abgeschlossen 3$/)).toHaveAttribute('aria-pressed', 'true')
   await action(page, 'Arbeitsplatz').click()
   await action(page, 'Audit-Log öffnen').click()
   await expect(heading(page, 'Audit-Log')).toBeVisible()

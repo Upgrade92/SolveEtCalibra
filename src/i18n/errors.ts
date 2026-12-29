@@ -49,6 +49,8 @@ export const errors: Record<string, Message> = {
   REVISION: 'Der Stand gehört nicht zur ausgewählten Variante.',
   BASE: 'Gemeinsame Basis oder identisches Schema fehlt.',
   CONFLICT: 'Bitte alle Konflikte auflösen.',
+  REVIEW_REJECTED:
+    'Diese Revision wurde abgelehnt. Bitte eine Korrektur zur erneuten Prüfung einreichen.',
   REVIEW_REQUIRED: 'Diese Revision benötigt eine Freigabe der Prüfstelle.',
   OUTLIER: 'Offene Prüfbefunde verhindern die Freigabe.',
   INCOMPLETE: 'Bitte alle fehlenden Werte ergänzen.',

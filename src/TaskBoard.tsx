@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useI18n, type Message } from './i18n'
 import { useEffect, useState } from 'react'
 import {
@@ -139,7 +140,18 @@ function Create({ close }: { close: (id?: string) => void }) {
         <button disabled={busy} onClick={() => close()}>
           {tr('Verwerfen')}
         </button>
-        <button
+        <ActionButton
+          why={
+            busy
+              ? 'busy'
+              : !options?.count
+                ? 'group'
+                : !title.trim()
+                  ? 'title'
+                  : owner === 'engineer' && !options.engineer
+                    ? 'owner'
+                    : 'note'
+          }
           className="primary"
           onClick={submit}
           disabled={
@@ -151,14 +163,14 @@ function Create({ close }: { close: (id?: string) => void }) {
           }
         >
           {tr('Aufgabe anlegen')}
-        </button>
+        </ActionButton>
       </div>
     </section>
   )
 }
 
 type DetailData = Replies['taskDetail']
-function Decision({ data }: { data: DetailData }) {
+function Decision({ data, select }: { data: DetailData; select: (id: string) => void }) {
   const { tr, roles } = useI18n()
 
   const { commit, busy } = useWorkspace()
@@ -171,6 +183,8 @@ function Decision({ data }: { data: DetailData }) {
   const same = t.status === 'escalated'
   const ref = { id: t.id, v: t.v, task: t.hash }
   function submit() {
+    // A status change can reorder the list. Keep the decision attached to the same task.
+    select(t.id)
     if (next === 'assign') return commit({ kind: 'assignTask', ...ref, owner }, note)
     return commit({ kind: 'taskAction', ...ref, action: next }, note)
   }
@@ -217,19 +231,20 @@ function Decision({ data }: { data: DetailData }) {
       </div>
       <p>{tr(hints[next])}</p>
       <Note value={note} change={edit} />
-      <button
+      <ActionButton
+        why={busy ? 'busy' : 'note'}
         className={next === 'cancel' ? 'task-cancel' : 'primary'}
         disabled={busy || !note.trim()}
         onClick={submit}
       >
         {tr(verbs[next])}
         <ArrowRight />
-      </button>
+      </ActionButton>
     </div>
   )
 }
-function Detail({ id }: { id: string }) {
-  const { tr, stamp, roles, named } = useI18n()
+function Detail({ id, select }: { id: string; select: (id: string) => void }) {
+  const { tr, stamp, roles, named, taskTitle, displayNote } = useI18n()
   const { groupName } = useSampleLabels()
 
   const { user, v, switchTo, busy, tip, go } = useWorkspace()
@@ -255,8 +270,10 @@ function Detail({ id }: { id: string }) {
           <Badge status={t.status} />
         </div>
         <div>
-          <h2>{t.title}</h2>
-          <p className="task-description">{data.description}</p>
+          <h2>{taskTitle(t)}</h2>
+          <p className="task-description">
+            {displayNote({ hash: t.created, note: data.description })}
+          </p>
         </div>
         <div className="task-facts">
           <div>
@@ -312,7 +329,7 @@ function Detail({ id }: { id: string }) {
             {named('{name} aktivieren', t.v)}
           </button>
         ) : actions.length ? (
-          <Decision key={JSON.stringify([tip, user, id])} data={data} />
+          <Decision key={JSON.stringify([tip, user, id])} data={data} select={select} />
         ) : !ended ? (
           <p>
             {t.status === 'review'
@@ -343,7 +360,7 @@ function Detail({ id }: { id: string }) {
               </strong>
               <small>{stamp(e.at)}</small>
             </div>
-            {e.action !== 'create' && <p>{e.note}</p>}
+            {e.action !== 'create' && <p>{displayNote(e)}</p>}
             <small>
               {roles[e.user]} {tr('· Stand')} <code title={e.rev}>{short(e.rev)}</code>{' '}
               {tr('· Ereignis')} <code title={e.hash}>{short(e.hash)}</code>
@@ -359,7 +376,7 @@ function Detail({ id }: { id: string }) {
 }
 
 export function Tasks({ projectWide = false, focus }: { projectWide?: boolean; focus?: string }) {
-  const { tr, roles } = useI18n()
+  const { tr, roles, taskTitle } = useI18n()
   const { groupName } = useSampleLabels()
 
   const { v, user, tip, busy, taskLink } = useWorkspace()
@@ -446,16 +463,20 @@ export function Tasks({ projectWide = false, focus }: { projectWide?: boolean; f
               {tr('Bei mir')}
             </button>
           </div>
-          <button className="primary" disabled={!canCreate || busy} onClick={() => begin(true)}>
+          <ActionButton
+            why={busy ? 'busy' : 'role'}
+            className="primary"
+            disabled={!canCreate || busy}
+            onClick={() => begin(true)}
+          >
             <Plus />
             {tr('Neue Aufgabe')}
-          </button>
+          </ActionButton>
         </div>
         <div className="diff-filters">
           {(Object.keys(filters) as (keyof typeof filters)[]).map((k) => (
             <button
               key={k}
-              aria-label={tr(filters[k])}
               aria-pressed={status === k}
               onClick={() => {
                 reset()
@@ -488,7 +509,7 @@ export function Tasks({ projectWide = false, focus }: { projectWide?: boolean; f
                     <code>{t.id}</code>
                     <Badge status={t.status} />
                   </span>
-                  <strong>{t.title}</strong>
+                  <strong>{taskTitle(t)}</strong>
                   <small>
                     {t.v} · {groupName(t.group)} · {roles[t.owner]}
                   </small>
@@ -508,7 +529,7 @@ export function Tasks({ projectWide = false, focus }: { projectWide?: boolean; f
               />
             )}
           </section>
-          <Detail key={JSON.stringify([active.id, tip, user, v])} id={active.id} />
+          <Detail key={JSON.stringify([active.id, tip, user, v])} id={active.id} select={pick} />
         </div>
       ) : (
         <section className="card task-empty">

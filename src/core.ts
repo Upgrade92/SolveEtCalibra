@@ -113,6 +113,7 @@ const command = z.discriminatedUnion('kind', [
       .optional(),
   }),
   z.strictObject({ kind: z.literal('approve'), v: id }),
+  z.strictObject({ kind: z.literal('reject'), v: id }),
   z.strictObject({ kind: z.literal('release'), v: id }),
   z.strictObject({ kind: z.literal('integration'), policy: policySchema }),
   z.strictObject({
@@ -162,6 +163,7 @@ export interface Project {
   variants: Record<string, Variant>
   revs: Record<string, Revision>
   grants: { keys: string[]; groups: string[] }
+  rejections?: Record<string, Pick<Event, 'hash' | 'note' | 'at'>>
   approved: string[]
   released: string[]
   tasks: Record<string, Task>
@@ -669,17 +671,20 @@ async function execute(
       break
     }
     case 'approve':
+    case 'reject':
       check(user === 'authority', 'FORBIDDEN')
+      check(!p.rejections?.[current!.hash], 'REVIEW_REJECTED')
       check(
         current!.pending &&
           !p.approved.includes(current!.hash) &&
           !p.released.includes(current!.hash),
         'REVIEW_REQUIRED',
       )
-      q.approved = [...p.approved, current!.hash]
+      if (cmd.kind === 'approve') q.approved = [...p.approved, current!.hash]
       break
     case 'release': {
       check(user === 'pilot', 'FORBIDDEN')
+      check(!p.rejections?.[current!.hash], 'REVIEW_REJECTED')
       check(benchAllows(p, cmd.v, at.slice(0, 10)), 'BENCH_REQUIRED')
       check(!p.released.includes(current!.hash), 'RELEASED')
       const flags = Object.values(inspect(p, cmd.v).findings)
@@ -808,6 +813,10 @@ async function execute(
   const body = { prev: tip(p), parent, at, user, note: note.trim(), cmd, warning, changes }
   const hash = await sha(canonical(body))
   q.log = [...p.log, { ...body, hash }]
+  if (cmd.kind === 'reject') {
+    // All branches at this exact revision share the decision. A new revision inherits the review duty.
+    q.rejections = { ...p.rejections, [current!.hash]: { hash, at, note: body.note } }
+  }
   if (cmd.kind === 'benchPolicy' || cmd.kind === 'benchReport' || cmd.kind === 'revokeBench') {
     q.bench = await register(p, cmd, user, at.slice(0, 10), hash)
   }
@@ -843,7 +852,17 @@ async function execute(
     return next
   }
   if (nextTask) {
-    q.tasks = { ...p.tasks, [nextTask.id]: { ...nextTask, hash, user, at, note: body.note } }
+    q.tasks = {
+      ...p.tasks,
+      [nextTask.id]: {
+        ...nextTask,
+        created: p.tasks[nextTask.id]?.created ?? hash,
+        hash,
+        user,
+        at,
+        note: body.note,
+      },
+    }
   }
   if (cmd.kind === 'template') {
     const { id, v, scope, keys } = cmd,

@@ -1,6 +1,8 @@
 # P4.20 · Integrationsregeln
 
-[Versuch starten](../README.md) · [Sollmodell](../examples/e3/orion-model.json) · [Sperrfall](../examples/e3/orion-blocked.json) · [Positivfall](../examples/e3/orion-pass.json)
+[Versuch starten](../README.md) · [Sollmodell](../examples/e3/orion-model.json) · [Sperrfall](../examples/e3/workshop-blocked.json) · [Positivfall](../examples/e3/workshop-pass.json)
+
+Die verlinkten Istbelege gehören zum aktuellen Orion GT. Die [ältere zulässige Kombination](../examples/e3/orion-pass.json) und der [ältere Sperrfall](../examples/e3/orion-blocked.json) bleiben für unveränderte Altprojekte und die veröffentlichten Vertragsbeispiele erhalten. Im Fahrzeugwerkzeug stehen die Dateien im Abschnitt **Synthetische Beispieldateien für Orion GT**. Die Auswahl der Beispielgeneration richtet sich nach dem Stand von **Basis**. Keine Datei wird beim Laden auf einen geänderten Hash umgeschrieben. Ein fremder Stand führt zur Sperre `@REVISION`.
 
 ## Was die Entscheidung aussagt
 

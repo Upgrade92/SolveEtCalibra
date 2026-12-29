@@ -1,3 +1,4 @@
+import { ActionButton } from './ActionButton'
 import { useEffect, useState } from 'react'
 import { ArrowRight, FileArchive, Fingerprint } from 'lucide-react'
 import { createPilotArchive } from '../contracts/e8/pilot-archive'
@@ -48,20 +49,22 @@ export function ArchiveExport({ bytes, blocked }: { bytes: Uint8Array; blocked: 
       </div>
       <p>{transfer === null ? t.exportError : blocked ? t.stopExport : t.send}</p>
       <div className="kit-actions">
-        <button
+        <ActionButton
+          why={'evidence'}
           disabled={!transfer}
           onClick={() => transfer && save(file + '.json', transfer.archive)}
         >
           <FileArchive />
           {t.save}
-        </button>
-        <button
+        </ActionButton>
+        <ActionButton
+          why={'evidence'}
           disabled={!transfer}
           onClick={() => transfer && save(file + '.sha256', transfer.receipt)}
         >
           <Fingerprint />
           {t.saveReceipt}
-        </button>
+        </ActionButton>
       </div>
     </section>
   )
