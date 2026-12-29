@@ -1,6 +1,12 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  STD_LAYOUT:
+    'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.',
+  STD_AXIS:
+    'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.',
+  PATCH_AXIS:
+    'Die eingebetteten Achsen der Patch-Kopie passen nicht zum freigegebenen Stand. Original und Achsenauswahl prüfen.',
   A2L_LIMIT: 'Zu viele oder zu große A2L-Quellen. Grenzen für Größe, Anzahl und Tiefe prüfen.',
   A2L_PATH: 'Nur eindeutige relative Pfade innerhalb des gewählten Dateisatzes sind zulässig.',
   A2L_DUPLICATE: 'Dateiname mehrfach vergeben. Groß- und Kleinschreibung prüfen.',
@@ -16,8 +22,7 @@ export const errors: Record<string, Message> = {
   CDF: 'Die Datei entspricht nicht dem unveränderten CDFX-Profil 1.',
   CDF_META: 'Der Import würde vorhandene Kennzeichnungen oder Attribute entfernen.',
   CDF_SCOPE: 'CDFX-Profil 1 benötigt dieselbe xCU, dieselbe A2L und unterstützte Dimensionen.',
-  CDF_AXIS:
-    'Die gemeinsame Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
+  CDF_AXIS: 'Die Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
   VERBAL: 'Kein eindeutiger Rohwert. Bitte direkt eingeben.',
   PATCH_RELEASE: 'Für eine Patch-Kopie muss der Kalibrierpilot einen freigegebenen Stand wählen.',
   PATCH_SCOPE: 'Signaturabdeckung ungeklärt. Es wird keine Kopie erstellt.',

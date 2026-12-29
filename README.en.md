@@ -183,6 +183,14 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Try embedded axes
+
+In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Embedded axes · STD_AXIS → 1 · Check structure** and add `DirectMap` as a new variant with a comment. Open **Import** again. The empty sample offers **2 · Check values**. Confirm the eleven entries with a comment.
+
+Select the 300 Nm cell, `Torque[4]`, at 1,500 rpm and 30 °C. Change the raw value of `Torque.X[1]` from 150 to 165. The middle column now applies at 1,650 rpm. The torque value stays at 300 Nm. CDFX carries the axis values inside the map. A patch that would leave the embedded axes inconsistent with the released revision is blocked.
+
+This profile accepts direct curves and maps with fixed point counts declared by `FIX_NO_AXIS_PTS_X` or `FIX_NO_AXIS_PTS_Y`. In-memory counters, pointers and implicit padding remain outside the supported profile. The [examples](examples/a2l-std) are synthetic. Read the [storage plan and patch exercise in German](docs/A2L_STD_AXIS.md) or the [pilot roadmap](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten).
+
 ## Load a multi-file A2L
 
 Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Multiple A2L files · /include → Preview four sample files**. Expect **11 parameters** in module `ECU`. Expand **Sources and checksums (4)** to trace each include and check the SHA-256 digests. Close the preview to leave the project unchanged.

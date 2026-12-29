@@ -3,6 +3,7 @@
 /examples/e6/orion-responses.json text eol=lf
 /examples/a2l/*.a2l text eol=lf
 /examples/a2l/*.inc text eol=lf
+/examples/a2l-std/* text eol=lf
 /examples/e4/bench.a2l text eol=lf
 /examples/e4/values.hex text eol=lf
 /examples/e7/*.cdfx text eol=lf

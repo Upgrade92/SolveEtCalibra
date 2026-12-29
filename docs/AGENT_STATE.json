@@ -95,15 +95,18 @@
     "UX.04",
     "UX.05",
     "UX.05a",
-    "A2L.01"
+    "A2L.01",
+    "A2L.02"
   ],
-  "next_task": "A2L.02 tests/a2l-std-axis.test.ts",
+  "next_task": "A2L.03 tests/a2l-bit-mask.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
     "UX.04 docs/GUIDED_TRACE.md — Native Gegenprobe der Schrittwechsel und Belegdialoge im Einsatzumfeld",
     "UX.05 docs/LEARNING_CENTRE.md — Native Screenreader und Untertitelsteuerung in den Zielbrowsern prüfen",
-    "A2L.01 und E7.1 docs/A2L_INCLUDES.md — Dateisätze mit freigegebenem Korpus in einer benannten Version von INCA oder CANape gegenlesen. #include bleibt ohne Lieferantenprofil gesperrt."
+    "A2L.01 und E7.1 docs/A2L_INCLUDES.md — Dateisätze mit freigegebenem Korpus in einer benannten Version von INCA oder CANape gegenlesen. #include bleibt ohne Lieferantenprofil gesperrt.",
+    "A2L.02 und E7.1 docs/A2L_STD_AXIS.md — Feste direkte Achsen durch ein zweites Verfahren anhand freigegebener Originale und tatsächlicher Rücklesewerte in INCA oder CANape prüfen.",
+    "docs/PRODUCT_ROADMAP.md — Kompatibilitätsbericht für mindestens drei freigegebene Quellen, dynamische Nachweise mit Widerruf, unabhängige Prüfung und portables Übergabepaket. Bezahlter Pilot und Wiederholung beim zweiten Kunden offen."
   ],
   "active_invariants_verified": {
     "INV-01": true,
@@ -115,5 +118,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: resolve local A2L include sets with traceable sources and original downloads"
+  "last_commit_message": "feat: support direct A2L STD_AXIS curves and maps and plan independent customer pilots"
 }

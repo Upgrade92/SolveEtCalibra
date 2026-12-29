@@ -1,4 +1,16 @@
 export const exchangeMessages = {
+  'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.':
+    'Embedded axes require fixed point counts and unambiguous direct fields without gaps. Check FIX_NO_AXIS_PTS and RECORD_LAYOUT.',
+  'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.':
+    'Embedded axes are missing, out of range or not strictly increasing.',
+  'Die eingebetteten Achsen der Patch-Kopie passen nicht zum freigegebenen Stand. Original und Achsenauswahl prüfen.':
+    'The embedded axes in the patched copy do not match the released revision. Check the original and the selected axis points.',
+  'Eingebettete Achse': 'Embedded axis',
+  'Eingebettete Achsen': 'Embedded axes',
+  'Erst die Struktur als neue Variante übernehmen, danach hier die Werte prüfen. Beide Schritte benötigen einen Kommentar.':
+    'Import the structure as a new variant first, then return here to check the values. Both steps require a comment.',
+  '1 · Struktur prüfen': '1 · Check structure',
+  '2 · Werte prüfen': '2 · Check values',
   'Zu viele oder zu große A2L-Quellen. Grenzen für Größe, Anzahl und Tiefe prüfen.':
     'A2L source limit exceeded. Check size, file count and include depth.',
   'Nur eindeutige relative Pfade innerhalb des gewählten Dateisatzes sind zulässig.':
@@ -51,8 +63,8 @@ export const exchangeMessages = {
     'Import would remove existing labels or attributes.',
   'CDFX-Profil 1 benötigt dieselbe xCU, dieselbe A2L und unterstützte Dimensionen.':
     'CDFX profile 1 requires the same xCU, identical A2L and supported dimensions.',
-  'Die gemeinsame Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.':
-    'The shared axis is incomplete, out of range or not strictly increasing.',
+  'Die Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.':
+    'The axis is incomplete, out of range or not strictly increasing.',
   'Kein eindeutiger Rohwert. Bitte direkt eingeben.':
     'No unique raw value. Enter the raw value directly.',
   'Für eine Patch-Kopie muss der Kalibrierpilot einen freigegebenen Stand wählen.':

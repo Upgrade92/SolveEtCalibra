@@ -276,6 +276,14 @@ Zu jedem eingesetzten Textabschnitt bleibt während des Imports ein Verweis auf 
 
 Im Journal akzeptieren `create` und `migrate` weiterhin den einzelnen Quelltext. Alternativ tragen sie das Profil `A2L.01`, das ausgewählte Modul und die Originale samt Pfad und SHA-256 in der Reihenfolge des ersten Besuchs. Die Hauptdatei steht zuerst. Replay rekonstruiert Einbindungen, aktive Parameter und Quellorte aus den Originalen und prüft Reihenfolge und Hashes. Eine Änderung der Herkunft kann auch bei identischem expandiertem Text eine neue Schemarevision begründen. Projektion, A2L-Ausgabe und CDFX verwenden das ausgewählte Modul. Der Download eines Originals folgt der Schemarevision der aktiven Variante.
 
+## A2L.02 · Datensatz mit eigenen Stützstellen
+
+Der [Layoutleser](../src/direct-layout.ts) trennt Speicherpositionen von Stützstellenzahlen. Für `CURVE` und `MAP` mit `STD_AXIS` wird der Datensatz einmal in direkt adressierte Felder zerlegt. Das Feld `FNC_VALUES` liefert den Start der Nutzwerte. Die Achsen erhalten je einen Deskriptor mit Besitzer, Eingangsgröße, Richtung, Skalierung, Byteordnung und relativem Offset. Die Typbreiten verwenden dieselbe Tabelle wie der Einzelwertparser. Jeder aufgelöste Punkt unterliegt der allgemeinen Intervall- und Größenprüfung.
+
+Die [Projektion](../src/projection.ts) ordnet die Punkte demselben Funktionsbereich zu und kann sie im Katalog einzeln anzeigen. Der Schlüssel folgt der Speicherposition. Beim Lesen eines Betriebspunkts werden Zellindex und Stützstellenrichtung getrennt aufgelöst. Die Tabellenansicht nutzt die Einheit des Kennfelds, auch wenn gerade ein Achsenwert ausgewählt ist. Ein geänderter Achsendeskriptor macht die betroffenen Kennfeldzellen bei einer Migration inkompatibel.
+
+Der [CDFX-Export](../src/cdf.ts) schreibt eingebettete Achsen in logischer Reihenfolge am zugehörigen Objekt. Rohwerte und Adressen verbleiben in der Prüfstruktur. Die [Patch-Funktion](../src/patch.ts) vergleicht vor dem Umschreiben die zukünftigen Achsenbytes jedes betroffenen Datensatzes mit den gepackten Stützstellen des gewählten Stands. Die vollständige Gegenprüfung des fertigen Abbilds folgt wie bisher. [Speicherplan und Grenzen](A2L_STD_AXIS.md)
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

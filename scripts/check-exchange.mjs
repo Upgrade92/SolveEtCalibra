@@ -114,6 +114,63 @@ try {
       )
     }
   }
+
+  // This storage plan is fixed independently of the TypeScript layout parser.
+  // X starts at 0xFFF8, Y at 0xFFFE and FNC_VALUES at the next 64 KiB bank.
+  const std = (file) =>
+    readFileSync(new URL('../examples/a2l-std/' + file, import.meta.url), 'utf8')
+  const s = parseA2L(std('torque.a2l'))
+  const axes = [0, 100, 0, 150, 0, 200, 236, 30]
+  const grid = [0, 10, 0, 20, 0, 30, 0, 40, 1, 44, 0, 60]
+  const expected = span(0xfff8, [...axes, ...grid])
+  const cells = [
+    ['Torque.X[0]', 0xfff8, 100],
+    ['Torque.X[1]', 0xfffa, 150],
+    ['Torque.X[2]', 0xfffc, 200],
+    ['Torque.Y[0]', 0xfffe, -20],
+    ['Torque.Y[1]', 0xffff, 30],
+    ['Torque[0]', 0x10000, 10],
+    ['Torque[1]', 0x10002, 20],
+    ['Torque[2]', 0x10004, 30],
+    ['Torque[3]', 0x10006, 40],
+    ['Torque[4]', 0x10008, 300],
+    ['Torque[5]', 0x1000a, 60],
+  ]
+  for (const fmt of ['hex', 's19']) {
+    const source = std('torque.' + fmt)
+    verify(fmt, source, expected)
+    const raw = readImage(s, decode(source, fmt))
+    const result = read('cdfx', await cdfDocument(s, 'ECU', raw, {}))
+    deepStrictEqual(result.address, Object.fromEntries(cells.map(([k, a]) => [k, a])))
+    deepStrictEqual(result.raw, Object.fromEntries(cells.map(([k, , v]) => [k, v])))
+    deepStrictEqual(result.objects, {
+      Torque: {
+        dimensions: [3, 2],
+        unit: 'Nm',
+        values: [
+          [10, 20, 30],
+          [40, 300, 60],
+        ],
+        axes: [
+          [1000, 1500, 2000],
+          [-20, 30],
+        ],
+      },
+    })
+    verify(fmt, encode(s, raw, fmt), expected)
+    const original = std('original.' + fmt)
+    const before = span(0xfff7, [0xab, ...axes, ...grid, 0xcd])
+    verify(fmt, original, before)
+    const next = { ...raw, 'Torque.X[1]': 165, 'Torque[4]': 520 }
+    const copy = patchImage(original, fmt, s, next, ['Torque.X[1]', 'Torque[4]'], true)
+    deepStrictEqual(copy.changed, 3)
+    verify(fmt, copy.text, { ...before, [0xfffb]: 165, [0x10008]: 2, [0x10009]: 8 })
+    console.log(
+      'A2L.02 ' +
+        fmt +
+        ' · 11 addresses, inline CDFX axes, 20 calibration bytes, 3 changed and 19 preserved bytes match',
+    )
+  }
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

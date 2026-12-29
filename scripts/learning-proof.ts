@@ -18,6 +18,8 @@ const inputs: Record<string, string[]> = {
     'src/Comparison.tsx',
     'src/TransferPanel.tsx',
     'src/A2LFiles.tsx',
+    'examples/a2l-std/torque.a2l',
+    'examples/a2l-std/torque.hex',
   ],
   '03': [...orion, 'src/Vehicle.tsx', 'src/vehicleEvidence.ts'],
   '04': [...orion, 'src/App.tsx', 'src/i18n/actions.ts'],

@@ -1,5 +1,6 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
 import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
+import stdExample from '../examples/a2l-std/torque.a2l?raw'
 import { benchAllows, benchStatus } from './bench'
 import { check } from './image'
 import { searchWorkspace, type SearchQuery } from './workspace-search'
@@ -139,14 +140,27 @@ export function projectView(p: Project, v: string, storage: string) {
     if (d) {
       const { key, min, max, type, factor, offset } = d
       // Only a complete, small, numeric curve or map fits the interactive preview.
-      const grid = d.grid
+      // A search for the record name also returns its owned axis points.
+      // Keep table positions in the unfiltered catalogue for keyboard navigation.
+      const maxSide = 6,
+        maxCells = maxSide * maxSide + 2 * maxSide
+      const owner = matching.length <= maxCells ? d.grid?.embedded?.owner : undefined
+      const display = owner ? matching.find((p) => p.grid?.name === owner) : d
+      const grid = display?.grid
+      const hasEmbedded = grid?.axes.some((a) => a.kind === 'STD_AXIS')
       if (
         grid &&
         ['MAP', 'CURVE'].includes(grid.kind) &&
         grid.axes.length === grid.dimensions.length &&
-        grid.dimensions.every((n) => n > 0 && n <= 6) &&
-        matching.length === grid.dimensions.reduce((a, b) => a * b, 1) &&
-        matching.every((m) => m.grid?.name === grid.name && !m.table)
+        grid.dimensions.every((n) => n > 0 && n <= maxSide) &&
+        matching.length <= maxCells &&
+        matching.every(
+          (m) =>
+            (m.grid?.name === grid.name && !m.table) ||
+            (hasEmbedded && m.grid?.embedded?.owner === grid.name),
+        ) &&
+        matching.filter((m) => m.grid?.name === grid.name).length ===
+          grid.dimensions.reduce((a, b) => a * b, 1)
       ) {
         const axes = grid.dimensions.map(() => [] as ReturnType<typeof coordinates>)
         const cells = Array.from(
@@ -154,6 +168,7 @@ export function projectView(p: Project, v: string, storage: string) {
           () => [] as { key: string; value?: number; position: number }[],
         )
         matching.forEach((m, position) => {
+          if (m.grid?.embedded) return
           const coords = coordinates(m, raw)
           coords.forEach((axis, i) => {
             axes[i]![axis.index] = axis
@@ -164,7 +179,7 @@ export function projectView(p: Project, v: string, storage: string) {
             position,
           }
         })
-        data.preview = { name: grid.name, unit: d.unit, axes, cells }
+        data.preview = { name: grid.name, unit: display.unit, axes, cells }
       }
       data.detail = {
         ...row(d),
@@ -177,7 +192,14 @@ export function projectView(p: Project, v: string, storage: string) {
         tabular: !!d.table,
         verbal: d.table?.mode === 'TAB_VERB' || undefined,
         grid: d.grid
-          ? { layout: d.grid.layout, dimensions: d.grid.dimensions, axes: coordinates(d, raw) }
+          ? {
+              layout: d.grid.layout,
+              dimensions: d.grid.dimensions,
+              axes: coordinates(d, raw),
+              ...(d.grid.embedded
+                ? { embedded: { axis: d.grid.embedded.axis, owner: d.grid.embedded.owner } }
+                : {}),
+            }
           : undefined,
         engineer: canWrite(p, 'engineer', d),
         raw: raw[key],
@@ -202,6 +224,9 @@ export function projectView(p: Project, v: string, storage: string) {
         name: s.name,
         version: s.version,
         example: index.example,
+        ...(s.source === stdExample && !s.provenance && !Object.keys(raw).length
+          ? { emptyStdExample: true }
+          : {}),
         ...(s.provenance ? { provenance: s.provenance } : {}),
       },
       variants: Object.fromEntries(

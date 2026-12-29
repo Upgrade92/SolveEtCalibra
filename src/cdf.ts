@@ -3,6 +3,7 @@ import { canonical, sha } from './digest'
 import { check } from './image'
 import {
   invalidAxisPoints,
+  axisValue,
   indices,
   packValue,
   physical,
@@ -62,7 +63,7 @@ function grouped(data: string[], dims: number[]) {
     groups.push('<VG>' + data.slice(i, i + width).join('') + '</VG>')
   return grouped(groups, dims.slice(1))
 }
-function instance(p: Param, data: string[]) {
+function instance(p: Param, data: string[], raw: Raw) {
   const g = p.grid,
     dims = g?.dimensions ?? []
   const category =
@@ -87,7 +88,9 @@ function instance(p: Param, data: string[]) {
           return (
             '<SW-AXIS-CONT><CATEGORY>STD_AXIS</CATEGORY>' +
             unit(a.unit) +
-            values(a.values.map(number).join('')) +
+            values(
+              Array.from({ length: a.count }, (_, i) => number(axisValue(a, i, raw)!)).join(''),
+            ) +
             '</SW-AXIS-CONT>'
           )
         })
@@ -138,7 +141,10 @@ export async function cdfDocument(s: Schema, xcu: string, raw: Raw, metadata: An
       data[index] =
         p.table?.mode === 'TAB_VERB' ? '<VT>' + xml(verbalText(p, x)) + '</VT>' : number(value)
     }
-    const part = instance(first, data)
+    // Embedded axis cells live in the proof envelope, not in standalone
+    // SW-INSTANCEs. Emit their physical values inline with the owning object.
+    if (grid?.embedded) continue
+    const part = instance(first, data, raw)
     check((length += part.length) <= limit, 'SIZE')
     body.push(part)
   }

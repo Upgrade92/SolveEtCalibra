@@ -1,6 +1,8 @@
 import { ActionButton } from './ActionButton'
 import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
 import { maxFiles } from './a2l-includes'
+import stdExample from '../examples/a2l-std/torque.a2l?raw'
+import stdValues from '../examples/a2l-std/torque.hex?raw'
 import { useI18n, type Message } from './i18n'
 import { lazy, Suspense, useRef, useState, useEffect } from 'react'
 import { Download, FileUp, ShieldCheck } from 'lucide-react'
@@ -327,6 +329,38 @@ export function TransferPanel({
                 {tr('Die Auswahl enthält keine A2L-Hauptdatei.')}
               </div>
             ))}
+          {!separate && !data && !set && !loading && !modules.length && (
+            <details className="patch-open a2l-options" open={software.emptyStdExample}>
+              <summary>{tr('Eingebettete Achsen')} · STD_AXIS</summary>
+              <p>
+                {tr(
+                  'Erst die Struktur als neue Variante übernehmen, danach hier die Werte prüfen. Beide Schritte benötigen einen Kommentar.',
+                )}
+              </p>
+              <div className="a2l-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (picker.current) picker.current.value = ''
+                    setFolder(false)
+                    setNote('')
+                    if (software.emptyStdExample) void parse(new File([stdValues], 'torque.hex'))
+                    else {
+                      setAction('add')
+                      setXcu('ECU')
+                      setId('DirectMap')
+                      void parse(new File([stdExample], 'torque.a2l'))
+                    }
+                  }}
+                >
+                  <FileUp />
+                  {software.emptyStdExample
+                    ? tr('2 · Werte prüfen') + ' · torque.hex'
+                    : tr('1 · Struktur prüfen') + ' · torque.a2l'}
+                </button>
+              </div>
+            </details>
+          )}
           {!separate && !data && (
             <details className="patch-open">
               <summary>{tr('E4 · Beispieldateien')}</summary>

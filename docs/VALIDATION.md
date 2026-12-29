@@ -2,6 +2,26 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.02 · Eingebettete Achsen mit fester Länge
+
+[Anleitung und Speicherplan](A2L_STD_AXIS.md) · [Testdaten](../examples/a2l-std) · [Modultests](../tests/a2l-std-axis.test.ts) · [Browserfälle](../e2e/a2l-std-axis.spec.ts) · [Gegenprüfung](../scripts/check-exchange.mjs)
+
+| Prüfung | Lokaler Befund am 29.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 721 von 721 Tests in 48 Dateien bestanden. 38 neue Fälle prüfen unter anderem Feldposition, Achsenrichtung, Bytefolge, Segment- und Zellgrenzen, gemischte Achsen, Prüfung von Teilimporten, Rollen und Wiedergabe. |
+| Betriebspunkt | Drei Drehzahlen und zwei Temperaturen ab `0xFFF8` belegen acht Bytes vor den Werten ab `0x10000`. `Torque[4]` enthält 300 Nm bei 1.500 rpm und 30 °C. Nach Änderung von `Torque.X[1]` auf den Rohwert 165 liegt derselbe Wert bei 1.650 rpm. Bei Auswahl der Temperaturachse behält das Kennfeld die Einheit Nm. |
+| `npm run check:exchange` | Python und GNU Binutils bestätigten für HEX und S19 jeweils elf Adressen und 20 Kalibrierbytes. Die eingebetteten CDFX-Achsen stimmen mit den physischen Stützstellen überein. Nach Änderung von Drehzahl und Drehmoment sind in beiden Originalabbildern drei Datenbytes geändert und 19 erhalten. E4 und A2L.01 ebenfalls bestanden. |
+| Gegenproben | Eine abweichende Achse bei isolierter Übernahme von `Torque[4]` sperrt die Patch-Kopie mit `PATCH_AXIS`. Bei unvollständigen Achsenbytes oder dynamischem Zähler entsteht keine übernehmbare Vorschau. Die vorherige Eingabe bleibt erhalten. |
+| `npm run record:learning` | Alle sechs Folgen mit 69 Kapiteln durchlaufen. Die ersten beiden Aufnahmen und ihre Quellnachweise sind aktualisiert. Der Quellstand der übrigen vier Folgen ist unverändert. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Lernfolgen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 162 von 162 Browserfällen bestanden. Die zwei neuen Browserfälle prüfen Struktur und Werte, Bearbeitung der Drehzahl, Offline-Neustart, CDFX- und HEX-Export sowie Fehlermeldungen auf Deutsch und Englisch. |
+| Offline-Zusatzprobe | Nach dem Offline-Neuladen im frischen Chromium-Profil beide Beispieldateien importiert, Drehzahl und Drehmoment geändert und freigegeben. Bei HEX und S19 jeweils den Stopp mit `PATCH_AXIS` und danach die geprüfte Kopie mit drei geänderten Datenbytes bestätigt. Im geöffneten Importdialog auf Deutsch bei 1.280 px und auf Englisch bei 320 px kein horizontaler Überlauf und keine Befunde der geprüften axe-Regeln. |
+| Weitere Prüfungen | Neun Python-Prüfer zu E6 bis E8, Prettier, acht Invarianten in vier Dokumenten, lokale Verweise und SQLite-DDL bestanden. |
+
+**Vorläufe.** Der alte Parser wies alle sieben ersten Positivfälle am `RECORD_LAYOUT` ab. Im ersten Browserlauf fehlte dem Test die Kennung im zugänglichen Zellnamen. Ein weiterer Test deckte die falsche Einheit über dem Kennfeld bei Auswahl einer Achse auf. Nach Korrektur von Selektor und Einheitenzuordnung bestehen die betreffenden Fälle.
+
+**Abnahmegrenze.** Nur direkt adressierte `CURVE` und `MAP` mit explizit festen Anzahlen für die eingebetteten Achsen. Dynamische Zähler, Zeiger und implizite Füllbytes bleiben gesperrt. Die unabhängige Gegenrechnung am synthetischen Beispiel deckt keinen Gegenimport in ein Herstellerwerkzeug ab. E7.1 und die zurückgestellte Feldprüfung UX.06 mit 0 von 5 Beobachtungen bleiben offen.
+
 ## A2L.01 · Lokale Dateisätze mit `/include`
 
 [Anleitung und Grenzen](A2L_INCLUDES.md) · [Auflösung](../tests/a2l-includes.test.ts) · [Projekt und Replay](../tests/a2l-project.test.ts) · [Browserfälle](../e2e/a2l-includes.spec.ts) · [Gegenprüfung](../scripts/check-exchange.mjs)

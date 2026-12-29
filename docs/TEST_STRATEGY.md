@@ -328,6 +328,12 @@ Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-d
 4. [Browser](../e2e/a2l-includes.spec.ts) in DE und EN mit mehrstufiger Auswahl, Beibehaltung offener Eingaben nach Fehler, Neuladen und Originaldownload sowie bei 320 CSS-Pixeln prüfen.
 5. [Gegenprüfung](../scripts/check-exchange.mjs) mit `npm run check:exchange` für beide Beschreibungen wiederholen. Unabhängige Sollwerte und Bildleser kontrollieren Nutzdaten und Fremdbytes. Ein unabhängiger A2L-Import im realen Zielwerkzeug steht für E7.1 aus.
 
+## A2L.02 · Kennfeld und Betriebspunkt
+
+- [Feste Sollwerte](A2L_STD_AXIS.md#festgelegter-speicherplan) für fünf Punkte, sechs Zellen, zwei Nachbarbytes und die Grenze zwischen `0xFFFF` und `0x10000`. [Modultests](../tests/a2l-std-axis.test.ts) variieren Achsenrichtungen, Spalten- und Zeilenablage, Speicherpositionen, Byteordnung, gemischte Achsen und Ausrichtung. Lücken, Zähler, Zeiger, Überlappungen, Typfehler und fehlende Punkte müssen stoppen.
+- [Browserfälle](../e2e/a2l-std-axis.spec.ts) prüfen Schrittfolge, Änderung einer Drehzahl bei gleichem Drehmoment, Offline-Neuladen, HEX- und CDFX-Ausgabe, übersetzte Sperrgründe und Erhalt des offenen Entwurfs.
+- [Externe Leser](../scripts/check-exchange.mjs) prüfen die erwarteten physischen Listen, alle Rohwerte und Adressen sowie sämtliche Bytes vor und nach dem Patch. Die beiden Formate müssen dieselben drei Datenbytes ändern und 19 weitere erhalten. Die unabhängige A2L-Auswertung durch ein Zielwerkzeug bleibt als eigene Abnahme offen.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

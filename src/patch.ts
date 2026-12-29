@@ -1,5 +1,12 @@
 import { check, decode, type Format } from './image'
-import { packValue, safe, type Schema, type Raw } from './formats'
+import {
+  embeddedPoints,
+  invalidAxisPoints,
+  packValue,
+  safe,
+  type Schema,
+  type Raw,
+} from './formats'
 
 // The original is immutable. A validated data record may differ only at the two
 // hex digits of an allowed byte and its checksum. Never regenerate the file.
@@ -31,6 +38,20 @@ export function patchImage(
       check(original.bytes.has(address) && !target.has(address), 'ADDRESS')
       target.set(address, value)
     })
+  }
+  // Never apply a cell at an unverified operating point. The resulting axis
+  // must exactly match the released values, including all unselected points.
+  const points = embeddedPoints(s, keys)
+  if (points.length) {
+    const invalid = invalidAxisPoints(s, raw)
+    for (const p of points) {
+      check(!invalid.has(p.key), 'PATCH_AXIS')
+      const expected = packValue(p, raw[p.key]!)
+      for (const [i, byte] of expected.entries()) {
+        const addr = p.addr + i
+        check((target.get(addr) ?? original.bytes.get(addr)) === byte, 'PATCH_AXIS')
+      }
+    }
   }
   let base = 0,
     changed = 0,

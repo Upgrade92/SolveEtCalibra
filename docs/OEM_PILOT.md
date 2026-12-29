@@ -6,6 +6,12 @@ Plan vom 27.12.2026 · [Roadmap](PRODUCT_ROADMAP.md) · [Quellen und offene Frag
 
 Der erste Versuch begleitet den laufenden Prozess lesend. Der Betreiber stellt die zugelassenen Exporte in seiner Umgebung bereit. Das Kundensystem bleibt führend. Keine Rückbuchung, Fahrzeugfreigabe oder Programmierung. Ein positives Ergebnis bedeutet nur, dass die vereinbarten Nachweise für diesen Fall vollständig und widerspruchsfrei sind.
 
+## Vorbereitung eines bezahlten Versuchs
+
+Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten) trennt den lokalen Nachweis, den beauftragten Versuch und die Wiederholung bei einem zweiten Kunden. Vor Beginn die freigegebenen Originalquellen, die Version des Zielwerkzeugs, die fachlichen Sollbefunde und den Zugang des zweiten Teams festhalten. Ein Zahlungsbeleg allein bestätigt keine fachliche Abnahme.
+
+**Zusätzliche Vorprobe für den Werkzeugvergleich.** Mit dem [eingebetteten Kennfeld](A2L_STD_AXIS.md) die Zelle `Torque[4]` mit 300 Nm erst bei 1.500 rpm, danach bei 1.650 rpm beobachten. Im Zielwerkzeug beide Achsen und die Rohwerte ohne Hilfe der Ausgangsdatei zurücklesen. Eine Rückmeldung mit identischem Zahlenwert am alten Betriebspunkt muss scheitern. Die Vorprobe erweitert den technischen Korpus, die sechs Fallpaare und die Beobachtungen zu UX.06 bleiben separat.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

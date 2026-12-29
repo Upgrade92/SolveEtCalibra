@@ -44,6 +44,12 @@ Für einen [Dateisatz](A2L_INCLUDES.md) ist die Hauptdatei die Wurzel. Jede Kant
 
 Für jede Quelle gilt `sha256 = SHA256(UTF8(Originaltext))` einschließlich eines vorhandenen BOM. Jede Einbindung wird in Quellreihenfolge mit genau einem LF davor und danach eingesetzt. Ein führendes BOM wird dabei entfernt. Die Deklaration jedes aktiven Parameters verweist auf die Datei und die einbasierte Position seines ursprünglichen Blocks. Für mehrere Module ist genau eines auszuwählen. Die Intervallprüfung und die CDFX-Bindung beziehen sich auf dieses aufgelöste Schema. Ein Fehler erzeugt weder eine Revision noch eine verwendbare Vorschau-ID. Replay muss aus den gespeicherten Originalen dieselbe Reihenfolge, die Prüfsummen und das Schema reproduzieren.
 
+### A2L.02 · Direkte eingebettete Stützstellen
+
+Für [dieses Profil](A2L_STD_AXIS.md) bilden die Speicherpositionen eine Permutation von 1 bis zur Feldanzahl. Ein Achsenfeld hat die feste Länge nᵢ aus `FIX_NO_AXIS_PTS` und der zugehörigen `AXIS_DESCR`. Die Länge von `FNC_VALUES` ist das Produkt aller Achsenlängen. Bei der Basisadresse a gilt für Feld j mit Typbreite wⱼ und Länge mⱼ die Startadresse `b[j] = a + sum(m[i] * w[i] für i < j)`. Feld j belegt [bⱼ, bⱼ + mⱼwⱼ). Jede Adresse muss ohne zusätzliche Füllbytes die angegebene Ausrichtung erfüllen. Die obere Grenze darf 2³² nicht überschreiten. Bei deklarierten Segmenten muss der Datensatz in genau einem Segment enthalten sein.
+
+Für eine fallende Ablage wird der logische Punkt i aus Speicherplatz n−1−i gelesen, andernfalls aus i. Alle logischen physikalischen Punkte müssen innerhalb der Grenzen liegen und streng steigen. Bei einer Bildübernahme müssen alle eingebetteten Punkte jedes berührten Datensatzes vorliegen. Vor Ausgabe einer Patch-Kopie gilt an jeder zugehörigen Achsenadresse die Bytegleichheit des resultierenden Werts mit dem gewählten Stand. Ein nicht zum Schreiben gewähltes Byte bleibt unabhängig davon unverändert.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Der Speicherindex j hat die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

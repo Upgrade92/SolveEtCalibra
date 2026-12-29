@@ -191,6 +191,14 @@ Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die Indexdatei
 
 Unter **Prüfung** kann die **Prüfstelle** für eine xCU Prüfstandsberichte vorschreiben. Die Dateiprüfsumme, Vorgabe und getestete Revision müssen übereinstimmen. Änderungen erzeugen neue Revisionen, für die ein eigener Bericht nötig ist. [Serienregeln, Berichtsvorlage und Grenzen](docs/VARIANT_SERIES.md)
 
+## Eingebettete Achsen ausprobieren
+
+In den [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) in einer Projektkopie **Import → Eingebettete Achsen · STD_AXIS → 1 · Struktur prüfen** wählen. Als Kalibrierpilot die neue Variante `DirectMap` mit Kommentar übernehmen. Erneut **Import** öffnen und **2 · Werte prüfen** mit Kommentar übernehmen. Mitgeliefert sind eine Drehzahlachse, eine Temperaturachse und sechs Drehmomentwerte.
+
+`Torque[4]` enthält 300 Nm bei 1.500 rpm und 30 °C. Ändere `Torque.X[1]` von 150 auf 165 und prüfe, welche Zellen jetzt bei 1.650 rpm liegen. Die Anleitung zeigt, wie die Werkstatt eine Patch-Kopie bei einer abweichenden Achse stoppt.
+
+[Speicherplan und Patch-Probe](docs/A2L_STD_AXIS.md) · [A2L, HEX und S19](examples/a2l-std) · [Vom ersten Datensatz zum bezahlten Piloten](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten)
+
 ## A2L aus mehreren Dateien laden
 
 In den [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) **Import → Mehrere A2L-Dateien · /include → Beispiel mit vier Dateien prüfen** wählen. Die Vorschau zeigt **elf Parameter** im Modul `ECU`. **Quellen und Prüfsummen (4)** zeigt die Einbindungsfolge und die SHA-256-Werte. Die Vorschau lässt sich ohne Projektänderung schließen.
@@ -386,10 +394,10 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 
 | Bereich | Geprüftes Verhalten und Grenzen |
 | --- | --- |
-| A2L | UTF-8, ein PROJECT, lokale Dateisätze mit [`/include`](docs/A2L_INCLUDES.md), explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einer Position. Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
-| Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen und gemeinsam referenzierten Achsen. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
+| A2L | UTF-8, ein PROJECT, lokale Dateisätze mit [`/include`](docs/A2L_INCLUDES.md), explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einem Feld oder dem [Profil für eingebettete Achsen](docs/A2L_STD_AXIS.md). Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
+| Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen, gemeinsam referenzierten und direkt eingebetteten Achsen mit explizit fixer Punktzahl. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
 | Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP, TAB_VERB mit COMPU_VTAB und COMPU_VTAB_RANGE. Text wird nur bei eindeutigem Einzelwert zurückgerechnet. Bei fehlender Byteordnung gilt MSB_LAST. |
-| Grenzen | Kein vollständiger ASAM-Validator. `#include`, indirekte oder dynamische Layouts, eingebettete STD_AXIS, Bitmasken und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
+| Grenzen | Kein vollständiger ASAM-Validator. `#include`, indirekte oder dynamische Layouts, eingebettete Achsen ohne feste Anzahl, Bitmasken und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
 | Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Der normale Export erzeugt ein neues Parameterabbild. Patch-Kopien bewahren alle fremden Bytes und ursprüngliche Metadaten. |
 | CDFX | [Profil 1](docs/EXCHANGE_PROFILE.md) für vollständige Werte mit Einheiten, Achsen und Qualitätsmetadaten. Ein Wiederimport ändert weder Rechte noch frühere Freigaben. |
 | Portabilität | Kanonisches JSON und SQLite-Datenbankabbild mit validiertem Replay. Für Wechsel der SQLite-Engine JSON verwenden. Abweichende DB-Abbilder werden abgelehnt. |

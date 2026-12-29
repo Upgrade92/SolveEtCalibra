@@ -36,7 +36,12 @@ export type Detail = Row &
     raw?: number
     tabular: boolean
     verbal?: boolean
-    grid?: { layout: string; dimensions: number[]; axes: ReturnType<typeof coordinates> }
+    grid?: {
+      layout: string
+      dimensions: number[]
+      axes: ReturnType<typeof coordinates>
+      embedded?: { owner: string; axis: string }
+    }
     meta?: Meta
     engineer: boolean
     history: number[]
@@ -69,7 +74,13 @@ export type View = {
   storage: string
   tip: string
   hash: string
-  software: { name: string; version: string; example: boolean; provenance?: SourceTrace }
+  software: {
+    name: string
+    version: string
+    example: boolean
+    provenance?: SourceTrace
+    emptyStdExample?: boolean
+  }
   variants: Record<
     string,
     {

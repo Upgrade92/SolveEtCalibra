@@ -369,9 +369,18 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                   {tr('Achsen und Layout')} · {def.grid.dimensions.join(' × ')}
                 </strong>
                 <code>{def.grid.layout}</code>
+                {def.grid.embedded && (
+                  <div>
+                    <span>{tr('Eingebettete Achse')}</span>
+                    <code>
+                      STD_AXIS · {def.grid.embedded.owner}.{def.grid.embedded.axis}
+                    </code>
+                  </div>
+                )}
                 {def.grid.axes.map((a, i) => (
                   <div key={i}>
                     <code>
+                      {a.embedded ? 'STD_AXIS · ' : ''}
                       {['X', 'Y', 'Z', 'Z4', 'Z5'][i]}[{a.index}] {a.ref ?? a.input}
                     </code>
                     {a.input && (
@@ -389,7 +398,7 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                 {flags.includes('AXIS_ORDER') && (
                   <p>
                     {tr(
-                      'Die gemeinsame Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
+                      'Die Achse ist unvollständig, außerhalb der Grenzen oder nicht streng steigend.',
                     )}
                   </p>
                 )}

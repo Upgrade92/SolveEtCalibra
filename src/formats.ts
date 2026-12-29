@@ -1,20 +1,8 @@
 import { check, serializeImage, type ImageData, type Format } from './image'
 export { decode, serializeImage, type Format } from './image'
 import type { SourceTrace, SourceSite } from './a2l-includes'
+import { embeddedLayout, widths, type Kind } from './direct-layout'
 export type Raw = Record<string, number>
-const widths = {
-  UBYTE: 1,
-  SBYTE: 1,
-  UWORD: 2,
-  SWORD: 2,
-  ULONG: 4,
-  SLONG: 4,
-  FLOAT32_IEEE: 4,
-  FLOAT64_IEEE: 8,
-  A_UINT64: 8,
-  A_INT64: 8,
-}
-type Kind = keyof typeof widths
 type NumericTable = {
   mode: 'TAB_INTP' | 'TAB_NOINTP'
   points: [number, number][]
@@ -25,6 +13,15 @@ type Scaling = { factor: number; offset: number; unit: string; table?: NumericTa
 type Axis = { input: string; count: number; min: number; max: number; unit: string } & (
   | { kind: 'FIX_AXIS'; values: number[] }
   | { kind: 'COM_AXIS'; ref: string; direction: string; type: Kind; scale: Scaling }
+  | {
+      kind: 'STD_AXIS'
+      ref: string
+      direction: string
+      type: Kind
+      scale: Scaling
+      little: boolean
+      offset: number
+    }
 )
 export type Grid = {
   name: string
@@ -32,6 +29,7 @@ export type Grid = {
   dimensions: number[]
   layout: string
   axes: Axis[]
+  embedded?: { owner: string; axis: 'X' | 'Y'; definition: Extract<Axis, { kind: 'STD_AXIS' }> }
 }
 export interface Param extends Scaling {
   grid?: Grid
@@ -351,7 +349,14 @@ export function expandedModule(source: string, selected?: string) {
     start: m.start,
     parameters: m.children
       .filter((b) => b.tag === 'CHARACTERISTIC' || b.tag === 'AXIS_PTS')
-      .map((b) => ({ name: b.words[0]!, start: b.start })),
+      .flatMap((b) => [
+        { name: b.words[0]!, start: b.start },
+        ...blocks(b, 'AXIS_DESCR').flatMap((a, i) =>
+          a.words[0] === 'STD_AXIS'
+            ? [{ name: b.words[0]! + (i === 0 ? '.X' : '.Y'), start: a.start }]
+            : [],
+        ),
+      ]),
   }
 }
 export function moduleNames(source: string) {
@@ -445,6 +450,7 @@ export function parseA2L(source: string): Schema {
   const common = single(m, 'MOD_COMMON')?.words ?? [],
     mod = single(m, 'MOD_PAR')?.words ?? []
   const version = after(mod, 'VERSION')
+  const info = moduleInfo(single(m, 'MOD_PAR'))
   const params: Record<string, Param> = {},
     groups = new Map<string, string>()
   for (const f of blocks(m, 'FUNCTION')) {
@@ -478,18 +484,27 @@ export function parseA2L(source: string): Schema {
       addr = num(w[axis ? 2 : 3]),
       layout = layouts.get(w[4]!)
     check(layout && Number.isInteger(addr) && addr >= 0 && num(w[5]) >= 0, 'SCHEMA')
-    const field = axis ? 'AXIS_PTS_X' : 'FNC_VALUES',
-      i = layout.indexOf(field)
-    check(
-      i === 1 && layout[i + 1] === '1' && layout[i + 4] === 'DIRECT' && layout.length === 6,
-      'SCHEMA: RECORD_LAYOUT',
-    )
-    const position = layout[i + 3]!
+    const axisBlocks = blocks(block, 'AXIS_DESCR')
+    const embedded = axisBlocks.some((a) => a.words[0] === 'STD_AXIS')
+    if (embedded) check(!axis && (kind === 'CURVE' || kind === 'MAP'), 'STD_LAYOUT')
+    const record = embedded
+      ? embeddedLayout(layout, common, addr, axisBlocks, info.segments)
+      : undefined
+    if (!record) {
+      check(
+        layout[1] === (axis ? 'AXIS_PTS_X' : 'FNC_VALUES') &&
+          layout[2] === '1' &&
+          layout[5] === 'DIRECT' &&
+          layout.length === 6,
+        'SCHEMA: RECORD_LAYOUT',
+      )
+    }
+    const position = record?.values.direction ?? layout[4]!
     check(
       (axis ? ['INDEX_INCR', 'INDEX_DECR'] : ['ROW_DIR', 'COLUMN_DIR']).includes(position),
       'SCHEMA: RECORD_LAYOUT',
     )
-    const type = layout[i + 2] as Kind
+    const type = (record?.values.type ?? layout[3]) as Kind
     check(Object.hasOwn(widths, type), 'SCHEMA')
     const size = widths[type],
       method = w[6]!,
@@ -507,7 +522,6 @@ export function parseA2L(source: string): Schema {
     check(min <= max, 'SCHEMA')
     const order = after(w, 'BYTE_ORDER') ?? after(common, 'BYTE_ORDER') ?? 'MSB_LAST'
     check(['MSB_FIRST', 'MSB_LAST', 'BIG_ENDIAN', 'LITTLE_ENDIAN'].includes(order), 'SCHEMA')
-    const axisBlocks = blocks(block, 'AXIS_DESCR')
     check(
       block.children.every(
         (b) => b.tag === 'AXIS_DESCR' || b.tag === 'ANNOTATION' || b.tag === 'FUNCTION_LIST',
@@ -548,7 +562,7 @@ export function parseA2L(source: string): Schema {
       dimensions.push(num(w[7]))
     }
     if (kind === 'VAL_BLK') check(dimensions.length, 'SCHEMA')
-    const axes = axisBlocks.map((a): Axis => {
+    const axes = axisBlocks.map((a, axisIndex): Axis => {
       const [tag, input, method] = a.words
       const count = num(a.words[3]),
         min = num(a.words[4]),
@@ -563,6 +577,29 @@ export function parseA2L(source: string): Schema {
           min <= max,
         'SCHEMA: AXIS_DESCR',
       )
+      if (tag === 'STD_AXIS') {
+        const field = record?.points[axisIndex]
+        check(field && a.words.length === 6 && !a.children.length, 'STD_LAYOUT')
+        const scale = scaling(method)
+        check(scale.table?.mode !== 'TAB_VERB', 'STD_LAYOUT')
+        const ref = k + (axisIndex === 0 ? '.X' : '.Y')
+        check(safe(ref) && !names.has(ref), 'SCHEMA')
+        names.add(ref)
+        return {
+          kind: tag,
+          ref,
+          count,
+          input,
+          min,
+          max,
+          direction: field.direction,
+          type: field.type,
+          scale,
+          unit: scale.unit,
+          little: order === 'MSB_LAST' || order === 'LITTLE_ENDIAN',
+          offset: field.address - addr,
+        }
+      }
       if (tag === 'COM_AXIS') {
         const ref = a.words[7],
           shared = ref && references.get(ref)
@@ -645,7 +682,8 @@ export function parseA2L(source: string): Schema {
       : undefined
     const length = dimensions.reduce((n, d) => n * d, 1)
     check(Number.isInteger(length) && length >= 1 && (count += length) <= 100000, 'SIZE')
-    check(addr + size * length <= 2 ** 32, 'ADDRESS')
+    const valueStart = record?.values.address ?? addr
+    check(valueStart + size * length <= 2 ** 32, 'ADDRESS')
     const unit = after(w, 'PHYS_UNIT'),
       group = groups.get(k) ?? (axis ? 'Achsen' : 'Allgemein')
     const guarded = /(?:^|[. _-])RXSWIN\b/i.test(k + ' ' + title) || w.includes('RXSWIN')
@@ -657,7 +695,7 @@ export function parseA2L(source: string): Schema {
         ...scale,
         key,
         title,
-        addr: addr + j * size,
+        addr: valueStart + j * size,
         type,
         size,
         little: order === 'MSB_LAST' || order === 'LITTLE_ENDIAN',
@@ -669,6 +707,42 @@ export function parseA2L(source: string): Schema {
       }
       cells.push(params[key]!)
       if (axis && !j) references.set(k, { param: params[key]!, method, input: w[3]!, scale })
+    }
+    // Point keys follow storage order, while axisKey maps a logical coordinate.
+    // These are owned cells, never shared AXIS_PTS declarations.
+    for (const [i, a] of axes.entries()) {
+      if (a.kind !== 'STD_AXIS') continue
+      check((count += a.count) <= 100000, 'SIZE')
+      const axisGrid: Grid = {
+        name: a.ref,
+        kind: 'AXIS_PTS',
+        layout: a.direction,
+        dimensions: [a.count],
+        axes: [],
+        embedded: { owner: k, axis: i === 0 ? 'X' : 'Y', definition: a },
+      }
+      const size = widths[a.type]
+      for (let j = 0; j < a.count; j++) {
+        const key = a.count === 1 ? a.ref : a.ref + '[' + j + ']'
+        check(safe(key) && !Object.hasOwn(params, key), 'SCHEMA')
+        const p: Param = {
+          ...a.scale,
+          grid: axisGrid,
+          index: j,
+          key,
+          title: a.input,
+          addr: addr + a.offset + j * size,
+          type: a.type,
+          size,
+          little: a.little,
+          min: a.min,
+          max: a.max,
+          group,
+          protected: guarded,
+        }
+        params[key] = p
+        cells.push(p)
+      }
     }
   }
   check(count, 'SCHEMA')
@@ -684,7 +758,7 @@ export function parseA2L(source: string): Schema {
       ? Object.fromEntries(definitions.flatMap((b) => byBlock.get(b)!.map((p) => [p.key, p])))
       : params,
     name: m.words[0],
-    info: moduleInfo(single(m, 'MOD_PAR')),
+    info,
     version: version ? unquote(version) : '',
   }
 }
@@ -762,7 +836,7 @@ export function verbalRaw(p: Param, text: string) {
   packValue(p, match)
   return match
 }
-export function axisKey(a: Extract<Axis, { kind: 'COM_AXIS' }>, i: number) {
+export function axisKey(a: Exclude<Axis, { kind: 'FIX_AXIS' }>, i: number) {
   const j = a.direction === 'INDEX_DECR' ? a.count - 1 - i : i
   return a.count === 1 ? a.ref : a.ref + '[' + j + ']'
 }
@@ -788,7 +862,7 @@ export function invalidAxisPoints(s: Schema, raw: Raw) {
   for (const p of Object.values(s.params)) {
     if (!p.grid || p.index !== 0) continue
     for (const a of p.grid.axes) {
-      if (a.kind !== 'COM_AXIS' || checked.has(a.ref)) continue
+      if (a.kind === 'FIX_AXIS' || checked.has(a.ref)) continue
       checked.add(a.ref)
       let last = -Infinity
       for (let i = 0; i < a.count; i++) {
@@ -808,7 +882,8 @@ export function coordinates(p: Param, raw: Raw) {
     const a = grid.axes[i]
     return {
       index,
-      ref: a?.kind === 'COM_AXIS' ? a.ref : undefined,
+      ref: a && a.kind !== 'FIX_AXIS' ? a.ref : undefined,
+      ...(a?.kind === 'STD_AXIS' ? { embedded: true } : {}),
       input: a?.input,
       unit: a?.unit ?? '',
       value: a ? axisValue(a, index, raw) : undefined,
@@ -886,6 +961,19 @@ export function packValue(p: Param, x: number) {
   physical(p, x)
   return new Uint8Array(buf)
 }
+// A touched embedded record must carry its own axis evidence. Unrelated
+// records can still be omitted from a partial parameter file.
+export function embeddedPoints(s: Schema, keys: string[]) {
+  const touched = new Set<string>()
+  for (const key of keys) {
+    const g = s.params[key]?.grid
+    if (g?.embedded) touched.add(g.embedded.owner)
+    else if (g?.axes.some((a) => a.kind === 'STD_AXIS')) touched.add(g.name)
+  }
+  return touched.size
+    ? Object.values(s.params).filter((p) => p.grid?.embedded && touched.has(p.grid.embedded.owner))
+    : []
+}
 export function readImage(s: Schema | undefined, img: ImageData): Raw {
   check(s, 'SCHEMA')
   const raw: Raw = {}
@@ -904,6 +992,14 @@ export function readImage(s: Schema | undefined, img: ImageData): Raw {
     raw[p.key] = x
   }
   check(used > 0 && used === img.bytes.size, 'ADDRESS')
+  const points = embeddedPoints(s, Object.keys(raw))
+  if (points.length) {
+    const invalid = invalidAxisPoints(s, raw)
+    check(
+      points.every((p) => !invalid.has(p.key)),
+      'STD_AXIS',
+    )
+  }
   return raw
 }
 export function encode(s: Schema, raw: Raw, fmt: Format) {
