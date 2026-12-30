@@ -366,6 +366,14 @@ Der [Prüfer](../contracts/e7/exchange-roundtrip.ts) berechnet die Prüfsummen �
 
 Die [statische Ansicht](../src/RoundtripGuide.tsx) unter `?contract=e7&roundtrip=1` lädt die Beispiele erst beim Öffnen. Sie stellt das ursprüngliche Kennfeld unabhängig vom gewählten Fehlerfall dar. Die Prüfung erhält dieselben Bytes wie der Download. Bei einem schnellen Wechsel der Auswahl bleiben verspätete Ergebnisse früherer Aufrufe unberücksichtigt. Die [CLI](../scripts/check-roundtrip.mjs) verwendet denselben Vergleich und die begrenzte Dateieingabe. Es gibt keinen Schreibpfad zum Projekt, zum Freigabejournal oder zu einem Herstellerwerkzeug.
 
+## E7.2b · Portables Nachweispaket und Widerruf
+
+Die Route `?contract=e7&package=1` lädt die [Ansicht](../src/EvidencePackageGuide.tsx) getrennt vom Editor. Nur die [Dateiauswahl](../src/evidence-package-files.ts) enthält Beispieldaten. Die Prüfung eigener Dateien öffnet keine Datenbank, liest keine externen Pfade und ruft keinen Server auf. Eine unvollständige Dateiänderung entfernt sofort den vorherigen Befund. Beim Sprachwechsel bleiben laufende Eingaben erhalten.
+
+[Exporter](../scripts/export-evidence-package.mjs) und [Leser](../scripts/check-evidence-package.mjs) verwenden den [gemeinsamen Kern](../contracts/e7/evidence-package.ts). Die separat gehaltene Vereinbarung bestimmt Empfänger, Geltungsbereich, Planversionen und erlaubte Dateiinhalte. Schreiben und Lesen prüfen jede E7.2a-Kette sowie die vollständige Zuordnung von Prüfung und Freigabe. Der Export schreibt erst nach abgeschlossener Prüfung. Das UTF-8-Paket enthält ausschließlich nummerierte Plan- und Quellendateien und die Entscheidungsliste.
+
+Die optionale Mitteilung ist ein unabhängiger Eingang. Sie verändert das Paket nicht. Die Anwendung vergleicht Bericht, Revision und Zeitpunkt, leitet beide Auswirkungsmengen ab und gibt den historischen Befund unverändert mit aus. [Profil und Grenzen](EVIDENCE_PACKAGE.md).
+
 ## E7.2a · Projektübergreifender Prüfplan
 
 Die [Ansicht](../src/EvidencePlanGuide.tsx) unter `?contract=e7&plan=1` und die [CLI](../scripts/check-evidence-plan.mjs) übergeben Planprüfsumme, Plan und Quellen an denselben [Prüfer](../contracts/e7/evidence-plan.ts). Nur die getrennte [Beispielauswahl](../src/evidence-files.ts) kennt die beiden synthetischen Datensätze. Der Prüfer liest weder Browserprojekte noch Pfade aus den Daten. Er kopiert alle drei Eingaben vor der ersten asynchronen Prüfung. Ein Dateitausch entwertet die Anzeige einschließlich früherer Downloads. Die Sprache gehört ausschließlich zur Ansicht.

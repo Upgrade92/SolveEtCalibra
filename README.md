@@ -156,6 +156,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
 
+## Nachweispaket übergeben und Widerruf prüfen
+
+[Nachweispaket & Widerruf öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&package=1&lang=de) · [Anleitung und CLI](docs/EVIDENCE_PACKAGE.md) · [Synthetische Eingaben](examples/e7/packages/boreal)
+
+Unter **Pilot & Nachweise** die drei ursprünglichen Freigaben öffnen und **Widerruf anwenden** wählen. `BENCH-02` betrifft `V-17A` und `V-17B`. `V-16` behält seinen eigenen Prüfbericht. Mit **Historie wiederholen** lässt sich die frühere Entscheidung reproduzieren.
+
+Ein zweites Team braucht für die historische Prüfung nur Paket und separat gesicherte Vereinbarung. Die spätere Widerrufsmitteilung und ihre Prüfsumme getrennt dazugeben. Der Export enthält Originaldaten im Klartext. Vor der Weitergabe den erlaubten Inhalt prüfen.
+
 ## Vom Auftrag zum Fahrzeug und zurück
 
 [Nachweiskette prüfen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&plan=1&lang=de) · [Anleitung und CLI](docs/EVIDENCE_PLAN.md) · [Zwei Beispielsätze](examples/e7/plans)

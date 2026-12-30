@@ -270,6 +270,14 @@ Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../c
 
 Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.
 
+## E7.2b · Vollständigkeit und Widerruf
+
+Für das [Paketprofil](EVIDENCE_PACKAGE.md) gelten `H` und `C` aus E7.2a. Die getrennte Vereinbarung `A` benennt eine Folge eindeutiger Planstände und deren Dateiprüfsummen. Für `n` Planstände gilt `1 ≤ n ≤ 8` und `|files| = |manifest| = 2n + 1`. Die Namensfolgen sind identisch und vollständig vorgegeben. Für jeden Eintrag müssen Version, Zahl der UTF-8-Bytes und `H(Datei)` mit dem erwarteten Eintrag übereinstimmen. `manifestSha256 = C({format, scope, manifest})`. Der Geltungsbereich ist in Vereinbarung, Paket und Entscheidungen gleich.
+
+Pro Plan ist genau eine bestandene Prüfung mit denselben Auftrags-, Berichts- und Revisionsbezügen erforderlich. Jede Fahrzeugkennung kommt im Paket einmal vor. Jede Freigabe bindet `C(Prüfung)` und `C(Fahrzeug)`. Die beiden Rollenkennungen sind verschieden. Prüfung und Freigabe liegen am Planstichtag. Es gilt `readAt ≤ checkedAt < releasedAt ≤ closedAt`. Fehlende oder überzählige Entscheidungen stoppen. `historySha256 = C(history)` in Plan- und Fahrzeugreihenfolge.
+
+Eine Mitteilung muss nach `closedAt` liegen und der getrennten Prüfsumme entsprechen. Die Treffer sind exakt die historischen Pfade mit dem genannten Berichtshash. Die Menge muss nicht leer sein. Mandant, Projekt, Berichtskennung, Version und Revision müssen übereinstimmen. Für jede Kategorie wird die betroffene Menge aus den Treffern projiziert. Ausgenommen ist das Komplement in der Grundmenge der jeweiligen Kennungen. Beide Mengen sind disjunkt. Der Widerruf gibt `REVOKED` und dieselbe Historie aus. Ein ungültiger Eingang liefert weder Historie noch Auswirkungsmengen.
+
 ## E7.2a · Eindeutigkeit der Nachweiskette
 
 Für das [Profil E7.2a/1](EVIDENCE_PLAN.md) sei `H` SHA-256 der exakten Bytes und `C(x) = H(UTF8(canonical(x)))` mit [sortierten Objektschlüsseln](../src/digest.ts). Die gesonderte Referenz muss `H(plan.json)` entsprechen. Plan und Quellen stimmen in `(tenantId, projectId, planId, planVersion)` überein. Beide Listen enthalten pro `(kind, id)` genau einen Eintrag. Ihre Schlüsselmengen sind gleich. Für jede Anforderung gilt `(version, sha256) = (record.version, C(record))`. Jeder Beleg führt denselben Mandanten und dasselbe Projekt.

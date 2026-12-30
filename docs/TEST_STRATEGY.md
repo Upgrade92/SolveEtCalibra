@@ -205,6 +205,16 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 
 `npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).
 
+## E7.2b · Portables Nachweispaket und Widerruf
+
+| Kontrolle | Erwarteter Befund |
+| --- | --- |
+| [Modultests](../tests/evidence-package.test.ts) | Wiederholung aus separater Vereinbarung und Paket. Fehlende, doppelte, zusätzliche und umbenannte Dateien sowie neu berechnete Verzeichnisse mit fremdem Inhalt stoppen. |
+| Prüfungen und Freigaben | Erneuerte Prüfsummen verdecken keine falschen Verweise, widersprüchlichen Zeitpunkte oder gleiche Rollenkennungen. Umgekehrte Reihenfolge der Entscheidungsdatei liefert dieselbe Historie. |
+| Widerruf | Neuer und alter Bericht liefern entgegengesetzte Auswirkungen. Ein gleichnamiger Bericht aus Solstice übernimmt keinen Widerruf aus Boreal. |
+| [Browser](../e2e/evidence-package.spec.ts) | Übergabe in ein frisches Offline-Profil bei 320 px. Sprache und Dateiauswahl wechseln, überzählige Eingaben sperren. Paketbytes und Ergebnisse mit der CLI vergleichen. |
+| [Python-Leser](../scripts/check-evidence-package.py) | Für die fünf vereinbarten Dateien beide HEX-Änderungen, Historie und Auswirkungen aus den Freigaben rekonstruieren und mit den CLI-Berichten abgleichen. |
+
 ## E7.2a · Projektübergreifender Prüfplan
 
 | Kontrolle | Erwarteter Befund |

@@ -64,6 +64,7 @@ Die drei Beispiele starten in einem eigenen Tab. Der Link übernimmt die Sprache
 | --- | --- |
 | [Winterversuch starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=de) | Fünf Steuergeräte zu einem Fahrzeugstand verbinden und das Manifest prüfen. |
 | [Änderung verfolgen](GUIDED_TRACE.md) | Von `CR-291` über den CDFX-Rückimport zu den Fahrzeugen, zum Widerruf und zum Pilotarchiv gelangen. Von B oder C zum Auftrag und zurück springen. |
+| [Nachweispaket & Widerruf](EVIDENCE_PACKAGE.md) | Frühere Freigaben ohne Stammprojekt reproduzieren und die Folgen eines späteren Widerrufs für Fahrzeuge, Prüfungen, Aufträge und Freigaben anzeigen. |
 | [Pilotarchiv prüfen](PILOT_ARCHIVE.md) | Die Übergabe anhand des Archivs und eines getrennt erhaltenen Prüfwerts wiederholen. |
 
 Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für die geprüfte Akte. Eine Entscheidung zu deinem geöffneten Projekt entsteht dadurch nicht.
@@ -76,7 +77,7 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Varianten | Vergleich, Verzweigen & zusammenführen, Variantenserien, Vorlagen |
 | Fahrzeug | Fahrzeugkonfiguration und Komponenten |
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
-| Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), [Nachweiskette prüfen](EVIDENCE_PLAN.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
+| Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), [Nachweiskette prüfen](EVIDENCE_PLAN.md), [Nachweispaket & Widerruf](EVIDENCE_PACKAGE.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf und [Gegenimport prüfen](TOOL_READBACK.md) |
 | Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
 

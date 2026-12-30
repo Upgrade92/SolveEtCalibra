@@ -1,0 +1,65 @@
+{
+  "format": "solve-et-calibra/evidence-decisions/1",
+  "scope": {
+    "tenantId": "North",
+    "projectId": "Boreal",
+    "packageId": "Boreal-17",
+    "version": 1,
+    "recipient": "QA-South",
+    "purpose": "evidence-review",
+    "closedAt": "2026-12-30T12:00:00Z"
+  },
+  "checks": [
+    {
+      "id": "QA-16",
+      "version": 1,
+      "planSha256": "320fe6e15809b4950a5f81d249e9b4e19f18c82fa51ab9d715e59ded151a191c",
+      "orderSha256": "e54879bff0b0579d714e3e7b2885ea66026c10702ecdc91d7b16b842829c3537",
+      "reportSha256": "692cca09c60b5a81b73058aa1492d19c0836025e5cf5c3ccca482685b331530e",
+      "revision": "092afecab0abc2614cb4340caea1f38a0ea48d9439fde6ee3f19bcbaf07e69fd",
+      "reviewer": "QA-A",
+      "checkedAt": "2026-12-28T10:00:00Z",
+      "verdict": "pass"
+    },
+    {
+      "id": "QA-17",
+      "version": 1,
+      "planSha256": "6b2306f57a8103889abc64b492e0f779b41212b403d6f9fdfa36565265ad0058",
+      "orderSha256": "9d322c313fccabc9b6799df68574fa90dd301180d43e8eb076233356a1ae88b8",
+      "reportSha256": "b85de258eae64bf0f8953a75aee7ad6a798f85c54d07dfdf6df28149de83947b",
+      "revision": "6502cc2a59248afa4b160d39896149478f6f08df651f5354d7a731546622d5cb",
+      "reviewer": "QA-A",
+      "checkedAt": "2026-12-30T10:00:00Z",
+      "verdict": "pass"
+    }
+  ],
+  "releases": [
+    {
+      "id": "REL-16",
+      "version": 1,
+      "checkSha256": "2f23340fb42cfcd3f0fa9e1c5b1a61e2cf0bf582e7d84ba75c39591629d42504",
+      "vehicleSha256": "85a91f5a3bc7a8dbc3dcf3070cc56ba4b782a2629394c5e1946b70b73c14931b",
+      "authority": "TA-B",
+      "releasedAt": "2026-12-28T11:00:00Z",
+      "decision": "released"
+    },
+    {
+      "id": "REL-17A",
+      "version": 1,
+      "checkSha256": "03bf54fb20df29ed4d6e14a4543e1cb4ac9647f03c9bdeb765e2f03523d2c2d5",
+      "vehicleSha256": "ef35b747a5e4c8374984745505e0cf8a7be960a83f3b75fa1b547909fb9a80bd",
+      "authority": "TA-B",
+      "releasedAt": "2026-12-30T11:00:00Z",
+      "decision": "released"
+    },
+    {
+      "id": "REL-17B",
+      "version": 1,
+      "checkSha256": "03bf54fb20df29ed4d6e14a4543e1cb4ac9647f03c9bdeb765e2f03523d2c2d5",
+      "vehicleSha256": "f2abe045ff75c87626309540207c73fac599561cbdd11b30ea507bb524ca36d6",
+      "authority": "TA-B",
+      "releasedAt": "2026-12-30T11:00:00Z",
+      "decision": "released"
+    }
+  ]
+}

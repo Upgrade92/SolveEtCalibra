@@ -1,0 +1,27 @@
+{
+  "format": "solve-et-calibra/evidence-agreement/1",
+  "scope": {
+    "tenantId": "North",
+    "projectId": "Boreal",
+    "packageId": "Boreal-17",
+    "version": 1,
+    "recipient": "QA-South",
+    "purpose": "evidence-review",
+    "closedAt": "2026-12-30T12:00:00Z"
+  },
+  "plans": [
+    {
+      "planId": "ColdTorque",
+      "planVersion": 1,
+      "planSha256": "320fe6e15809b4950a5f81d249e9b4e19f18c82fa51ab9d715e59ded151a191c",
+      "sourcesSha256": "7ad32bd2af4830dc987978444e0823ccc64576c385ce43e1f1a8892a844cf073"
+    },
+    {
+      "planId": "ColdTorque",
+      "planVersion": 2,
+      "planSha256": "6b2306f57a8103889abc64b492e0f779b41212b403d6f9fdfa36565265ad0058",
+      "sourcesSha256": "b792ac7e7d8bb89f8bbbf366fbc9885831fb7ebc94d66618d5bc23e4490efdda"
+    }
+  ],
+  "decisionsSha256": "fbf13db26a765715cecedf4f244f95b2c539d9ee7f9390a9897be929e90748e9"
+}

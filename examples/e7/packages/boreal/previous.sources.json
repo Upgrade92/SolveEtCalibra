@@ -1,0 +1,130 @@
+{
+  "format": "solve-et-calibra/evidence-sources/1",
+  "tenantId": "North",
+  "projectId": "Boreal",
+  "planId": "ColdTorque",
+  "planVersion": 1,
+  "records": [
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "order",
+      "id": "WO-16",
+      "version": 1,
+      "from": "Base_00",
+      "to": "Stock_01",
+      "allowed": [
+        {
+          "key": "Torque[4]",
+          "unit": "Nm",
+          "min": 270,
+          "max": 310
+        }
+      ],
+      "owner": "LAB-A",
+      "reason": "Nominal torque"
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "build",
+      "id": "BLD-16",
+      "version": 1,
+      "parentSha256": "e54879bff0b0579d714e3e7b2885ea66026c10702ecdc91d7b16b842829c3537",
+      "xcu": "ECM_01",
+      "hardware": "BOARD-N",
+      "softwareId": "ICE-16",
+      "rxswin": "RX-N-00",
+      "module": "ECU",
+      "softwareSha256": "82f0c4674399a38fc2679239643f716091f0bb44b80fb22f186934fc95d38f2c",
+      "a2lSha256": "01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4"
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "a2l",
+      "id": "TorqueMap",
+      "version": 3,
+      "parentSha256": "a333d1bfd2fc37a876209352f6365cd26527fd5d6703b3cf8c1b6adbb999e772",
+      "module": "ECU",
+      "a2lSha256": "01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4"
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "delta",
+      "id": "D-16",
+      "version": 1,
+      "parentSha256": "08d6e28e6888e38a0ee0f1430c3cc00ba247e1484398b5bde9d721453d9107c6",
+      "from": "Base_00",
+      "to": "Stock_01",
+      "baselineSha256": "45a8cd84d5f62d1bf46c8ab7d17636a8aac5b6005d190ee5187d12bdc280e0fc",
+      "imageSha256": "f116ddb64875ba1665115ae685f7264c048b18a4581742a7da44cca43effd7ad",
+      "revision": "092afecab0abc2614cb4340caea1f38a0ea48d9439fde6ee3f19bcbaf07e69fd",
+      "changes": [
+        {
+          "key": "Torque[4]",
+          "unit": "Nm",
+          "fromRaw": 260,
+          "toRaw": 280
+        }
+      ]
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "readback",
+      "id": "RB-16",
+      "version": 1,
+      "parentSha256": "0526ad59533421c665883a36f53ac78b942b76f99bace87dbe710fb874c32afd",
+      "planSha256": "d0c718242eeeed1be4ab616016cbe3dc9ad3be797a8e2067485088171f7ce0c9",
+      "receiptSha256": "4320711199124dc54c36840a3b1d8a1d4415509e6f1988ceb517f905ac23d5f7",
+      "captureSha256": "ffa231b368d7d5a2ca859ef5a5a41d972eeb9c8e2f9e88cd4b75c3bcdbd8aa51"
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "bench",
+      "id": "BENCH-01",
+      "version": 1,
+      "parentSha256": "f949f049f83f8a425932fb0dd508636a9caf10916732189bca636a997f1b1365",
+      "document": {
+        "format": "solve-et-calibra/bench/1",
+        "id": "BENCH-01",
+        "xcu": "ECM_01",
+        "revision": "092afecab0abc2614cb4340caea1f38a0ea48d9439fde6ee3f19bcbaf07e69fd",
+        "policy": "5382fdf6c60e7a5e53ce42b6fafb1e0f3b76072a0471bad0e96c7fc77fef616a",
+        "bench": "DYNO-N",
+        "setup": "Snow",
+        "date": "2026-12-28",
+        "until": "2027-01-30",
+        "result": "pass",
+        "summary": "Nominal torque verified"
+      }
+    },
+    {
+      "tenantId": "North",
+      "projectId": "Boreal",
+      "kind": "vehicle",
+      "id": "V-16",
+      "version": 1,
+      "parentSha256": "692cca09c60b5a81b73058aa1492d19c0836025e5cf5c3ccca482685b331530e",
+      "xcu": "ECM_01",
+      "hardware": "BOARD-N",
+      "softwareId": "ICE-16",
+      "rxswin": "RX-N-00",
+      "stand": "Stock_01",
+      "revision": "092afecab0abc2614cb4340caea1f38a0ea48d9439fde6ee3f19bcbaf07e69fd"
+    }
+  ],
+  "originals": {
+    "software": "SYNTHETIC BUILD ICE-16 / ECM_01 / BOARD-N\n",
+    "a2l": "ASAP2_VERSION 1 71\n/begin PROJECT Embedded \"Synthetic calibration bench\"\n/begin MODULE ECU \"\"\n/begin MOD_COMMON \"\" BYTE_ORDER MSB_FIRST /end MOD_COMMON\n/begin RECORD_LAYOUT DirectMap\n  FIX_NO_AXIS_PTS_X 3\n  FIX_NO_AXIS_PTS_Y 2\n  AXIS_PTS_X 1 UWORD INDEX_INCR DIRECT\n  AXIS_PTS_Y 2 SBYTE INDEX_INCR DIRECT\n  FNC_VALUES 3 UWORD ROW_DIR DIRECT\n/end RECORD_LAYOUT\n/begin COMPU_METHOD RPM \"\" LINEAR \"%4.1\" \"rpm\" COEFFS_LINEAR 10 0 /end COMPU_METHOD\n/begin COMPU_METHOD Temp \"\" LINEAR \"%4.1\" \"°C\" COEFFS_LINEAR 1 0 /end COMPU_METHOD\n/begin CHARACTERISTIC Torque \"Torque\" MAP 0xFFF8 DirectMap 0 NO_COMPU_METHOD 0 600 PHYS_UNIT \"Nm\"\n/begin AXIS_DESCR STD_AXIS Engine RPM 3 0 3000 /end AXIS_DESCR\n/begin AXIS_DESCR STD_AXIS Air Temp 2 -40 60 /end AXIS_DESCR\n/end CHARACTERISTIC\n/begin FUNCTION Drive \"\" /begin DEF_CHARACTERISTIC Torque /end DEF_CHARACTERISTIC /end FUNCTION\n/end MODULE\n/end PROJECT\n",
+    "baseline": ":08FFF8000064009600C8EC1E35\n:020000040001F9\n:0C000000000A0014001E00280104003C4F\n:00000001FF\n",
+    "image": ":08FFF8000064009600C8EC1E35\n:020000040001F9\n:0C000000000A0014001E00280118003C3B\n:00000001FF\n",
+    "readbackPlan": "{\n  \"format\": \"solve-et-calibra/readback-plan/1\",\n  \"run\": \"RB-16\",\n  \"project\": \"Boreal\",\n  \"scope\": \"Torque-map.1\",\n  \"module\": \"ECU\",\n  \"xcu\": \"ECM_01\",\n  \"tool\": {\n    \"name\": \"LAB\",\n    \"version\": \"1.0.0\",\n    \"configuration\": \"Embedded-BE.1\"\n  },\n  \"preparedBy\": \"LAB-A\",\n  \"frozenAt\": \"2026-12-27T09:00:00Z\",\n  \"imageFormat\": \"hex\",\n  \"a2lSha256\": \"01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4\",\n  \"imageSha256\": \"f116ddb64875ba1665115ae685f7264c048b18a4581742a7da44cca43effd7ad\",\n  \"handoffSha256\": \"a2d6da322fa0acfcf60da7c76af150cb730e52a7465a8fcd315608023ba85b06\",\n  \"cells\": [\n    {\n      \"key\": \"Torque.X[0]\",\n      \"target\": \"RPM[0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque.X[1]\",\n      \"target\": \"RPM[1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque.X[2]\",\n      \"target\": \"RPM[2]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque.Y[0]\",\n      \"target\": \"TEMP[0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque.Y[1]\",\n      \"target\": \"TEMP[1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque[0]\",\n      \"target\": \"TQ[0,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque[1]\",\n      \"target\": \"TQ[1,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque[2]\",\n      \"target\": \"TQ[2,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque[3]\",\n      \"target\": \"TQ[0,1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Torque[4]\",\n      \"target\": \"TQ[1,1]\",\n      \"quality\": \"critical\",\n      \"attributes\": {\n        \"Comment\": \"Stock torque\",\n        \"Process\": \"RB-16\"\n      }\n    },\n    {\n      \"key\": \"Torque[5]\",\n      \"target\": \"TQ[2,1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    }\n  ]\n}\n",
+    "handoff": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<?sec-data {\"cells\":{\"Torque.X[0]\":{\"address\":65528,\"raw\":100},\"Torque.X[1]\":{\"address\":65530,\"raw\":150},\"Torque.X[2]\":{\"address\":65532,\"raw\":200},\"Torque.Y[0]\":{\"address\":65534,\"raw\":-20},\"Torque.Y[1]\":{\"address\":65535,\"raw\":30},\"Torque[0]\":{\"address\":65536,\"raw\":10},\"Torque[1]\":{\"address\":65538,\"raw\":20},\"Torque[2]\":{\"address\":65540,\"raw\":30},\"Torque[3]\":{\"address\":65542,\"raw\":40},\"Torque[4]\":{\"address\":65544,\"raw\":280},\"Torque[5]\":{\"address\":65546,\"raw\":60}},\"meta\":{\"Torque.X[0]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque.X[1]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque.X[2]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque.Y[0]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque.Y[1]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque[0]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque[1]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque[2]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque[3]\":{\"attributes\":{},\"label\":\"checked\"},\"Torque[4]\":{\"attributes\":{\"Comment\":\"Stock torque\",\"Process\":\"RB-16\"},\"label\":\"critical\"},\"Torque[5]\":{\"attributes\":{},\"label\":\"checked\"}},\"profile\":1,\"schema\":\"01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4\",\"xcu\":\"ECM_01\"}?>\n<MSRSW><SHORT-NAME>ECU</SHORT-NAME><CATEGORY>CDF20</CATEGORY>\n<SW-SYSTEMS><SW-SYSTEM><SHORT-NAME>ECM_01</SHORT-NAME><SW-INSTANCE-SPEC><SW-INSTANCE-TREE><SHORT-NAME>ECU</SHORT-NAME><CATEGORY>NO_VCD</CATEGORY>\n<SW-INSTANCE><SHORT-NAME>Torque</SHORT-NAME><CATEGORY>MAP</CATEGORY><SW-VALUE-CONT><UNIT-DISPLAY-NAME>Nm</UNIT-DISPLAY-NAME><SW-ARRAYSIZE><V>3</V><V>2</V></SW-ARRAYSIZE><SW-VALUES-PHYS><VG><V>10</V><V>20</V><V>30</V></VG><VG><V>40</V><V>280</V><V>60</V></VG></SW-VALUES-PHYS></SW-VALUE-CONT><SW-AXIS-CONTS><SW-AXIS-CONT><CATEGORY>STD_AXIS</CATEGORY><UNIT-DISPLAY-NAME>rpm</UNIT-DISPLAY-NAME><SW-VALUES-PHYS><V>1000</V><V>1500</V><V>2000</V></SW-VALUES-PHYS></SW-AXIS-CONT><SW-AXIS-CONT><CATEGORY>STD_AXIS</CATEGORY><UNIT-DISPLAY-NAME>°C</UNIT-DISPLAY-NAME><SW-VALUES-PHYS><V>-20</V><V>30</V></SW-VALUES-PHYS></SW-AXIS-CONT></SW-AXIS-CONTS></SW-INSTANCE>\n</SW-INSTANCE-TREE></SW-INSTANCE-SPEC></SW-SYSTEM></SW-SYSTEMS></MSRSW>\n",
+    "receipt": "{\n  \"format\": \"solve-et-calibra/readback-receipt/1\",\n  \"run\": \"RB-16\",\n  \"project\": \"Boreal\",\n  \"scope\": \"Torque-map.1\",\n  \"module\": \"ECU\",\n  \"xcu\": \"ECM_01\",\n  \"tool\": {\n    \"name\": \"LAB\",\n    \"version\": \"1.0.0\",\n    \"configuration\": \"Embedded-BE.1\"\n  },\n  \"readBy\": \"LAB-B\",\n  \"readAt\": \"2026-12-27T09:35:00Z\",\n  \"method\": \"separate-export\",\n  \"planSha256\": \"d0c718242eeeed1be4ab616016cbe3dc9ad3be797a8e2067485088171f7ce0c9\",\n  \"handoffSha256\": \"a2d6da322fa0acfcf60da7c76af150cb730e52a7465a8fcd315608023ba85b06\",\n  \"captureSha256\": \"ffa231b368d7d5a2ca859ef5a5a41d972eeb9c8e2f9e88cd4b75c3bcdbd8aa51\"\n}\n",
+    "capture": "{\n  \"format\": \"solve-et-calibra/readback-values/1\",\n  \"run\": \"RB-16\",\n  \"planSha256\": \"d0c718242eeeed1be4ab616016cbe3dc9ad3be797a8e2067485088171f7ce0c9\",\n  \"values\": [\n    {\n      \"key\": \"Torque[5]\",\n      \"target\": \"TQ[2,1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65546,\n      \"raw\": \"60\",\n      \"physical\": \"60\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        2,\n        1\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[2]\",\n          \"unit\": \"rpm\",\n          \"value\": \"2000\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[1]\",\n          \"unit\": \"°C\",\n          \"value\": \"30\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque[4]\",\n      \"target\": \"TQ[1,1]\",\n      \"quality\": \"critical\",\n      \"attributes\": {\n        \"Comment\": \"Stock torque\",\n        \"Process\": \"RB-16\"\n      },\n      \"address\": 65544,\n      \"raw\": \"280\",\n      \"physical\": \"280\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        1,\n        1\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[1]\",\n          \"unit\": \"rpm\",\n          \"value\": \"1500\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[1]\",\n          \"unit\": \"°C\",\n          \"value\": \"30\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque[3]\",\n      \"target\": \"TQ[0,1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65542,\n      \"raw\": \"40\",\n      \"physical\": \"40\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        0,\n        1\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[0]\",\n          \"unit\": \"rpm\",\n          \"value\": \"1000\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[1]\",\n          \"unit\": \"°C\",\n          \"value\": \"30\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque[2]\",\n      \"target\": \"TQ[2,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65540,\n      \"raw\": \"30\",\n      \"physical\": \"30\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        2,\n        0\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[2]\",\n          \"unit\": \"rpm\",\n          \"value\": \"2000\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[0]\",\n          \"unit\": \"°C\",\n          \"value\": \"-20\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque[1]\",\n      \"target\": \"TQ[1,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65538,\n      \"raw\": \"20\",\n      \"physical\": \"20\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        1,\n        0\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[1]\",\n          \"unit\": \"rpm\",\n          \"value\": \"1500\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[0]\",\n          \"unit\": \"°C\",\n          \"value\": \"-20\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque[0]\",\n      \"target\": \"TQ[0,0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65536,\n      \"raw\": \"10\",\n      \"physical\": \"10\",\n      \"unit\": \"Nm\",\n      \"indices\": [\n        0,\n        0\n      ],\n      \"axes\": [\n        {\n          \"input\": \"Engine\",\n          \"ref\": \"Torque.X[0]\",\n          \"unit\": \"rpm\",\n          \"value\": \"1000\"\n        },\n        {\n          \"input\": \"Air\",\n          \"ref\": \"Torque.Y[0]\",\n          \"unit\": \"°C\",\n          \"value\": \"-20\"\n        }\n      ]\n    },\n    {\n      \"key\": \"Torque.Y[1]\",\n      \"target\": \"TEMP[1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65535,\n      \"raw\": \"30\",\n      \"physical\": \"30\",\n      \"unit\": \"°C\",\n      \"indices\": [\n        1\n      ],\n      \"axes\": []\n    },\n    {\n      \"key\": \"Torque.Y[0]\",\n      \"target\": \"TEMP[0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65534,\n      \"raw\": \"-20\",\n      \"physical\": \"-20\",\n      \"unit\": \"°C\",\n      \"indices\": [\n        0\n      ],\n      \"axes\": []\n    },\n    {\n      \"key\": \"Torque.X[2]\",\n      \"target\": \"RPM[2]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65532,\n      \"raw\": \"200\",\n      \"physical\": \"2000\",\n      \"unit\": \"rpm\",\n      \"indices\": [\n        2\n      ],\n      \"axes\": []\n    },\n    {\n      \"key\": \"Torque.X[1]\",\n      \"target\": \"RPM[1]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65530,\n      \"raw\": \"150\",\n      \"physical\": \"1500\",\n      \"unit\": \"rpm\",\n      \"indices\": [\n        1\n      ],\n      \"axes\": []\n    },\n    {\n      \"key\": \"Torque.X[0]\",\n      \"target\": \"RPM[0]\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"address\": 65528,\n      \"raw\": \"100\",\n      \"physical\": \"1000\",\n      \"unit\": \"rpm\",\n      \"indices\": [\n        0\n      ],\n      \"axes\": []\n    }\n  ]\n}\n"
+  }
+}

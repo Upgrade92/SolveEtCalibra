@@ -20,10 +20,14 @@ test('A2L.05 · offline setpoint, language change, raw review, restart and expor
   context,
 }) => {
   await page.goto('./?view=editor&lang=de')
+  // The initial worker may still be fetching SQLite when the cache is ready.
+  // Finish the first launch, then start a fresh editor entirely offline.
+  await expect(button(page, 'Import')).toBeVisible()
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })
   await context.setOffline(true)
+  await page.reload()
   const dialog = await open(page)
   await button(page, 'Mit Rückformel · pump.a2l').click()
   await expect(dialog).toContainText('PumpFlow · UBYTE · 120 → 144 l/h')

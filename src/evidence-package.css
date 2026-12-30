@@ -1,0 +1,154 @@
+.pkg-guide .rb-input label {
+  display: block;
+  margin-bottom: 16px;
+}
+.pkg-guide fieldset {
+  margin-bottom: 20px;
+  padding: 12px 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.pkg-guide legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b536b;
+  padding: 0 6px;
+}
+.pkg-guide .rb-context div:last-child {
+  flex-basis: 190px;
+}
+.pkg-guide .rb-pick button,
+.pkg-actions button {
+  white-space: normal;
+}
+.pkg-guide .pkg-hint {
+  margin-bottom: 0;
+  min-height: 0;
+  line-height: 1.55;
+}
+.pkg-notice,
+.pkg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.pkg-notice {
+  margin: 16px 0;
+  color: #465b74;
+  font-size: 13px;
+}
+.pkg-notice strong {
+  color: var(--ink);
+}
+.pkg-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pkg-groups section {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.pkg-groups h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.45;
+  font-size: 15px;
+  margin-bottom: 11px;
+}
+.pkg-groups svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.pkg-groups .pkg-affected {
+  border-top: 3px solid #bd650d;
+  background: #fffaf4;
+}
+.pkg-affected h3 {
+  color: #8f400c;
+}
+.pkg-groups .pkg-excluded {
+  border-top: 3px solid #078675;
+  background: #f4fbfa;
+}
+.pkg-excluded h3 {
+  color: #006453;
+}
+.pkg-groups dl > div,
+.pkg-lines dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 33%) 1fr;
+  gap: 4px 10px;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pkg-guide dt {
+  color: #4b6178;
+}
+.pkg-guide dd {
+  font-weight: 600;
+}
+.pkg-groups dl > div:first-child dd {
+  font-size: 15px;
+}
+.pkg-lines details {
+  padding: 0;
+}
+.pkg-lines summary {
+  display: grid;
+  grid-template-columns: 16px repeat(4, minmax(0, 1fr));
+  min-height: 45px;
+  padding: 8px;
+  gap: 6px;
+  color: #314862;
+  font-size: 14px;
+}
+.pkg-lines summary strong {
+  color: #006458;
+}
+.pkg-lines summary::before {
+  display: block;
+}
+.pkg-lines dl {
+  padding: 0 14px 12px;
+}
+.pkg-lines code {
+  font-size: 12px;
+  font-weight: 500;
+}
+.pkg-guide .rb-files {
+  padding: 12px 0 6px;
+}
+.pkg-guide .rb-files > div {
+  font-size: 13px;
+}
+.pkg-guide .pkg-actions {
+  gap: 10px;
+}
+@media (max-width: 1024px) {
+  .pkg-groups dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pkg-groups,
+  .pkg-lines dl > div {
+    grid-template-columns: 1fr;
+  }
+  .pkg-lines summary {
+    grid-template-columns: 14px 1fr 1fr;
+    font-size: 13px;
+  }
+  .pkg-lines summary::before {
+    grid-row: 1/3;
+  }
+  .pkg-actions button {
+    width: 100%;
+  }
+}

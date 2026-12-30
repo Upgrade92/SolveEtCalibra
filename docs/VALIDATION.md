@@ -2,6 +2,24 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## E7.2b · Portables Nachweispaket und Widerruf
+
+[Anleitung](EVIDENCE_PACKAGE.md) · [Prüfsatz](../examples/e7/packages/boreal) · [Modultests](../tests/evidence-package.test.ts) · [Browsertests](../e2e/evidence-package.spec.ts) · [Zweiter Leser](../scripts/check-evidence-package.py)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.079 von 1.079 Tests in 55 Dateien bestanden. Die 29 neuen Fälle sind auch in den 510 bestandenen Vertragstests aus 14 Dateien enthalten. |
+| Getrennte Übergabe | Zwei Planstände, fünf Dateien, 22 Zellen und drei Freigaben ohne Stammprojekt aus einem leeren Verzeichnis und einem zweiten Browserprofil geprüft. Der Browser ordnet die Dateien auch bei umgekehrter Auswahl zu. Die Paketbytes und die CLI-Ergebnisse stimmen überein. |
+| Widerruf | `RV-17` betrifft `V-17A` und `V-17B`, `WO-17`, `QA-17` und `REL-17A` sowie `REL-17B`. V-16 bleibt ausgenommen. Ein Widerruf des früheren Berichts ergibt die umgekehrte Fahrzeugmenge. Der gleichnamige Bericht aus Solstice übernimmt den Boreal-Widerruf nicht. |
+| Gegenproben | Fehlende, doppelte, umbenannte oder zusätzliche Einträge, fremde Empfänger und Änderungen mit neu berechnetem Verzeichnis stoppen. Gleiches gilt für unzulässige Zeitfolgen, widersprüchliche Entscheidungen, fehlende Prüfungen und mehrdeutige Zuordnungen. Unvollständige Eingaben entwerten frühere Anzeigen. |
+| Python-Gegenprüfung | Der separate Leser prüft die fünf Dateien und beide HEX-Änderungen. Er verfolgt die drei Freigaben bis zum Auftrag und bestätigt beide Auswirkungsmengen sowie dieselbe Historie vor und nach Widerruf. Ihr SHA-256-Wert ist `b49dc6551d21a4a9da97df58619bcb0e368377df66b72c5e704cb39bc441d9d7`. |
+| `npm run build` | TypeScript, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| Offline-Vorlauf | Im ersten Gesamtlauf bestanden 185 von 186 Fällen. A2L.05 trennte die Verbindung, während der erste Worker SQLite lud. A2L.04 und A2L.05 warten jetzt vor dem Netzwechsel auf den Editor und starten ihn zusätzlich offline neu. Beide Abläufe bestanden je drei Wiederholungen mit unverändertem Zeitlimit. |
+| `npm run e2e -- --workers=2` | 186 von 186 Browserfällen im erneuten Gesamtlauf bestanden. Vier neue Fälle prüfen Wiederholung, Export, Gegenproben und Übernahme im getrennten Offline-Profil bei 320 px. |
+| Weitere Prüfungen | Vier JSON-Schemas mit Draft 2020-12 und zugehörigen Eingaben geprüft. Alle 13 Python-Prüfskripte, `npm run check:exchange`, Prettier, interne Verweise, acht Invarianten und die SQLite-Schemaprüfung bestanden. Keine automatischen axe-Befunde oder horizontaler Überlauf in den geprüften Ansichten. |
+
+**Abnahmegrenze.** Synthetische Daten und Rollen. Das Profil wertet eine separat bestätigte Widerrufsmitteilung pro Lauf aus. Es prüft keine Absenderidentität und fragt keinen aktuellen Widerrufsstand ab. Die fachliche Gegenprüfung mit unabhängig festgelegten Sollbefunden beim Betreiber bleibt offen.
+
 ## E7.2a · Projektübergreifender Prüfplan
 
 [Anleitung](EVIDENCE_PLAN.md) · [Prüfsätze](../examples/e7/plans) · [Modultests](../tests/evidence-plan.test.ts) · [Browsertests](../e2e/evidence-plan.spec.ts) · [Zweiter Leser](../scripts/check-evidence-plan.py)

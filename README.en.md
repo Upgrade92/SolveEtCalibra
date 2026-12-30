@@ -148,6 +148,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
 
+## Hand over evidence and review a revocation
+
+[Evidence package & revocation](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&package=1&lang=en) · [Sample inputs](examples/e7/packages/boreal) · [Instructions in German](docs/EVIDENCE_PACKAGE.md)
+
+Open **Pilot & evidence → Evidence package & revocation**. Select **Apply revocation**. Only `V-17A` and `V-17B` depend on `BENCH-02`. `V-16` uses its own report. **Replay history** reproduces the original approvals.
+
+Use **Save package** and open **Sample files** to download the agreement, notice and digest. In a separate session select **Open package** and load the agreement and package, then add the notice and digest together. The example uses synthetic data. In an actual handover retain the agreement and notice digest independently. The package contains unencrypted originals. Review its scope before sharing.
+
 ## Trace a work order to the vehicle and back
 
 [Verify evidence chain](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&plan=1&lang=en) · [Sample files](examples/e7/plans) · [File contract in German](docs/EVIDENCE_PLAN.md)

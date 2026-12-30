@@ -52,10 +52,14 @@ test('A2L.04 · indirect edit survives offline restart, pointer mismatch blocks 
 }) => {
   await page.goto('./?view=editor&lang=de')
   const dialog = page.getByRole('dialog')
+  // The initial worker may still be fetching SQLite when the cache is ready.
+  // Finish the first launch, then start a fresh editor entirely offline.
+  await expect(button(page, 'Import')).toBeVisible()
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })
   await context.setOffline(true)
+  await page.reload()
   await button(page, 'Import').click()
   await dialog.getByText('Dynamische Kennlinie · NO_AXIS_PTS_X').click()
   await button(page, '3 Punkte · PWORD / PLONG').click()

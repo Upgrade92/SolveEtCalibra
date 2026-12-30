@@ -102,9 +102,10 @@
     "A2L.05",
     "A2L.06",
     "E7.1a",
-    "E7.2a"
+    "E7.2a",
+    "E7.2b"
   ],
-  "next_task": "E7.2b tests/evidence-package.test.ts",
+  "next_task": "E7.2c tests/independent-review.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
@@ -117,7 +118,7 @@
     "A2L.05 und E7.1 docs/A2L_FORMULA.md — Rohcodes, Einheiten, Betriebsgrenzen, nicht darstellbare Sollwerte und geschützte Nachbarbytes in einer benannten Version von INCA oder CANape mit freigegebenen Originalen gegenprüfen.",
     "A2L.06 und E7.1 docs/A2L_COMPATIBILITY.md — Mindestens drei freigegebene Quellen je Zielversion mit vorab unabhängig erfassten Sollbeständen abgleichen. Reale Rücklesung in der vereinbarten INCA- oder CANape-Version steht aus.",
     "E7.1 docs/TOOL_READBACK.md — Freigegebene Originale, gesondert verwahrte Planprüfsumme, konkrete INCA- oder CANape-Version und unabhängige Rücklesung einschließlich beobachteter Qualitäts- und Prozessdaten im Betreiberumfeld belegen. Die Vorprobe E7.1a bleibt synthetisch.",
-    "E7.2 docs/EVIDENCE_PLAN.md — Getrennt bestätigte Sollzuordnungen und Originale im Betreiberumfeld prüfen. E7.2a bleibt synthetisch. Portables Nachweispaket und projektabhängiger Widerruf folgen in E7.2b.",
+    "E7.2c docs/EVIDENCE_PACKAGE.md — Die lokale Übergabe und der Widerruf E7.2b sind synthetisch geprüft. Sollbefunde unabhängig vorab festlegen. Adressen, Rohwerte, Betriebspunkte, frühere Entscheidungen und Auswirkungen der Widerrufe an freigegebenen Originalen im Betreiberumfeld gegenprüfen.",
     "docs/PRODUCT_ROADMAP.md — Unabhängige fachliche Gegenprüfung, bezahlter Pilot und Wiederholung beim zweiten Kunden offen."
   ],
   "active_invariants_verified": {
@@ -130,5 +131,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: verify project-scoped evidence chains from work order to vehicle (E7.2a)"
+  "last_commit_message": "feat: package evidence and trace report revocations without altering release history (E7.2b)"
 }

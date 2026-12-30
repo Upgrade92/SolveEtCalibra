@@ -1,0 +1,12 @@
+{
+  "format": "solve-et-calibra/evidence-revocation/1",
+  "tenantId": "North",
+  "projectId": "Boreal",
+  "id": "RV-17",
+  "reportId": "BENCH-02",
+  "reportVersion": 1,
+  "reportSha256": "b85de258eae64bf0f8953a75aee7ad6a798f85c54d07dfdf6df28149de83947b",
+  "revision": "6502cc2a59248afa4b160d39896149478f6f08df651f5354d7a731546622d5cb",
+  "revokedAt": "2026-12-30T14:00:00Z",
+  "reason": "bench-drift"
+}

@@ -91,6 +91,12 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, 
 
 Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
 
+## E7.2b · Weitergabe und zeitliche Gültigkeit
+
+Ein [portables Paket](EVIDENCE_PACKAGE.md) enthält nur zugelassene Belege und Originale im Klartext. Vor dem Versand müssen die Verantwortlichen den tatsächlichen Inhalt einschließlich eingebetteter Kommentare und die Empfänger prüfen. Die getrennt gehaltene Vereinbarung bestimmt den Sollbestand. Der Empfängername ist eine Zuordnung und erzwingt keine Zugriffskontrolle.
+
+Die historische Wiederholung belegt eine Entscheidung zum damaligen Stichtag. Eine spätere Mitteilung sperrt die Wiederverwendung des benannten Berichts im geprüften Umfang. Der Betreiber muss die Aktualität der Mitteilungen, die Herkunft der Referenzen und die Identitäten der Beteiligten eigenständig bestätigen. Die Software erteilt keine Fahrzeugfreigabe.
+
 ## E7.2a · Falsche Zuordnung gleichnamiger Berichte
 
 Zwei gültige Prüfberichte mit demselben Namen können unterschiedliche Fahrzeuge betreffen. Der [projektübergreifende Prüfplan](EVIDENCE_PLAN.md) bindet jede Quelle an Projekt, Inhalt, Version und unmittelbaren Vorgänger. Bei einem Widerspruch unterbleibt die Anzeige der gesamten Kette. Der Export enthält zuordenbare Prüfsummen und ist entsprechend zu behandeln.
