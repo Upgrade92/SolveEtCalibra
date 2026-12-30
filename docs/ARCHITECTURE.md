@@ -284,6 +284,16 @@ Die [Projektion](../src/projection.ts) ordnet die Punkte demselben Funktionsbere
 
 Der [CDFX-Export](../src/cdf.ts) schreibt eingebettete Achsen in logischer Reihenfolge am zugehörigen Objekt. Rohwerte und Adressen verbleiben in der Prüfstruktur. Die [Patch-Funktion](../src/patch.ts) vergleicht vor dem Umschreiben die zukünftigen Achsenbytes jedes betroffenen Datensatzes mit den gepackten Stützstellen des gewählten Stands. Die vollständige Gegenprüfung des fertigen Abbilds folgt wie bisher. [Speicherplan und Grenzen](A2L_STD_AXIS.md)
 
+## A2L.03 · Gemeinsame Speicherwörter
+
+[formats.ts](../src/formats.ts) legt für direkte skalare Bitfelder die Maske in Wortbreite als Hex-String ab. [bit-mask.ts](../src/bit-mask.ts) ordnet die Felder ihren Speicherwörtern zu, prüft die Vereinigungsmaske und die Segmentgrenzen und arbeitet bei der Bitrechnung bis zur Wortbreite von 64 Bit mit `bigint`. In Katalog, Journal und Nachrichten bleiben die logischen Rohwerte exakt darstellbare Zahlen. Die Werkstatt kann nach Maske suchen. Der Eingabedialog prüft die Rohwertmaske, und der Worker prüft sie vor jeder Übernahme erneut.
+
+`readImage` liefert wie bisher logische Werte. Der [Worker](../src/session.ts) ruft für die Buchung `readParameterImage` auf. Dieser getrennte Pfad liefert zusätzlich `reserved` für Wörter mit Lücken. Schlüssel ist der erste Feldname des Worts in Quellreihenfolge. Der Wert ist die normierte Hexdarstellung der unbelegten Bits bei gelöschten Feldbits. Die Vorschau zeigt nur die Anzahl betroffener Wörter. Eine allgemeine Bearbeitungsanfrage darf `reserved` nicht vorgeben.
+
+Das bestätigte `write` enthält bei einem solchen Import die zusammengehörigen Werte und Restbits, die Revision weiterhin nur das Wertedelta und einen Verweis auf den aktuellen Bestand an Restbits. [core.ts](../src/core.ts) validiert alle Rechte und die vollständige Zuordnung vor der Buchung. Replay rekonstruiert den Bestand aus den gehashten Befehlen. Es gibt keine zusätzliche SQLite-Tabelle. Weitere Änderungen und Merges verwenden den Bestand des Zielzweigs. Eine neue A2L setzt ihn zurück. CDFX bindet die logischen Werte an Feldname und Schemahash. Ohne belegte Restbits ist der normale Bildexport bei Lücken gesperrt.
+
+[patch.ts](../src/patch.ts) entnimmt die übrigen Bits ausschließlich der übergebenen Zieldatei. Für jedes Byte werden die bereits gewählten Bits vereinigt und die Werte eingesetzt. Nach dem erneuten Dekodieren vergleicht der Worker jedes Byte mit der Vorgabe und prüft, dass alle Änderungen innerhalb der gewählten Bitmenge liegen. [Speicherplan](A2L_BIT_MASK.md)
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

@@ -1,4 +1,4 @@
-// Independent address check for the public E4 fixtures. Never reads a customer file.
+// Independent address check for the public calibration fixtures. Never reads a customer file.
 import { deepStrictEqual } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -10,7 +10,7 @@ import { runnerImport } from 'vite'
 const fixture = (name) => readFileSync(new URL('../examples/e4/' + name, import.meta.url), 'utf8')
 const options = { configFile: false, envFile: false, logLevel: 'silent' }
 const {
-  module: { parseA2L, readImage, encode, decode },
+  module: { parseA2L, readImage, readParameterImage, encode, decode },
 } = await runnerImport('./src/formats.ts', options)
 const {
   module: { patchImage },
@@ -169,6 +169,46 @@ try {
       'A2L.02 ' +
         fmt +
         ' · 11 addresses, inline CDFX axes, 20 calibration bytes, 3 changed and 19 preserved bytes match',
+    )
+  }
+
+  // A2L.03. Distinct neighbour bits in the input and target catch an accidental
+  // copy of the complete calibration word. Constants are hand-derived test vectors.
+  const mask = (file) =>
+    readFileSync(new URL('../examples/a2l-mask/' + file, import.meta.url), 'utf8')
+  const flags = parseA2L(mask('flags.a2l'))
+  for (const fmt of ['hex', 's19']) {
+    const sample = mask('flags.' + fmt),
+      target = mask('original.' + fmt)
+    verify(fmt, sample, span(0x1234, [0xa6, 0x5b]))
+    verify(fmt, target, span(0x1233, [0xab, 0xc6, 0x5a, 0xcd]))
+    const { patch, reserved } = readParameterImage(flags, decode(sample, fmt))
+    deepStrictEqual(patch, { FanDuty: 3, HeatLevel: 6 })
+    deepStrictEqual(reserved, { FanDuty: '0xA043' })
+    const physical = read('cdfx', await cdfDocument(flags, 'ECU', patch, {}))
+    deepStrictEqual(physical.address, { FanDuty: 0x1234, HeatLevel: 0x1234 })
+    deepStrictEqual(physical.raw, patch)
+    deepStrictEqual(physical.objects, {
+      FanDuty: { unit: '%', dimensions: [], values: [30], axes: [] },
+      HeatLevel: { unit: '', dimensions: [], values: [6], axes: [] },
+    })
+    verify(fmt, encode(flags, patch, fmt, reserved), span(0x1234, [0xa6, 0x5b]))
+    const changed = { FanDuty: 5, HeatLevel: 2 }
+    verify(fmt, encode(flags, changed, fmt, reserved), span(0x1234, [0xa2, 0x6b]))
+    deepStrictEqual(patchImage(target, fmt, flags, patch, Object.keys(patch), true).text, target)
+    for (const [keys, hi, lo] of [
+      [['FanDuty'], 0xc6, 0x6a],
+      [['HeatLevel'], 0xc2, 0x5a],
+      [['HeatLevel', 'FanDuty'], 0xc2, 0x6a],
+    ]) {
+      const copy = patchImage(target, fmt, flags, changed, keys, true)
+      deepStrictEqual(copy.changed, keys.length)
+      verify(fmt, copy.text, span(0x1233, [0xab, hi, lo, 0xcd]))
+    }
+    console.log(
+      'A2L.03 ' +
+        fmt +
+        ' · shared address, two fields, CDFX, 10 reserved bits, individual and joint patch match',
     )
   }
 } finally {

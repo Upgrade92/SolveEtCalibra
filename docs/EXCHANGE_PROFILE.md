@@ -45,6 +45,12 @@ Die [Definitionen](../src/formats.ts) ergänzen das [bisherige Profil](../README
 - `TAB_VERB` verweist auf `COMPU_VTAB` oder `COMPU_VTAB_RANGE`. Zulässig sind ganzzahlige, für den Typ darstellbare Schlüssel oder geschlossene Intervalle ohne Überlappung. Ohne `DEFAULT_VALUE` sperrt eine Lücke. Die Rückrichtung verlangt genau einen expliziten Einzelwert. Mehrfache Texte, echte Intervalle und der Default-Text liefern keinen automatischen Rohwert. Für Grenzprüfungen gilt der numerische Code. Textkategorien erhalten keine statistische Ausreißerwertung.
 - Abweichende Achsendefinitionen, Speicherreihenfolgen und Texttabellen verhindern eine stille Wertübernahme bei Schemawechsel. Unbekannte wertbestimmende Zusätze an unterstützten Definitionen können auch das Öffnen älterer Projekte verhindern. Bestehende Sicherungen vor einer Migration aufbewahren. Dynamische Längen, indirekte Adressierung und Bitfelder gehören nicht zum Profil.
 
+## A2L.03 · Bitfelder
+
+Ein direktes, vorzeichenloses `VALUE` mit `BIT_MASK` darf ein Wort mit anderen disjunkten Masken desselben Typs und derselben Bytefolge teilen. Pro vollständigem Wort zählt der Import die Speicherbytes einmal. Das [Beispiel](A2L_BIT_MASK.md) enthält zwei Felder auf zwei Bytes. Die Umrechnung arbeitet auf den nach rechts verschobenen Feldwerten.
+
+Ein gewöhnlicher HEX- oder S19-Export verlangt alle Feldwerte und bei nicht belegten Bits deren Originalzustand aus dem bestätigten Bildimport. Die logischen Werte in CDFX reichen zur Rekonstruktion einer Lücke auch dann nicht aus, wenn die ursprünglichen Bits null waren. JSON und SQLite behalten diese Bits über das Journal. Änderungen der A2L verwerfen den bisherigen Rest. Eine Patch-Kopie bezieht sämtliche nicht gewählten Bits direkt aus dem Patch-Original.
+
 ## CDFX · Profil 1
 
 [ASAM MCD-2 MC](https://www.asam.net/standards/detail/mcd-2-mc/) und die [öffentlich beschriebene CDF-Struktur](https://www.asam.net/standards/detail/cdf/wiki/) dienen als fachliche Referenzen. [SEC-CDFX/1](../src/cdf.ts) ist ein enges Projektprofil. Eine XSD-Validierung, allgemeine CDF-Kompatibilität und ein Rundlauf in kommerziellen Werkzeugen sind nicht belegt.
@@ -59,7 +65,7 @@ Die [Definitionen](../src/formats.ts) ergänzen das [bisherige Profil](../README
 
 Für eingebettete Achsen prüft die Werkstatt vor der Ausgabe für jeden berührten Datensatz, ob die entstehende Kopie sämtliche eingebetteten Stützstellen des freigegebenen Stands bytegenau enthält. Auch eine ausgelassene Stützstelle kann die Ausgabe mit `PATCH_AXIS` sperren. [Beispiel mit drei geänderten Bytes](A2L_STD_AXIS.md#festgelegter-speicherplan).
 
-[patch.ts](../src/patch.ts) prüft sämtliche Datensätze vor der Textänderung. Die angeforderten Schlüssel müssen eindeutig, vollständig und im freigegebenen Stand vorhanden sein. Erforderliche Byteadressen dürfen auch über Satzgrenzen verteilt sein. Überschneidungen, Adresslücken oder fehlerhafte Eingangssummen sperren die gesamte Ausgabe. Für nicht ausgewählte Bereiche sind Lücken zulässig.
+[patch.ts](../src/patch.ts) prüft sämtliche Datensätze vor der Textänderung. Die angeforderten Schlüssel müssen eindeutig, vollständig und im freigegebenen Stand vorhanden sein. Erforderliche Byteadressen dürfen auch über Satzgrenzen verteilt sein. Doppelt gelieferte Adressen, überlappende Bitmasken, Adresslücken oder fehlerhafte Eingangssummen sperren die gesamte Ausgabe. Für nicht ausgewählte Bereiche sind Lücken zulässig.
 
 Bei Intel HEX ändern sich nur Datenfelder vom Typ 00 und deren Satzprüfsummen, bei S-Record die betroffenen S1-, S2- und S3-Daten und Summen. Die ursprüngliche Schreibweise unveränderter Zeichen, Adresssätze, Header, Zähler, Startinformationen, Leerraum und Zeilenenden bleiben erhalten. Der Worker liest die fertige Datei erneut und prüft jeden adressierten Wert. Ohne Werteänderung sind beide Dateien bytegleich.
 

@@ -23,7 +23,7 @@ export const address = (p: Pick<Param, 'addr'>) =>
   '0x' + p.addr.toString(16).padStart(8, '0').toUpperCase()
 type Meta = Extract<Command, { kind: 'metadata' }>
 type Change = Pick<Event, 'at' | 'hash' | 'note'> & { value: number; text?: string }
-export type Row = Pick<Param, 'key' | 'title' | 'addr' | 'unit'> & {
+export type Row = Pick<Param, 'key' | 'title' | 'addr' | 'unit' | 'bitMask'> & {
   value?: number
   text?: string
   flags?: string[]
@@ -80,6 +80,9 @@ export type View = {
     example: boolean
     provenance?: SourceTrace
     emptyStdExample?: boolean
+    emptyMaskExample?: boolean
+    masked?: boolean
+    missingBits?: boolean
   }
   variants: Record<
     string,
@@ -115,6 +118,7 @@ export type ImportResult =
       ticket: number
       count: number
       metadata?: number
+      reserved?: number
       provenance?: SourceTrace
     }
   | { kind: 'snapshot'; ticket: number; count: number; snapshot: string }

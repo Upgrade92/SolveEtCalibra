@@ -1,6 +1,12 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  BIT_MASK: 'BIT_MASK erfordert eine gültige Maske für einen direkten, vorzeichenlosen Einzelwert.',
+  MASK_OVERLAP: 'Zwei Bitmasken desselben Speicherworts belegen gemeinsame Bits.',
+  MASK_SOURCE:
+    'Die Originalbits des Speicherworts fehlen oder sind ungültig. Passendes HEX- oder S19-Parameterabbild importieren.',
+  MASK_MISMATCH:
+    'Die unbelegten Bits weichen vom ersten Import ab. Original prüfen oder eine neue Variante aus der A2L anlegen.',
   STD_LAYOUT:
     'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.',
   STD_AXIS:

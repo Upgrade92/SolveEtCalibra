@@ -191,6 +191,14 @@ Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die Indexdatei
 
 Unter **Prüfung** kann die **Prüfstelle** für eine xCU Prüfstandsberichte vorschreiben. Die Dateiprüfsumme, Vorgabe und getestete Revision müssen übereinstimmen. Änderungen erzeugen neue Revisionen, für die ein eigener Bericht nötig ist. [Serienregeln, Berichtsvorlage und Grenzen](docs/VARIANT_SERIES.md)
 
+## Zwei Werte an derselben Adresse ausprobieren
+
+In einer Projektkopie die [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) als Kalibrierpilot öffnen. Unter **Import → Gemeinsames Speicherwort · BIT_MASK** die Struktur `flags.a2l` als neue Variante `BitFields` übernehmen. Danach **Import → 2 · Werte prüfen · flags.hex** wählen. Beide Schritte brauchen einen Kommentar.
+
+`FanDuty` von Rohwert 3 auf 5 ändern. Die Lüfterleistung steigt von 30 % auf 50 %, die Heizstufe bleibt bei 6. Beim Export entsteht das Wort `A6 6B`. In der Patch-Probe enthält das Ziel andere Nachbarbits. Dieselbe Änderung ergibt dort `C6 6A`.
+
+[Speicherplan, Gegenprobe und Grenzen](docs/A2L_BIT_MASK.md) · [A2L, HEX und S19](examples/a2l-mask)
+
 ## Eingebettete Achsen ausprobieren
 
 In den [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) in einer Projektkopie **Import → Eingebettete Achsen · STD_AXIS → 1 · Struktur prüfen** wählen. Als Kalibrierpilot die neue Variante `DirectMap` mit Kommentar übernehmen. Erneut **Import** öffnen und **2 · Werte prüfen** mit Kommentar übernehmen. Mitgeliefert sind eine Drehzahlachse, eine Temperaturachse und sechs Drehmomentwerte.
@@ -395,9 +403,10 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 | Bereich | Geprüftes Verhalten und Grenzen |
 | --- | --- |
 | A2L | UTF-8, ein PROJECT, lokale Dateisätze mit [`/include`](docs/A2L_INCLUDES.md), explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einem Feld oder dem [Profil für eingebettete Achsen](docs/A2L_STD_AXIS.md). Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
+| Bitfelder | [`BIT_MASK`](docs/A2L_BIT_MASK.md) für direkte, vorzeichenlose Einzelwerte. Gemeinsame Speicherwörter nur mit disjunkten Masken. Unbelegte Bits stammen aus dem bestätigten Parameterabbild oder beim Patch aus der Zieldatei. |
 | Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen, gemeinsam referenzierten und direkt eingebetteten Achsen mit explizit fixer Punktzahl. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
 | Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP, TAB_VERB mit COMPU_VTAB und COMPU_VTAB_RANGE. Text wird nur bei eindeutigem Einzelwert zurückgerechnet. Bei fehlender Byteordnung gilt MSB_LAST. |
-| Grenzen | Kein vollständiger ASAM-Validator. `#include`, indirekte oder dynamische Layouts, eingebettete Achsen ohne feste Anzahl, Bitmasken und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
+| Grenzen | Kein vollständiger ASAM-Validator. `#include`, indirekte oder dynamische Layouts, eingebettete Achsen ohne feste Anzahl, `BIT_OPERATION`, Masken auf Blöcken oder Achsen und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
 | Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Der normale Export erzeugt ein neues Parameterabbild. Patch-Kopien bewahren alle fremden Bytes und ursprüngliche Metadaten. |
 | CDFX | [Profil 1](docs/EXCHANGE_PROFILE.md) für vollständige Werte mit Einheiten, Achsen und Qualitätsmetadaten. Ein Wiederimport ändert weder Rechte noch frühere Freigaben. |
 | Portabilität | Kanonisches JSON und SQLite-Datenbankabbild mit validiertem Replay. Für Wechsel der SQLite-Engine JSON verwenden. Abweichende DB-Abbilder werden abgelehnt. |

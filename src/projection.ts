@@ -1,5 +1,7 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
 import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
+import { missingBits } from './bit-mask'
+import maskExample from '../examples/a2l-mask/flags.a2l?raw'
 import stdExample from '../examples/a2l-std/torque.a2l?raw'
 import { benchAllows, benchStatus } from './bench'
 import { check } from './image'
@@ -51,6 +53,7 @@ class Index {
           d.key,
           d.group,
           address(d),
+          ...(d.bitMask ? [d.bitMask] : []),
           this.example ? labels.parameterTitle(d.key, d.title) : '',
           this.example ? labels.groupName(d.group) : '',
         ]
@@ -113,6 +116,7 @@ export function projectView(p: Project, v: string, storage: string) {
       title,
       unit,
       addr,
+      ...(d.bitMask ? { bitMask: d.bitMask } : {}),
       value: x === undefined ? undefined : physical(d, x),
       text: x !== undefined && d.table?.mode === 'TAB_VERB' ? verbalText(d, x) : undefined,
       flags: findings[key],
@@ -224,6 +228,10 @@ export function projectView(p: Project, v: string, storage: string) {
         name: s.name,
         version: s.version,
         example: index.example,
+        ...(s.maskWords ? { masked: true, missingBits: missingBits(s, r.reserved) } : {}),
+        ...(s.source === maskExample && !s.provenance && !Object.keys(raw).length
+          ? { emptyMaskExample: true }
+          : {}),
         ...(s.source === stdExample && !s.provenance && !Object.keys(raw).length
           ? { emptyStdExample: true }
           : {}),

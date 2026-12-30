@@ -1,3 +1,4 @@
+import { wordBytes } from './bit-mask'
 import { check, decode, type Format } from './image'
 import {
   embeddedPoints,
@@ -29,14 +30,22 @@ export function patchImage(
   check((format === 'hex' || format === 's19') && /^[\r\n\t\x20-\x7e]+$/.test(input), 'FORMAT')
   const original = decode(input, format)
   const target = new Map<number, number>()
+  const claimed = new Map<number, number>()
   for (const key of keys) {
     const p = s.params[key],
       x = raw[key]
     check(typeof key === 'string' && safe(key) && p && x !== undefined, 'UNKNOWN')
+    const mask = p.bitMask ? wordBytes(p, BigInt(p.bitMask)) : undefined
     packValue(p, x).forEach((value, i) => {
-      const address = p.addr + i
-      check(original.bytes.has(address) && !target.has(address), 'ADDRESS')
-      target.set(address, value)
+      const address = p.addr + i,
+        originalByte = original.bytes.get(address)
+      const bits = mask?.[i] ?? 255,
+        used = claimed.get(address) ?? 0
+      check(originalByte !== undefined && !(bits & used), 'ADDRESS')
+      if (!bits) return
+      claimed.set(address, used | bits)
+      const before = target.get(address) ?? originalByte
+      target.set(address, (before & ~bits) | (value & bits))
     })
   }
   // Never apply a cell at an unverified operating point. The resulting axis
@@ -104,7 +113,12 @@ export function patchImage(
       text.length === input.length,
     'PATCH_VERIFY',
   )
-  for (const [address, value] of original.bytes)
-    check(result.bytes.get(address) === (target.get(address) ?? value), 'PATCH_VERIFY')
+  for (const [address, value] of original.bytes) {
+    const after = result.bytes.get(address)
+    check(
+      after === (target.get(address) ?? value) && !((after ^ value) & ~(claimed.get(address) ?? 0)),
+      'PATCH_VERIFY',
+    )
+  }
   return { text, changed, records }
 }

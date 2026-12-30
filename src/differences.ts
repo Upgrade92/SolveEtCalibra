@@ -101,6 +101,7 @@ function measurement(p: Param | undefined, raw?: number) {
     type,
     title,
     addr,
+    ...(p.bitMask ? { bitMask: p.bitMask } : {}),
     unit,
     raw,
     text: raw !== undefined && p.table?.mode === 'TAB_VERB' ? verbalText(p, raw) : undefined,
@@ -110,6 +111,7 @@ function measurement(p: Param | undefined, raw?: number) {
 function attributes(a?: Param, b?: Param) {
   if (!a || !b) return []
   const changes: FieldChange[] = []
+  if (a.bitMask !== b.bitMask) changes.push({ name: 'BIT_MASK', a: a.bitMask, b: b.bitMask })
   for (const name of [
     'type',
     'addr',

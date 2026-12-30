@@ -32,7 +32,7 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 ## INV-02 · adressgebundener Import
 
-**Vorbedingung** S ist am Ziel vorhanden. Die Intervalle Iₖ der Elemente sind paarweise disjunkt. Datensätze haben korrekte Länge, Start- und Abschlusssemantik und Prüfsumme. Intel HEX verlangt Summe modulo 256 = 0, Motorola Summe inklusive Count und Prüfsumme modulo 256 = 255.
+**Vorbedingung** S ist am Ziel vorhanden. Die Intervalle Iₖ der Speicherwörter sind paarweise disjunkt. Nur die in A2L.03 definierten Bitfelder dürfen ein identisches Intervall teilen. Datensätze haben korrekte Länge, Start- und Abschlusssemantik und Prüfsumme. Intel HEX verlangt Summe modulo 256 = 0, Motorola Summe inklusive Count und Prüfsumme modulo 256 = 255.
 
 **Nachbedingung** Die empfangenen Adressen bilden eine nichtleere Vereinigung ganzer Iₖ. Ein Element wird genau einmal unter seiner Byteordnung dekodiert. Nicht gelieferte Werte bleiben erhalten. Keine direkte Übernahme von Dateiinhalt in SQL oder HTML.
 
@@ -50,6 +50,14 @@ Für [dieses Profil](A2L_STD_AXIS.md) bilden die Speicherpositionen eine Permuta
 
 Für eine fallende Ablage wird der logische Punkt i aus Speicherplatz n−1−i gelesen, andernfalls aus i. Alle logischen physikalischen Punkte müssen innerhalb der Grenzen liegen und streng steigen. Bei einer Bildübernahme müssen alle eingebetteten Punkte jedes berührten Datensatzes vorliegen. Vor Ausgabe einer Patch-Kopie gilt an jeder zugehörigen Achsenadresse die Bytegleichheit des resultierenden Werts mit dem gewählten Stand. Ein nicht zum Schreiben gewähltes Byte bleibt unabhängig davon unverändert.
 
+### A2L.03 · Disjunkte Bitfelder
+
+Sei W das gemäß der Bytefolge dekodierte vorzeichenlose Wort der Breite b. Für jede [Maske](A2L_BIT_MASK.md) Mᵢ gilt `0 < Mᵢ < 2^b`. Alle Felder desselben Worts stimmen in Adresse, Typ und Bytefolge überein. Für i ≠ j gilt `Mᵢ & Mⱼ = 0`. Der Import zählt jedes Wort einmal und verlangt sämtliche Bytes. Die Anzahl der logischen Werte entspricht der Zahl der Felder.
+
+Mit `tᵢ = Mᵢ & -Mᵢ` lautet der Rohwert `rᵢ = (W & Mᵢ) / tᵢ`. Die Umrechnung erfolgt anschließend. Schreibbar sind sichere ganze Zahlen r ≥ 0 mit `(r × tᵢ) & Mᵢ = r × tᵢ`. Lücken werden nicht verdichtet. Für die Vereinigung U aller Feldmasken ist `W & ~U` der festzuhaltende Rest. Bei U kleiner als der Vollmaske ist ein bestätigter Rest auch für den Wert null erforderlich.
+
+Beim Patch bezeichnet B die Vereinigung der gewählten Masken, Z das Original des Patch-Ziels und P die Vereinigung der positionierten Feldwerte. Das Ergebnis `Z′ = (Z & ~B) | P` erfüllt `(Z′ XOR Z) & ~B = 0`. Die Reihenfolge der ausgewählten Felder ist unerheblich. Bei normalen Exporten gilt B = U. Fehlende Originalbits sperren die Ausgabe. Widersprüchliche Restbits sperren den erneuten Import in denselben Stand.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Der Speicherindex j hat die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.
@@ -58,7 +66,7 @@ Für eine Texttabelle sind die geschlossenen Intervalle paarweise disjunkt. Die 
 
 Bei CDFX muss das aus dem gebundenen Schema S, der Ziel-xCU, den importierten Rohwerten und Metadaten rekonstruierte Dokument der Eingabe byteweise gleichen. Bei Replay muss sein Hash dem Ereignis entsprechen. Werte und Metadaten bilden eine atomare Revision mit gemeinsamer Reviewpflicht. Frühere Freigaben werden nicht übertragen.
 
-Für eine Patch-Kopie sei A die Vereinigung der vollständigen Intervalle aller explizit gewählten Parameter. A muss eine Teilmenge der Adressen des gültigen Originals sein. Die Adressmenge der Kopie ist gleich der des Originals. An jeder Adresse in A liegt das zugehörige Byte des freigegebenen Standes, außerhalb von A das ursprüngliche Byte. Nur die betroffenen Datenstellen und ihre Satzprüfsummen dürfen sich im Text ändern. Die Umwandlung einer bereits passenden Datei ist die Identität. Eine fehlende Voraussetzung liefert keine Ausgabedatei.
+Für eine Patch-Kopie sei A die Vereinigung der vollständigen Intervalle aller explizit gewählten Parameter. A muss eine Teilmenge der Adressen des gültigen Originals sein. Die Adressmenge der Kopie ist gleich der des Originals. Innerhalb von A stimmen die gewählten Bits mit dem freigegebenen Stand überein. Für unmaskierte Parameter umfasst die Auswahl sämtliche Bits. Alle übrigen Bits entsprechen dem Original. Nur die betroffenen Datenstellen und ihre Satzprüfsummen dürfen sich im Text ändern. Die Umwandlung einer bereits passenden Datei ist die Identität. Eine fehlende Voraussetzung liefert keine Ausgabedatei.
 
 ## INV-03 · Schreibberechtigung
 
@@ -108,7 +116,7 @@ Alle Schritte erfordern einen Kommentar. Folgeschritte referenzieren die gleiche
 
 ## INV-05 · Migration
 
-**Vorbedingung** Schemawechsel auf gültiges S′. Gleichheit umfasst Schlüssel und kompatible Rohdarstellung samt Umrechnung. Reine Adressverschiebung ist zulässig.
+**Vorbedingung** Schemawechsel auf gültiges S′. Gleichheit umfasst Schlüssel und kompatible Rohdarstellung samt Umrechnung. Bei unmaskierten Werten ist eine reine Adressverschiebung zulässig. Maskierte Felder verlangen zusätzlich gleiche Bitmaske, Adresse und Bytefolge. Ein Schemawechsel verwirft alle zuvor gespeicherten Restbits.
 
 **Nachbedingung** ADDED = dom S′ ∖ dom S, REMOVED = dom S ∖ dom S′. TYPE_CHANGED umfasst die inkompatiblen gemeinsamen Schlüssel. Die drei Klassen sowie die kompatiblen Schlüssel sind paarweise disjunkt und überdecken die Vereinigung. Nur kompatible Schlüssel erben Werte. Gelöschte oder inkompatible Werte dürfen bei späterer Wiedereinführung nicht wiederauftauchen. Klassen im Journal ausweisen.
 

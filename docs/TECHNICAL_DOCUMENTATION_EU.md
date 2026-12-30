@@ -69,6 +69,10 @@ Die Vorschau benennt das aktive Modul und die lokalen Prüfsummen. Eine unabhän
 
 Bei einer Änderung der eingebetteten Drehzahl- oder Temperaturachse kann derselbe Rohwert einen anderen Betriebspunkt betreffen. Prüfer müssen die Koordinaten und sämtliche betroffenen Zellen zusammen beurteilen. Die Werkstatt prüft die [direkten Speicherfelder](A2L_STD_AXIS.md), Reihenfolge und Übereinstimmung der eingebetteten Achsen einer Patch-Kopie. Sie bewertet weder die physikalische Eignung des Kennfelds noch die tatsächliche Identität einer ECU. Der Bediener muss Originalabbild, Schema, Hardwarebezug und Freigabe unabhängig zuordnen. Das lokale Prüfbeispiel verwendet ausschließlich künstliche Daten.
 
+## A2L.03 · Unbelegte Bits
+
+Bei [gemeinsam belegten Wörtern](A2L_BIT_MASK.md) sind die vollständigen Vorher- und Nachherbytes sowie die tatsächlich gewählten Feldmasken zu prüfen. Das erste bestätigte Parameterabbild liefert auch Bits, deren fachliche Bedeutung die A2L offenlässt. Sie sind Bestandteil jeder vollständigen Projektsicherung und vor der Weitergabe in die Datenprüfung einzubeziehen. Beim Patch bestimmt ausschließlich die Zieldatei diese Bits. Eine unveränderte Bitfolge ist kein Nachweis für die Kompatibilität der Hardware, die Funktion der Steuerung oder die Authentizität des Originals.
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

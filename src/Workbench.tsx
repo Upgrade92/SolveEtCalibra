@@ -1,3 +1,4 @@
+import { fitsMask, rawMask } from './bit-mask'
 import { ActionButton } from './ActionButton'
 import { useI18n } from './i18n'
 import { useId, useState, useEffect, useRef, useLayoutEffect } from 'react'
@@ -279,20 +280,24 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
             ? NaN
             : converted
           : def.factor * edited + def.offset
+  const outsideMask = !!def.bitMask && edited !== undefined && !fitsMask(def.bitMask, edited)
   const invalid =
-    candidate !== undefined &&
-    (!Number.isFinite(candidate) || candidate > def.max || candidate < def.min)
+    outsideMask ||
+    (candidate !== undefined &&
+      (!Number.isFinite(candidate) || candidate > def.max || candidate < def.min))
   const missing = edited === undefined && x !== undefined
-  const preview = missing
-    ? tr('Bitte eine Zahl eingeben.')
-    : candidate === undefined || edited === x
-      ? ''
-      : !Number.isFinite(candidate)
-        ? tr('Vorschau ·') + ' ' + tr('Keine Umrechnung')
-        : tr('Vorschau ·') +
-          ' ' +
-          (mapped?.text ?? format(candidate) + ' ' + def.unit) +
-          (invalid ? tr(' · Grenzwert verletzt') : '')
+  const preview = outsideMask
+    ? tr('Der Rohwert passt nicht in die Bitmaske.')
+    : missing
+      ? tr('Bitte eine Zahl eingeben.')
+      : candidate === undefined || edited === x
+        ? ''
+        : !Number.isFinite(candidate)
+          ? tr('Vorschau ·') + ' ' + tr('Keine Umrechnung')
+          : tr('Vorschau ·') +
+            ' ' +
+            (mapped?.text ?? format(candidate) + ' ' + def.unit) +
+            (invalid ? tr(' · Grenzwert verletzt') : '')
   // Keep the visual preview and field description immediate. Speak only after a typing pause.
   const [announcement, announce] = useState('')
   useEffect(() => {
@@ -313,6 +318,12 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
           <span className="pill">{def.type}</span>
         </div>
         <h2>{parameterTitle(def.key, def.title) || def.key}</h2>
+        {def.bitMask && (
+          <small className="source-origin" id={id + '-mask'}>
+            <code>BIT_MASK {def.bitMask}</code> · {tr('Rohwertmaske')}{' '}
+            <code>0x{rawMask(def.bitMask).toString(16).toUpperCase()}</code>
+          </small>
+        )}
         {def.origin && (
           <small className="source-origin">
             {tr('A2L-Quelle')} · <code>{def.origin.path}</code> · {tr('Zeile')} {def.origin.line} ·{' '}
@@ -447,7 +458,9 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                 <input
                   id={id + '-raw'}
                   data-parameter-target={can ? '' : undefined}
-                  aria-describedby={id + '-range ' + id + '-preview'}
+                  aria-describedby={
+                    id + '-range ' + id + '-preview' + (def.bitMask ? ' ' + id + '-mask' : '')
+                  }
                   aria-invalid={can && (invalid || missing)}
                   type="number"
                   step="any"
@@ -477,19 +490,22 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                   why={
                     busy
                       ? 'busy'
-                      : label
-                        ? 'verbal'
-                        : edited === undefined ||
-                            !Number.isFinite(edited) ||
-                            !Number.isFinite(candidate)
-                          ? 'numeric'
-                          : edited === x
-                            ? 'changed'
-                            : 'note'
+                      : outsideMask
+                        ? 'bitMask'
+                        : label
+                          ? 'verbal'
+                          : edited === undefined ||
+                              !Number.isFinite(edited) ||
+                              !Number.isFinite(candidate)
+                            ? 'numeric'
+                            : edited === x
+                              ? 'changed'
+                              : 'note'
                   }
                   disabled={
                     busy ||
                     !!label ||
+                    outsideMask ||
                     edited === undefined ||
                     !Number.isFinite(edited) ||
                     !Number.isFinite(candidate) ||

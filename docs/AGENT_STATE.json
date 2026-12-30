@@ -96,9 +96,10 @@
     "UX.05",
     "UX.05a",
     "A2L.01",
-    "A2L.02"
+    "A2L.02",
+    "A2L.03"
   ],
-  "next_task": "A2L.03 tests/a2l-bit-mask.test.ts",
+  "next_task": "A2L.04 tests/a2l-dynamic-layout.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
@@ -106,6 +107,7 @@
     "UX.05 docs/LEARNING_CENTRE.md — Native Screenreader und Untertitelsteuerung in den Zielbrowsern prüfen",
     "A2L.01 und E7.1 docs/A2L_INCLUDES.md — Dateisätze mit freigegebenem Korpus in einer benannten Version von INCA oder CANape gegenlesen. #include bleibt ohne Lieferantenprofil gesperrt.",
     "A2L.02 und E7.1 docs/A2L_STD_AXIS.md — Feste direkte Achsen durch ein zweites Verfahren anhand freigegebener Originale und tatsächlicher Rücklesewerte in INCA oder CANape prüfen.",
+    "A2L.03 und E7.1 docs/A2L_BIT_MASK.md — Zwei Felder an einer Adresse und alle Fremdbits der Patch-Zieldatei mit einem benannten Zielwerkzeug an freigegebenen Eingaben rücklesen.",
     "docs/PRODUCT_ROADMAP.md — Kompatibilitätsbericht für mindestens drei freigegebene Quellen, dynamische Nachweise mit Widerruf, unabhängige Prüfung und portables Übergabepaket. Bezahlter Pilot und Wiederholung beim zweiten Kunden offen."
   ],
   "active_invariants_verified": {
@@ -118,5 +120,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: support direct A2L STD_AXIS curves and maps and plan independent customer pilots"
+  "last_commit_message": "feat: preserve neighbouring bits across A2L BIT_MASK imports, edits and patches"
 }

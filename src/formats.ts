@@ -1,6 +1,16 @@
 import { check, serializeImage, type ImageData, type Format } from './image'
 export { decode, serializeImage, type Format } from './image'
 import type { SourceTrace, SourceSite } from './a2l-includes'
+import {
+  composeFields,
+  memoryLayout,
+  parseMask,
+  positionBits,
+  readFields,
+  wordBytes,
+  type MaskWord,
+  type ReservedBits,
+} from './bit-mask'
 import { embeddedLayout, widths, type Kind } from './direct-layout'
 export type Raw = Record<string, number>
 type NumericTable = {
@@ -32,6 +42,7 @@ export type Grid = {
   embedded?: { owner: string; axis: 'X' | 'Y'; definition: Extract<Axis, { kind: 'STD_AXIS' }> }
 }
 export interface Param extends Scaling {
+  bitMask?: string
   grid?: Grid
   index?: number
   key: string
@@ -46,6 +57,7 @@ export interface Param extends Scaling {
   protected: boolean
 }
 export interface Schema {
+  maskWords?: MaskWord[]
   source: string
   provenance?: SourceTrace
   locations?: Record<string, SourceSite>
@@ -450,6 +462,16 @@ export function parseA2L(source: string): Schema {
   const common = single(m, 'MOD_COMMON')?.words ?? [],
     mod = single(m, 'MOD_PAR')?.words ?? []
   const version = after(mod, 'VERSION')
+  const commonOrder = after(common, 'BYTE_ORDER')
+  const orders = ['MSB_FIRST', 'MSB_LAST', 'BIG_ENDIAN', 'LITTLE_ENDIAN']
+  const maskDefaults =
+    (!common.includes('BYTE_ORDER') ||
+      (commonOrder !== undefined &&
+        orders.includes(commonOrder) &&
+        common.indexOf('BYTE_ORDER') === common.lastIndexOf('BYTE_ORDER'))) &&
+    (!common.includes('DEPOSIT') ||
+      (after(common, 'DEPOSIT') === 'ABSOLUTE' &&
+        common.indexOf('DEPOSIT') === common.lastIndexOf('DEPOSIT')))
   const info = moduleInfo(single(m, 'MOD_PAR'))
   const params: Record<string, Param> = {},
     groups = new Map<string, string>()
@@ -520,8 +542,8 @@ export function parseA2L(source: string): Schema {
     const min = num(w.at(axis ? 8 : 7)),
       max = num(w.at(axis ? 9 : 8))
     check(min <= max, 'SCHEMA')
-    const order = after(w, 'BYTE_ORDER') ?? after(common, 'BYTE_ORDER') ?? 'MSB_LAST'
-    check(['MSB_FIRST', 'MSB_LAST', 'BIG_ENDIAN', 'LITTLE_ENDIAN'].includes(order), 'SCHEMA')
+    const order = after(w, 'BYTE_ORDER') ?? commonOrder ?? 'MSB_LAST'
+    check(orders.includes(order), 'SCHEMA')
     check(
       block.children.every(
         (b) => b.tag === 'AXIS_DESCR' || b.tag === 'ANNOTATION' || b.tag === 'FUNCTION_LIST',
@@ -531,13 +553,17 @@ export function parseA2L(source: string): Schema {
     const rank = ['VALUE', 'CURVE', 'MAP', 'CUBOID', 'CUBE_4', 'CUBE_5'].indexOf(kind!)
     check(axis || kind === 'VAL_BLK' || rank >= 0, 'SCHEMA')
     check(axisBlocks.length === (axis || rank < 0 ? 0 : rank), 'SCHEMA: AXIS_DESCR')
+    let bitMask: string | undefined
     const dimensions: number[] = []
     const seen = new Set<string>()
     for (let n = axis ? 10 : 9; n < w.length;) {
       const keyword = w[n++]!
       check(!seen.has(keyword), 'SCHEMA')
       seen.add(keyword)
-      if (keyword === 'MATRIX_DIM' || keyword === 'NUMBER') {
+      if (keyword === 'BIT_MASK') {
+        check(!axis && kind === 'VALUE', 'BIT_MASK')
+        bitMask = parseMask(w[n++], type, size)
+      } else if (keyword === 'MATRIX_DIM' || keyword === 'NUMBER') {
         check(
           !axis && !dimensions.length && (keyword === 'MATRIX_DIM' || !rank || kind === 'VAL_BLK'),
           'SCHEMA',
@@ -556,6 +582,9 @@ export function parseA2L(source: string): Schema {
         if (keyword === 'DISPLAY_IDENTIFIER') check(safe(w[n++] ?? ''), 'SCHEMA')
         else unquote(w[n++])
       } else check(keyword === 'RXSWIN' || keyword === 'GUARD_RAILS', 'SCHEMA')
+    }
+    if (bitMask) {
+      check(!dimensions.length && maskDefaults, 'BIT_MASK')
     }
     if (axis) {
       check(safe(w[3]!), 'SCHEMA')
@@ -692,6 +721,7 @@ export function parseA2L(source: string): Schema {
       check(safe(key) && !Object.hasOwn(params, key), 'SCHEMA')
       params[key] = {
         ...(grid ? { grid, index: j } : {}),
+        ...(bitMask ? { bitMask } : {}),
         ...scale,
         key,
         title,
@@ -746,12 +776,9 @@ export function parseA2L(source: string): Schema {
     }
   }
   check(count, 'SCHEMA')
-  let end = 0
-  for (const p of Object.values(params).sort((a, b) => a.addr - b.addr)) {
-    check(p.addr >= end, 'ADDRESS')
-    end = p.addr + p.size
-  }
+  const maskWords = memoryLayout(params, info.segments)
   return {
+    ...(maskWords.length ? { maskWords } : {}),
     source,
     // UI and historical projections keep source order, even with forward references.
     params: references.size
@@ -945,6 +972,11 @@ function unpack(p: Param, v: DataView) {
 }
 export function packValue(p: Param, x: number) {
   check(Number.isFinite(x), 'TYPE')
+  if (p.bitMask) {
+    const bits = positionBits(p.bitMask, x)
+    physical(p, x)
+    return wordBytes(p, bits)
+  }
   const buf = new ArrayBuffer(p.size),
     v = new DataView(buf),
     l = p.little
@@ -975,11 +1007,22 @@ export function embeddedPoints(s: Schema, keys: string[]) {
     : []
 }
 export function readImage(s: Schema | undefined, img: ImageData): Raw {
+  return readParameterImage(s, img).patch
+}
+export function readParameterImage(
+  s: Schema | undefined,
+  img: ImageData,
+): { patch: Raw; reserved?: ReservedBits } {
   check(s, 'SCHEMA')
   const raw: Raw = {}
-  let used = 0
+  const fields = readFields(s, img.bytes, raw)
+  let used = fields.used
   for (const p of Object.values(s.params)) {
     if (!img.bytes.has(p.addr)) continue
+    if (p.bitMask) {
+      packValue(p, raw[p.key]!)
+      continue
+    }
     const buf = new Uint8Array(p.size)
     for (let i = 0; i < p.size; i++) {
       const byte = img.bytes.get(p.addr + i)
@@ -1000,14 +1043,18 @@ export function readImage(s: Schema | undefined, img: ImageData): Raw {
       'STD_AXIS',
     )
   }
-  return raw
+  return Object.keys(fields.reserved).length
+    ? { patch: raw, reserved: fields.reserved }
+    : { patch: raw }
 }
-export function encode(s: Schema, raw: Raw, fmt: Format) {
+export function encode(s: Schema, raw: Raw, fmt: Format, reserved?: ReservedBits) {
   const bytes = new Map<number, number>()
   for (const [k, x] of Object.entries(raw)) {
     const p = s.params[k]
     check(p && safe(k), 'SCHEMA')
-    packValue(p, x).forEach((b, i) => bytes.set(p.addr + i, b))
+    const data = packValue(p, x)
+    if (!p.bitMask) data.forEach((b, i) => bytes.set(p.addr + i, b))
   }
+  composeFields(s, raw, reserved, bytes)
   return serializeImage({ bytes }, fmt)
 }

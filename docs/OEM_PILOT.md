@@ -12,6 +12,8 @@ Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-p
 
 **Zusätzliche Vorprobe für den Werkzeugvergleich.** Mit dem [eingebetteten Kennfeld](A2L_STD_AXIS.md) die Zelle `Torque[4]` mit 300 Nm erst bei 1.500 rpm, danach bei 1.650 rpm beobachten. Im Zielwerkzeug beide Achsen und die Rohwerte ohne Hilfe der Ausgangsdatei zurücklesen. Eine Rückmeldung mit identischem Zahlenwert am alten Betriebspunkt muss scheitern. Die Vorprobe erweitert den technischen Korpus, die sechs Fallpaare und die Beobachtungen zu UX.06 bleiben separat.
 
+**Gemeinsame Adresse.** Beim [Maskenbeispiel](A2L_BIT_MASK.md) beide Feldnamen, Masken, Bytefolge und vollständige Wörter vor und nach dem Rückimport protokollieren. Die Änderung an `FanDuty` muss `HeatLevel` und sämtliche übrigen Bits des jeweiligen Ziels erhalten. Das Labor prüft eine Einzeländerung, beide Änderungen in vertauschter Reihenfolge und die Ablehnung einer überlappenden Maske. Eine Gegenstelle, die pro Adresse nur einen Wert zurückgibt, lässt den Nachweis offen.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

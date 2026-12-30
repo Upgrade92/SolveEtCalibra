@@ -1,4 +1,12 @@
 export const hints = {
+  bitMask: [
+    'Nur ganze Zahlen innerhalb der Rohwertmaske sind zulässig.',
+    'Enter an integer that fits the raw value mask.',
+  ],
+  originalBits: [
+    'Zuerst ein passendes HEX- oder S19-Parameterabbild importieren.',
+    'Import a matching HEX or S19 parameter image first.',
+  ],
   busy: [
     'Bitte warte, bis der laufende Vorgang abgeschlossen ist.',
     'Wait for the current operation to finish.',

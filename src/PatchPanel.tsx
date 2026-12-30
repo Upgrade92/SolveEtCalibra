@@ -132,7 +132,8 @@ export default function PatchPanel({ locked }: { locked: (busy: boolean) => void
       {plan && (
         <div className="axis-info" role="status">
           <strong>
-            {plan.changed} {tr('Bytes geändert')} · {plan.records} {tr('Datensätze')}
+            {plan.changed} {tr(plan.changed === 1 ? 'Byte geändert' : 'Bytes geändert')} ·{' '}
+            {plan.records} {tr(plan.records === 1 ? 'Datensatz' : 'Datensätze')}
           </strong>
           <small>{tr('Original')} · SHA-256</small>
           <code>{plan.source}</code>

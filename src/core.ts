@@ -38,6 +38,7 @@ import {
   physical,
   safe,
 } from './formats'
+import { composeFields, type ReservedBits } from './bit-mask'
 import { check } from './image'
 import { canonical, sha } from './digest'
 export { canonical, sha } from './digest'
@@ -64,7 +65,12 @@ const command = z.discriminatedUnion('kind', [
   benchReport,
   revokeBench,
   z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source }),
-  z.strictObject({ kind: z.literal('write'), v: id, patch: z.record(id, z.number()) }),
+  z.strictObject({
+    kind: z.literal('write'),
+    v: id,
+    patch: z.record(id, z.number()),
+    reserved: z.record(id, z.string().regex(/^0x[0-9A-F]{2,16}$/)).optional(),
+  }),
   z.strictObject({
     kind: z.literal('cdf'),
     v: id,
@@ -146,6 +152,7 @@ type Revision = {
   v: string
   schema: string
   patch: Raw
+  reserved?: ReservedBits
   pending: boolean
   meta: Record<string, Metadata>
 }
@@ -229,6 +236,8 @@ export function compatible(a?: Param, b?: Param) {
     a &&
     b &&
     a.type === b.type &&
+    a.bitMask === b.bitMask &&
+    (!a.bitMask || (a.addr === b.addr && a.little === b.little)) &&
     a.unit === b.unit &&
     a.offset === b.offset &&
     a.factor === b.factor &&
@@ -588,6 +597,7 @@ async function execute(
   const current = 'v' in cmd && cmd.kind !== 'create' ? head(p, cmd.v) : undefined
   const parent = current?.hash ?? null,
     meta = { ...current?.meta }
+  let reserved = current?.reserved
   let makeRevision = false,
     otherPending = false
   let batch: ReturnType<typeof seriesPlan> | undefined
@@ -749,6 +759,17 @@ async function execute(
       const s = schema(p, current!),
         base = values(p, current!.hash)
       let proposed: Raw = {}
+      let reservedChanged = false
+      if (cmd.kind === 'write' && cmd.reserved) {
+        // Only a confirmed word import can introduce bits outside calibration scope.
+        // Never change such bits by editing a value or merging another branch.
+        composeFields(s, cmd.patch, cmd.reserved)
+        for (const [key, bits] of Object.entries(cmd.reserved)) {
+          check(reserved?.[key] === undefined || reserved[key] === bits, 'MASK_MISMATCH')
+          if (reserved?.[key] === undefined) reservedChanged = true
+        }
+        if (reservedChanged) reserved = { ...reserved, ...cmd.reserved }
+      }
       let metadataChanged = false
       if (cmd.kind === 'cdf') {
         check(supervisor, 'FORBIDDEN')
@@ -824,11 +845,13 @@ async function execute(
       }
       check(
         metadataChanged ||
+          reservedChanged ||
           Object.keys(patch).length ||
           (cmd.kind === 'merge' && Object.keys(cmd.choices).length),
         'NO_CHANGE',
       )
-      if (cmd.kind === 'write') cmd.patch = patch
+      // Keep complete input fields with the reserved bits for deterministic replay.
+      if (cmd.kind === 'write' && !cmd.reserved) cmd.patch = patch
       makeRevision = true
       break
     }
@@ -913,6 +936,7 @@ async function execute(
       parent,
       v: cmd.v,
       schema: newSchema ? hash : current!.schema,
+      ...(!newSchema && reserved ? { reserved } : {}),
       patch,
       meta,
       pending,

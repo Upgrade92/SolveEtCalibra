@@ -1,4 +1,23 @@
 export const exchangeMessages = {
+  'BIT_MASK erfordert eine gültige Maske für einen direkten, vorzeichenlosen Einzelwert.':
+    'BIT_MASK requires a valid mask for a direct, unsigned scalar.',
+  'Zwei Bitmasken desselben Speicherworts belegen gemeinsame Bits.':
+    'Two masks in the same word claim overlapping bits.',
+  'Die Originalbits des Speicherworts fehlen oder sind ungültig. Passendes HEX- oder S19-Parameterabbild importieren.':
+    'The original bits of the word are missing or invalid. Import a matching HEX or S19 parameter image.',
+  'Die unbelegten Bits weichen vom ersten Import ab. Original prüfen oder eine neue Variante aus der A2L anlegen.':
+    'Unassigned bits differ from the first import. Check the original or create a new variant from the A2L.',
+  'Der Rohwert passt nicht in die Bitmaske.': 'The raw value does not fit the bit mask.',
+  Rohwertmaske: 'Raw value mask',
+  'Gemeinsames Speicherwort': 'Shared word',
+  'Lüfter und Heizstufe teilen sich zwei Bytes. Erst die Struktur als neue Variante übernehmen, danach die Werte prüfen.':
+    'Fan duty and heating level share two bytes. Import the structure as a new variant, then check the values.',
+  'Speicherwörter mit unbelegten Bits': 'Words with unassigned bits',
+  'Diese Bits bleiben mit dem Stand gespeichert.': 'These bits are preserved with this revision.',
+  'Für HEX und S19 fehlen Originalbits. Importiere ein passendes Parameterabbild. CDFX enthält nur die definierten Felder.':
+    'Original bits are missing for HEX and S19. Import a matching parameter image. CDFX contains only the defined fields.',
+  'Eine Patch-Kopie übernimmt alle nicht gewählten Bits aus der Zieldatei.':
+    'A patched copy preserves all unselected bits from the target file.',
   'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.':
     'Embedded axes require fixed point counts and unambiguous direct fields without gaps. Check FIX_NO_AXIS_PTS and RECORD_LAYOUT.',
   'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.':
@@ -83,6 +102,8 @@ export const exchangeMessages = {
   'Ich habe geprüft, dass keine Signatur oder zusätzliche Integritätsprüfung den geänderten Bereich abdeckt. Bei Unklarheit abbrechen.':
     'I verified that no signature or additional integrity check covers the modified region. Stop if uncertain.',
   'Bytes geändert': 'bytes changed',
+  'Byte geändert': 'byte changed',
+  Datensatz: 'record',
   Datensätze: 'records',
   Original: 'Original',
   Kopie: 'Copy',

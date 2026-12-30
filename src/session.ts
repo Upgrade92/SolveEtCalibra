@@ -37,7 +37,7 @@ import {
   encode,
   moduleNames,
   selectModule,
-  readImage,
+  readParameterImage,
   serializeA2L,
   type Raw,
 } from './formats'
@@ -71,7 +71,7 @@ type Staged =
   | { kind: 'snapshot'; project: Project; ticket: number }
   | { kind: 'patch'; source: string; file: Transfer; ticket: number }
   | { kind: 'cdf'; data: Awaited<ReturnType<typeof readCDF>>; ticket: number }
-  | { kind: 'values'; patch: Raw; ticket: number }
+  | ({ kind: 'values'; ticket: number } & ReturnType<typeof readParameterImage>)
   | { kind: 'schema'; prepared: ReturnType<typeof prepareSchema>; ticket: number }
 type Compare = (parts: [Raw, Raw, Raw]) => Promise<MergeResult>
 
@@ -213,9 +213,14 @@ export function createSession(
       staged = { kind: 'schema', ticket, prepared }
       return { kind: 'schema', ticket, count: prepared.count }
     }
-    const patch = readImage(active.s, decode(text, imageFormat(ext)))
-    staged = { kind: 'values', ticket, patch }
-    return { kind: 'values', ticket, count: Object.keys(patch).length }
+    const fields = readParameterImage(active.s, decode(text, imageFormat(ext)))
+    staged = { kind: 'values', ticket, ...fields }
+    return {
+      kind: 'values',
+      ticket,
+      count: Object.keys(fields.patch).length,
+      ...(fields.reserved ? { reserved: Object.keys(fields.reserved).length } : {}),
+    }
   }
   function imageFormat(ext: string | undefined) {
     check(ext && ['hex', 's19', 'mot', 's28', 's37', 'srec'].includes(ext), 'FORMAT')
@@ -290,7 +295,16 @@ export function createSession(
     }
     if (staged.kind === 'values') {
       check(action === 'write', 'VALIDATION')
-      return commit({ kind: 'write', v, patch: staged.patch }, user, note)
+      return commit(
+        {
+          kind: 'write',
+          v,
+          patch: staged.patch,
+          ...(staged.reserved ? { reserved: staged.reserved } : {}),
+        },
+        user,
+        note,
+      )
     }
     const { prepared } = staged,
       at = new Date().toISOString()
@@ -315,7 +329,7 @@ export function createSession(
       data =
         f === 'cdfx'
           ? await cdfDocument(s, p.variants[current]!.xcu, raw, head(p, current).meta)
-          : encode(s, raw, f)
+          : encode(s, raw, f, head(p, current).reserved)
     } else if (f === 'a2l') data = serializeA2L(s)
     else if (f === 'sqlite') data = services.encode(p)
     else if (f === 'json') data = toJSON(p)
@@ -444,7 +458,8 @@ export function createSession(
       }
       case 'apply':
         check(
-          r.cmd.kind !== 'applyTemplate' &&
+          !(r.cmd.kind === 'write' && r.cmd.reserved) &&
+            r.cmd.kind !== 'applyTemplate' &&
             r.cmd.kind !== 'cdf' &&
             r.cmd.kind !== 'series' &&
             r.cmd.kind !== 'benchReport',

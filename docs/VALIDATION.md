@@ -1,6 +1,26 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 29.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## A2L.03 · Zwei Werte im selben Speicherwort
+
+[Anleitung und Sollwörter](A2L_BIT_MASK.md) · [Testdaten](../examples/a2l-mask) · [Modultests](../tests/a2l-bit-mask.test.ts) · [Browserfälle](../e2e/a2l-bit-mask.spec.ts) · [Gegenrechnung](../scripts/check-exchange.mjs)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 773 von 773 Tests in 49 Dateien bestanden. Die 52 neuen Fälle prüfen direkte vorzeichenlose Einzelwerte, beide Bytefolgen, identische und versetzte Adressen, verteilte Masken, Segmentgrenzen, Eingabelimits, Rechte und Wiederanlauf. |
+| Feldgrenzen | Alle 256 möglichen Startbytes eines Worts mit den Masken `0x0A` und `0x50` gelesen, unverändert ausgegeben und jeweils einzeln sowie gemeinsam gepatcht. Auch das oberste Bit von 32- und 64-Bit-Wörtern geprüft. Nicht exakt darstellbare Feldwerte werden abgewiesen. |
+| `npm run check:exchange` | Python und GNU Binutils mit HEX und S19. Adresse `0x1234`, Feldwerte 3 und 6, physische CDFX-Werte 30 % und 6. Nach Änderung beider Felder im Parameterabbild `A6 5B → A2 6B`, im getrennten Original `C6 5A → C2 6A`. Beide Einzeländerungen und der unveränderte Durchlauf entsprechen dem Speicherplan. Vorherige Beispiele E4, A2L.01 und A2L.02 ebenfalls bestanden. |
+| Journal und Berechtigung | Bei einem Merge bleiben die unbelegten Bits am Ziel. JSON, SQLite und Replay reproduzieren die beiden Zweige. Eine Änderung der Maske verwirft den Feldwert. Bei Schemawechsel entfällt der Originalnachweis. Ein Schreibrecht für `FanDuty` schließt `HeatLevel` nicht ein. Die regulierte Heizstufe in der Gegenprobe löst eine eigene Prüfpflicht aus. |
+| `npm run record:learning` | Alle sechs englischen Lernfolgen mit 69 Kapiteln durchlaufen. Die ersten beiden Aufnahmen und ihre Quellnachweise sind aktualisiert. Die vier Folgen mit unverändertem Quellnachweis behalten die vorherigen Dateien. |
+| `npm run build` | TypeScript, Vite, Prüfung der sechs Lernfolgen, Offline-Dateien und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 164 von 164 Browserfällen bestanden. Neue Fälle mit gesperrtem Bildexport, begründeter Fehlermeldung, DE/EN, unzulässigem Rohwert, Offline-Neustart, Prüfung des Downloads und Erhalt eines Entwurfs bei Maskenkollision. |
+| Offline-Zusatzprobe | Nach Abschalten des Netzes und Neuladen die eingebetteten Dateien importiert, beide Felder bearbeitet, HEX, S19 und CDFX heruntergeladen, freigegeben und beide Zielkopien erzeugt. Die vier Nutzbytes lauten jeweils `AB C2 6A CD`. Im geöffneten Importdialog auf Deutsch bei 1.280 px und auf Englisch bei 320 px kein horizontaler Überlauf und keine Befunde der geprüften axe-Regeln. |
+| Weitere Prüfungen | Neun Python-Prüfer zu E6 bis E8, Prettier, acht Invarianten in vier Dokumenten, lokale Verweise und SQLite-DDL bestanden. |
+
+**Vorläufe.** Die sechs ersten Positivtests scheiterten im bisherigen Parser mit `SCHEMA`. Beim Einbau wurden eine unvollständige Vergleichsabfrage im Test und ein überzähliger JSX-Abschluss korrigiert. Die Formatprüfung verlangte einen weiteren Zeilenumbruchabgleich im neuen Browserfall.
+
+**Abnahmegrenze.** Synthetisches lokales Profil. Keine Freigabe für signierte Ziele, maskierte Blöcke, `BIT_OPERATION` oder Fahrzeugprogrammierung. Eine unabhängige Rücklesung in der Zielversion von INCA oder CANape steht aus. Die Feldprüfung UX.06 bleibt mit 0 von 5 Beobachtungen zurückgestellt.
 
 ## A2L.02 · Eingebettete Achsen mit fester Länge
 

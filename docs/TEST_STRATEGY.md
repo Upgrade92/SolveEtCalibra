@@ -334,6 +334,12 @@ Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-d
 - [Browserfälle](../e2e/a2l-std-axis.spec.ts) prüfen Schrittfolge, Änderung einer Drehzahl bei gleichem Drehmoment, Offline-Neuladen, HEX- und CDFX-Ausgabe, übersetzte Sperrgründe und Erhalt des offenen Entwurfs.
 - [Externe Leser](../scripts/check-exchange.mjs) prüfen die erwarteten physischen Listen, alle Rohwerte und Adressen sowie sämtliche Bytes vor und nach dem Patch. Die beiden Formate müssen dieselben drei Datenbytes ändern und 19 weitere erhalten. Die unabhängige A2L-Auswertung durch ein Zielwerkzeug bleibt als eigene Abnahme offen.
 
+## A2L.03 · Zwei Felder an einer Adresse
+
+- [Fachfälle](../tests/a2l-bit-mask.test.ts) decken beide Bytefolgen, die obere Bitposition bis 64 Bit, numerische Grenzen, getrennte und verteilte Masken, drei konkurrierende Felder, Teilimporte, Berechtigungen, Migration und Wiederanlauf ab. Für ein Byte mit zwei verteilten Masken alle 256 Ausgangsbytes prüfen.
+- [Browserfälle](../e2e/a2l-bit-mask.spec.ts) prüfen Eingabe, Sperrhinweise, DE/EN, offene Entwürfe, Offline-Neustart und den tatsächlichen Download einer S19-Patch-Kopie. [Gegenrechnung](../scripts/check-exchange.mjs) für beide Dateifamilien mit abweichenden Fremdbits im Ziel. Eine Probe, die nur die beiden Feldwerte zurückliest, reicht nicht.
+- [Offene Praxisprüfung](OEM_PILOT.md) mit einem zweiten Werkzeug. Original, Rückgabe, beide logischen Felder und die vollständigen Bytes je Änderung aufbewahren. Bei einer Abweichung keine erfolgreiche Übergabe melden.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

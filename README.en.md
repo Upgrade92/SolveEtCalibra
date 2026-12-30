@@ -183,6 +183,14 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Try a shared word
+
+Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) in a project copy as **Calibration Pilot**. Choose **Import → Shared word · BIT_MASK → 1 · Check structure · flags.a2l**. Keep the new variant `BitFields`, add a comment and confirm. Open **Import** again, choose **2 · Check values · flags.hex** and confirm with a comment.
+
+At address `0x1234`, change `FanDuty` from raw 3 to 5. The duty cycle rises from 30% to 50%. `HeatLevel` stays at 6. The exported word changes from `A6 5B` to `A6 6B`. A patch applied to the separate synthetic target changes `C6 5A` to `C6 6A`. The different unassigned bits belong to the target.
+
+The local profile supports disjoint masks on direct unsigned scalars. Keep the original parameter image. CDFX carries the defined fields only. After an A2L migration, reimport the matching parameter image to restore any unassigned bits before exporting HEX or S19. [Sample files](examples/a2l-mask) · [Test vectors and limits in German](docs/A2L_BIT_MASK.md)
+
 ## Try embedded axes
 
 In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Embedded axes · STD_AXIS → 1 · Check structure** and add `DirectMap` as a new variant with a comment. Open **Import** again. The empty sample offers **2 · Check values**. Confirm the eleven entries with a comment.

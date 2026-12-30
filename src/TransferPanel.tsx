@@ -1,6 +1,8 @@
 import { ActionButton } from './ActionButton'
 import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
 import { maxFiles } from './a2l-includes'
+import maskExample from '../examples/a2l-mask/flags.a2l?raw'
+import maskValues from '../examples/a2l-mask/flags.hex?raw'
 import stdExample from '../examples/a2l-std/torque.a2l?raw'
 import stdValues from '../examples/a2l-std/torque.hex?raw'
 import { useI18n, type Message } from './i18n'
@@ -10,6 +12,26 @@ import { Dialog, Note, describe, request, useWorkspace, usePages, save } from '.
 import { Destination, LocalLabel } from './ProjectPanel'
 import type { ProjectEntry } from './projects'
 import type { ImportResult, Output, Transfer, SchemaAction } from './protocol'
+const examples = [
+  {
+    id: 'DirectMap',
+    kind: 'STD_AXIS',
+    title: 'Eingebettete Achsen',
+    hint: 'Erst die Struktur als neue Variante übernehmen, danach hier die Werte prüfen. Beide Schritte benötigen einen Kommentar.',
+    base: 'torque',
+    source: stdExample,
+    values: stdValues,
+  },
+  {
+    id: 'BitFields',
+    kind: 'BIT_MASK',
+    title: 'Gemeinsames Speicherwort',
+    hint: 'Lüfter und Heizstufe teilen sich zwei Bytes. Erst die Struktur als neue Variante übernehmen, danach die Werte prüfen.',
+    base: 'flags',
+    source: maskExample,
+    values: maskValues,
+  },
+] as const
 const samples = [
   ['bench.a2l', new URL('../examples/e4/bench.a2l', import.meta.url).href],
   ['values.hex', new URL('../examples/e4/values.hex', import.meta.url).href],
@@ -230,16 +252,34 @@ export function TransferPanel({
               {tr('Arbeitsstand ohne Freigabe. Kein Einsatz am Fahrzeug.')}
             </div>
           )}
+          {software.missingBits && (
+            <div className="notice">
+              {tr(
+                'Für HEX und S19 fehlen Originalbits. Importiere ein passendes Parameterabbild. CDFX enthält nur die definierten Felder.',
+              )}
+            </div>
+          )}
           <div className="formats">
-            {(Object.keys(types) as Output[]).map((f) => (
-              <button key={f} onClick={() => download(f)} disabled={loading || busy}>
-                <Download />
-                {tr(types[f])}
-              </button>
-            ))}
+            {(Object.keys(types) as Output[]).map((f) => {
+              const blocked = software.missingBits && (f === 'hex' || f === 's19')
+              return (
+                <ActionButton
+                  key={f}
+                  onClick={() => download(f)}
+                  disabled={loading || busy || blocked}
+                  why={blocked ? 'originalBits' : 'busy'}
+                >
+                  <Download />
+                  {tr(types[f])}
+                </ActionButton>
+              )
+            })}
           </div>
           {software.provenance && <Sources trace={software.provenance} download={download} />}
           {exported && <Checksum exported={exported} />}
+          {software.masked && (
+            <p>{tr('Eine Patch-Kopie übernimmt alle nicht gewählten Bits aus der Zieldatei.')}</p>
+          )}
           <details className="patch-open" onToggle={(e) => openPatch(e.currentTarget.open)}>
             <summary>{tr('HEX / S-Record · Bestehende Datei patchen')}</summary>
             {patchOpen &&
@@ -329,38 +369,45 @@ export function TransferPanel({
                 {tr('Die Auswahl enthält keine A2L-Hauptdatei.')}
               </div>
             ))}
-          {!separate && !data && !set && !loading && !modules.length && (
-            <details className="patch-open a2l-options" open={software.emptyStdExample}>
-              <summary>{tr('Eingebettete Achsen')} · STD_AXIS</summary>
-              <p>
-                {tr(
-                  'Erst die Struktur als neue Variante übernehmen, danach hier die Werte prüfen. Beide Schritte benötigen einen Kommentar.',
-                )}
-              </p>
-              <div className="a2l-actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (picker.current) picker.current.value = ''
-                    setFolder(false)
-                    setNote('')
-                    if (software.emptyStdExample) void parse(new File([stdValues], 'torque.hex'))
-                    else {
-                      setAction('add')
-                      setXcu('ECU')
-                      setId('DirectMap')
-                      void parse(new File([stdExample], 'torque.a2l'))
-                    }
-                  }}
-                >
-                  <FileUp />
-                  {software.emptyStdExample
-                    ? tr('2 · Werte prüfen') + ' · torque.hex'
-                    : tr('1 · Struktur prüfen') + ' · torque.a2l'}
-                </button>
-              </div>
-            </details>
-          )}
+          {!separate &&
+            !data &&
+            !set &&
+            !loading &&
+            !modules.length &&
+            examples.map((example) => {
+              const empty =
+                example.kind === 'STD_AXIS' ? software.emptyStdExample : software.emptyMaskExample
+              const filename = example.base + (empty ? '.hex' : '.a2l')
+              return (
+                <details className="patch-open a2l-options" key={example.kind} open={empty}>
+                  <summary>
+                    {tr(example.title)} · {example.kind}
+                  </summary>
+                  <p>{tr(example.hint)}</p>
+                  <div className="a2l-actions">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (picker.current) picker.current.value = ''
+                        setFolder(false)
+                        setNote('')
+                        if (!empty) {
+                          setAction('add')
+                          setXcu('ECU')
+                          setId(example.id)
+                        }
+                        void parse(new File([empty ? example.values : example.source], filename))
+                      }}
+                    >
+                      <FileUp />
+                      {(empty ? tr('2 · Werte prüfen') : tr('1 · Struktur prüfen')) +
+                        ' · ' +
+                        filename}
+                    </button>
+                  </div>
+                </details>
+              )
+            })}
           {!separate && !data && (
             <details className="patch-open">
               <summary>{tr('E4 · Beispieldateien')}</summary>
@@ -405,6 +452,12 @@ export function TransferPanel({
                   ? data.snapshot + ' · ' + data.count + tr(' Ereignisse')
                   : data.count + tr(' Parameter eingelesen')}
               </div>
+              {data.kind === 'values' && data.reserved !== undefined && (
+                <div className="info">
+                  {tr('Speicherwörter mit unbelegten Bits')} · {data.reserved}.{' '}
+                  {tr('Diese Bits bleiben mit dem Stand gespeichert.')}
+                </div>
+              )}
               {data.kind === 'values' && data.metadata !== undefined && (
                 <div className="notice">
                   CDFX · {data.metadata}{' '}
