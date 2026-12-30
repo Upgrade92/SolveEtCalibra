@@ -20,11 +20,13 @@ const set = (prefix = '') => [
 ]
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 async function download(page: Page, name: string) {
-  const event = page.waitForEvent('download')
-  await button(page, name).click()
-  const file = await event
-  const path = await file.path()
-  return { path, name: file.suggestedFilename(), bytes: await readFile(path) }
+  return test.step('Download ' + name, async () => {
+    const trigger = button(page, name)
+    await trigger.scrollIntoViewIfNeeded()
+    const [file] = await Promise.all([page.waitForEvent('download'), trigger.click()])
+    const path = await file.path()
+    return { path, name: file.suggestedFilename(), bytes: await readFile(path) }
+  })
 }
 async function accessible(page: Page) {
   const result = await page.evaluate(async () => {
@@ -39,44 +41,48 @@ async function accessible(page: Page) {
   expect(result).toEqual({ overflow: 0, issues: [] })
 }
 
-test('E7.1a · the browser and CLI agree on all downloaded originals, the good and swapped cases', async ({
-  page,
-}) => {
-  await page.goto(route + 'de')
-  await expect(page).toHaveTitle('SolveEtCalibra · Gegenimport prüfen')
-  const status = page.getByRole('status')
-  await expect(status).toContainText('11 / 11')
-  await expect(page.getByText('Feldabnahme offen', { exact: true })).toBeVisible()
-  await expect(page.getByRole('combobox', { name: 'Zelle auswählen' })).toHaveValue('Torque[4]')
-  await page.evaluate(axe.source)
-  await accessible(page)
-  for (const prefix of ['', 'swapped.']) {
-    if (prefix) {
-      await button(page, 'Achsen vertauscht').click()
-      await expect(status).toContainText('AXES')
-      await expect(status).toContainText('10 / 11')
-      const axes = page.getByRole('row', { name: /^Achsen/ }).getByRole('cell')
-      await expect(axes.first()).toContainText(/X · Engine.*Y · Air/)
-      await expect(axes.last()).toContainText(/X · Air.*Y · Engine/)
-    }
-    await expect(page.getByRole('cell', { name: '300', exact: true })).toHaveCount(4)
-    await page.locator('summary').click()
-    const paths = []
-    for (const path of [pin, ...set(prefix)]) {
-      const name = path.split('/').pop()!.replace('swapped.', '')
-      const file = await download(page, name)
-      expect(file.name).toBe(name)
-      expect(file.bytes.equals(await readFile(path))).toBe(true)
-      paths.push(file.path)
-    }
-    const cli = spawnSync(process.execPath, ['scripts/check-readback.mjs', ...paths], {
-      encoding: 'utf8',
-    })
-    expect(cli.status, cli.stderr).toBe(prefix ? 2 : 0)
-    const downloadReport = await download(page, 'Prüfbericht speichern')
-    expect(JSON.parse(downloadReport.bytes.toString())).toEqual(JSON.parse(cli.stdout))
-  }
-})
+// A trial gets its own browser context and download directory. Each must
+// independently supply all seven files to the CLI.
+for (const prefix of ['', 'swapped.']) {
+  test(
+    'E7.1a · browser and CLI agree on all downloads for ' +
+      (prefix ? 'swapped axes' : 'the reference run'),
+    async ({ page }) => {
+      await page.goto(route + 'de')
+      await expect(page).toHaveTitle('SolveEtCalibra · Gegenimport prüfen')
+      const status = page.getByRole('status')
+      await expect(status).toContainText('11 / 11')
+      await expect(page.getByText('Feldabnahme offen', { exact: true })).toBeVisible()
+      await expect(page.getByRole('combobox', { name: 'Zelle auswählen' })).toHaveValue('Torque[4]')
+      await page.evaluate(axe.source)
+      await accessible(page)
+      if (prefix) {
+        await button(page, 'Achsen vertauscht').click()
+        await expect(status).toContainText('AXES')
+        await expect(status).toContainText('10 / 11')
+        const axes = page.getByRole('row', { name: /^Achsen/ }).getByRole('cell')
+        await expect(axes.first()).toContainText(/X · Engine.*Y · Air/)
+        await expect(axes.last()).toContainText(/X · Air.*Y · Engine/)
+      }
+      await expect(page.getByRole('cell', { name: '300', exact: true })).toHaveCount(4)
+      await page.locator('summary').click()
+      const paths = []
+      for (const path of [pin, ...set(prefix)]) {
+        const name = path.split('/').pop()!.replace('swapped.', '')
+        const file = await download(page, name)
+        expect(file.name).toBe(name)
+        expect(file.bytes.equals(await readFile(path))).toBe(true)
+        paths.push(file.path)
+      }
+      const cli = spawnSync(process.execPath, ['scripts/check-readback.mjs', ...paths], {
+        encoding: 'utf8',
+      })
+      expect(cli.status, cli.stderr).toBe(prefix ? 2 : 0)
+      const downloadReport = await download(page, 'Prüfbericht speichern')
+      expect(JSON.parse(downloadReport.bytes.toString())).toEqual(JSON.parse(cli.stdout))
+    },
+  )
+}
 test('E7.1a · demonstrate missing raw values, wrong addresses and echoes without stale results', async ({
   page,
 }) => {

@@ -128,5 +128,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: verify scoped tool readbacks against a pinned handover before the E7.1 trial"
+  "last_commit_message": "test: isolate readback downloads by trial and verify both file sets independently"
 }
