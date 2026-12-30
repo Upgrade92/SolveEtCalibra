@@ -1,0 +1,221 @@
+.rb-guide {
+  overflow-wrap: anywhere;
+}
+.rb-guide .contract-intro .rb-open {
+  border-radius: 20px;
+  padding: 8px 14px;
+  color: #39526d;
+  background: #e6ecf5;
+}
+.rb-side,
+.rb-guide .trace-panel {
+  min-width: 0;
+}
+.rb-note {
+  padding: 18px 22px;
+  margin-top: 16px;
+  border-top: 3px solid #269987;
+}
+.rb-note p,
+.rb-guide .rb-input p,
+.rb-guide .rb-files p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  min-height: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rb-guide .rb-input p {
+  margin-bottom: 20px;
+}
+.rb-guide .rb-input input::file-selector-button {
+  background: var(--light);
+  color: #006458;
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.rb-guide .trace-result strong {
+  font-size: 13px;
+}
+.rb-reason {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.rb-reason code {
+  font-size: 12px;
+  font-weight: 600;
+}
+.rb-context {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  padding: 16px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.rb-context div {
+  flex: 1 1 124px;
+}
+.rb-context dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.rb-context dd {
+  font-size: 14px;
+  font-weight: 600;
+}
+.rb-pick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 18px 0 12px;
+}
+.rb-pick select {
+  width: auto;
+  min-width: min(100%, 190px);
+  max-width: 100%;
+  margin: 0;
+  font-weight: 560;
+}
+.rb-table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.rb-table th,
+.rb-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  vertical-align: top;
+}
+.rb-table th {
+  font-weight: 550;
+  color: #445974;
+}
+.rb-table thead th {
+  font-weight: 650;
+  background: #eff3f8;
+  color: #233c56;
+}
+.rb-table thead th:first-child {
+  width: 27%;
+  color: #006458;
+}
+.rb-table thead th:last-child {
+  color: #006458;
+  background: var(--light);
+}
+.rb-table tbody tr:first-child td {
+  font-weight: 650;
+  font-size: 16px;
+}
+.rb-table code {
+  font-size: 12px;
+}
+.rb-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.rb-table td div + div {
+  margin-top: 5px;
+}
+.rb-table .rb-diff td:last-child {
+  background: #fff0dd;
+  color: #803300;
+  box-shadow: inset 3px 0 #c26921;
+}
+.rb-diff svg {
+  display: inline-block;
+  width: 15px;
+  vertical-align: top;
+  margin-right: 5px;
+}
+.rb-guide .rb-files {
+  padding: 14px 0;
+  border: none;
+  background: transparent;
+}
+.rb-files summary {
+  font-weight: 580;
+  font-size: 13px;
+  color: #006458;
+  min-height: 34px;
+}
+.rb-files button,
+.rb-guide .rb-download {
+  white-space: normal;
+}
+.rb-files button {
+  min-height: 32px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.rb-files code {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0;
+}
+.rb-files > div {
+  padding: 5px 0;
+}
+@media (max-width: 860px) {
+  .rb-side select {
+    margin: 0;
+  }
+  .rb-note {
+    margin-top: 10px;
+    padding: 12px 15px;
+  }
+  .rb-note h2 {
+    font-size: 15px;
+  }
+  .rb-guide .contract-intro {
+    gap: 9px;
+  }
+}
+@media (max-width: 500px) {
+  .rb-guide .contract-case {
+    padding: 12px;
+  }
+  .rb-context {
+    gap: 10px;
+  }
+  .rb-context div {
+    flex: 1 1 96px;
+  }
+  .rb-pick select {
+    width: 100%;
+  }
+  .rb-table {
+    font-size: 12px;
+  }
+  .rb-table th,
+  .rb-table td {
+    padding: 7px 5px;
+  }
+  .rb-table thead th:first-child {
+    width: 26%;
+  }
+  .rb-table code {
+    font-size: 11px;
+  }
+  .rb-table td strong {
+    display: block;
+  }
+  .rb-guide .rb-download {
+    width: 100%;
+  }
+}

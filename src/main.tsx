@@ -18,6 +18,7 @@ const PilotGuide = lazy(() => import('./PilotGuide'))
 const GuidedTrace = lazy(() => import('./GuidedTrace'))
 const ChangeGuide = lazy(() => import('./ChangeGuide'))
 const QualificationGuide = lazy(() => import('./QualificationGuide'))
+const ReadbackGuide = lazy(() => import('./ReadbackGuide'))
 const RoundtripGuide = lazy(() => import('./RoundtripGuide'))
 const AlmGuide = lazy(() => import('./AlmGuide'))
 const RecoveryGuide = lazy(() => import('./RecoveryGuide'))
@@ -57,6 +58,8 @@ createRoot(document.getElementById('root')!).render(
           <ChangeGuide />
         ) : params.get('evidence') === '1' ? (
           <QualificationGuide />
+        ) : params.get('readback') === '1' ? (
+          <ReadbackGuide />
         ) : params.get('roundtrip') === '1' ? (
           <RoundtripGuide />
         ) : (

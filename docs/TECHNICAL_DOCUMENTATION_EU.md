@@ -91,6 +91,12 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, 
 
 Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
 
+## E7.1a · Aussagekraft einer Rücklesung
+
+Ein korrekter Anzeigewert kann am falschen Betriebspunkt stehen. Die [lokale Vorprüfung](TOOL_READBACK.md) verbindet deshalb Rohwerte, Adressen, Achsen und Prozessdaten mit einem vor dem Versuch festgelegten Prüfplan. Ein unvollständiges Belegpaar oder ein abweichender Vergleich stoppt die technische Prüfung. Der Bericht kann keine Änderung oder Freigabe auslösen.
+
+Der Betreiber muss die Herkunft der Eingaben, die Trennung der beteiligten Personen und den Originalexport aus dem vereinbarten Werkzeug belegen. Die Prüfung von Kennungen und Prüfsummen allein weist diese Sachverhalte nicht nach. Auch ein widerspruchsfreier Dateisatz lässt die Feldabnahme offen.
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

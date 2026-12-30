@@ -72,6 +72,7 @@ export const english = {
   'Synthetische Daten': 'Synthetic data',
   'Weitere Bereiche': 'More areas',
   'Kalibrierdaten im Rundlauf': 'Calibration round trip',
+  'Gegenimport prüfen': 'Verify tool readback',
   Nachweisindex: 'Evidence index',
   Pilotversuch: 'Pilot trial',
   Qualifizierungsvorlagen: 'Qualification kit',

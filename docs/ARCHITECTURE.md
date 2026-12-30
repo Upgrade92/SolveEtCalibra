@@ -366,6 +366,14 @@ Der [Prüfer](../contracts/e7/exchange-roundtrip.ts) berechnet die Prüfsummen �
 
 Die [statische Ansicht](../src/RoundtripGuide.tsx) unter `?contract=e7&roundtrip=1` lädt die Beispiele erst beim Öffnen. Sie stellt das ursprüngliche Kennfeld unabhängig vom gewählten Fehlerfall dar. Die Prüfung erhält dieselben Bytes wie der Download. Bei einem schnellen Wechsel der Auswahl bleiben verspätete Ergebnisse früherer Aufrufe unberücksichtigt. Die [CLI](../scripts/check-roundtrip.mjs) verwendet denselben Vergleich und die begrenzte Dateieingabe. Es gibt keinen Schreibpfad zum Projekt, zum Freigabejournal oder zu einem Herstellerwerkzeug.
 
+## E7.1a · Unabhängige Rücklesung vorbereiten
+
+[Browser](../src/ReadbackGuide.tsx) und [CLI](../scripts/check-readback.mjs) reichen sieben begrenzte Eingaben an den [Prüfer](../contracts/e7/tool-readback.ts). Die Planprüfsumme kommt aus einem separaten Eingang. Der Plan bindet die vollständige A2L, das Parameterabbild und die CDFX. Der Beleg verbindet den Plan mit Lauf, Werkzeug, Übergabe und Erfassung. Die Erfassung nennt selbst den Planhash und den Lauf. Die Prüfung verwendet ausschließlich die übergebenen Bytes. Sie lädt keine Pfade aus den Eingabedateien.
+
+Die Sollseite rekonstruiert Modul, Zelladressen, Speicherwerte und Betriebspunkte aus A2L und Abbild. Zusammen mit den geplanten Qualitätsangaben muss daraus exakt die übergebene CDFX entstehen. Die Istseite enthält ausschließlich die separat gelieferten Beobachtungen. Ein Wechsel der Eingabe verwirft die bisherige Anzeige und verhindert die verspätete Übernahme älterer Ergebnisse.
+
+Die Route `?contract=e7&readback=1` öffnet keine Projektsitzung. Beispiel und eigene Dateien bleiben getrennt. Nur der explizite Download schreibt einen [Befund](TOOL_READBACK.md). Das Profil startet kein Zielwerkzeug. Originalrücklesung, private Adapter und Nachweis der Herkunft verbleiben beim Betreiber.
+
 ## E7 · Nachweisindex und Zeitbezug
 
 Der [Prüfer](../contracts/e7/qualification-evidence.ts) verwendet den mitgelieferten [Prüfplan](../contracts/e7/orion-evidence-plan.json) und fünf fest eingebundene UTF-8-Originale. Die Pfade im Index sind Vergleichswerte. Sie veranlassen keine Zugriffe auf Dateien oder Netzadressen. Der Prüfer berechnet SHA-256 über die Originale, vergleicht die Zuordnung mit der Vorgabe und wertet die Regeln aus E3 über dieselbe Funktion wie die Integrationsprüfung aus. Der Fall mit anderer Software bei unveränderter RXSWIN nutzt deshalb die echte Bedingung von `GT-02`.

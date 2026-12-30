@@ -1,0 +1,19 @@
+{
+  "format": "solve-et-calibra/readback-receipt/1",
+  "run": "RB-17",
+  "project": "Boreal",
+  "scope": "Torque-map.1",
+  "module": "ECU",
+  "xcu": "ECM_01",
+  "tool": {
+    "name": "LAB",
+    "version": "1.0.0",
+    "configuration": "Embedded-BE.1"
+  },
+  "readBy": "LAB-B",
+  "readAt": "2026-12-29T08:30:00Z",
+  "method": "separate-export",
+  "planSha256": "1fe9c7cfedc4838d0073457680669dfa42eafb22d507e514bcd233240edc7414",
+  "handoffSha256": "125101cfe53f66dad8c6ea204cfbbce2ca2da7e0f4ebd6818ae2814ff90de32b",
+  "captureSha256": "439b70843393326740a31f92373eabab9055631bff7f43c521750bb00892941f"
+}

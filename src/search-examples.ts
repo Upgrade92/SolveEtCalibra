@@ -17,6 +17,7 @@ export const exampleTags: Record<Destination, string> = {
   'Wiederanlauf prüfen': 'E6 · Recovery',
   'ALM-Ereignisse prüfen': 'E7 · Jira · Codebeamer',
   'Kalibrierdaten im Rundlauf': 'E7 · CDFX',
+  'Gegenimport prüfen': 'E7.1a · INCA · CANape · Rücklesung · Readback · RB-17',
 }
 export function searchExamples(term: string) {
   const q = term.trim().toLowerCase()

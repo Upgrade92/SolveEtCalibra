@@ -156,6 +156,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
 
+## Gegenimport im Zielwerkzeug vorbereiten
+
+[Gegenimport prüfen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=de) · [Prüfplan und Anleitung](docs/TOOL_READBACK.md) · [Dateisatz](examples/e7/readback)
+
+Wähle unter **Integration & API → Gegenimport prüfen** den Fall **Achsen vertauscht**. Beide Seiten zeigen 300 Nm. Die Temperatur steht rechts auf der Drehzahlachse. Der Vergleich stoppt bei `Torque[4]` mit `AXES`, obwohl zehn der elf Zellen übereinstimmen.
+
+Für eigene Versuche prüft die Werkstatt die vorab gesicherte Planprüfsumme, die Originaldateien und die gesondert erfasste Rücklesung. Das Beispiel läuft offline mit synthetischen Daten. Die echte Rücklesung in der vereinbarten INCA- oder CANape-Version bleibt offen.
+
 ## Kalibrierdaten im Rundlauf
 
 [Kennfeld vergleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&roundtrip=1&lang=de) · [Prüfanleitung](docs/EXCHANGE_ROUNDTRIP.md) · [Zuordnung](contracts/e7/bench-map.json) · [JSON-Schema](contracts/e7/bench-return.schema.json)

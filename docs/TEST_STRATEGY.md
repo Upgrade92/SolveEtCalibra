@@ -205,6 +205,18 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 
 `npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).
 
+## E7.1a · Unabhängige Rücklesung vorbereiten
+
+| Versuch | Sollbefund |
+| --- | --- |
+| [Prüfplan und Rücklesung](../tests/tool-readback.test.ts) | Grundfall 11 von 11. Die vertauschten Achsen betreffen nur `Torque[4]`. Der geänderte Fall hat einen eigenen gültigen Beleg. |
+| Prüfbereich und Bindung | Fremdes Werkzeugrelease, verändertes Modul, verlorene Achse, zusätzliche Zelle, alte Erfassung unter neuem Beleg und nachträglich geänderter Plan stoppen. Ein anderer vollständiger Projektkontext bleibt auswertbar. |
+| Mehrdeutigkeit | 22 und 23 ergeben denselben Text „Hot“. Abweichender oder fehlender Rohcode stoppt. Bei 1.650 statt 1.500 rpm widerspricht die alte Rückmeldung dem Achsenpunkt und zwei abhängigen Kennfeldzellen. |
+| [Browser](../e2e/tool-readback.spec.ts) | Sieben Downloads byteweise prüfen, beide Berichte mit der CLI vergleichen. Falsche Kombinationen, Wechsel der Eingaben, Offline-Neustart, Sprachwechsel, 320 px und automatisierte Zugänglichkeitsprüfung abdecken. |
+| [Separates Verfahren](../scripts/check-readback.py) | HEX und sichtbare XML-Werte des synthetischen Paares unabhängig von TypeScript lesen. Identische Abweichung und Prüfsummen in den erzeugten Berichten verlangen. |
+
+Die reale Rücklesung und die fachliche Unabhängigkeit des zweiten Teams sind [Feldnachweise](OEM_PILOT.md).
+
 ## P4.28 · Vollständigkeit und Widerruf im Nachweisindex
 
 | Versuch | Sollbefund |

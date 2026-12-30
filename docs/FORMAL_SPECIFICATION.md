@@ -270,6 +270,17 @@ Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../c
 
 Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.
 
+## E7.1a · Prüfplan und Rücklesung
+
+Sei H der SHA-256-Wert der unveränderten Dateibytes. Für [Plan P, A2L A, Abbild I, Übergabe U, Beleg B und Erfassung R](TOOL_READBACK.md) gelten folgende Vorbedingungen.
+
+1. Die getrennt vorgelegte Prüfsumme ist H(P). P enthält H(A), H(I) und H(U). B enthält H(P), H(U) und H(R). R nennt H(P) und denselben Lauf.
+2. Projekt, Lauf, Prüfbereich, Modul, xCU und Werkzeug einschließlich Version und Konfiguration stimmen zwischen P und B überein. B nennt eine andere Bearbeiterkennung und einen späteren Zeitpunkt.
+3. Die Schlüsselmenge K aus P stimmt mit den gespeicherten Zellen des gewählten Moduls und dem vollständigen Abbild überein. Die Zuordnung zu Zielkennungen ist injektiv. Die aus A, I und den in P vereinbarten Metadaten rekonstruierte CDFX muss mit U bytegleich sein.
+4. Jede Zeile in R hat einen eindeutigen Schlüssel aus K und eine eindeutige Zielkennung. Das Profil erlaubt keine Ergänzung fehlender Istwerte aus P oder U.
+
+Für jedes k aus K ergibt ein fehlender Eintrag oder eine Abweichung in Zuordnung, Adresse, Rohwert, Indizes, geordneten Achsen, Einheit, Anzeigewert, Qualitätsstatus oder Attributen einen Fehler. `checked` zählt die vollständig übereinstimmenden Zellen. `ok` erfordert erfüllte Vorbedingungen und `checked = total = |K| > 0`. Der erste Befund folgt der Planreihenfolge. `fieldAcceptance = open` bleibt unabhängig vom Ergebnis erhalten.
+
 ## E7 · Profil `orion-evidence/1`
 
 Für den [Nachweisindex](QUALIFICATION_EVIDENCE.md) sei R die geordnete Pflichtmenge aus dem separat gelieferten Prüfplan. Jedes Element r aus R verlangt genau einen Verweis mit passender Einsatzgrenze, Fehlwirkung, Erkennung, Testkennung, Ergebnis `pass`, Artefaktkennung und Prüfsumme. Die Prüfsumme muss zugleich dem Digest der fest gebundenen Originaldatei entsprechen. Zusätzliche Einträge sind unzulässig. Die Reihenfolge der eingereichten Zeilen ist unerheblich.

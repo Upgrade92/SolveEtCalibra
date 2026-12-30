@@ -136,7 +136,10 @@ test('UX.01 · every independent guide is reachable through a named group withou
       'Pilot & evidence',
       ['e7&evidence=1', 'e7&trace=1', 'e7&pilot=1', 'e7&kit=1', 'e8', 'e8&archive=1'],
     ],
-    ['Integration & API', ['e6', 'e6&trace=1', 'e6&recovery=1', 'e7', 'e7&roundtrip=1']],
+    [
+      'Integration & API',
+      ['e6', 'e6&trace=1', 'e6&recovery=1', 'e7', 'e7&roundtrip=1', 'e7&readback=1'],
+    ],
   ] as const) {
     await action(page, group).click()
     for (const path of paths) {

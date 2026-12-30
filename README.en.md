@@ -148,6 +148,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
 
+## Prepare a tool readback
+
+[Verify tool readback](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=en) · [Test files](examples/e7/readback) · [File contract and CLI in German](docs/TOOL_READBACK.md)
+
+Open **Integration & API → Verify tool readback → Axes swapped**. Both readings show 300 Nm. The target places temperature on the speed axis. The check stops at `Torque[4]` with `AXES` even though ten of the eleven cells match.
+
+For local trials, select the independently retained plan digest and the six files together. The checker compares the A2L and parameter image with the CDFX handoff, receipt and separately captured values. The offline example uses synthetic data. Field acceptance in a named INCA or CANape release remains open.
+
 ## Calibration round trip
 
 [Compare the map](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&roundtrip=1&lang=en) · [Mapping](contracts/e7/bench-map.json) · [Return schema](contracts/e7/bench-return.schema.json) · [Contract tests](tests/exchange-roundtrip.test.ts)

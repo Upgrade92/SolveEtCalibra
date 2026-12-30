@@ -16,6 +16,7 @@ export const destinations = {
   'Wiederanlauf prüfen': './?contract=e6&recovery=1',
   'ALM-Ereignisse prüfen': './?contract=e7',
   'Kalibrierdaten im Rundlauf': './?contract=e7&roundtrip=1',
+  'Gegenimport prüfen': './?contract=e7&readback=1',
   Nachweisindex: './?contract=e7&evidence=1',
   'Geführte Änderung': './?guide=CR-291',
   'Ein Auftrag, zwei Fahrzeugstände': './?contract=e7&trace=1',
@@ -41,6 +42,7 @@ export const integrationLinks: Destination[] = [
   'Wiederanlauf prüfen',
   'ALM-Ereignisse prüfen',
   'Kalibrierdaten im Rundlauf',
+  'Gegenimport prüfen',
 ]
 
 export const workPages = [

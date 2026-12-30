@@ -88,3 +88,7 @@ Weitere Codes sind `INPUT` für unzulässige Eingaben, `HANDOFF` für die falsch
 Mit Python ab 3.10 und `jsonschema` prüft `python3 scripts/check-roundtrip.py` den mitgelieferten Referenzfall. Der [zweite Leser](../scripts/check-roundtrip.py) wertet XML und HEX mit dem [E4-Referenzleser](../scripts/read-exchange.py) aus. Er ordnet die beobachteten Rohwerte nach Adresse, Datentyp und Bytefolge ein und vergleicht das Ergebnis mit dem ursprünglichen Speicherabbild. Zusätzlich erzeugen die TypeScript-Tests aus den Rückwerten erneut CDFX und lesen dieses mit dem E4-Importer ein.
 
 Das Beobachtungsformat ist ein lokaler Testvertrag von SolveEtCalibra. Das Beispiel stammt aus keinem Herstellerwerkzeug. Es belegt keine allgemeine CDFX-Kompatibilität, Werkzeugqualifikation oder Serienfreigabe. Für die [Betriebsabnahme](PRODUCT_ROADMAP.md) müssen die Beteiligten die konkreten Werkzeugversionen, das Austauschprofil und die Zuordnung freigeben, echte Gegenimporte getrennt erfassen und die Ergebnisse unabhängig prüfen. Herstelleradapter und Originaldaten bleiben privat.
+
+## E7.1a · Separater Prüfplan
+
+Für den nächsten Versuch unter **Integration & API → Gegenimport prüfen** die [Vorprobe](TOOL_READBACK.md) öffnen. Sie rekonstruiert die ausgehende CDFX aus A2L, Parameterabbild und vereinbarten Metadaten und verlangt eine eigene Beobachtungsdatei mit Laufbeleg. Das Profil `bench-ecu/1` bleibt unverändert.

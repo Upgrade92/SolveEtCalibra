@@ -90,3 +90,7 @@ Bei Intel HEX ändern sich nur Datenfelder vom Typ 00 und deren Satzprüfsummen,
 ## Unabhängige Gegenproben
 
 `npm test` verwendet für die [Dateiprüfung](../scripts/read-exchange.py) zusätzlich Python 3 mit Standardbibliothek. Der Referenzleser ist für die synthetischen Testdateien vorgesehen. Mit GNU Binutils und Python 3 führt `npm run check:exchange` einen [zusätzlichen Adressvergleich](../scripts/check-exchange.mjs) aus. GNU `objcopy` setzt jede Ausgabedatei in die jeweils andere Satzfamilie um. Der Python-Leser vergleicht die Adressmengen und Bytes mit separat festgelegten Sollwerten. Die Gegenprobe für XML prüft auch die physikalischen Zeilen und die Kombination aus Rohwert und Adresse. Für eine Werkzeugfreigabe bleibt ein unabhängig bestätigter Korpus aus dem vorgesehenen Zielsystem erforderlich.
+
+## E7.1a · Übergabe und Rücklesung
+
+Die [Vorprobe](TOOL_READBACK.md) prüft eine vollständige Übergabe `SEC-CDFX/1` mit separat erfassten Rohwerten, Adressen, Betriebspunkten und Qualitätsangaben. Die externe Erfassung darf keinen fehlenden Wert aus `sec-data` übernehmen. Das öffentliche Beispiel verwendet das eingebettete Kennfeld aus A2L.02.

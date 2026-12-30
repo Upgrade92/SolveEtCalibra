@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## E7.1a · Unabhängigen Gegenimport vorbereiten
+
+[Versuchsanleitung](TOOL_READBACK.md) · [Prüfpaar](../examples/e7/readback) · [Modultests](../tests/tool-readback.test.ts) · [Browsertests](../e2e/tool-readback.spec.ts) · [Python-Gegenprüfung](../scripts/check-readback.py)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.021 von 1.021 Tests in 53 Dateien bestanden. Die 64 neuen Fälle gehören auch zu den 452 bestandenen Tests von `npm run check:contract`. |
+| Grundfall und Achsentausch | Originale und Rücklesung passen in 11 von 11 Zellen. Bei vertauschten Achsen meldet `Torque[4]` an Position 10 trotz 300 Nm und passender Dateiprüfsumme `AXES`. 10 von 11 Zellen stimmen überein. |
+| Weitere Gegenproben | Eine abweichende Adresse, fehlende Rohwerte, andere Qualitätsangaben, verlorene Prozessdaten, fremde Zuordnungen und der zurückgegebene `sec-data`-Block stoppen. Dasselbe gilt für eine alte Erfassung mit neuem Beleg, eine geänderte Werkzeugversion und ein geändertes zweites Modul. |
+| Grenzen und Bedeutung | Nach dem Wechsel von 1.500 auf 1.650 rpm im S-Record-Prüffall widersprechen eine Stützstelle und zwei Drehmomentzellen der alten Rücklesung. Die Codes 22 und 23 bleiben trotz gleicher Anzeige „Hot“ unterscheidbar. Ein zusätzlicher generierter Block mit 512 Zellen stimmt vollständig überein. 513 Zellen scheitern bei der Planprüfung. |
+| Zweites Verfahren | `python3 scripts/check-readback.py` prüft die 20 HEX-Bytes und die sichtbaren XML-Werte ohne Verwendung der `sec-data`-Anweisung. Beide Befunde und die sechs Dateiprüfsummen je Lauf stimmen mit den Berichten des TypeScript-Prüfers überein. |
+| `npm run build` | TypeScript, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 178 von 178 Browserfällen bestanden. Vier neue Fälle prüfen unter anderem sieben bytegleiche Downloads je Fall, die Übereinstimmung mit der CLI, den Austausch der Eingaben und eine Offline-Sitzung bei 320 px mit Sprachwechsel. |
+| Weitere Kontrollen | Nach Korrektur des kurzzeitigen Kontrastverlusts beim Sprachwechsel keine automatischen axe-Befunde und kein horizontaler Überlauf in den geprüften Ansichten. Die drei JSON-Schemas und fünf zugehörigen Eingaben wurden zusätzlich mit einem Draft-2020-12-Validator geprüft. Alle elf Python-Prüfskripte, `npm run check:exchange`, Prettier, interne Links, acht Invarianten und die SQLite-Schemaprüfung bestanden. |
+
+**Abnahmegrenze.** Synthetisches Prüfpaar, kein Herstellerlauf. `fieldAcceptance` bleibt `open`. Für E7.1 fehlen freigegebene Originale, der Nachweis der getrennten Rücklesung aus der konkreten Zielversion und die fachliche Gegenprüfung beim Betreiber.
+
 ## A2L.06 · Kompatibilitätsbericht
 
 [Bedienung und Grenzen](A2L_COMPATIBILITY.md) · [Sollbestände](../examples/a2l-compatibility) · [Modultests](../tests/a2l-compatibility.test.ts) · [Browserabläufe](../e2e/a2l-compatibility.spec.ts) · [Unabhängige Gegenrechnung](../scripts/check-compatibility.py)

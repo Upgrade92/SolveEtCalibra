@@ -26,6 +26,8 @@ header .language-switch,
   color: #41536a;
   border-radius: 6px;
   background: transparent;
+  /* Foreground and background must switch contrast together. */
+  transition: none;
 }
 .language-switch button[type='button']:hover {
   background: #e2edf2;
