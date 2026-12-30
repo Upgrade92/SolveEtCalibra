@@ -1,4 +1,51 @@
 export const exchangeMessages = {
+  'A2L-Kompatibilität prüfen': 'Check A2L compatibility',
+  'A2L-Kompatibilität': 'A2L compatibility',
+  'Zurück zum Import': 'Back to import',
+  'Nur Diagnose. Der Bericht ändert keine Projektdaten und erteilt keine Schreibrechte.':
+    'Diagnostic only. This report changes no project data and grants no write access.',
+  'Drei Einstufungen': 'Three outcomes',
+  'Indirekte Kennlinie': 'Indirect curve',
+  'Eigene Dateien prüfen': 'Check local files',
+  'A2L und alle Includes gemeinsam auswählen. Bei dynamischen Layouts das Parameterabbild ergänzen. Für Prozentwerte eine unabhängige *.reference.json mitliefern.':
+    'Select the A2L and all includes together. For dynamic layouts, add the parameter image. Include an independent *.reference.json to show percentages.',
+  'A2L-Dateien zur Diagnose': 'A2L files for diagnostics',
+  'Diagnose läuft …': 'Checking compatibility…',
+  'Sollbestand abgeglichen': 'Reference inventory matched',
+  'Abdeckung offen': 'Coverage unknown',
+  'Unabhängiger Sollbestand fehlt.': 'Independent reference inventory missing.',
+  'Bitte genau einen gültigen Sollbestand im Profil A2L.06/1 mitliefern.':
+    'Supply one valid reference inventory for profile A2L.06/1.',
+  'Sollbestand weicht ab. Erste Abweichung': 'Reference mismatch. First difference',
+  'Diagnose abgebrochen. Die Zellzahl ist unbekannt.': 'Check stopped. The cell count is unknown.',
+  'Anteil schreibbar': 'Writable share',
+  Einstufung: 'Classification',
+  Schreibbar: 'Writable',
+  'Nur lesbar': 'Read-only',
+  Abgewiesen: 'Rejected',
+  Objekte: 'Objects',
+  Zellen: 'Cells',
+  'Erkannte Einträge': 'Detected entries',
+  'Speicherlayout und Umrechnung unterstützt.': 'Storage layout and conversion supported.',
+  'Modulprüfung abgebrochen. Keine Einzelbewertung möglich.':
+    'Module check stopped. No individual assessment available.',
+  'Rückrechnung liefert einen falschen oder mehrdeutigen Rohwert.':
+    'The inverse returns a wrong or ambiguous raw value.',
+  'Ungültiger Rechenschritt im Rohwertbereich.': 'Invalid calculation in the raw code range.',
+  'Objekt oder Zelle suchen': 'Find object or cell',
+  'Bericht als JSON speichern': 'Save report as JSON',
+  Sollbestand: 'Reference inventory',
+  'Zellen anzeigen': 'Show cells',
+  'Beispiele mit Sollbestand': 'Examples with reference inventories',
+  'Objekte und Zellen': 'Objects and cells',
+  'Ein unbekannter Block im Modul verhindert die vollständige Zählung.':
+    'An unknown module block prevents a complete count.',
+  'Die Übernahme des gesamten Moduls bleibt gesperrt.':
+    'Import of the entire module remains blocked.',
+  'Vorherige Zellen': 'Previous cells',
+  'Nächste Zellen': 'Next cells',
+  'Vorherige Objekte': 'Previous objects',
+  'Nächste Objekte': 'Next objects',
   'Die Formel ist ungültig oder enthält nicht unterstützte Ausdrücke. FORMULA und FORMULA_INV prüfen.':
     'Invalid or unsupported expression. Check FORMULA and FORMULA_INV.',
   'Die Formel überschreitet die Grenzen für Länge, Tiefe oder Rechenaufwand.':

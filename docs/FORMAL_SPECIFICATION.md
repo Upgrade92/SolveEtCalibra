@@ -78,6 +78,14 @@ Ein neuer physikalischer Sollwert y durchläuft dieselbe Rück- und Vorwärtspro
 
 Fehlt G oder ist der Typ außerhalb des Profils, entsteht kein bestätigbarer Import. Ein fehlerhafter Nachweis stoppt vor der Revision. Das [Formelprofil](A2L_FORMULA.md) legt die syntaktischen und numerischen Grenzen fest.
 
+### A2L.06 · Abdeckung des ausgewählten Moduls
+
+O umfasst die Kalibrierobjekte. Jedem Objekt o ist eine nicht leere Menge gespeicherter Zellen C(o) zugeordnet. Jede Zelle hat genau einen Besitzer. Die Lage einer Zelle allein ist kein eindeutiger Schlüssel, weil Bitfelder dieselbe Adresse teilen dürfen. Der Status von o ist die strengste Einstufung seiner Zellen in der Reihenfolge schreibbar, nur lesbar, abgewiesen.
+
+Der [Abgleich](A2L_COMPATIBILITY.md) verlangt dasselbe Profil, Modul und dieselbe Menge von Pfaden mit Hashes. Für Objekte und für Zellen innerhalb jedes Objekts gilt eine bijektive Zuordnung mit identischen Pflichtmerkmalen. Doppelte Einträge, unbekannter Umfang, Parserabbruch oder fehlende Referenz schließen Prozentwerte aus. Die Zähler jeder Ebene summieren sich bei vollständiger Auflösung zur jeweiligen Gesamtzahl.
+
+Bei vollständiger Übereinstimmung gilt für jede Ebene mit W schreibbaren von N erfassten Einträgen die Prozentangabe floor(1000 · W / N) / 10. Das Ergebnis ist unabhängig von Seitenposition, Sprache und Suchfilter. Für jeden Lauf bleibt der Projektstand unverändert. Eine Bestätigung mit einem früheren Importschlüssel scheitert.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Bei kompakter Ablage hat der Speicherindex j die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

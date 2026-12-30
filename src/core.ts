@@ -7,7 +7,13 @@ import {
   type GroupRights,
 } from './taskPolicy'
 import { z } from 'zod'
-import { maxFiles, openA2LSet, sourceSet, type LocalSource, type SourceSet } from './a2l-includes'
+import {
+  splitA2LFiles,
+  openA2LSet,
+  sourceSet,
+  type LocalSource,
+  type SourceSet,
+} from './a2l-includes'
 import {
   benchPolicy,
   benchReport,
@@ -534,30 +540,8 @@ export function prepareSchema(source: string) {
   return prepare(source, parseA2L(source))
 }
 export async function prepareIncludes(root: string, files: LocalSource[], module?: string) {
-  check(files.length <= maxFiles, 'A2L_LIMIT')
-  const images = files.filter((f) => /\.(hex|s19|s28|s37|mot|srec)$/i.test(f.path))
-  check(images.length <= 1, 'LAYOUT_IMAGE')
-  const entry = images[0]
-  let input: LayoutImage
-  if (entry) {
-    check(entry.file.size <= 16_000_000, 'SIZE')
-    const bytes = await entry.file.arrayBuffer()
-    check(bytes.byteLength === entry.file.size, 'SIZE')
-    let text: string
-    try {
-      text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
-    } catch {
-      throw Error('FORMAT')
-    }
-    input = { format: /\.hex$/i.test(entry.path) ? 'hex' : 's19', text }
-  }
-  const image = input && decode(input.text, input.format)
-  const result = await openA2LSet(
-    root,
-    files.filter((f) => f !== entry),
-    module,
-    image,
-  )
+  const { input, image, sources } = await splitA2LFiles(files)
+  const result = await openA2LSet(root, sources, module, image)
   if (result.kind === 'modules') return result
   return { kind: 'schema' as const, prepared: prepare(result.source, result.data, input, image) }
 }

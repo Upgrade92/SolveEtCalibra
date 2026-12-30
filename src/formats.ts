@@ -381,15 +381,28 @@ export function expandedModule(source: string, selected?: string) {
   check(m, 'SCHEMA')
   return {
     kind: 'selected' as const,
+    module: m.words[0]!,
     source: withoutPeers(source, list, m.words[0]!),
     start: m.start,
     parameters: m.children
-      .filter((b) => b.tag === 'CHARACTERISTIC' || b.tag === 'AXIS_PTS')
+      .filter((b) => b.tag === 'CHARACTERISTIC' || b.tag === 'AXIS_PTS' || !moduleBlocks.has(b.tag))
       .flatMap((b) => [
-        { name: b.words[0]!, start: b.start },
+        {
+          name: b.words[0] ?? '',
+          kind: b.tag === 'CHARACTERISTIC' ? (b.words[2] ?? '') : b.tag,
+          role: moduleBlocks.has(b.tag) ? 'object' : 'unsupported',
+          start: b.start,
+        },
         ...blocks(b, 'AXIS_DESCR').flatMap((a, i) =>
           a.words[0] === 'STD_AXIS'
-            ? [{ name: b.words[0]! + (i === 0 ? '.X' : '.Y'), start: a.start }]
+            ? [
+                {
+                  name: b.words[0]! + (i === 0 ? '.X' : '.Y'),
+                  role: 'embedded',
+                  kind: 'STD_AXIS',
+                  start: a.start,
+                },
+              ]
             : [],
         ),
       ]),
@@ -461,6 +474,54 @@ function moduleInfo(block?: Block, withImage = false) {
 }
 
 export function parseA2L(source: string, image?: ImageData): Schema {
+  return parseModule(source, image, formulaVerifier())
+}
+
+// Only data descriptors leave this diagnostic path. A failed inverse may
+// still have a definite address. Never return the intermediate schema.
+export function inspectA2LCells(source: string, image?: ImageData) {
+  const verify = formulaVerifier()
+  const failures = new Map<Formula, Map<Kind, 'FORMULA_INVERSE' | 'FORMULA_DOMAIN'>>()
+  const s = parseModule(source, image, (field) => {
+    const f = field.formula
+    if (!f || failures.get(f)?.has(field.type)) return
+    try {
+      verify(field)
+    } catch (e) {
+      if (
+        !(e instanceof Error) ||
+        (e.message !== 'FORMULA_INVERSE' && e.message !== 'FORMULA_DOMAIN')
+      )
+        throw e
+      if (!failures.has(f)) failures.set(f, new Map())
+      failures.get(f)!.set(field.type, e.message)
+    }
+  })
+  if (image)
+    check(
+      Object.keys(readImage(s, image)).length === Object.keys(s.params).length,
+      'LAYOUT_INCOMPLETE',
+    )
+  return Object.values(s.params).map((p) => {
+    const lock = formulaLock(p)
+    const error = p.formula && failures.get(p.formula)?.get(p.type)
+    const group = p.grid?.name ?? p.key
+    const reason: 'FORMULA_MISSING' | 'FORMULA_WIDTH' | 'SUPPORTED' =
+      lock === 'missing' ? 'FORMULA_MISSING' : lock === 'width' ? 'FORMULA_WIDTH' : 'SUPPORTED'
+    return {
+      owner: p.grid?.embedded?.owner ?? group,
+      group,
+      key: p.key,
+      addr: p.addr,
+      reason: error ?? reason,
+    }
+  })
+}
+function parseModule(
+  source: string,
+  image: ImageData | undefined,
+  verify: ReturnType<typeof formulaVerifier>,
+): Schema {
   const root = tree(source),
     project = single(root, 'PROJECT')
   check(
@@ -485,7 +546,6 @@ export function parseA2L(source: string, image?: ImageData): Schema {
   const verbal = verbalTables(m, tables)
   check(!methods.has('NO_COMPU_METHOD'), 'SCHEMA')
   const formulas = new Map<string, Formula>()
-  const verify = formulaVerifier()
   for (const block of m.children) {
     const w = block.words
     if (block.tag === 'COMPU_METHOD' && w[2] === 'FORM') {

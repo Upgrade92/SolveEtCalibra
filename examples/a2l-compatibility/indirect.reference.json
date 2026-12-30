@@ -1,0 +1,61 @@
+{
+  "profile": "A2L.06/1",
+  "module": "ECU",
+  "sources": [
+    {
+      "path": "indirect.a2l",
+      "sha256": "346e6f24f534dce1f7a64b32e0bebec0ff6b14aa693e6ff1fc7c67ff8788faa9"
+    },
+    {
+      "path": "indirect.s19",
+      "sha256": "ebd0135816ec6d0173148841c68cdcefafae51705d0c167627ec482e0e3ea3ec"
+    }
+  ],
+  "objects": [
+    {
+      "name": "Torque",
+      "kind": "CURVE",
+      "path": "indirect.a2l",
+      "line": 15,
+      "status": "writable",
+      "cells": [
+        {
+          "key": "Torque[0]",
+          "addr": 8320,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[1]",
+          "addr": 8322,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[2]",
+          "addr": 8324,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[0]",
+          "addr": 8256,
+          "line": 16,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[1]",
+          "addr": 8258,
+          "line": 16,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[2]",
+          "addr": 8260,
+          "line": 16,
+          "status": "writable"
+        }
+      ]
+    }
+  ]
+}

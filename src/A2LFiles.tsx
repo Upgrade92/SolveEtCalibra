@@ -8,10 +8,10 @@ import parameters from '../examples/a2l/parameters.inc?raw'
 import './a2l-files.css'
 
 export type Selection = File | { root: string; files: LocalSource[] }
-export function localFiles(list: FileList): Selection | undefined {
+export function localFiles(list: FileList, limit = maxFiles): Selection | undefined {
   if (list.length < 2) return list[0]
   // Keep the rejection path bounded even if an entire source tree was selected.
-  const selection = Array.from({ length: Math.min(list.length, maxFiles + 1) }, (_, i) => list[i]!)
+  const selection = Array.from({ length: Math.min(list.length, limit + 1) }, (_, i) => list[i]!)
   const files = selection.map((file) => ({
     file,
     // A selected folder is the boundary. Do not retain its name or search its parent.

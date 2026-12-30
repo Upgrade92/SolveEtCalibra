@@ -183,6 +183,12 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Check an A2L before importing it
+
+Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Check A2L compatibility → Three outcomes**. One of three objects and three of six cells are technically writable. Search for `Flow[1]` and expand the row to check its source line and address. The missing inverse blocks the entire import. **Save report as JSON** exports all findings without changing the project.
+
+Use **Check local files** to select your A2L, includes and any required parameter image. Percentages appear only after a complete match against an independently prepared `*.reference.json` inventory. If parsing stops, coverage remains unknown. [Examples](examples/a2l-compatibility) · [Profile and limits in German](docs/A2L_COMPATIBILITY.md)
+
 ## Set a pump flow in engineering units
 
 In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Formula conversion · FORMULA → Without inverse**. The preview shows raw code 120 as 144 l/h. The missing `FORMULA_INV` blocks the entire import. Close the dialog, reopen the same section and choose **With inverse**. Add `PumpBench` as a new variant with a comment.

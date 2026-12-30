@@ -63,6 +63,10 @@ Für eine Änderung von Anzahl oder Zeiger die Kombination erneut vorlegen und e
 
 Beide Formeln gehören zur Schemaprüfung. Bei geänderten Ausdrücken ist das frühere CDFX-Dokument nicht mehr dem aktiven Schema zugeordnet. Ein HEX- oder S19-Patch übernimmt nur die ausdrücklich gewählten Rohbytes oder Maskenbits und erhält die übrigen Daten des Ziels.
 
+## A2L.06 · Diagnose vor dem Austausch
+
+Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) bezieht sich auf ein ausgewähltes Modul, seine lokalen Quellen und ein gegebenenfalls benötigtes Parameterabbild. Ein externer Sollbestand `*.reference.json` bindet die Eingabedateien, Objektarten und Zelladressen an das Profil `A2L.06/1`. Die Diagnose erzeugt einen eigenen JSON-Bericht. Dieser gehört weder zum Projektimport noch in die CDFX-Übergabe. Die Gegenprobe im Zielwerkzeug bleibt erforderlich.
+
 ## CDFX · Profil 1
 
 [ASAM MCD-2 MC](https://www.asam.net/standards/detail/mcd-2-mc/) und die [öffentlich beschriebene CDF-Struktur](https://www.asam.net/standards/detail/cdf/wiki/) dienen als fachliche Referenzen. [SEC-CDFX/1](../src/cdf.ts) ist ein enges Projektprofil. Eine XSD-Validierung, allgemeine CDF-Kompatibilität und ein Rundlauf in kommerziellen Werkzeugen sind nicht belegt.

@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.06 · Kompatibilitätsbericht
+
+[Bedienung und Grenzen](A2L_COMPATIBILITY.md) · [Sollbestände](../examples/a2l-compatibility) · [Modultests](../tests/a2l-compatibility.test.ts) · [Browserabläufe](../e2e/a2l-compatibility.spec.ts) · [Unabhängige Gegenrechnung](../scripts/check-compatibility.py)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 957 von 957 Tests in 52 Dateien bestanden, davon 45 neue Fälle. Ein Journaltest hatte im ersten Lauf das Zeitlimit überschritten. Alle sieben Journaltests bestanden einzeln und im vollständigen Wiederholungslauf bei unverändertem Zeitlimit. |
+| `python3 scripts/check-compatibility.py` | Drei synthetische Sollbestände mit fünf Objekten und 23 Speicherzellen geprüft. Der zweite Leser bestätigt die Quellprüfsummen, 6 Zellen im Mischfall, 11 im Kennfeld und 6 in der indirekten Kennlinie. Die Modultests legen ihm auch die erzeugten Berichte vor. |
+| Getrennte Anteile | Im Mischfall sind 1 von 3 Objekten (33,3 %) und 3 von 6 Zellen (50 %) schreibbar. Zwei Zellen sind nur lesbar, eine ist abgewiesen. Die reguläre Übernahme bleibt gesperrt. Die Diagnose speichert keine Änderung und entwertet eine frühere Importvorschau. |
+| Gegenproben | Andere Adresse bei gleicher Anzahl, geänderte Quelldatei, falsches Modul, doppelte, fehlende oder zusätzliche Einträge verhindern Prozentangaben. Gleiches gilt bei unbekanntem Block, fehlendem Sollbestand oder Parserabbruch. Ein synthetischer Grenzlauf mit 100.000 Zellen blieb ohne Referenz offen. Bei 100.001 stoppte die Auflösung mit `SIZE`. |
+| `npm run check:exchange` und Zusatzprüfungen | Die bisherigen Rundläufe für A2L.01–05, alle zehn Python-Prüfskripte, Prettier, interne Dokumentverweise, acht Invarianten und die SQLite-Schemaprüfung bestanden. |
+| `npm run record:learning -- --episode=02` und `npm run build` | Lernfolge 02 neu aufgezeichnet (12 Schritte, 120 Sekunden). Alle sechs Lernfolgen, TypeScript, Vite und die CycloneDX-Stückliste mit 136 Komponenten einschließlich SQLite 3.54.1 geprüft. |
+| `npm run e2e -- --workers=2` | 174 von 174 Browserfällen bestanden. Vier neue Abläufe prüfen Offline-Betrieb, Sprachwechsel mit offenem Entwurf, JSON-Export, eigene Dateien, Importstopp und den Modulwechsel von der zweiten Ergebnisseite bei schmaler Ansicht. |
+| Zusätzliche Oberfläche | Im Offline-Dialog bei 1280 px auf Deutsch und 320 px auf Englisch kein horizontaler Überlauf und keine automatischen axe-Befunde in den geprüften Zuständen. Die manuelle Feldprüfung bleibt offen. |
+
+**Abnahmegrenze.** Die Ergebnisse gelten für das lokale Profil `A2L.06/1`. Die Feldabnahme erfordert mindestens drei freigegebene Quellen je Zielversion und separat erfasste Sollbestände. Die Rücklesung in der vereinbarten INCA- oder CANape-Version steht aus.
+
 ## A2L.05 · Formelauswertung mit FORMULA und FORMULA_INV
 
 [Bedienung und Grenzen](A2L_FORMULA.md) · [Prüfvektoren](../examples/a2l-formula) · [Modultests](../tests/a2l-formula.test.ts) · [Browserabläufe](../e2e/a2l-formula.spec.ts) · [Unabhängige Rechnung](../scripts/check-exchange.mjs)

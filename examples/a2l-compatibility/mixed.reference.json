@@ -1,0 +1,75 @@
+{
+  "profile": "A2L.06/1",
+  "module": "ECU",
+  "sources": [
+    {
+      "path": "mixed.a2l",
+      "sha256": "69d82667ef32aa01abd26d9133491577bc5c0b1bbbdbe75536518b0080224e0c"
+    }
+  ],
+  "objects": [
+    {
+      "name": "Trim",
+      "kind": "VAL_BLK",
+      "path": "mixed.a2l",
+      "line": 8,
+      "status": "writable",
+      "cells": [
+        {
+          "key": "Trim[0]",
+          "addr": 256,
+          "line": 8,
+          "status": "writable"
+        },
+        {
+          "key": "Trim[1]",
+          "addr": 257,
+          "line": 8,
+          "status": "writable"
+        },
+        {
+          "key": "Trim[2]",
+          "addr": 258,
+          "line": 8,
+          "status": "writable"
+        }
+      ]
+    },
+    {
+      "name": "Flow",
+      "kind": "VAL_BLK",
+      "path": "mixed.a2l",
+      "line": 9,
+      "status": "readOnly",
+      "cells": [
+        {
+          "key": "Flow[0]",
+          "addr": 259,
+          "line": 9,
+          "status": "readOnly"
+        },
+        {
+          "key": "Flow[1]",
+          "addr": 260,
+          "line": 9,
+          "status": "readOnly"
+        }
+      ]
+    },
+    {
+      "name": "Offset",
+      "kind": "VALUE",
+      "path": "mixed.a2l",
+      "line": 10,
+      "status": "rejected",
+      "cells": [
+        {
+          "key": "Offset",
+          "addr": 261,
+          "line": 10,
+          "status": "rejected"
+        }
+      ]
+    }
+  ]
+}

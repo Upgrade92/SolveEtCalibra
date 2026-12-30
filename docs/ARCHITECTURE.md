@@ -312,6 +312,12 @@ Die A2L kann zusammen mit einem vollständigen Parameterabbild in die vorhandene
 
 Journal, SQLite und JSON halten an den ursprünglichen Quellen und Rohwerten fest. Beim Wiederaufbau prüft der Parser die Formeln erneut. Der Schemavergleich berücksichtigt beide Ausdrücke. Für einen geänderten Formeltext gilt `TYPE_CHANGED`, auch wenn ein einzelner Messpunkt gleich bleibt. [Profil und Ablauf](A2L_FORMULA.md)
 
+## A2L.06 · Diagnose ohne Projektänderung
+
+Die Operation `compatibility` prüft Variante und Journalstand und verwirft eine zuvor vorbereitete Übernahme. [Quelldateien und Parameterabbild](../src/a2l-includes.ts) werden mit denselben Pfad-, Größen- und Zuordnungsprüfungen wie beim Import aufgelöst. Die Zuordnung zum Original erfolgt vor der Modulauswertung. Einbettungen behalten die Position ihrer eigenen Achsenbeschreibung. Der reguläre Import verwendet weiterhin den strengen Parser.
+
+Der [Diagnosepfad](../src/formats.ts) sammelt lokale Fehler der Rückprobe pro Methode und Typ. Aus diesem Pfad verlassen nur Zellbeschreibungen die Auswertung. Ein struktureller Abbruch verwirft die Zellliste. Der [Abgleich](../src/a2l-compatibility.ts) vergleicht den erwarteten Bestand einzeln mit allen Dateien, Objekten und zugeordneten Zellen. Erst danach erhält der Dialog den vollständigen Bericht. Suche und seitenweise Anzeige ändern die Zähler und den [JSON-Export](A2L_COMPATIBILITY.md) nicht. Die Antwort enthält weder einen Bestätigungsschlüssel noch ein verwendbares Projektschema.
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

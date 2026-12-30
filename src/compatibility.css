@@ -1,0 +1,178 @@
+.compat-start {
+  color: #065f59;
+  background: #effaf8;
+  border-color: #acdcd4;
+}
+.compat,
+.compat-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.compat button {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.compat > button {
+  justify-self: start;
+}
+.compat .a2l-actions {
+  gap: 6px;
+}
+.compat .a2l-actions button {
+  flex: 1 1 auto;
+  padding: 7px 10px;
+}
+.compat p {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.compat details {
+  padding: 10px 12px;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+}
+.compat summary {
+  font-size: 13px;
+  font-weight: 650;
+  color: #075e58;
+  gap: 8px;
+}
+.compat details p,
+.compat details button,
+.compat details label {
+  display: block;
+  margin-top: 10px;
+}
+.compat-input input {
+  padding: 8px;
+  max-width: 100%;
+  height: auto;
+}
+.compat code,
+.compat small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.compat small {
+  color: #425774;
+}
+.compat code {
+  color: #243d5b;
+}
+.compat-open,
+.compat-ok {
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.compat-open {
+  color: #783d07;
+  background: #fff5e3;
+  border: 1px solid #efd4a5;
+}
+.compat-ok {
+  color: #075e58;
+  background: #e8f9f5;
+  border: 1px solid #b5e3da;
+}
+.compat-open p {
+  margin-top: 5px;
+}
+.compat table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  min-width: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.compat th,
+.compat td {
+  height: auto;
+  white-space: normal;
+  text-align: right;
+  padding: 8px 4px;
+  line-height: 1.4;
+  border-bottom: 1px solid #e3eaf1;
+  color: #203751;
+}
+.compat th:first-child {
+  text-align: left;
+  width: 46%;
+}
+.compat thead th {
+  background: #f4f7fb;
+  text-transform: none;
+  font-size: 12px;
+  letter-spacing: normal;
+}
+.compat tfoot tr:last-child > * {
+  font-weight: 650;
+  border: 0;
+}
+.compat-tag {
+  font-size: 12px;
+  display: inline-block;
+  padding: 3px 7px;
+  font-weight: 650;
+  border-radius: 6px;
+}
+.compat-tag.writable {
+  background: #e2f6ef;
+  color: #075e58;
+}
+.compat-tag.readOnly {
+  background: #eaf1ff;
+  color: #184d94;
+}
+.compat-tag.rejected {
+  background: #fff0eb;
+  color: #992c1e;
+}
+.compat-results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.compat-finding {
+  border-top: 1px solid #dfe6ee;
+  padding: 12px 0;
+}
+.compat-finding > div,
+.compat-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.compat-finding > small {
+  margin: 4px 0;
+}
+.compat-finding details {
+  border: none;
+  padding: 8px 0 0;
+}
+.compat-cell {
+  margin-top: 8px;
+  background: #f2f6fa;
+  padding: 8px;
+  border-radius: 6px;
+}
+.compat-pages {
+  font-size: 12px;
+}
+.compat-pages button {
+  padding: 5px 9px;
+}

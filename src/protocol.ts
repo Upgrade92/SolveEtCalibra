@@ -1,3 +1,4 @@
+import type { compatibility } from './a2l-compatibility'
 import type { layoutSummary } from './dynamic-layout'
 import type { benchStatus, BenchReason } from './bench'
 import type { SearchQuery, SearchGroup } from './workspace-search'
@@ -217,6 +218,7 @@ export type Request =
   | CreateProject
   | ({ op: 'preparePatch'; file: File; keys: string[]; unsigned: boolean; user: User } & Context)
   | ({ op: 'patchFile'; ticket: number; source: string; user: User } & Context)
+  | ({ op: 'compatibility'; root: string; files: LocalSource[]; module?: string } & Context)
   | ({ op: 'importSet'; root: string; files: LocalSource[]; module?: string } & Context)
   | ({ op: 'original'; index: number } & Context)
   | ((Read | { op: 'import'; file: File; module?: string } | { op: 'export'; format: Output }) &
@@ -237,6 +239,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   createProject: ProjectEntry
   recoverProject: ProjectEntry
   recoverExample: ProjectEntry
+  compatibility: Awaited<ReturnType<typeof compatibility>>
   importSet: ImportResult
   original: Transfer
   import: ImportResult

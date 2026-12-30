@@ -354,6 +354,12 @@ Die [Testfälle](../tests/a2l-formula.test.ts) fixieren vorab Rohcodes, Einheite
 
 [Unabhängige Referenz](../scripts/check-exchange.mjs) mit Python `Decimal` für alle 1.017 im Betriebsbereich liegenden Codes beider Beispiele. CDFX, HEX, S-Record und ein abweichendes Patch-Ziel werden separat gelesen. [Playwright](../e2e/a2l-formula.spec.ts) prüft Eingaben in beiden Sprachen, die ungültige Rückformel einer lokalen Datei, Entwurfserhalt, Offline-Neustart und Export. Die Rücklesung in der Zielanwendung bleibt offen.
 
+## A2L.06 · Abdeckung und unabhängiger Sollbestand
+
+[Die Tests](../tests/a2l-compatibility.test.ts) vergleichen Objekt- und Zellanzahl, Herkunft, Einstufung und Adressen. Ein [separater Python-Leser](../scripts/check-compatibility.py) prüft die drei synthetischen Referenzen sowie die tatsächlich erzeugten Berichte. Abweichende Einzeladressen bei unveränderten Gesamtzahlen, doppelte Einträge, fehlende Quellen, weitere Blöcke und Parserabbruch müssen Prozentangaben verhindern. Eine Diagnose verwirft vorherige Importbestätigungen.
+
+[Playwright](../e2e/a2l-compatibility.spec.ts) prüft den Offline-Ablauf mit erhaltenem Entwurf und identischem Export in beiden Sprachen, Kennfeld und indirekte Kennlinie, Wechsel zwischen fehlender, falscher und passender Referenz, Einstieg nach einem gesperrten Import und mobile Modulauswahl über mehrere Ergebnisseiten. Für die Feldabnahme getrennte freigegebene Quellen je Zielversion prüfen.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

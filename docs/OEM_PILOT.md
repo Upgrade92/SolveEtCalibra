@@ -18,6 +18,8 @@ Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-p
 
 **Rückrechnung.** Für das [Pumpenbeispiel](A2L_FORMULA.md) in der vereinbarten Zielversion die tatsächlichen Rohcodes und Einheiten vor und nach dem Export rücklesen. Bei 225 l/h werden Code 150 an `0x3000` und unverändert 40 °C an `0x3001` erwartet. Zusätzlich Nullpunkt, Grenzwerte, den nicht darstellbaren Sollwert 144,001 l/h sowie die Variante ohne Inverse vorlegen. Rundung, Einheitentausch und geänderte Fremdbytes gesondert protokollieren. Anschließend den Versuch mit den freigegebenen Originalen und einer unabhängig festgelegten Solltabelle wiederholen. Ohne Rücklesedaten bleibt E7.1 offen.
 
+**Umfang vorab sichern.** Für den [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) je vereinbarter Zielversion mindestens drei unterschiedliche, freigegebene Quellen auswählen. Eine unabhängige Stelle legt vor dem Lauf die erwarteten Objekte, Zellen, Quellorte, Adressen und Einstufungen fest. Quelldateien und Prüfbericht im vereinbarten Bereich aufbewahren. Einen Fall mit unveränderter Gesamtmenge und vertauschter Zelladresse wiederholen. Die Abdeckung muss offen bleiben. Fehlende Rücklesedaten im Zielwerkzeug können auch bei vollständig abgeglichenem Bestand nicht ersetzt werden.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

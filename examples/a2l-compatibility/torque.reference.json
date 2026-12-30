@@ -1,0 +1,87 @@
+{
+  "profile": "A2L.06/1",
+  "module": "ECU",
+  "sources": [
+    {
+      "path": "torque.a2l",
+      "sha256": "01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4"
+    }
+  ],
+  "objects": [
+    {
+      "name": "Torque",
+      "kind": "MAP",
+      "path": "torque.a2l",
+      "line": 14,
+      "status": "writable",
+      "cells": [
+        {
+          "key": "Torque[0]",
+          "addr": 65536,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[1]",
+          "addr": 65538,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[2]",
+          "addr": 65540,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[3]",
+          "addr": 65542,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[4]",
+          "addr": 65544,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque[5]",
+          "addr": 65546,
+          "line": 14,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[0]",
+          "addr": 65528,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[1]",
+          "addr": 65530,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.X[2]",
+          "addr": 65532,
+          "line": 15,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.Y[0]",
+          "addr": 65534,
+          "line": 16,
+          "status": "writable"
+        },
+        {
+          "key": "Torque.Y[1]",
+          "addr": 65535,
+          "line": 16,
+          "status": "writable"
+        }
+      ]
+    }
+  ]
+}

@@ -85,6 +85,12 @@ Ein vertauschtes Vorzeichen oder eine falsche Einheit kann zu einer rechnerisch 
 
 Ein fehlender Rückweg oder ein zu großer Codebereich lässt nur eine lokale Vorschau zu. Ungültige Rechenschritte stoppen die Verarbeitung. Eine synthetische Stichprobe belegt keine Eignung für ein Zielsteuergerät. Der Freigabeverantwortliche benötigt die [Gegenprüfung in der vereinbarten Werkzeugversion](OEM_PILOT.md).
 
+## A2L.06 · Umgang mit Diagnoseberichten
+
+Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, Dateipfade, Adressen, Quellpositionen und Prüfsummen. Diese Angaben können vertraulich sein. Originale, Referenz und Bericht bleiben bis zu einer ausdrücklich zugelassenen Weitergabe in der Arbeitsumgebung. Die Werkstatt kann weder die organisatorische Unabhängigkeit einer Referenz feststellen noch aus einem lokal übereinstimmenden Bestand eine Freigabe für ein Zielsystem ableiten.
+
+Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

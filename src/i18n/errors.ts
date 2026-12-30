@@ -38,6 +38,7 @@ export const errors: Record<string, Message> = {
     'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.',
   PATCH_AXIS:
     'Die eingebetteten Achsen der Patch-Kopie passen nicht zum freigegebenen Stand. Original und Achsenauswahl prüfen.',
+  COMPATIBILITY_SCOPE: 'Ein unbekannter Block im Modul verhindert die vollständige Zählung.',
   A2L_LIMIT: 'Zu viele oder zu große A2L-Quellen. Grenzen für Größe, Anzahl und Tiefe prüfen.',
   A2L_PATH: 'Nur eindeutige relative Pfade innerhalb des gewählten Dateisatzes sind zulässig.',
   A2L_DUPLICATE: 'Dateiname mehrfach vergeben. Groß- und Kleinschreibung prüfen.',

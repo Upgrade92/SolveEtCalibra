@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { sha } from './digest'
-import { check, type ImageData } from './image'
+import { check, decode, type ImageData, type Format } from './image'
 import { expandedModule, parseA2L, scanA2LFile, safe } from './formats'
 
 // Limits apply to the supplied set AND to traversal. Reusing the same small
@@ -83,13 +83,54 @@ function cursor(path: string, text: string, offset = 0, line = 1, column = 1) {
     return { path, line, column }
   }
 }
+export async function splitA2LFiles(files: readonly LocalSource[]) {
+  check(files.length <= maxFiles, 'A2L_LIMIT')
+  const images = files.filter((f) => /\.(hex|s19|s28|s37|mot|srec)$/i.test(f.path))
+  check(images.length <= 1, 'LAYOUT_IMAGE')
+  const entry = images[0]
+  let input: { format: Format; text: string } | undefined
+  if (entry) {
+    check(entry.file.size <= 16_000_000, 'SIZE')
+    const bytes = await entry.file.arrayBuffer()
+    check(bytes.byteLength === entry.file.size, 'SIZE')
+    let text: string
+    try {
+      text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
+    } catch {
+      throw Error('FORMAT')
+    }
+    input = { format: /\.hex$/i.test(entry.path) ? 'hex' : 's19', text }
+  }
+  const image = input && decode(input.text, input.format)
+  return { input, image, imagePath: entry?.path, sources: files.filter((f) => f !== entry) }
+}
+
 export async function openA2LSet(
   root: string,
   entries: readonly Entry[],
   selected?: string,
   image?: ImageData,
 ) {
-  check(entries.length >= (image ? 1 : 2) && entries.length <= maxFiles, 'A2L_LIMIT')
+  check(image || entries.length >= 2, 'A2L_LIMIT')
+  const resolved = await resolveA2LSources(root, entries, selected)
+  if (resolved.kind === 'modules') return resolved
+  const { source, trace, sites } = resolved
+  const data = parseA2L(resolved.expanded, image)
+  data.provenance = trace
+  data.locations = Object.fromEntries(
+    sites.filter((d) => d.role !== 'unsupported').map(({ name, site }) => [name, site]),
+  )
+  return { kind: 'schema' as const, data, source }
+}
+
+// Resolve once, keeping the original source coordinates even when a later
+// layout check stops. Neither module selection nor source tracing grants rights.
+export async function resolveA2LSources(
+  root: string,
+  entries: readonly Entry[],
+  selected?: string,
+) {
+  check(entries.length >= 1 && entries.length <= maxFiles, 'A2L_LIMIT')
   const available = new Map<string, Entry>(),
     names = new Set<string>()
   let total = 0
@@ -179,8 +220,7 @@ export async function openA2LSet(
   const expanded = pieces.join('')
   const declarations = expandedModule(expanded, selected)
   if (declarations.kind === 'modules') return declarations
-  const data = parseA2L(declarations.source, image)
-  const name = data.name
+  const name = declarations.module
   let i = 0
   function locate(offset: number) {
     while (spans[i] && spans[i]!.end <= offset) i++
@@ -188,15 +228,20 @@ export async function openA2LSet(
     check(span && span.start <= offset, 'A2L_SCOPE')
     return span.site(offset)
   }
-  data.provenance = {
+  const trace: SourceTrace = {
     profile: 'A2L.01',
     module: name,
     declaration: locate(declarations.start),
-    expandedSha256: await sha(data.source),
+    expandedSha256: await sha(declarations.source),
     files: metadata,
     uses,
   }
-  data.locations = Object.fromEntries(declarations.parameters.map((d) => [d.name, locate(d.start)]))
+  const sites = declarations.parameters.map(({ name, kind, start, role }) => ({
+    role,
+    name,
+    kind,
+    site: locate(start),
+  }))
   const source: SourceSet = { profile: 'A2L.01', module: name, files }
-  return { kind: 'schema' as const, data, source }
+  return { kind: 'resolved' as const, source, trace, sites, expanded: declarations.source }
 }

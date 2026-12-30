@@ -1,3 +1,4 @@
+import { CompatibilityPanel } from './CompatibilityPanel'
 import { ActionButton } from './ActionButton'
 import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
 import { FormulaExamples, FormulaPreview } from './FormulaPreview'
@@ -109,6 +110,7 @@ export function TransferPanel({
     [name, setName] = useState(''),
     [ok, setOk] = useState(false),
     [loading, setLoading] = useState(false)
+  const [diagnosis, setDiagnosis] = useState(false)
   const [patchOpen, openPatch] = useState(false),
     [patchBusy, setPatchBusy] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
@@ -232,6 +234,19 @@ export function TransferPanel({
     })
     if (done) go('Kalibrierdaten')
   }
+  if (diagnosis)
+    return (
+      <Dialog key="compatibility" title={tr('A2L-Kompatibilität')}>
+        <CompatibilityPanel
+          initial={file}
+          initialModule={selected}
+          back={() => {
+            void parse()
+            setDiagnosis(false)
+          }}
+        />
+      </Dialog>
+    )
   return (
     <Dialog
       title={separate ? tr('Projekt importieren') : mode + ' · ' + v}
@@ -318,6 +333,22 @@ export function TransferPanel({
               )}
             </p>
           )}
+          {!separate &&
+            !loading &&
+            (!file || !!set || (file instanceof File && /\.a2l$/i.test(file.name))) && (
+              <button
+                type="button"
+                className="compat-start"
+                onClick={() => {
+                  discard(pendingTicket.current)
+                  pendingTicket.current = undefined
+                  setData(undefined)
+                  setDiagnosis(true)
+                }}
+              >
+                <ShieldCheck /> {tr('A2L-Kompatibilität prüfen')}
+              </button>
+            )}
           <label className="file">
             <FileUp />
             {folder ? tr('A2L-Ordner auswählen') : tr('Lokale Datei auswählen')}

@@ -1,3 +1,4 @@
+import { compatibility } from './a2l-compatibility'
 import { benchStatus, benchAllows } from './bench'
 import { seriesExample } from './seriesExample'
 import { prepareSeries } from './variantSeries'
@@ -494,6 +495,10 @@ export function createSession(
         staged = undefined
         return result
       }
+      case 'compatibility':
+        // Diagnostics never prepare a write. Invalidate any previous import.
+        staged = undefined
+        return compatibility(r.root, r.files, r.module)
       case 'importSet':
         return previewSet(r)
       case 'original':
