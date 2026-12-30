@@ -1,3 +1,4 @@
+import type { layoutSummary } from './dynamic-layout'
 import type { benchStatus, BenchReason } from './bench'
 import type { SearchQuery, SearchGroup } from './workspace-search'
 import type { SeriesPage } from './variantSeries'
@@ -39,6 +40,7 @@ export type Detail = Row &
     grid?: {
       layout: string
       dimensions: number[]
+      capacity?: number[]
       axes: ReturnType<typeof coordinates>
       embedded?: { owner: string; axis: string }
     }
@@ -78,6 +80,7 @@ export type View = {
     name: string
     version: string
     example: boolean
+    layout?: ReturnType<typeof layoutSummary>['layout']
     provenance?: SourceTrace
     emptyStdExample?: boolean
     emptyMaskExample?: boolean
@@ -119,6 +122,7 @@ export type ImportResult =
       count: number
       metadata?: number
       reserved?: number
+      layout?: ReturnType<typeof layoutSummary>['layout']
       provenance?: SourceTrace
     }
   | { kind: 'snapshot'; ticket: number; count: number; snapshot: string }

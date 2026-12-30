@@ -73,6 +73,12 @@ Bei einer Änderung der eingebetteten Drehzahl- oder Temperaturachse kann dersel
 
 Bei [gemeinsam belegten Wörtern](A2L_BIT_MASK.md) sind die vollständigen Vorher- und Nachherbytes sowie die tatsächlich gewählten Feldmasken zu prüfen. Das erste bestätigte Parameterabbild liefert auch Bits, deren fachliche Bedeutung die A2L offenlässt. Sie sind Bestandteil jeder vollständigen Projektsicherung und vor der Weitergabe in die Datenprüfung einzubeziehen. Beim Patch bestimmt ausschließlich die Zieldatei diese Bits. Eine unveränderte Bitfolge ist kein Nachweis für die Kompatibilität der Hardware, die Funktion der Steuerung oder die Authentizität des Originals.
 
+## A2L.04 · Zuordnung zum tatsächlichen Speicherstand
+
+Bei [bildabhängigen Layouts](A2L_DYNAMIC_LAYOUT.md) reicht die A2L allein nicht aus, um die Adresse einer Änderung zu belegen. Die Prüfung umfasst das konkrete Parameterabbild, Anzahl und Kapazität je Achse, Zeigerposition und Ziel, Bytefolge sowie den vollständigen Vorher-Nachher-Vergleich. Das Projektjournal enthält den Bildtext. Für Archivierung und Weitergabe gelten damit auch die Vertraulichkeitsanforderungen der Bilddaten.
+
+Das lokale Profil behandelt einen Wechsel der Belegung oder der Zeigerziele als erneute Strukturprüfung. Eine Patch-Kopie stoppt bei abweichenden Steuerfeldern. Für den Einsatznachweis sind die Rücklesung mit dem benannten Zielwerkzeug und die unabhängige Kontrolle aller nicht gewählten Bytes noch offen.
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

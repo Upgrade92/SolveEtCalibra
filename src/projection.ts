@@ -1,5 +1,6 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
 import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
+import { layoutSummary } from './dynamic-layout'
 import { missingBits } from './bit-mask'
 import maskExample from '../examples/a2l-mask/flags.a2l?raw'
 import stdExample from '../examples/a2l-std/torque.a2l?raw'
@@ -187,7 +188,9 @@ export function projectView(p: Project, v: string, storage: string) {
       }
       data.detail = {
         ...row(d),
-        ...(s.locations ? { origin: s.locations[d.grid?.name ?? d.key] } : {}),
+        ...(s.locations
+          ? { origin: s.locations[d.grid?.embedded?.owner ?? d.grid?.name ?? d.key] }
+          : {}),
         min,
         max,
         type,
@@ -199,6 +202,13 @@ export function projectView(p: Project, v: string, storage: string) {
           ? {
               layout: d.grid.layout,
               dimensions: d.grid.dimensions,
+              ...(d.grid.plan
+                ? {
+                    capacity: d.grid.embedded
+                      ? [d.grid.plan.capacity[d.grid.embedded.axis === 'X' ? 0 : 1]!]
+                      : d.grid.plan.capacity,
+                  }
+                : {}),
               axes: coordinates(d, raw),
               ...(d.grid.embedded
                 ? { embedded: { axis: d.grid.embedded.axis, owner: d.grid.embedded.owner } }
@@ -227,6 +237,7 @@ export function projectView(p: Project, v: string, storage: string) {
       software: {
         name: s.name,
         version: s.version,
+        ...layoutSummary(s),
         example: index.example,
         ...(s.maskWords ? { masked: true, missingBits: missingBits(s, r.reserved) } : {}),
         ...(s.source === maskExample && !s.provenance && !Object.keys(raw).length

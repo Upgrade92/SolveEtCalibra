@@ -1,5 +1,6 @@
 import { ActionButton } from './ActionButton'
 import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
+import { LayoutPreview, CurveExamples } from './LayoutPreview'
 import { maxFiles } from './a2l-includes'
 import maskExample from '../examples/a2l-mask/flags.a2l?raw'
 import maskValues from '../examples/a2l-mask/flags.hex?raw'
@@ -275,6 +276,7 @@ export function TransferPanel({
               )
             })}
           </div>
+          {software.layout && <LayoutPreview layout={software.layout} />}
           {software.provenance && <Sources trace={software.provenance} download={download} />}
           {exported && <Checksum exported={exported} />}
           {software.masked && (
@@ -327,7 +329,7 @@ export function TransferPanel({
               accept={
                 separate
                   ? user === 'admin'
-                    ? '.a2l,.inc,.a2li,.aml,.json,.sqlite'
+                    ? '.a2l,.inc,.a2li,.aml,.json,.sqlite,.hex,.s19,.mot,.s28,.s37,.srec'
                     : '.json,.sqlite'
                   : '.a2l,.inc,.a2li,.aml,.cdfx,.hex,.s19,.mot,.s28,.s37,.srec,.json,.sqlite'
               }
@@ -347,6 +349,18 @@ export function TransferPanel({
                 setAction(separate ? 'new' : 'add')
                 setNote('')
                 void parse(sample)
+              }}
+            />
+          )}
+          {!separate && !loading && !modules.length && !data && (
+            <CurveExamples
+              pick={(id, f) => {
+                if (picker.current) picker.current.value = ''
+                setAction('add')
+                setFolder(false)
+                setNote('')
+                setId(id)
+                void parse(f)
               }}
             />
           )}
@@ -484,6 +498,18 @@ export function TransferPanel({
               )}
               {data.kind === 'schema' && (
                 <>
+                  {data.layout && (
+                    <>
+                      <LayoutPreview layout={data.layout} />
+                      <div className={action === 'migrate' ? 'notice' : 'info'}>
+                        {action === 'migrate'
+                          ? tr(
+                              'Bei gemeinsamer Auswahl werden alle Werte des Abbilds übernommen. Auch bestehende Werte werden ersetzt.',
+                            )
+                          : tr('Struktur und Werte werden gemeinsam übernommen.')}
+                      </div>
+                    </>
+                  )}
                   {data.provenance && <Sources trace={data.provenance} />}
                   {!separate && (
                     <label>

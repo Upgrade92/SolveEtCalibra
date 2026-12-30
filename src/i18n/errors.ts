@@ -1,6 +1,22 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  LAYOUT_IMAGE:
+    'Für dieses Speicherlayout die A2L und genau ein HEX- oder S19-Parameterabbild gemeinsam auswählen.',
+  LAYOUT_UNEXPECTED:
+    'Dieses Layout benötigt kein Abbild. Zuerst die A2L und anschließend die Werte einzeln einlesen.',
+  LAYOUT_COUNT:
+    'Die Stützstellenzahl ist null oder passt nicht zur Kapazität. Zähler und Bytefolge prüfen.',
+  LAYOUT_ALIGNMENT:
+    'Die Feldausrichtung ist unklar. ALIGNMENT im RECORD_LAYOUT oder in MOD_COMMON prüfen.',
+  LAYOUT_POINTER:
+    'Ungültiger Zeiger. Nur ausgerichtete, absolute PWORD- oder PLONG-Ziele sind zulässig.',
+  LAYOUT_SEGMENT:
+    'Der Datensatz und alle Zeigerziele müssen vollständig in einem eindeutigen MEMORY_SEGMENT liegen.',
+  LAYOUT_INCOMPLETE:
+    'Das Speicherlayout ist unvollständig. Auch Zähler, Zeiger, Füllbytes und Reserven müssen vorliegen.',
+  LAYOUT_MISMATCH:
+    'Das Abbild passt nicht zum gespeicherten Layout. Zähler, Zeiger und geschützte Bytes prüfen.',
   BIT_MASK: 'BIT_MASK erfordert eine gültige Maske für einen direkten, vorzeichenlosen Einzelwert.',
   MASK_OVERLAP: 'Zwei Bitmasken desselben Speicherworts belegen gemeinsame Bits.',
   MASK_SOURCE:
@@ -8,7 +24,7 @@ export const errors: Record<string, Message> = {
   MASK_MISMATCH:
     'Die unbelegten Bits weichen vom ersten Import ab. Original prüfen oder eine neue Variante aus der A2L anlegen.',
   STD_LAYOUT:
-    'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.',
+    'Eingebettete Achsen brauchen feste Stützstellenzahlen oder gültige Zähler. Feldpositionen im RECORD_LAYOUT lückenlos und eindeutig angeben.',
   STD_AXIS:
     'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.',
   PATCH_AXIS:

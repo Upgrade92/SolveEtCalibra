@@ -110,6 +110,12 @@ function instance(p: Param, data: string[], raw: Raw) {
     '</SW-INSTANCE>'
   )
 }
+// A single A2L may describe different active dimensions or pointer targets.
+function schemaDigest(s: Schema) {
+  return sha(
+    s.records ? canonical({ source: s.source, plans: s.records.map((r) => r.plan) }) : s.source,
+  )
+}
 export async function cdfDocument(s: Schema, xcu: string, raw: Raw, metadata: Annotations) {
   const params = Object.values(s.params).sort((a, b) => a.addr - b.addr)
   check(params.length === Object.keys(raw).length, 'INCOMPLETE')
@@ -148,7 +154,7 @@ export async function cdfDocument(s: Schema, xcu: string, raw: Raw, metadata: An
     check((length += part.length) <= limit, 'SIZE')
     body.push(part)
   }
-  const detail = canonical({ profile: 1, schema: await sha(s.source), xcu, cells, meta })
+  const detail = canonical({ profile: 1, schema: await schemaDigest(s), xcu, cells, meta })
     .replaceAll('>', '\\u003e')
     .replaceAll('<', '\\u003c')
     .replaceAll('&', '\\u0026')
@@ -180,7 +186,7 @@ export async function readCDF(text: string, s: Schema, xcu: string, current: Ann
   } catch {
     throw Error('CDF')
   }
-  check(record.xcu === xcu && record.schema === (await sha(s.source)), 'CDF_SCOPE')
+  check(record.xcu === xcu && record.schema === (await schemaDigest(s)), 'CDF_SCOPE')
   const patch: Raw = Object.fromEntries(Object.entries(record.cells).map(([k, c]) => [k, c.raw]))
   const annotations = record.meta
   ensureMetadata(current, annotations)

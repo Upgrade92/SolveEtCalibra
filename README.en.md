@@ -183,6 +183,14 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Try one curve with two lengths
+
+In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Dynamic curve · NO_AXIS_PTS_X**. Compare the two direct examples. The same A2L allows four points. With two active points, `FNC_VALUES` starts at `0x2008`. With three, it starts at `0x200A`.
+
+Choose **3 points · PWORD / PLONG** to inspect the pointer slots and their targets. Import `CurveIndirect` as a new variant with a comment. `Torque[1]` holds 200 Nm at 2,000 rpm at address `0x2082`. Changing it to 520 replaces the two bytes `C8 00` with `08 02`. Patching stops if the target has a different count or pointer, even if the values match.
+
+For your own data, select the A2L, any includes and one complete HEX or S-record parameter image together. This imports all values in one revision. Only absolute 16- and 32-bit pointers within the same declared data segment are supported. Keep the original image with the A2L. [Synthetic examples](examples/a2l-dynamic) · [Storage plan and limits in German](docs/A2L_DYNAMIC_LAYOUT.md)
+
 ## Try a shared word
 
 Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) in a project copy as **Calibration Pilot**. Choose **Import → Shared word · BIT_MASK → 1 · Check structure · flags.a2l**. Keep the new variant `BitFields`, add a comment and confirm. Open **Import** again, choose **2 · Check values · flags.hex** and confirm with a comment.
@@ -197,7 +205,7 @@ In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCa
 
 Select the 300 Nm cell, `Torque[4]`, at 1,500 rpm and 30 °C. Change the raw value of `Torque.X[1]` from 150 to 165. The middle column now applies at 1,650 rpm. The torque value stays at 300 Nm. CDFX carries the axis values inside the map. A patch that would leave the embedded axes inconsistent with the released revision is blocked.
 
-This profile accepts direct curves and maps with fixed point counts declared by `FIX_NO_AXIS_PTS_X` or `FIX_NO_AXIS_PTS_Y`. In-memory counters, pointers and implicit padding remain outside the supported profile. The [examples](examples/a2l-std) are synthetic. Read the [storage plan and patch exercise in German](docs/A2L_STD_AXIS.md) or the [pilot roadmap](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten).
+This profile accepts direct curves and maps with fixed point counts declared by `FIX_NO_AXIS_PTS_X` or `FIX_NO_AXIS_PTS_Y`. For counters, explicit padding or pointers, use the [paired image import](#try-one-curve-with-two-lengths). The [examples](examples/a2l-std) are synthetic. Read the [storage plan and patch exercise in German](docs/A2L_STD_AXIS.md) or the [pilot roadmap](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten).
 
 ## Load a multi-file A2L
 

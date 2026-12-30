@@ -294,6 +294,16 @@ Das bestätigte `write` enthält bei einem solchen Import die zusammengehörigen
 
 [patch.ts](../src/patch.ts) entnimmt die übrigen Bits ausschließlich der übergebenen Zieldatei. Für jedes Byte werden die bereits gewählten Bits vereinigt und die Werte eingesetzt. Nach dem erneuten Dekodieren vergleicht der Worker jedes Byte mit der Vorgabe und prüft, dass alle Änderungen innerhalb der gewählten Bitmenge liegen. [Speicherplan](A2L_BIT_MASK.md)
 
+## A2L.04 · Auflösung am Parameterabbild
+
+[direct-layout.ts](../src/direct-layout.ts) prüft Positionen, Feldtypen, Kapazitäten und Ausrichtungsangaben gemeinsam für die festen und bildabhängigen Profile. [dynamic-layout.ts](../src/dynamic-layout.ts) liest die Zähler und Zeigerslots am dekodierten Abbild, prüft die Segmentgrenzen und belegt jedes verwendete Byte genau einmal. Auch die zwischen aktiven Zellen liegenden Bereiche bleiben für andere Parameter gesperrt. Die logischen Indizes sind dicht. Bei statischer Ablage übersetzt der Leser sie in physische Adressen mit dem Abstand der maximalen Belegung.
+
+Der aufgelöste Plan wird von allen Zellen eines Datensatzes geteilt. Er enthält Basis, Kapazitäten, aktuelle Längen, Zählerpositionen und Feldadressen einschließlich der indirekten Ziele. Der Vergleich und die CDFX-Bindung berücksichtigen den Plan. Die separat gespeicherten Steuer-, Füll- und Restbytes gehören zum Originalabbild. In der Vorschau gehen nur die Pläne der ersten acht Datensätze und die Anzahl geschützter Bytes an die Oberfläche.
+
+Für `create` oder `migrate` prüft [core.ts](../src/core.ts) die vollständige Kombination vor der Bestätigung. Das Journal enthält die A2L-Quellen sowie `layoutImage` mit Format und unverändertem Bildtext. Eine Einzelquelle ist in einem Dateisatz nur mit diesem Abbild zulässig. Der Worker bindet das Ergebnis an die aktuelle Vorschau. Ein direkt eingereichter Änderungsbefehl darf kein `layoutImage` mitgeben. Replay erstellt das Schema und die Werte aus den gespeicherten Eingaben erneut. Eine fehlgeschlagene Übernahme hinterlässt keine Teilrevision.
+
+Vor einem Patch verlangt [patch.ts](../src/patch.ts) ein vollständiges Ziel mit denselben Zählern und Zeigern. Nur die aktive Auswahl ist schreibbar. Die nachgelagerte Prüfung der eingebetteten Achsen, des Ausgabebilds und der fremden Bits bleibt erhalten. [Beispiele und Grenzen](A2L_DYNAMIC_LAYOUT.md).
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

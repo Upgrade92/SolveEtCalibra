@@ -2,6 +2,24 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.04 · Dynamische und indirekte Speicherlayouts
+
+[Bedienung und Grenzen](A2L_DYNAMIC_LAYOUT.md) · [Testvektoren](../examples/a2l-dynamic) · [Modultests](../tests/a2l-dynamic-layout.test.ts) · [Browserfälle](../e2e/a2l-dynamic-layout.spec.ts) · [Gegenrechnung](../scripts/check-exchange.mjs)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 812 von 812 Tests in 50 Dateien bestanden, darunter 39 neue Fälle für A2L.04. Dieselbe A2L ergibt bei 2 von 4 Punkten den Wertebeginn `0x2008` und bei 3 von 4 Punkten `0x200A`. |
+| Belegung und Grenzen | Alle 24 Kombinationen von 1–4 X-Punkten, 1–3 Y-Punkten und zwei Speicherreihenfolgen für ein statisches 4 × 3-Feld geprüft. Kompakte Ablage, Ausrichtung, Reserven, 8-, 16- und 32-Bit-Zähler, beide Bytefolgen und absolute Zeiger geprüft. |
+| Gegenproben | Jedes einzelne Byte der drei Abbilder einmal entfernt. Alle 52 Lücken stoppen Auflösung, Werteimport und Patch. Auch überlappende Felder, falsche Zähler, mehrdeutige Segmente sowie ein geänderter Zeiger auf identische Daten sperren die betroffene Operation. |
+| `npm run check:exchange` | Python und GNU Binutils prüfen beide Bildformate für alle drei Fälle. CDFX-Dimensionen, Drehzahlen, Drehmomente und Adressen stimmen. Die Änderung 200 → 520 belegt direkt `02 08`, indirekt `08 02`. Exakt zwei Datenbytes wechseln. Abweichende Füll- und Fremdbytes der Patch-Datei bleiben erhalten. |
+| Übernahme und Historie | Quellen und Werte werden in einem Ereignis übernommen. Geprüft sind auch `/include`, abgelaufene Vorschau, Berechtigungen, Migration mit demselben Quelltext, JSON, SQLite und Journal-Replay. Der frühere Stand bleibt reproduzierbar. |
+| `npm run record:learning` | Alle sechs englischen Lernfolgen durchlaufen. Aufnahme und Quellnachweis von 01 und 02 aktualisiert. Die übrigen vier Dateien mit unveränderten Quellnachweisen bleiben erhalten. |
+| `npm run build` | TypeScript, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 167 von 167 Browserfällen bestanden. Drei neue Abläufe prüfen Migration, DE/EN, Entwurfserhalt, Offline-Neustart nach Wertänderung, Freigabe und den gesperrten sowie den zulässigen Download. |
+| Zusätzliche Kontrollen | Nach Offline-Neuladen im deutschen Importdialog bei 1280 px und der englischen Vorschau bei 320 px kein horizontaler Überlauf und keine Befunde im automatischen axe-Lauf. Neun Python-Prüfungen, Formatierung, Dokumentlinks, INV-01 bis INV-08 und SQLite-DDL geprüft. |
+
+**Abnahmegrenze.** Synthetische lokale Probe. Die Zeigerprüfung gilt für absolute `PWORD`- und `PLONG`-Ziele im selben eindeutigen Datensegment. Für E7.1 fehlen freigegebene Eingangsdaten und der Gegenimport in einer benannten Version von INCA oder CANape. UX.06 bleibt mit 0 von 5 Beobachtungen zurückgestellt.
+
 ## A2L.03 · Zwei Werte im selben Speicherwort
 
 [Anleitung und Sollwörter](A2L_BIT_MASK.md) · [Testdaten](../examples/a2l-mask) · [Modultests](../tests/a2l-bit-mask.test.ts) · [Browserfälle](../e2e/a2l-bit-mask.spec.ts) · [Gegenrechnung](../scripts/check-exchange.mjs)

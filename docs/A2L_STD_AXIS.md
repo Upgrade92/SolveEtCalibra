@@ -43,7 +43,8 @@ Die [ASAM-Übersicht](https://www.asam.net/standards/detail/mcd-2-mc/wiki/) und 
 | Zuordnung | `Name.X` und `Name.Y` sind lokale Schlüsselpräfixe. Kollisionen stoppen den Import. Achsenpunkte übernehmen Funktionsgruppe und Schutzmerkmal des Besitzers. Beim [Mehrdateien-Import](A2L_INCLUDES.md) zeigt der Quellort auf den jeweiligen `AXIS_DESCR`-Block. Alle Punkte zählen zur Obergrenze von 100.000 Werten. |
 | Werte und Export | Ein berührter Datensatz benötigt beim Bildimport alle eingebetteten Achsenpunkte. Unberührte Datensätze dürfen fehlen. Änderungen im Editor mit ungültiger Reihenfolge bleiben als Befund sichtbar und sperren Freigabe und Werteexport. SEC-CDFX/1 enthält die Achsenwerte direkt am Objekt, die Rohwerte und Adressen stehen in `sec-data`. |
 | Stopp | `STD_LAYOUT` bei unbekannter Länge, unklarer Position oder nicht unterstützter Ablage. `ADDRESS` bei Überlappung, unvollständigem Einzelwert oder Adressüberlauf. `STD_AXIS` bei fehlenden oder ungültigen Stützstellen im Bild. `PATCH_AXIS` bei fehlender Übereinstimmung der eingebetteten Achsen nach dem Patch. |
-| Offen | Zähler im Speicher (`NO_AXIS_PTS_*`), Zeiger, Reserven, Füllbytes, Differenzablage, zusätzliche Attribute an eingebetteten Achsen und herstellerspezifische Erweiterungen. Für höhere Dimensionen bleibt das bisherige Profil bestehen. |
+| Erweiterung | [A2L.04](A2L_DYNAMIC_LAYOUT.md) ergänzt Zähler im Speicher (`NO_AXIS_PTS_*`), begrenzte Zeiger, Reserven und Füllbytes durch gemeinsamen Import von A2L und Bild. |
+| Offen | Differenzablage, zusätzliche Attribute an eingebetteten Achsen und herstellerspezifische Erweiterungen. Für höhere Dimensionen bleibt das bisherige Profil bestehen. |
 
 ## Nachweis und Grenzen
 

@@ -340,6 +340,14 @@ Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-d
 - [Browserfälle](../e2e/a2l-bit-mask.spec.ts) prüfen Eingabe, Sperrhinweise, DE/EN, offene Entwürfe, Offline-Neustart und den tatsächlichen Download einer S19-Patch-Kopie. [Gegenrechnung](../scripts/check-exchange.mjs) für beide Dateifamilien mit abweichenden Fremdbits im Ziel. Eine Probe, die nur die beiden Feldwerte zurückliest, reicht nicht.
 - [Offene Praxisprüfung](OEM_PILOT.md) mit einem zweiten Werkzeug. Original, Rückgabe, beide logischen Felder und die vollständigen Bytes je Änderung aufbewahren. Bei einer Abweichung keine erfolgreiche Übergabe melden.
 
+## A2L.04 · Lage der Werte aus dem Speicher bestimmen
+
+- [Modultests](../tests/a2l-dynamic-layout.test.ts) vergleichen zwei tatsächliche Längen mit vorgegebenen Adressen, prüfen kompakte und statische Belegung und beide Speicherreihenfolgen. Für ein statisches 4 × 3-Feld werden alle 24 Kombinationen von X-Länge, Y-Länge und Reihenfolge geprüft.
+- Jede einzelne Byteposition der drei [Muster](../examples/a2l-dynamic) einmal entfernen. Auflösung, Werteübernahme und Patch müssen stoppen. Zähler, Kapazität, fehlende Ausrichtung, Segmente und Zeigerziele getrennt variieren. Auch ein zweites Ziel mit identischem Inhalt darf eine Verschiebung nicht verdecken.
+- Beim Export die Originalreste des Projektstands, beim Patch absichtlich andere Zielreste erwarten. Der [separate Vergleich](../scripts/check-exchange.mjs) liest CDFX mit Python und setzt HEX und S19 mit GNU Binutils um. Nur zwei Datenbytes von `Torque[1]` ändern sich. Alle Adressen werden gegen vorab festgelegte Erwartungen geprüft.
+- [Browser](../e2e/a2l-dynamic-layout.spec.ts) prüft gemeinsame Übernahme, Migration, Sprachwechsel mit Entwurf, Offline-Neustart nach Bearbeitung, gesperrte Patch-Kopie und überprüften Download. Replay, JSON und SQLite müssen den ursprünglichen sowie den migrierten Stand reproduzieren.
+- Die synthetische Probe prüft das lokale Profil. Ein freigegebener Fremddatensatz mit unabhängig protokollierter Rücklesung und Vergleich der Originalbytes bleibt für E7.1 erforderlich.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

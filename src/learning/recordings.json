@@ -2,16 +2,16 @@
   {
     "id": "01",
     "file": "learn-01-getting-started.webm",
-    "bytes": 1571649,
-    "sha256": "b05e6c05508742d6ff6d8075a2d5070b3d82fd9516183f150a10c4f2ebc82f8c",
-    "proof": "ea489b83d56d1ebdedf4d8440d906c49bb603a14752d3d8d2082e68ded02f5d2"
+    "bytes": 1571646,
+    "sha256": "af663b8ce7e6828af5fa03b6e3c1247bcd97803144d0ce2692b4ab04e1ebdf7a",
+    "proof": "3060bbe685233e73f88a0b16881a41d15de19b38dbc2abdc1eb817ab84f70e12"
   },
   {
     "id": "02",
     "file": "learn-02-calibration-variants.webm",
-    "bytes": 1607645,
-    "sha256": "0966a554a07cf924b61966a6dd0a551983427627bfcadb746c92874a6f3e61d9",
-    "proof": "108847696d499b91d96c1da450f194fc0342f078b1d75a1a7d028ddca65e01ae"
+    "bytes": 1604977,
+    "sha256": "bb5ed9e8204dc9acf5d5d657468b3d5d903d3f393e939bab054c2aa2e7c984d1",
+    "proof": "f06eeb9d168fc09a7ec2da582c62ef65ab9232baa5c9cdc8c1e40f4a03ee51cf"
   },
   {
     "id": "03",

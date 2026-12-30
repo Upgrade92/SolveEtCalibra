@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { sha } from './digest'
-import { check } from './image'
+import { check, type ImageData } from './image'
 import { expandedModule, parseA2L, scanA2LFile, safe } from './formats'
 
 // Limits apply to the supplied set AND to traversal. Reusing the same small
@@ -18,7 +18,7 @@ const storedFile = z.strictObject({
 export const sourceSet = z.strictObject({
   profile: z.literal('A2L.01'),
   module: z.string().refine(safe),
-  files: z.array(storedFile).min(2).max(maxFiles),
+  files: z.array(storedFile).min(1).max(maxFiles),
 })
 export type SourceSet = z.infer<typeof sourceSet>
 type StoredFile = SourceSet['files'][number]
@@ -83,8 +83,13 @@ function cursor(path: string, text: string, offset = 0, line = 1, column = 1) {
     return { path, line, column }
   }
 }
-export async function openA2LSet(root: string, entries: readonly Entry[], selected?: string) {
-  check(entries.length >= 2 && entries.length <= maxFiles, 'A2L_LIMIT')
+export async function openA2LSet(
+  root: string,
+  entries: readonly Entry[],
+  selected?: string,
+  image?: ImageData,
+) {
+  check(entries.length >= (image ? 1 : 2) && entries.length <= maxFiles, 'A2L_LIMIT')
   const available = new Map<string, Entry>(),
     names = new Set<string>()
   let total = 0
@@ -174,7 +179,7 @@ export async function openA2LSet(root: string, entries: readonly Entry[], select
   const expanded = pieces.join('')
   const declarations = expandedModule(expanded, selected)
   if (declarations.kind === 'modules') return declarations
-  const data = parseA2L(declarations.source)
+  const data = parseA2L(declarations.source, image)
   const name = data.name
   let i = 0
   function locate(offset: number) {

@@ -11,7 +11,14 @@ import {
   type MaskWord,
   type ReservedBits,
 } from './bit-mask'
-import { embeddedLayout, widths, type Kind } from './direct-layout'
+import {
+  checkRecords,
+  restoreRecords,
+  recordReader,
+  type RecordPlan,
+  type ResolvedRecord,
+} from './dynamic-layout'
+import { embeddedLayout, recordLayout, widths, type Kind } from './direct-layout'
 export type Raw = Record<string, number>
 type NumericTable = {
   mode: 'TAB_INTP' | 'TAB_NOINTP'
@@ -34,6 +41,7 @@ type Axis = { input: string; count: number; min: number; max: number; unit: stri
     }
 )
 export type Grid = {
+  plan?: RecordPlan
   name: string
   kind: string
   dimensions: number[]
@@ -57,6 +65,7 @@ export interface Param extends Scaling {
   protected: boolean
 }
 export interface Schema {
+  records?: ResolvedRecord[]
   maskWords?: MaskWord[]
   source: string
   provenance?: SourceTrace
@@ -392,7 +401,7 @@ function withoutPeers(source: string, list: Block[], name: string) {
   }
   return pieces.join('') + source.slice(start)
 }
-function moduleInfo(block?: Block) {
+function moduleInfo(block?: Block, withImage = false) {
   const w = block?.words ?? [],
     epk = after(w, 'EPK')
   const addresses: number[] = [],
@@ -402,7 +411,23 @@ function moduleInfo(block?: Block) {
     if (w[i] === 'ADDR_EPK') addresses.push(num(w[++i]))
     else if (w[i] === 'SYSTEM_CONSTANT') constants.push([unquote(w[++i]), unquote(w[++i])])
   }
-  const segments = (block ? blocks(block, 'MEMORY_SEGMENT') : []).map(({ words }) => {
+  const ids = new Set<string>()
+  const segments = (block ? blocks(block, 'MEMORY_SEGMENT') : []).map(({ words, children }) => {
+    // The local image profile has no memory pages, mirrored segments or
+    // ECU-specific address translation. Never guess what an offset means.
+    if (withImage) {
+      check(
+        words.length === 12 &&
+          !children.length &&
+          words[2] === 'DATA' &&
+          ['RAM', 'ROM', 'FLASH', 'EEPROM'].includes(words[3]!) &&
+          ['INTERN', 'EXTERN'].includes(words[4]!) &&
+          words.slice(7).every((x) => x === '-1') &&
+          !ids.has(words[0]!),
+        'LAYOUT_SEGMENT',
+      )
+      ids.add(words[0]!)
+    }
     const name = words[0],
       start = num(words[5]),
       length = num(words[6])
@@ -420,7 +445,7 @@ function moduleInfo(block?: Block) {
   return { epk: epk ? unquote(epk) : '', addresses, constants, segments }
 }
 
-export function parseA2L(source: string): Schema {
+export function parseA2L(source: string, image?: ImageData): Schema {
   const root = tree(source),
     project = single(root, 'PROJECT')
   check(
@@ -472,7 +497,8 @@ export function parseA2L(source: string): Schema {
     (!common.includes('DEPOSIT') ||
       (after(common, 'DEPOSIT') === 'ABSOLUTE' &&
         common.indexOf('DEPOSIT') === common.lastIndexOf('DEPOSIT')))
-  const info = moduleInfo(single(m, 'MOD_PAR'))
+  const info = moduleInfo(single(m, 'MOD_PAR'), !!image)
+  const reader = recordReader(info.segments, image)
   const params: Record<string, Param> = {},
     groups = new Map<string, string>()
   for (const f of blocks(m, 'FUNCTION')) {
@@ -509,9 +535,14 @@ export function parseA2L(source: string): Schema {
     const axisBlocks = blocks(block, 'AXIS_DESCR')
     const embedded = axisBlocks.some((a) => a.words[0] === 'STD_AXIS')
     if (embedded) check(!axis && (kind === 'CURVE' || kind === 'MAP'), 'STD_LAYOUT')
-    const record = embedded
-      ? embeddedLayout(layout, common, addr, axisBlocks, info.segments)
+    const order = after(w, 'BYTE_ORDER') ?? commonOrder ?? 'MSB_LAST'
+    check(orders.includes(order), 'SCHEMA')
+    const spec = embedded ? recordLayout(layout, common, axisBlocks, addr) : undefined
+    const resolved = spec?.dynamic
+      ? reader.resolve(spec, k, addr, order === 'MSB_LAST' || order === 'LITTLE_ENDIAN')
       : undefined
+    const record = resolved ?? (spec ? embeddedLayout(spec, addr, info.segments) : undefined)
+    const runtime = resolved ? { plan: resolved.plan } : {}
     if (!record) {
       check(
         layout[1] === (axis ? 'AXIS_PTS_X' : 'FNC_VALUES') &&
@@ -542,8 +573,6 @@ export function parseA2L(source: string): Schema {
     const min = num(w.at(axis ? 8 : 7)),
       max = num(w.at(axis ? 9 : 8))
     check(min <= max, 'SCHEMA')
-    const order = after(w, 'BYTE_ORDER') ?? commonOrder ?? 'MSB_LAST'
-    check(orders.includes(order), 'SCHEMA')
     check(
       block.children.every(
         (b) => b.tag === 'AXIS_DESCR' || b.tag === 'ANNOTATION' || b.tag === 'FUNCTION_LIST',
@@ -593,7 +622,7 @@ export function parseA2L(source: string): Schema {
     if (kind === 'VAL_BLK') check(dimensions.length, 'SCHEMA')
     const axes = axisBlocks.map((a, axisIndex): Axis => {
       const [tag, input, method] = a.words
-      const count = num(a.words[3]),
+      const count = resolved?.plan.counts[axisIndex] ?? num(a.words[3]),
         min = num(a.words[4]),
         max = num(a.words[5])
       check(
@@ -699,6 +728,14 @@ export function parseA2L(source: string): Schema {
       )
       return { kind: tag, count, input, min, max, unit: scale.unit, values }
     })
+    if (resolved && dimensions.length) {
+      check(
+        dimensions.length === axes.length &&
+          dimensions.every((n, i) => n === resolved.plan.capacity[i]),
+        'SCHEMA: MATRIX_DIM',
+      )
+      dimensions.length = 0
+    }
     if (axes.length) {
       if (!dimensions.length) dimensions.push(...axes.map((a) => a.count))
       check(
@@ -707,7 +744,7 @@ export function parseA2L(source: string): Schema {
       )
     }
     const grid: Grid | undefined = dimensions.length
-      ? { name: k, kind: axis ? 'AXIS_PTS' : kind!, dimensions, layout: position, axes }
+      ? { ...runtime, name: k, kind: axis ? 'AXIS_PTS' : kind!, dimensions, layout: position, axes }
       : undefined
     const length = dimensions.reduce((n, d) => n * d, 1)
     check(Number.isInteger(length) && length >= 1 && (count += length) <= 100000, 'SIZE')
@@ -725,7 +762,7 @@ export function parseA2L(source: string): Schema {
         ...scale,
         key,
         title,
-        addr: valueStart + j * size,
+        addr: resolved?.address(j) ?? valueStart + j * size,
         type,
         size,
         little: order === 'MSB_LAST' || order === 'LITTLE_ENDIAN',
@@ -744,6 +781,7 @@ export function parseA2L(source: string): Schema {
       if (a.kind !== 'STD_AXIS') continue
       check((count += a.count) <= 100000, 'SIZE')
       const axisGrid: Grid = {
+        ...runtime,
         name: a.ref,
         kind: 'AXIS_PTS',
         layout: a.direction,
@@ -778,6 +816,7 @@ export function parseA2L(source: string): Schema {
   check(count, 'SCHEMA')
   const maskWords = memoryLayout(params, info.segments)
   return {
+    ...reader.finish(params),
     ...(maskWords.length ? { maskWords } : {}),
     source,
     // UI and historical projections keep source order, even with forward references.
@@ -1016,7 +1055,7 @@ export function readParameterImage(
   check(s, 'SCHEMA')
   const raw: Raw = {}
   const fields = readFields(s, img.bytes, raw)
-  let used = fields.used
+  let used = fields.used + checkRecords(s, img.bytes)
   for (const p of Object.values(s.params)) {
     if (!img.bytes.has(p.addr)) continue
     if (p.bitMask) {
@@ -1056,5 +1095,9 @@ export function encode(s: Schema, raw: Raw, fmt: Format, reserved?: ReservedBits
     if (!p.bitMask) data.forEach((b, i) => bytes.set(p.addr + i, b))
   }
   composeFields(s, raw, reserved, bytes)
+  if (s.records) {
+    check(!invalidAxisPoints(s, raw).size, 'STD_AXIS')
+    restoreRecords(s, bytes)
+  }
   return serializeImage({ bytes }, fmt)
 }

@@ -14,6 +14,8 @@ Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-p
 
 **Gemeinsame Adresse.** Beim [Maskenbeispiel](A2L_BIT_MASK.md) beide Feldnamen, Masken, Bytefolge und vollständige Wörter vor und nach dem Rückimport protokollieren. Die Änderung an `FanDuty` muss `HeatLevel` und sämtliche übrigen Bits des jeweiligen Ziels erhalten. Das Labor prüft eine Einzeländerung, beide Änderungen in vertauschter Reihenfolge und die Ablehnung einer überlappenden Maske. Eine Gegenstelle, die pro Adresse nur einen Wert zurückgibt, lässt den Nachweis offen.
 
+**Verschobene Felder.** Bei der [Kennlinie mit zwei Längen](A2L_DYNAMIC_LAYOUT.md) für jeden Lauf die A2L und das verwendete Abbild identifizieren. Das zweite Team liest Zähler, Kapazität, Adresse und Wert von `Torque[1]` sowie die angrenzenden Bytes unabhängig zurück. Beim Zeigerbeispiel zusätzlich Slot und Ziel dokumentieren. Eine Kopie mit geändertem Zeiger und identischen Daten am anderen Ziel muss gesperrt bleiben. Erst nach dieser synthetischen Vorprobe denselben Vergleich mit freigegebenen Eingaben und benannter Werkzeugversion im Betreiberumfeld durchführen.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

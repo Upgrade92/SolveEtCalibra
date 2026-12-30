@@ -7,7 +7,7 @@ import {
   type GroupRights,
 } from './taskPolicy'
 import { z } from 'zod'
-import { openA2LSet, sourceSet, type LocalSource, type SourceSet } from './a2l-includes'
+import { maxFiles, openA2LSet, sourceSet, type LocalSource, type SourceSet } from './a2l-includes'
 import {
   benchPolicy,
   benchReport,
@@ -35,11 +35,13 @@ import {
   invalidAxisPoints,
   packValue,
   parseA2L,
+  readParameterImage,
   physical,
   safe,
 } from './formats'
 import { composeFields, type ReservedBits } from './bit-mask'
-import { check } from './image'
+import { check, decode, type ImageData } from './image'
+import { layoutSummary } from './dynamic-layout'
 import { canonical, sha } from './digest'
 export { canonical, sha } from './digest'
 import { cdfDocument, ensureMetadata, annotationSchema } from './cdf'
@@ -55,6 +57,10 @@ const id = z.string().refine(safe),
   keys = z.array(id).max(100000),
   source = z.union([z.string().max(8000000), sourceSet])
 const { attributes, label } = annotationSchema.shape
+const layoutImage = z
+  .strictObject({ format: z.enum(['hex', 's19']), text: z.string().min(1).max(16_000_000) })
+  .optional()
+type LayoutImage = z.infer<typeof layoutImage>
 const command = z.discriminatedUnion('kind', [
   createTask,
   assignTask,
@@ -64,7 +70,7 @@ const command = z.discriminatedUnion('kind', [
   benchPolicy,
   benchReport,
   revokeBench,
-  z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source }),
+  z.strictObject({ kind: z.literal('create'), v: id, xcu: id, source, layoutImage }),
   z.strictObject({
     kind: z.literal('write'),
     v: id,
@@ -86,7 +92,7 @@ const command = z.discriminatedUnion('kind', [
     label,
   }),
   z.strictObject({ kind: z.literal('branch'), v: id, id }),
-  z.strictObject({ kind: z.literal('migrate'), v: id, source }),
+  z.strictObject({ kind: z.literal('migrate'), v: id, source, layoutImage }),
   z.strictObject({ kind: z.literal('grant'), keys, groups: keys }),
   z.strictObject({
     kind: z.literal('merge'),
@@ -429,7 +435,8 @@ export function templatePlan(p: Project, v: string, t: TemplateVersion, user: Us
   const scopeError =
     p.variants[t.v]!.xcu !== p.variants[v]!.xcu
       ? 'XCU'
-      : t.scope === 'schema' && origin.source !== dest.source
+      : t.scope === 'schema' &&
+          (origin.source !== dest.source || !sameDescriptor(origin.records, dest.records))
         ? 'TEMPLATE_SCOPE'
         : undefined
   const data = values(p, t.rev)
@@ -512,6 +519,7 @@ function immutable<T>(x: T): T {
 type SchemaTarget = { kind: 'create'; v: string; xcu: string } | { kind: 'migrate'; v: string }
 type ParsedImport = {
   input: string | SourceSet
+  fields?: ReturnType<typeof readParameterImage>
   data: Schema
   changes: (previous: Schema) => SchemaDelta
 }
@@ -522,17 +530,51 @@ export function prepareSchema(source: string) {
   return prepare(source, parseA2L(source))
 }
 export async function prepareIncludes(root: string, files: LocalSource[], module?: string) {
-  const result = await openA2LSet(root, files, module)
+  check(files.length <= maxFiles, 'A2L_LIMIT')
+  const images = files.filter((f) => /\.(hex|s19|s28|s37|mot|srec)$/i.test(f.path))
+  check(images.length <= 1, 'LAYOUT_IMAGE')
+  const entry = images[0]
+  let input: LayoutImage
+  if (entry) {
+    check(entry.file.size <= 16_000_000, 'SIZE')
+    const bytes = await entry.file.arrayBuffer()
+    check(bytes.byteLength === entry.file.size, 'SIZE')
+    let text: string
+    try {
+      text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
+    } catch {
+      throw Error('FORMAT')
+    }
+    input = { format: /\.hex$/i.test(entry.path) ? 'hex' : 's19', text }
+  }
+  const image = input && decode(input.text, input.format)
+  const result = await openA2LSet(
+    root,
+    files.filter((f) => f !== entry),
+    module,
+    image,
+  )
   if (result.kind === 'modules') return result
-  return { kind: 'schema' as const, prepared: prepare(result.source, result.data) }
+  return { kind: 'schema' as const, prepared: prepare(result.source, result.data, input, image) }
 }
-async function readSchema(input: string | SourceSet) {
-  if (typeof input === 'string') return parseA2L(input)
-  const resolved = await openA2LSet(input.files[0]!.path, input.files, input.module)
+function boundFields(data: Schema, image?: ImageData) {
+  if (!image) return
+  check(data.records, 'LAYOUT_UNEXPECTED')
+  const fields = readParameterImage(data, image)
+  check(Object.keys(fields.patch).length === Object.keys(data.params).length, 'LAYOUT_INCOMPLETE')
+  return fields
+}
+async function readSchema(input: string | SourceSet, layout?: LayoutImage) {
+  const image = layout && decode(layout.text, layout.format)
+  const resolved =
+    typeof input === 'string'
+      ? { kind: 'schema' as const, data: parseA2L(input, image) }
+      : await openA2LSet(input.files[0]!.path, input.files, input.module, image)
   check(resolved.kind === 'schema', 'SCHEMA')
-  return resolved.data
+  return { data: resolved.data, fields: boundFields(resolved.data, image) }
 }
-function prepare(source: string | SourceSet, data: Schema) {
+function prepare(source: string | SourceSet, data: Schema, input?: LayoutImage, image?: ImageData) {
+  const fields = boundFields(data, image)
   let cached: { previous: Schema; delta: SchemaDelta } | undefined
   function changes(previous: Schema) {
     if (cached?.previous === previous) return cached.delta
@@ -542,10 +584,16 @@ function prepare(source: string | SourceSet, data: Schema) {
   }
   return {
     count: Object.keys(data.params).length,
+    ...immutable(layoutSummary(data)),
     provenance: data.provenance && immutable(data.provenance),
     changes,
     commit: (p: Project, target: SchemaTarget, user: User, note: string, at: string) =>
-      execute(p, { ...target, source }, user, note, at, { input: source, data, changes }),
+      execute(p, { ...target, source, ...(input ? { layoutImage: input } : {}) }, user, note, at, {
+        input: source,
+        data,
+        fields,
+        changes,
+      }),
   }
 }
 
@@ -602,6 +650,19 @@ async function execute(
     otherPending = false
   let batch: ReturnType<typeof seriesPlan> | undefined
   let nextTask: ReturnType<typeof transition> | undefined
+  // Bind image and schema in one revision. Replay re-reads both inputs from
+  // the journal, never a caller-provided address map or parameter dictionary.
+  if (cmd.kind === 'create' || cmd.kind === 'migrate') {
+    check(supervisor, 'FORBIDDEN')
+    if (cmd.kind === 'create') check(!p.variants[cmd.v], 'DUPLICATE')
+    const { data, fields } = prepared ?? (await readSchema(cmd.source, cmd.layoutImage))
+    newSchema = data
+    reserved = fields?.reserved
+    if (fields) {
+      patch = fields.patch
+      warning = Object.values(data.params).some((d) => regulated(d, meta[d.key]))
+    }
+  }
   switch (cmd.kind) {
     case 'createTask':
     case 'taskAction':
@@ -621,9 +682,7 @@ async function execute(
       q.grants = { keys: cmd.keys, groups: cmd.groups }
       break
     case 'create':
-      check(supervisor, 'FORBIDDEN')
-      check(!p.variants[cmd.v], 'DUPLICATE')
-      newSchema = prepared?.data ?? (await readSchema(cmd.source))
+      check(newSchema, 'SCHEMA')
       makeRevision = true
       break
     case 'branch':
@@ -724,11 +783,11 @@ async function execute(
       break
     }
     case 'migrate': {
-      check(supervisor, 'FORBIDDEN')
       const s = schema(p, current!)
-      newSchema = prepared?.data ?? (await readSchema(cmd.source))
+      check(newSchema, 'SCHEMA')
       check(
         s.source !== newSchema.source ||
+          !sameDescriptor(s.records, newSchema.records) ||
           canonical(s.provenance ?? null) !== canonical(newSchema.provenance ?? null),
         'NO_CHANGE',
       )
@@ -936,7 +995,7 @@ async function execute(
       parent,
       v: cmd.v,
       schema: newSchema ? hash : current!.schema,
-      ...(!newSchema && reserved ? { reserved } : {}),
+      ...(reserved ? { reserved } : {}),
       patch,
       meta,
       pending,

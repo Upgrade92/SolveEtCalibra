@@ -380,6 +380,20 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                   {tr('Achsen und Layout')} · {def.grid.dimensions.join(' × ')}
                 </strong>
                 <code>{def.grid.layout}</code>
+                {def.grid.capacity && (
+                  <>
+                    <div>
+                      <span>{tr('Stützstellen / Kapazität')}</span>
+                      <b>
+                        {def.grid.dimensions.join(' × ')} / {def.grid.capacity.join(' × ')}
+                      </b>
+                    </div>
+                    <div>
+                      <code>{def.key}</code>
+                      <code>{address(def)}</code>
+                    </div>
+                  </>
+                )}
                 {def.grid.embedded && (
                   <div>
                     <span>{tr('Eingebettete Achse')}</span>

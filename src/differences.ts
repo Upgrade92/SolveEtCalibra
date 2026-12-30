@@ -108,6 +108,11 @@ function measurement(p: Param | undefined, raw?: number) {
     value: raw === undefined ? undefined : physical(p, raw),
   }
 }
+function layoutLabel(grid: Param['grid']) {
+  const p = grid?.plan
+  if (!p) return grid?.layout
+  return grid.layout + ' · ' + p.counts.join(' × ') + ' / ' + p.capacity.join(' × ')
+}
 function attributes(a?: Param, b?: Param) {
   if (!a || !b) return []
   const changes: FieldChange[] = []
@@ -129,7 +134,7 @@ function attributes(a?: Param, b?: Param) {
   }
   // Tables can contain thousands of points. Identify a changed conversion without returning its data.
   if (!sameDescriptor(a.grid, b.grid))
-    changes.push({ name: 'grid', a: a.grid?.layout, b: b.grid?.layout })
+    changes.push({ name: 'grid', a: layoutLabel(a.grid), b: layoutLabel(b.grid) })
   if (!sameDescriptor(a.table, b.table))
     changes.push({ name: 'table', a: a.table?.mode, b: b.table?.mode })
   return changes

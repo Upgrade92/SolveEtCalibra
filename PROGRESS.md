@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster Schritt `A2L.04 tests/a2l-dynamic-layout.test.ts` · Dynamische Länge einer direkten Kennlinie aus `NO_AXIS_PTS_X`
+**PHASE_4_HARDENING** · Nächster Schritt `A2L.05 tests/a2l-formula.test.ts` · Begrenzte Formelauswertung mit geprüfter Rückrichtung
 
 **Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. [Die geführte Änderung](docs/GUIDED_TRACE.md) verbindet `CR-291` mit dem geprüften Pilotarchiv. Das [Lernzentrum](docs/LEARNING_CENTRE.md) bietet sechs Folgen mit englischer Oberfläche sowie Kapitel und Untertitel in DE und EN. Die [Feldprüfung UX.06](docs/FIRST_USE.md) bleibt vorerst zurückgestellt (0 von 5 Sitzungen). Arbeitsauftrag und Moderation sind getrennt verfügbar. Es liegen keine Feldbeobachtungen vor. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
@@ -203,5 +203,7 @@
 - **A2L.02 · [Eingebettete Achsen](docs/A2L_STD_AXIS.md)** · Direkte `STD_AXIS` für Kennlinien und Kennfelder mit festen Anzahlen, Quellorten, CDFX-Rücklesen, HEX/S19 und Achsenprüfung der Patch-Kopie. [Beispiel](examples/a2l-std) · [Modultests](tests/a2l-std-axis.test.ts) · [Browserfälle](e2e/a2l-std-axis.spec.ts) · [Prüfprotokoll](docs/VALIDATION.md).
 
 - **A2L.03 · [Gemeinsames Speicherwort](docs/A2L_BIT_MASK.md)** · Maskierte Einzelwerte in beiden Bytefolgen. Der Import erhält Restbits im Journal. Beim Patch stammen alle nicht gewählten Bits aus der Zieldatei. Gleiche Adresse und getrennte Rechte bei Lüfter und Heizstufe geprüft. 52 neue Modultests, zwei Browserfälle, externe Gegenrechnung und DE/EN-Beispiel. [Prüfergebnisse](docs/VALIDATION.md). E7.1 und die Feldprüfung UX.06 bleiben offen.
+
+- **A2L.04 · [Dynamische und indirekte Speicherlayouts](docs/A2L_DYNAMIC_LAYOUT.md)** · Die Werkstatt bindet A2L und Parameterabbild in einer Revision. Zwei Kennlinienlängen, statische und kompakte Kennfelder, absolute Zeiger, Reserven, Erhalt fremder Bytes und Wiederanlauf sind mit synthetischen Daten geprüft. [Beispiele](examples/a2l-dynamic) · [Tests](tests/a2l-dynamic-layout.test.ts) · [Browserabläufe](e2e/a2l-dynamic-layout.spec.ts) · [Prüfbericht](docs/VALIDATION.md). E7.1 und UX.06 bleiben offen.
 
 - **[Kommerzielle Linie](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten) · Planung** · Kompatibilitätsbericht für drei freigegebene Quellen, unabhängiger Gegenimport, dynamische Nachweise, portables Übergabepaket mit Widerruf, bezahlter Pilot und Wiederholung beim zweiten Kunden. E7.1 und diese Praxisnachweise bleiben offen. UX.06 ist bei 0 von 5 Feldsitzungen zurückgestellt.

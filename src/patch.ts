@@ -1,3 +1,4 @@
+import { checkRecords } from './dynamic-layout'
 import { wordBytes } from './bit-mask'
 import { check, decode, type Format } from './image'
 import {
@@ -29,6 +30,7 @@ export function patchImage(
   )
   check((format === 'hex' || format === 's19') && /^[\r\n\t\x20-\x7e]+$/.test(input), 'FORMAT')
   const original = decode(input, format)
+  checkRecords(s, original.bytes, true)
   const target = new Map<number, number>()
   const claimed = new Map<number, number>()
   for (const key of keys) {

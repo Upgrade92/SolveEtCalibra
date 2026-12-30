@@ -1,4 +1,34 @@
 export const exchangeMessages = {
+  'Für dieses Speicherlayout die A2L und genau ein HEX- oder S19-Parameterabbild gemeinsam auswählen.':
+    'Select the A2L and exactly one HEX or S19 parameter image together for this memory layout.',
+  'Dieses Layout benötigt kein Abbild. Zuerst die A2L und anschließend die Werte einzeln einlesen.':
+    'This layout needs no image. Import the A2L first, then load the values separately.',
+  'Die Stützstellenzahl ist null oder passt nicht zur Kapazität. Zähler und Bytefolge prüfen.':
+    'The point count is zero or incompatible with capacity. Check the counter and byte order.',
+  'Die Feldausrichtung ist unklar. ALIGNMENT im RECORD_LAYOUT oder in MOD_COMMON prüfen.':
+    'Field alignment is ambiguous. Check ALIGNMENT in RECORD_LAYOUT or MOD_COMMON.',
+  'Ungültiger Zeiger. Nur ausgerichtete, absolute PWORD- oder PLONG-Ziele sind zulässig.':
+    'Invalid pointer. Only aligned absolute PWORD or PLONG targets are supported.',
+  'Der Datensatz und alle Zeigerziele müssen vollständig in einem eindeutigen MEMORY_SEGMENT liegen.':
+    'The entire record and all pointer targets must fit in one unambiguous MEMORY_SEGMENT.',
+  'Das Speicherlayout ist unvollständig. Auch Zähler, Zeiger, Füllbytes und Reserven müssen vorliegen.':
+    'The memory layout is incomplete. Include all counters, pointers, padding and reserved bytes.',
+  'Das Abbild passt nicht zum gespeicherten Layout. Zähler, Zeiger und geschützte Bytes prüfen.':
+    'The image does not match the stored layout. Check counters, pointers and protected bytes.',
+  'Dynamische Kennlinie': 'Dynamic curve',
+  '2 Punkte': '2 points',
+  '3 Punkte': '3 points',
+  'A2L und ein HEX- oder S19-Parameterabbild zusammen auswählen. Die Beispiele zeigen, wie sich die Adressen mit der Länge und mit Zeigern ändern.':
+    'Select the A2L and one HEX or S19 parameter image together. The examples show how point counts and pointers affect the addresses.',
+  Speicherplan: 'Memory layout',
+  'Stützstellen / Kapazität': 'Points / capacity',
+  'Geschützte Bytes': 'Protected bytes',
+  'Die Vorschau zeigt die ersten acht Datensätze.': 'The preview shows the first eight records.',
+  'Struktur und Werte werden gemeinsam übernommen.':
+    'Structure and values will be imported together.',
+  'Bei gemeinsamer Auswahl werden alle Werte des Abbilds übernommen. Auch bestehende Werte werden ersetzt.':
+    'Importing both files together replaces existing values with all values from the image.',
+  Kompakt: 'Compact',
   'BIT_MASK erfordert eine gültige Maske für einen direkten, vorzeichenlosen Einzelwert.':
     'BIT_MASK requires a valid mask for a direct, unsigned scalar.',
   'Zwei Bitmasken desselben Speicherworts belegen gemeinsame Bits.':
@@ -18,8 +48,8 @@ export const exchangeMessages = {
     'Original bits are missing for HEX and S19. Import a matching parameter image. CDFX contains only the defined fields.',
   'Eine Patch-Kopie übernimmt alle nicht gewählten Bits aus der Zieldatei.':
     'A patched copy preserves all unselected bits from the target file.',
-  'Eingebettete Achsen brauchen feste Stützstellenzahlen und eindeutige direkte Felder ohne Lücken. FIX_NO_AXIS_PTS und RECORD_LAYOUT prüfen.':
-    'Embedded axes require fixed point counts and unambiguous direct fields without gaps. Check FIX_NO_AXIS_PTS and RECORD_LAYOUT.',
+  'Eingebettete Achsen brauchen feste Stützstellenzahlen oder gültige Zähler. Feldpositionen im RECORD_LAYOUT lückenlos und eindeutig angeben.':
+    'Embedded axes require fixed point counts or valid counters. Specify unique consecutive field positions in RECORD_LAYOUT.',
   'Die eingebetteten Achsen fehlen, liegen außerhalb der Grenzen oder steigen nicht streng an.':
     'Embedded axes are missing, out of range or not strictly increasing.',
   'Die eingebetteten Achsen der Patch-Kopie passen nicht zum freigegebenen Stand. Original und Achsenauswahl prüfen.':

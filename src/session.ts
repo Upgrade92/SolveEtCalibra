@@ -162,7 +162,13 @@ export function createSession(
     if (result.kind === 'modules') return { ...result, ticket }
     const { prepared } = result
     staged = { kind: 'schema', ticket, prepared }
-    return { kind: 'schema', ticket, count: prepared.count, provenance: prepared.provenance }
+    return {
+      kind: 'schema',
+      ticket,
+      count: prepared.count,
+      provenance: prepared.provenance,
+      ...(prepared.layout ? { layout: prepared.layout } : {}),
+    }
   }
   async function original(index: number): Promise<Transfer> {
     const schemaId = head(p, current).schema
@@ -459,6 +465,7 @@ export function createSession(
       case 'apply':
         check(
           !(r.cmd.kind === 'write' && r.cmd.reserved) &&
+            !('layoutImage' in r.cmd) &&
             r.cmd.kind !== 'applyTemplate' &&
             r.cmd.kind !== 'cdf' &&
             r.cmd.kind !== 'series' &&

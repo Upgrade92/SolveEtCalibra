@@ -34,7 +34,7 @@ Für partielle Abbildungen bedeutet (X ⊕ Y)(k) = Y(k), falls k ∈ dom Y, sons
 
 **Vorbedingung** S ist am Ziel vorhanden. Die Intervalle Iₖ der Speicherwörter sind paarweise disjunkt. Nur die in A2L.03 definierten Bitfelder dürfen ein identisches Intervall teilen. Datensätze haben korrekte Länge, Start- und Abschlusssemantik und Prüfsumme. Intel HEX verlangt Summe modulo 256 = 0, Motorola Summe inklusive Count und Prüfsumme modulo 256 = 255.
 
-**Nachbedingung** Die empfangenen Adressen bilden eine nichtleere Vereinigung ganzer Iₖ. Ein Element wird genau einmal unter seiner Byteordnung dekodiert. Nicht gelieferte Werte bleiben erhalten. Keine direkte Übernahme von Dateiinhalt in SQL oder HTML.
+**Nachbedingung** Die empfangenen Adressen bilden eine nichtleere Vereinigung ganzer Iₖ und der in A2L.04 festgelegten geschützten Bereiche. Ein Element wird genau einmal unter seiner Byteordnung dekodiert. Nicht gelieferte Werte bleiben erhalten. Keine direkte Übernahme von Dateiinhalt in SQL oder HTML.
 
 **Fehler** SCHEMA, ADDRESS, CHECKSUM, FORMAT, TYPE. Unbekannte Ablageformen ohne belegbare Adressgrenzen werden gesperrt.
 
@@ -58,9 +58,17 @@ Mit `tᵢ = Mᵢ & -Mᵢ` lautet der Rohwert `rᵢ = (W & Mᵢ) / tᵢ`. Die Umr
 
 Beim Patch bezeichnet B die Vereinigung der gewählten Masken, Z das Original des Patch-Ziels und P die Vereinigung der positionierten Feldwerte. Das Ergebnis `Z′ = (Z & ~B) | P` erfüllt `(Z′ XOR Z) & ~B = 0`. Die Reihenfolge der ausgewählten Felder ist unerheblich. Bei normalen Exporten gilt B = U. Fehlende Originalbits sperren die Ausgabe. Widersprüchliche Restbits sperren den erneuten Import in denselben Stand.
 
+### A2L.04 · Bildabhängige Intervalle
+
+Für jede eingebettete Achse i mit Kapazität Cᵢ gilt `1 ≤ nᵢ ≤ Cᵢ`. Die aktuelle Länge nᵢ ist entweder explizit fest oder der ganzzahlige Wert eines vollständig gelesenen Zählers in der Bytefolge des Objekts. Der physische Abstand in Zellen beträgt für die schnellste Dimension f bei statischer Belegung `s = C_f`, sonst `s = n_f`. Bei Startadresse a des Wertefelds und Zellbreite b hat der aktive Speicherindex j die Adresse `a + b × (⌊j / n_f⌋ × s + j mod n_f)`. Für `ROW_DIR` ist f die X-Achse, für `COLUMN_DIR` bei zwei Dimensionen die Y-Achse.
+
+Die Menge K der Zähler- und Zeigerbytes und die Menge R aller Füll-, Reserve- und inaktiven Bytes sind untereinander und von allen aktiven Iₖ disjunkt. Alle Intervalle des Datensatzes einschließlich der Zeigerziele liegen vollständig in demselben eindeutigen Segment. Jeder Zeiger ist ungleich null und genau einmal aufzulösen. Kein fehlendes Byte wird ersetzt. Der Import von A2L und Bild ist eine einzelne Revision. Das CDFX-Schema bindet `SHA256(canonical({source, plans}))` für das [bildabhängige Profil](A2L_DYNAMIC_LAYOUT.md).
+
+Für den normalen Export E und das Eingangsbild B gilt `E[K ∪ R] = B[K ∪ R]`. Eine Patch-Kopie P des Ziels Z erfordert `Z[K] = B[K]` und vollständige Intervalle. Dann gilt `P[K ∪ R] = Z[K ∪ R]`. Die Auswahl darf nur aktive Wert- oder Achsenbytes umfassen. Abweichungen sperren die Ausgabe.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
-Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Der Speicherindex j hat die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.
+Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Bei kompakter Ablage hat der Speicherindex j die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.
 
 Für eine Texttabelle sind die geschlossenen Intervalle paarweise disjunkt. Die Umkehr eines Textes ist nur zulässig, wenn er genau einmal für einen einzelnen Rohwert angegeben ist und vom Default abweicht. Ein Rohwert ohne Zuordnung und ohne Default ist unzulässig.
 

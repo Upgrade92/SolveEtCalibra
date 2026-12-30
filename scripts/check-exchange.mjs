@@ -1,5 +1,5 @@
 // Independent address check for the public calibration fixtures. Never reads a customer file.
-import { deepStrictEqual } from 'node:assert'
+import { deepStrictEqual, throws } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -10,7 +10,7 @@ import { runnerImport } from 'vite'
 const fixture = (name) => readFileSync(new URL('../examples/e4/' + name, import.meta.url), 'utf8')
 const options = { configFile: false, envFile: false, logLevel: 'silent' }
 const {
-  module: { parseA2L, readImage, readParameterImage, encode, decode },
+  module: { parseA2L, readImage, readParameterImage, encode, decode, serializeImage },
 } = await runnerImport('./src/formats.ts', options)
 const {
   module: { patchImage },
@@ -210,6 +210,80 @@ try {
         fmt +
         ' · shared address, two fields, CDFX, 10 reserved bits, individual and joint patch match',
     )
+  }
+
+  // Hand-derived A2L.04 addresses. Neither the layout nor its count is used
+  // to generate these expectations. Read XML and transcode images externally.
+  const layoutFile = (name) =>
+    readFileSync(new URL('../examples/a2l-dynamic/' + name, import.meta.url), 'utf8')
+  for (const [name, bytes, x, fn, count] of [
+    ['short', span(0x2000, [2, 165, 3, 232, 7, 208, 182, 199, 0, 100, 0, 200]), 0x2002, 0x2008, 2],
+    [
+      'long',
+      span(0x2000, [3, 165, 3, 232, 7, 208, 11, 184, 182, 199, 0, 100, 0, 200, 1, 44]),
+      0x2002,
+      0x200a,
+      3,
+    ],
+    [
+      'indirect',
+      {
+        ...span(0x2000, [3, 165, 64, 32, 182, 199, 216, 233, 128, 32, 0, 0]),
+        ...span(0x2040, [232, 3, 208, 7, 184, 11]),
+        ...span(0x2080, [100, 0, 200, 0, 44, 1]),
+      },
+      0x2040,
+      0x2080,
+      3,
+    ],
+  ]) {
+    const pointer = name === 'indirect'
+    const a2l = layoutFile(pointer ? 'indirect.a2l' : 'curve.a2l')
+    for (const fmt of ['hex', 's19']) {
+      const original = layoutFile(name + '.' + fmt)
+      verify(fmt, original, bytes)
+      const image = decode(original, fmt),
+        schema = parseA2L(a2l, image)
+      const raw = readImage(schema, image)
+      const xml = read('cdfx', await cdfDocument(schema, 'ECU', raw, {}))
+      const expected = {}
+      for (let i = 0; i < count; i++) {
+        expected['Torque.X[' + i + ']'] = x + 2 * i
+        expected['Torque[' + i + ']'] = fn + 2 * i
+      }
+      deepStrictEqual(xml.address, expected)
+      deepStrictEqual(xml.objects.Torque, {
+        dimensions: [count],
+        unit: 'Nm',
+        values: [100, 200, 300].slice(0, count),
+        axes: [[1000, 2000, 3000].slice(0, count)],
+      })
+      verify(fmt, encode(schema, raw, fmt), bytes)
+      const edited = { ...raw, 'Torque[1]': 520 }
+      const change = span(fn + 2, pointer ? [8, 2] : [2, 8])
+      verify(fmt, encode(schema, edited, fmt), { ...bytes, ...change })
+      const before = { ...bytes, 8191: 171, 8193: 86, 8448: 205 }
+      const target = serializeImage(
+        { bytes: new Map(Object.entries(before).map(([k, v]) => [Number(k), v])) },
+        fmt,
+      )
+      verify(fmt, target, before)
+      const copy = patchImage(target, fmt, schema, edited, ['Torque[1]'], true)
+      deepStrictEqual(copy.changed, 2)
+      verify(fmt, copy.text, { ...before, ...change })
+      image.bytes.set(pointer ? 0x2008 : 0x2000, pointer ? 0x90 : 1)
+      throws(
+        () => patchImage(serializeImage(image, fmt), fmt, schema, edited, ['Torque[1]'], true),
+        /LAYOUT_MISMATCH/,
+      )
+      console.log(
+        'A2L.04 ' +
+          fmt +
+          ' ' +
+          name +
+          ' · CDFX, addresses, export and patch match, displaced target rejected',
+      )
+    }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true })
