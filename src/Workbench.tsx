@@ -1,3 +1,4 @@
+import { formulaNumber } from './formula'
 import { fitsMask, rawMask } from './bit-mask'
 import { ActionButton } from './ActionButton'
 import { useI18n } from './i18n'
@@ -259,13 +260,25 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
   if (value !== undefined) series.push(value)
   const edited = edit.trim() === '' ? undefined : Number(edit)
   const textResult = useRead(def.verbal && label ? { op: 'verbal', key, input: label } : undefined)
+  // Formula and verbal methods are mutually exclusive. Both keep the
+  // uncommitted entry in the same locale-independent draft.
+  const input = label.trim().replace(',', '.')
+  const setpoint = def.formula ? formulaNumber(input) : NaN
+  const proposed = useRead(
+    def.formula && Number.isFinite(setpoint) ? { op: 'inverse', key, value: setpoint } : undefined,
+  )
+  const badSetpoint = !!label && (!Number.isFinite(setpoint) || proposed === null)
   const mapped = useRead(
     def.verbal && edited !== undefined && edited !== x && Number.isFinite(edited)
       ? { op: 'verbal', key, input: edited }
       : undefined,
   )
   const numeric = useRead(
-    !def.verbal && def.tabular && edited !== undefined && edited !== x && Number.isFinite(edited)
+    !def.verbal &&
+      (def.tabular || def.formula) &&
+      edited !== undefined &&
+      edited !== x &&
+      Number.isFinite(edited)
       ? { op: 'convert', key, raw: edited }
       : undefined,
   )
@@ -275,7 +288,7 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
       ? undefined
       : edited === x
         ? value
-        : def.tabular
+        : def.tabular || def.formula
           ? converted === null
             ? NaN
             : converted
@@ -293,7 +306,9 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
       : candidate === undefined || edited === x
         ? ''
         : !Number.isFinite(candidate)
-          ? tr('Vorschau ·') + ' ' + tr('Keine Umrechnung')
+          ? def.formula
+            ? tr('Rohwert außerhalb des gültigen Formelbereichs.')
+            : tr('Vorschau ·') + ' ' + tr('Keine Umrechnung')
           : tr('Vorschau ·') +
             ' ' +
             (mapped?.text ?? format(candidate) + ' ' + def.unit) +
@@ -374,6 +389,13 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                 </span>
               </div>
             </div>
+            {def.formula && (
+              <div className="axis-info">
+                <strong>{tr('Formelumrechnung')}</strong>
+                <code>FORMULA · {def.formula.forward}</code>
+                <code>FORMULA_INV · {def.formula.inverse}</code>
+              </div>
+            )}
             {def.grid && (
               <div className="axis-info">
                 <strong>
@@ -437,6 +459,37 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
             )}
             <div className="line" />
             <div>
+              {def.formula && can && (
+                <div className="verbal-edit">
+                  <label htmlFor={id + '-physical'}>
+                    {tr('Physikalischer Sollwert')}
+                    {def.unit && ' · ' + def.unit}
+                  </label>
+                  <input
+                    id={id + '-physical'}
+                    inputMode="decimal"
+                    maxLength={40}
+                    value={label}
+                    aria-invalid={badSetpoint}
+                    aria-describedby={id + '-range ' + id + '-inverse'}
+                    onChange={(e) => setLabel(e.target.value)}
+                  />
+                  <small className={badSetpoint ? 'warn' : ''} id={id + '-inverse'} role="status">
+                    {badSetpoint
+                      ? tr(
+                          'Kein passender Rohwert innerhalb der Grenzen. Der Sollwert wird nicht gerundet.',
+                        )
+                      : typeof proposed === 'number'
+                        ? tr('Rohwert') + ' · ' + proposed
+                        : ''}
+                  </small>
+                  {typeof proposed === 'number' && (
+                    <button type="button" onClick={() => changeRaw(String(proposed))}>
+                      {tr('Rohwert übernehmen')} · {proposed}
+                    </button>
+                  )}
+                </div>
+              )}
               {def.verbal && can && (
                 <div className="verbal-edit">
                   <label htmlFor={id + '-verbal'}>{tr('Tabellentext')}</label>
@@ -506,19 +559,22 @@ function Inspector({ def, waiting, draft }: { def: Detail; waiting: boolean; dra
                       ? 'busy'
                       : outsideMask
                         ? 'bitMask'
-                        : label
-                          ? 'verbal'
-                          : edited === undefined ||
-                              !Number.isFinite(edited) ||
-                              !Number.isFinite(candidate)
-                            ? 'numeric'
-                            : edited === x
-                              ? 'changed'
-                              : 'note'
+                        : def.formula && (badSetpoint || invalid)
+                          ? 'formula'
+                          : label
+                            ? 'verbal'
+                            : edited === undefined ||
+                                !Number.isFinite(edited) ||
+                                !Number.isFinite(candidate)
+                              ? 'numeric'
+                              : edited === x
+                                ? 'changed'
+                                : 'note'
                   }
                   disabled={
                     busy ||
                     !!label ||
+                    (!!def.formula && invalid) ||
                     outsideMask ||
                     edited === undefined ||
                     !Number.isFinite(edited) ||

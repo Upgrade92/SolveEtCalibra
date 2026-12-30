@@ -14,7 +14,7 @@ import type { PeerQuery, PeerPage, peerValues } from './peers'
 import type { DiffQuery, DiffPage, revisions } from './differences'
 import type { OverviewQuery, overview } from './overview'
 import type { Command, User, MergeResult, Event } from './core'
-import type { Param, coordinates } from './formats'
+import type { Param, coordinates, formulaPreview } from './formats'
 import type { LocalSource, SourceSite, SourceTrace } from './a2l-includes'
 
 export type Output = 'cdfx' | 'a2l' | 'hex' | 's19' | 'sqlite' | 'json' | 'audit' | 'csv' | 'md'
@@ -36,6 +36,7 @@ export type Detail = Row &
     origin?: SourceSite
     raw?: number
     tabular: boolean
+    formula?: { forward: string; inverse: string }
     verbal?: boolean
     grid?: {
       layout: string
@@ -122,6 +123,7 @@ export type ImportResult =
       count: number
       metadata?: number
       reserved?: number
+      formulas?: ReturnType<typeof formulaPreview>['formulas']
       layout?: ReturnType<typeof layoutSummary>['layout']
       provenance?: SourceTrace
     }
@@ -193,6 +195,7 @@ export type Read =
   | ({ op: 'catalogue' } & CatalogueQuery)
   | { op: 'verbal'; key: string; input: number | string }
   | { op: 'convert'; key: string; raw: number }
+  | { op: 'inverse'; key: string; value: number }
   | { op: 'history'; key: string; offset: number }
   | { op: 'audit'; search: string; offset: number; exact?: boolean }
   | { op: 'print'; search: string; exact?: boolean }
@@ -256,6 +259,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   overview: ReturnType<typeof overview>
   catalogue: Catalogue
   convert: number | null
+  inverse: number | null
   verbal: { raw: number; text: string } | null
   history: PageData<Change>
   audit: PageData<AuditRow>

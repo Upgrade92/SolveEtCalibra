@@ -1,4 +1,34 @@
 export const exchangeMessages = {
+  'Die Formel ist ungültig oder enthält nicht unterstützte Ausdrücke. FORMULA und FORMULA_INV prüfen.':
+    'Invalid or unsupported expression. Check FORMULA and FORMULA_INV.',
+  'Die Formel überschreitet die Grenzen für Länge, Tiefe oder Rechenaufwand.':
+    'The formula exceeds a length, depth or evaluation limit.',
+  'Der Wert liegt außerhalb des gültigen Bereichs der Formel. Grenzen, Division und Funktionsargumente prüfen.':
+    'Value outside the formula domain. Check limits, division and function arguments.',
+  'Die Rückrechnung ist nicht eindeutig oder liefert keinen passenden Rohwert. FORMULA_INV prüfen.':
+    'The inverse is ambiguous or fails to recover the raw value. Check FORMULA_INV.',
+  'Nur Lesevorschau. Für mindestens einen Wert fehlt eine vollständig geprüfte Rückrechnung.':
+    'Preview only. At least one value lacks a fully verified inverse.',
+  Formelumrechnung: 'Formula conversion',
+  'Mit Rückformel': 'With inverse',
+  'Ohne Rückformel': 'Without inverse',
+  'Die Pumpe liefert bei Rohwert 120 genau 144 l/h. Vergleiche beide Beispiele oder wähle eine A2L und ein vollständiges HEX- oder S19-Parameterabbild zusammen aus.':
+    'The pump delivers 144 l/h at raw value 120. Compare the examples or select an A2L and a complete HEX or S19 parameter image together.',
+  'Nur Lesevorschau. Der gesamte Import bleibt gesperrt.':
+    'Preview only. The entire import is blocked.',
+  'Rückrechnung für alle Rohwerte geprüft': 'Inverse verified for every raw value',
+  'FORMULA_INV fehlt': 'Missing FORMULA_INV',
+  'Vollprüfung nur für ganze Zahlen mit 8 oder 16 Bit':
+    'Full verification requires an 8-bit or 16-bit integer',
+  'Für eine Wertvorschau die A2L und das Parameterabbild gemeinsam auswählen.':
+    'Select the A2L and the parameter image together to preview values.',
+  'Die Vorschau zeigt acht Einträge. Gesperrte Werte stehen zuerst.':
+    'The preview shows eight entries, with blocked values first.',
+  'Physikalischer Sollwert': 'Physical setpoint',
+  'Kein passender Rohwert innerhalb der Grenzen. Der Sollwert wird nicht gerundet.':
+    'No matching raw value within the limits. The setpoint will not be rounded.',
+  'Rohwert außerhalb des gültigen Formelbereichs.': 'Raw value outside the valid formula domain.',
+  Formelwerte: 'Formula values',
   'Für dieses Speicherlayout die A2L und genau ein HEX- oder S19-Parameterabbild gemeinsam auswählen.':
     'Select the A2L and exactly one HEX or S19 parameter image together for this memory layout.',
   'Dieses Layout benötigt kein Abbild. Zuerst die A2L und anschließend die Werte einzeln einlesen.':

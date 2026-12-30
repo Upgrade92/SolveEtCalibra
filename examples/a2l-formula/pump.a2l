@@ -1,0 +1,20 @@
+ASAP2_VERSION 1 71
+/begin PROJECT FlowBench "Synthetic pump bench"
+/begin MODULE ECU ""
+/begin MOD_COMMON "" BYTE_ORDER MSB_FIRST /end MOD_COMMON
+/begin RECORD_LAYOUT TempWord FNC_VALUES 1 UWORD ROW_DIR DIRECT /end RECORD_LAYOUT
+/begin RECORD_LAYOUT FlowByte FNC_VALUES 1 UBYTE ROW_DIR DIRECT /end RECORD_LAYOUT
+/begin COMPU_METHOD Celsius "" FORM "%8.2" "°C"
+  /begin FORMULA "X1 * 0.25 - 40"
+    FORMULA_INV "(X1 + 40) * 4"
+  /end FORMULA
+/end COMPU_METHOD
+/begin COMPU_METHOD Flow "" FORM "%7.2" "l/h"
+  /begin FORMULA "X1 * X1 / 100"
+    FORMULA_INV "sqrt(X1 * 100)"
+  /end FORMULA
+/end COMPU_METHOD
+/begin CHARACTERISTIC PumpFlow "Pump flow" VALUE 0x3000 FlowByte 0 Flow 0 650.25 /end CHARACTERISTIC
+/begin CHARACTERISTIC Coolant "Coolant" VALUE 0x3001 TempWord 0 Celsius -40 150 /end CHARACTERISTIC
+/end MODULE
+/end PROJECT

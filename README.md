@@ -191,6 +191,14 @@ Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die Indexdatei
 
 Unter **Prüfung** kann die **Prüfstelle** für eine xCU Prüfstandsberichte vorschreiben. Die Dateiprüfsumme, Vorgabe und getestete Revision müssen übereinstimmen. Änderungen erzeugen neue Revisionen, für die ein eigener Bericht nötig ist. [Serienregeln, Berichtsvorlage und Grenzen](docs/VARIANT_SERIES.md)
 
+## Einen Durchfluss als Sollwert vorgeben
+
+In einer Projektkopie als Kalibrierpilot die [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) öffnen. Unter **Import → Formelumrechnung · FORMULA** zeigt **Ohne Rückformel** für `PumpFlow` den Rohwert 120 und 144 l/h. Die Ansicht erklärt, warum sich der Datensatz nur lesen lässt. Den Dialog schließen und beim nächsten Import **Mit Rückformel** wählen. `PumpBench` als neue Variante mit Kommentar übernehmen.
+
+Bei `PumpFlow` als **Physikalischer Sollwert** zuerst `144,001` eingeben. Dieser Wert liegt zwischen zwei Rohwerten. Für `225` l/h erscheint **Rohwert übernehmen · 150**. Nach der Übernahme die Vorschau prüfen und mit Kommentar speichern. Im exportierten HEX oder S-Record steht an `0x3000` nun `96` statt `78` (hexadezimal). Das Temperaturwort bleibt `01 40`.
+
+[Beide Beispiele](examples/a2l-formula) · [Grammatik, Grenzen und Gegenrechnung](docs/A2L_FORMULA.md)
+
 ## Eine Kennlinie mit zwei Längen ausprobieren
 
 In einer Projektkopie als Kalibrierpilot die [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) öffnen. Unter **Import → Dynamische Kennlinie · NO_AXIS_PTS_X** die beiden direkten Beispiele vergleichen. Bei zwei Stützstellen beginnt `FNC_VALUES` an `0x2008`, bei drei an `0x200A`. Beide verwenden dieselbe A2L mit Platz für vier Punkte.
@@ -414,6 +422,7 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 | Bildabhängige Layouts | [A2L.04](docs/A2L_DYNAMIC_LAYOUT.md) für `CURVE` und `MAP` mit `STD_AXIS`, Zählern, expliziter Ausrichtung, Reserven und `STATIC_RECORD_LAYOUT`. Absolute `PWORD`- und `PLONG`-Ziele nur im selben eindeutig deklarierten Datensegment. |
 | Bitfelder | [`BIT_MASK`](docs/A2L_BIT_MASK.md) für direkte, vorzeichenlose Einzelwerte. Gemeinsame Speicherwörter nur mit disjunkten Masken. Unbelegte Bits stammen aus dem bestätigten Parameterabbild oder beim Patch aus der Zieldatei. |
 | Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen, gemeinsam referenzierten und eingebetteten Achsen mit fester oder aus dem Bild gelesener Punktzahl. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
+| Formeln | [`FORMULA` und `FORMULA_INV`](docs/A2L_FORMULA.md) mit begrenzter Grammatik. Schreiben erfordert die vollständige Rückprüfung eines ganzzahligen 8- oder 16-Bit-Typs. Ohne Rückformel oder bei breiteren Typen ist nur eine lokale Vorschau möglich. |
 | Umrechnung | Identität, LINEAR, linear invertierbare RAT_FUNC, numerische COMPU_TAB mit TAB_INTP und TAB_NOINTP, TAB_VERB mit COMPU_VTAB und COMPU_VTAB_RANGE. Text wird nur bei eindeutigem Einzelwert zurückgerechnet. Bei fehlender Byteordnung gilt MSB_LAST. |
 | Grenzen | Kein vollständiger ASAM-Validator. `#include`, herstellerspezifische Adressierung, Zeigerketten, `BIT_OPERATION`, Masken auf Blöcken oder Achsen und beliebige Formelauswertung sind nicht freigegeben. Erweiterungsblöcke können im Quelltext erhalten bleiben, ohne semantisch ausgewertet zu werden. |
 | Intel HEX / S-Record | HEX 00–05 und S0–S3, S5–S9 mit Längen-, Adress-, Zähl- und Prüfsummenkontrollen. Die Kalibrierung übernimmt nur vollständige definierte Werte. Der normale Export erzeugt ein neues Parameterabbild. Patch-Kopien bewahren alle fremden Bytes und ursprüngliche Metadaten. |

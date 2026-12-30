@@ -1,4 +1,8 @@
 export const hints = {
+  formula: [
+    'Rohwert und physikalische Grenzen der Formel prüfen.',
+    'Check the raw value and physical limits of the formula.',
+  ],
   bitMask: [
     'Nur ganze Zahlen innerhalb der Rohwertmaske sind zulässig.',
     'Enter an integer that fits the raw value mask.',

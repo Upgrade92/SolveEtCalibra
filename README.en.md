@@ -183,6 +183,14 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Set a pump flow in engineering units
+
+In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Formula conversion · FORMULA → Without inverse**. The preview shows raw code 120 as 144 l/h. The missing `FORMULA_INV` blocks the entire import. Close the dialog, reopen the same section and choose **With inverse**. Add `PumpBench` as a new variant with a comment.
+
+For `PumpFlow`, enter `144.001` in **Physical setpoint**. This falls between two codes and is rejected. Enter `225` l/h and choose **Use raw value · 150**. Check the preview and save with a comment. A HEX or S-record export now contains `96` instead of `78` at `0x3000` in hexadecimal. The temperature bytes remain `01 40`.
+
+The local formula subset requires a strictly monotonic conversion and a verified inverse for every code of an 8- or 16-bit integer type. Wider types and one-way conversions are preview-only. [Examples](examples/a2l-formula) · [Profile and test vectors in German](docs/A2L_FORMULA.md)
+
 ## Try one curve with two lengths
 
 In a project copy, open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) as **Calibration Pilot**. Choose **Import → Dynamic curve · NO_AXIS_PTS_X**. Compare the two direct examples. The same A2L allows four points. With two active points, `FNC_VALUES` starts at `0x2008`. With three, it starts at `0x200A`.

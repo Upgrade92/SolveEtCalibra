@@ -16,6 +16,8 @@ Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-p
 
 **Verschobene Felder.** Bei der [Kennlinie mit zwei Längen](A2L_DYNAMIC_LAYOUT.md) für jeden Lauf die A2L und das verwendete Abbild identifizieren. Das zweite Team liest Zähler, Kapazität, Adresse und Wert von `Torque[1]` sowie die angrenzenden Bytes unabhängig zurück. Beim Zeigerbeispiel zusätzlich Slot und Ziel dokumentieren. Eine Kopie mit geändertem Zeiger und identischen Daten am anderen Ziel muss gesperrt bleiben. Erst nach dieser synthetischen Vorprobe denselben Vergleich mit freigegebenen Eingaben und benannter Werkzeugversion im Betreiberumfeld durchführen.
 
+**Rückrechnung.** Für das [Pumpenbeispiel](A2L_FORMULA.md) in der vereinbarten Zielversion die tatsächlichen Rohcodes und Einheiten vor und nach dem Export rücklesen. Bei 225 l/h werden Code 150 an `0x3000` und unverändert 40 °C an `0x3001` erwartet. Zusätzlich Nullpunkt, Grenzwerte, den nicht darstellbaren Sollwert 144,001 l/h sowie die Variante ohne Inverse vorlegen. Rundung, Einheitentausch und geänderte Fremdbytes gesondert protokollieren. Anschließend den Versuch mit den freigegebenen Originalen und einer unabhängig festgelegten Solltabelle wiederholen. Ohne Rücklesedaten bleibt E7.1 offen.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

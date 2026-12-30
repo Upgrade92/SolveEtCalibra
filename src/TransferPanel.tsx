@@ -1,5 +1,6 @@
 import { ActionButton } from './ActionButton'
 import { localFiles, IncludeOptions, Sources, type Selection } from './A2LFiles'
+import { FormulaExamples, FormulaPreview } from './FormulaPreview'
 import { LayoutPreview, CurveExamples } from './LayoutPreview'
 import { maxFiles } from './a2l-includes'
 import maskExample from '../examples/a2l-mask/flags.a2l?raw'
@@ -190,11 +191,12 @@ export function TransferPanel({
       setLoading(false)
     }
   }
+  const previewOnly = data?.kind === 'schema' && !!data.formulas?.blocked
   const snapshot = data?.kind === 'snapshot'
   const replace = snapshot && overwrite
   const creating = (snapshot && !overwrite) || (data?.kind === 'schema' && action === 'new')
   async function apply() {
-    if (!data) return
+    if (!data || previewOnly) return
     if (creating) {
       setSaving(true)
       setErr('')
@@ -352,6 +354,18 @@ export function TransferPanel({
               }}
             />
           )}
+          {!separate && !loading && !modules.length && (!data || previewOnly) && (
+            <FormulaExamples
+              pick={(sample) => {
+                if (picker.current) picker.current.value = ''
+                setAction('add')
+                setFolder(false)
+                setNote('')
+                setId('PumpBench')
+                void parse(sample)
+              }}
+            />
+          )}
           {!separate && !loading && !modules.length && !data && (
             <CurveExamples
               pick={(id, f) => {
@@ -498,9 +512,10 @@ export function TransferPanel({
               )}
               {data.kind === 'schema' && (
                 <>
-                  {data.layout && (
+                  {data.formulas && <FormulaPreview info={data.formulas} />}
+                  {data.layout && <LayoutPreview layout={data.layout} />}
+                  {!previewOnly && (data.layout || data.formulas?.paired) && (
                     <>
-                      <LayoutPreview layout={data.layout} />
                       <div className={action === 'migrate' ? 'notice' : 'info'}>
                         {action === 'migrate'
                           ? tr(
@@ -511,37 +526,41 @@ export function TransferPanel({
                     </>
                   )}
                   {data.provenance && <Sources trace={data.provenance} />}
-                  {!separate && (
-                    <label>
-                      {tr('Schema verwenden')}
-                      <select
-                        value={action}
-                        onChange={(e) => {
-                          setAction(e.target.value as SchemaAction)
-                          setOk(false)
-                        }}
-                      >
-                        <option value="add">{tr('Neue xCU-Variante hinzufügen')}</option>
-                        <option value="migrate">{tr('Aktive Variante migrieren')}</option>
-                        <option value="new" disabled={user !== 'admin'}>
-                          {tr('Eigenes Projekt anlegen (Administrator)')}
-                        </option>
-                      </select>
-                    </label>
-                  )}
-                  {action !== 'migrate' ? (
-                    <div className="columns">
-                      <label>
-                        xCU
-                        <input value={xcu} onChange={(e) => setXcu(e.target.value)} />
-                      </label>
-                      <label>
-                        {tr('Variante')}
-                        <input value={id} onChange={(e) => setId(e.target.value)} />
-                      </label>
-                    </div>
-                  ) : (
-                    <Changes key={data.ticket} ticket={data.ticket} />
+                  {!previewOnly && (
+                    <>
+                      {!separate && (
+                        <label>
+                          {tr('Schema verwenden')}
+                          <select
+                            value={action}
+                            onChange={(e) => {
+                              setAction(e.target.value as SchemaAction)
+                              setOk(false)
+                            }}
+                          >
+                            <option value="add">{tr('Neue xCU-Variante hinzufügen')}</option>
+                            <option value="migrate">{tr('Aktive Variante migrieren')}</option>
+                            <option value="new" disabled={user !== 'admin'}>
+                              {tr('Eigenes Projekt anlegen (Administrator)')}
+                            </option>
+                          </select>
+                        </label>
+                      )}
+                      {action !== 'migrate' ? (
+                        <div className="columns">
+                          <label>
+                            xCU
+                            <input value={xcu} onChange={(e) => setXcu(e.target.value)} />
+                          </label>
+                          <label>
+                            {tr('Variante')}
+                            <input value={id} onChange={(e) => setId(e.target.value)} />
+                          </label>
+                        </div>
+                      ) : (
+                        <Changes key={data.ticket} ticket={data.ticket} />
+                      )}
+                    </>
                   )}
                 </>
               )}
@@ -568,29 +587,33 @@ export function TransferPanel({
                   )}
                 </label>
               )}
-              {!snapshot && <Note value={note} change={setNote} />}
-              <ActionButton
-                why={
-                  saving || busy
-                    ? 'busy'
-                    : replace && !ok
-                      ? 'backup'
-                      : creating && !name.trim()
-                        ? 'name'
-                        : 'note'
-                }
-                className="primary"
-                onClick={apply}
-                disabled={
-                  saving ||
-                  busy ||
-                  (replace && !ok) ||
-                  (creating && !name.trim()) ||
-                  (!snapshot && !note.trim())
-                }
-              >
-                {tr('Import übernehmen')}
-              </ActionButton>
+              {!previewOnly && (
+                <>
+                  {!snapshot && <Note value={note} change={setNote} />}
+                  <ActionButton
+                    why={
+                      saving || busy
+                        ? 'busy'
+                        : replace && !ok
+                          ? 'backup'
+                          : creating && !name.trim()
+                            ? 'name'
+                            : 'note'
+                    }
+                    className="primary"
+                    onClick={apply}
+                    disabled={
+                      saving ||
+                      busy ||
+                      (replace && !ok) ||
+                      (creating && !name.trim()) ||
+                      (!snapshot && !note.trim())
+                    }
+                  >
+                    {tr('Import übernehmen')}
+                  </ActionButton>
+                </>
+              )}
             </>
           )}
         </>

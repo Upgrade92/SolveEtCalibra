@@ -1,5 +1,5 @@
 import { canWrite, head, inspect, regulated, schema, tip, type Event, type Project } from './core'
-import { coordinates, verbalText, physical, type Param, type Schema } from './formats'
+import { coordinates, verbalText, physical, packValue, type Param, type Schema } from './formats'
 import { layoutSummary } from './dynamic-layout'
 import { missingBits } from './bit-mask'
 import maskExample from '../examples/a2l-mask/flags.a2l?raw'
@@ -197,6 +197,9 @@ export function projectView(p: Project, v: string, storage: string) {
         factor,
         offset,
         tabular: !!d.table,
+        ...(d.formula
+          ? { formula: { forward: d.formula.forward.source, inverse: d.formula.inverse!.source } }
+          : {}),
         verbal: d.table?.mode === 'TAB_VERB' || undefined,
         grid: d.grid
           ? {
@@ -330,6 +333,7 @@ export function projectView(p: Project, v: string, storage: string) {
     convert(key: string, x: number) {
       const d = param(key)
       try {
+        if (d.formula) packValue(d, x)
         return physical(d, x)
       } catch {
         return null

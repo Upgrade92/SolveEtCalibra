@@ -57,6 +57,12 @@ Bei [bildabhängigen Kennlinien und Kennfeldern](A2L_DYNAMIC_LAYOUT.md) erwartet
 
 Für eine Änderung von Anzahl oder Zeiger die Kombination erneut vorlegen und eine neue Variante oder eine Migration wählen. Eine Migration übernimmt die Werte der gelieferten Datei. Ein einzelnes Parameterabbild zum vorhandenen Schema muss alle bildabhängigen Datensätze einschließlich ihrer unveränderten Steuer- und Restbytes enthalten. Die Patch-Kopie prüft die Steuerfelder, erhält aber die Füll- und Reservebytes des jeweiligen Ziels.
 
+## A2L.05 · Formeln und Parameterabbild
+
+[`FORMULA` und `FORMULA_INV`](A2L_FORMULA.md) können Messwerte aus einem gemeinsam ausgewählten vollständigen Parameterabbild vor der Übernahme sichtbar machen. Pro Beispiel ergeben die Bytes `78 01 40` die Rohcodes 120 und 320. CDFX enthält 144 l/h und 40 °C sowie die gebundenen Rohdaten. Eine reine Lesevorschau erzeugt keinen Export. Ein unzulässiger Sollwert wird zurückgewiesen.
+
+Beide Formeln gehören zur Schemaprüfung. Bei geänderten Ausdrücken ist das frühere CDFX-Dokument nicht mehr dem aktiven Schema zugeordnet. Ein HEX- oder S19-Patch übernimmt nur die ausdrücklich gewählten Rohbytes oder Maskenbits und erhält die übrigen Daten des Ziels.
+
 ## CDFX · Profil 1
 
 [ASAM MCD-2 MC](https://www.asam.net/standards/detail/mcd-2-mc/) und die [öffentlich beschriebene CDF-Struktur](https://www.asam.net/standards/detail/cdf/wiki/) dienen als fachliche Referenzen. [SEC-CDFX/1](../src/cdf.ts) ist ein enges Projektprofil. Eine XSD-Validierung, allgemeine CDF-Kompatibilität und ein Rundlauf in kommerziellen Werkzeugen sind nicht belegt.

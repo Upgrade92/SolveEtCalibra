@@ -1,6 +1,15 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  FORMULA_SYNTAX:
+    'Die Formel ist ungültig oder enthält nicht unterstützte Ausdrücke. FORMULA und FORMULA_INV prüfen.',
+  FORMULA_LIMIT: 'Die Formel überschreitet die Grenzen für Länge, Tiefe oder Rechenaufwand.',
+  FORMULA_DOMAIN:
+    'Der Wert liegt außerhalb des gültigen Bereichs der Formel. Grenzen, Division und Funktionsargumente prüfen.',
+  FORMULA_INVERSE:
+    'Die Rückrechnung ist nicht eindeutig oder liefert keinen passenden Rohwert. FORMULA_INV prüfen.',
+  FORMULA_READ_ONLY:
+    'Nur Lesevorschau. Für mindestens einen Wert fehlt eine vollständig geprüfte Rückrechnung.',
   LAYOUT_IMAGE:
     'Für dieses Speicherlayout die A2L und genau ein HEX- oder S19-Parameterabbild gemeinsam auswählen.',
   LAYOUT_UNEXPECTED:

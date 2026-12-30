@@ -10,7 +10,16 @@ import { runnerImport } from 'vite'
 const fixture = (name) => readFileSync(new URL('../examples/e4/' + name, import.meta.url), 'utf8')
 const options = { configFile: false, envFile: false, logLevel: 'silent' }
 const {
-  module: { parseA2L, readImage, readParameterImage, encode, decode, serializeImage },
+  module: {
+    parseA2L,
+    readImage,
+    readParameterImage,
+    encode,
+    decode,
+    serializeImage,
+    physical,
+    formulaRaw,
+  },
 } = await runnerImport('./src/formats.ts', options)
 const {
   module: { patchImage },
@@ -284,6 +293,64 @@ try {
           ' · CDFX, addresses, export and patch match, displaced target rejected',
       )
     }
+  }
+
+  // Independent decimal reference, with no expression text or inputs from the adapter.
+  const oracle = JSON.parse(
+    execFileSync(
+      'python3',
+      [
+        '-c',
+        `
+from decimal import Decimal
+import json
+flow=[Decimal(i)**2/100 for i in range(256)]
+coolant=[Decimal(i)/4-40 for i in range(761)]
+assert all((q*100).sqrt()==i for i,q in enumerate(flow))
+assert all((c+40)*4==i for i,c in enumerate(coolant))
+print(json.dumps(dict(PumpFlow=flow,Coolant=coolant),default=float))
+`,
+      ],
+      { encoding: 'utf8' },
+    ),
+  )
+  const pumpFile = (name) =>
+    readFileSync(new URL('../examples/a2l-formula/' + name, import.meta.url), 'utf8')
+  const pump = parseA2L(pumpFile('pump.a2l'))
+  for (const [key, expected] of Object.entries(oracle)) {
+    const d = pump.params[key]
+    expected.forEach((value, i) => {
+      deepStrictEqual(physical(d, i), value)
+      deepStrictEqual(formulaRaw(d, value), i)
+    })
+  }
+  throws(() => formulaRaw(pump.params.PumpFlow, 144.001), /FORMULA_INVERSE/)
+  for (const fmt of ['hex', 's19']) {
+    const text = pumpFile('pump.' + fmt)
+    verify(fmt, text, span(0x3000, [120, 1, 64]))
+    const image = decode(text, fmt)
+    const raw = readImage(pump, image)
+    deepStrictEqual(raw, { PumpFlow: 120, Coolant: 320 })
+    const xml = read('cdfx', await cdfDocument(pump, 'ECU', raw, {}))
+    deepStrictEqual(xml.address, { PumpFlow: 0x3000, Coolant: 0x3001 })
+    deepStrictEqual(xml.raw, raw)
+    deepStrictEqual(xml.objects, {
+      PumpFlow: { dimensions: [], unit: 'l/h', values: [144], axes: [] },
+      Coolant: { dimensions: [], unit: '°C', values: [40], axes: [] },
+    })
+    const edited = { ...raw, PumpFlow: formulaRaw(pump.params.PumpFlow, 225) }
+    verify(fmt, encode(pump, edited, fmt), span(0x3000, [150, 1, 64]))
+    image.bytes.set(0x2fff, 171).set(0x3002, 45).set(0x3003, 205)
+    const target = serializeImage(image, fmt)
+    verify(fmt, target, span(0x2fff, [171, 120, 1, 45, 205]))
+    const copy = patchImage(target, fmt, pump, edited, ['PumpFlow'], true)
+    deepStrictEqual(copy.changed, 1)
+    verify(fmt, copy.text, span(0x2fff, [171, 150, 1, 45, 205]))
+    console.log(
+      'A2L.05 ' +
+        fmt +
+        ' · 1017 Decimal reference values, CDFX, addresses, export and single-byte patch match',
+    )
   }
 } finally {
   rmSync(dir, { recursive: true, force: true })

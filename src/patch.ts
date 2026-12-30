@@ -21,6 +21,7 @@ export function patchImage(
   unsigned: boolean,
 ) {
   check(unsigned === true, 'PATCH_SCOPE')
+  check(!s.formulas?.blocked, 'FORMULA_READ_ONLY')
   check(
     Array.isArray(keys) &&
       keys.length > 0 &&

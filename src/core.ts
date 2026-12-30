@@ -36,11 +36,13 @@ import {
   packValue,
   parseA2L,
   readParameterImage,
+  formulaPreview,
   physical,
   safe,
 } from './formats'
 import { composeFields, type ReservedBits } from './bit-mask'
 import { check, decode, type ImageData } from './image'
+import { formulaLock } from './formula'
 import { layoutSummary } from './dynamic-layout'
 import { canonical, sha } from './digest'
 export { canonical, sha } from './digest'
@@ -247,6 +249,7 @@ export function compatible(a?: Param, b?: Param) {
     a.unit === b.unit &&
     a.offset === b.offset &&
     a.factor === b.factor &&
+    sameDescriptor(a.formula, b.formula) &&
     sameDescriptor(a.table, b.table) &&
     sameDescriptor(a.grid, b.grid)
   )
@@ -390,6 +393,7 @@ export function composition(
 }
 
 export function canWrite(p: Project, user: User, def: Param) {
+  if (formulaLock(def)) return false
   return (
     user === 'pilot' ||
     user === 'admin' ||
@@ -559,7 +563,7 @@ export async function prepareIncludes(root: string, files: LocalSource[], module
 }
 function boundFields(data: Schema, image?: ImageData) {
   if (!image) return
-  check(data.records, 'LAYOUT_UNEXPECTED')
+  check(data.records || data.formulas, 'LAYOUT_UNEXPECTED')
   const fields = readParameterImage(data, image)
   check(Object.keys(fields.patch).length === Object.keys(data.params).length, 'LAYOUT_INCOMPLETE')
   return fields
@@ -585,6 +589,7 @@ function prepare(source: string | SourceSet, data: Schema, input?: LayoutImage, 
   return {
     count: Object.keys(data.params).length,
     ...immutable(layoutSummary(data)),
+    ...immutable(formulaPreview(data, fields?.patch)),
     provenance: data.provenance && immutable(data.provenance),
     changes,
     commit: (p: Project, target: SchemaTarget, user: User, note: string, at: string) =>
@@ -656,6 +661,7 @@ async function execute(
     check(supervisor, 'FORBIDDEN')
     if (cmd.kind === 'create') check(!p.variants[cmd.v], 'DUPLICATE')
     const { data, fields } = prepared ?? (await readSchema(cmd.source, cmd.layoutImage))
+    check(!data.formulas?.blocked, 'FORMULA_READ_ONLY')
     newSchema = data
     reserved = fields?.reserved
     if (fields) {

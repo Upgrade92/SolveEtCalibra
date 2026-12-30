@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.05 · Formelauswertung mit FORMULA und FORMULA_INV
+
+[Bedienung und Grenzen](A2L_FORMULA.md) · [Prüfvektoren](../examples/a2l-formula) · [Modultests](../tests/a2l-formula.test.ts) · [Browserabläufe](../e2e/a2l-formula.spec.ts) · [Unabhängige Rechnung](../scripts/check-exchange.mjs)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 912 von 912 Tests in 51 Dateien bestanden. 100 neue Fälle prüfen unter anderem Rechenreihenfolge, Aufwand, Definitionsbereich, Vorzeichen, Monotonie und die Rückrichtung für sämtliche 8- und 16-Bit-Codes der verwendeten Methoden. |
+| Gegenproben | Eine an genau einem inneren Rohcode falsche Inverse, Division durch null, nicht endliche Zwischenwerte, verlorene Dezimalstellen und 0 hoch 0 stoppen. 144,001 l/h ergibt keinen Vorschlag. Das ursprüngliche Problem mit `1e-999` als stiller Null ist im Browser reproduziert und behoben. |
+| Schreibgrenzen | Bei fehlender Inverser oder zu breitem Speichertyp bleiben nur Lesedaten. Alte und gesperrte Bestätigungen, direkte Projektbefehle und Exportversuche scheitern. Die Bereichsprüfung weist 150,25 °C bei einer Obergrenze von 150 °C schon beim Einlesen des Parameterabbilds ab. |
+| `npm run check:exchange` | Python `Decimal` prüft beide Richtungen für 256 Fördermengen und 761 Temperaturwerte. CDFX-Werte, Einheiten, Rohcodes und Adressen stimmen. GNU `objcopy` und der getrennte Leser bestätigen bei HEX und S19 genau ein geändertes Byte an `0x3000` von `78` auf `96`. Die abweichende Temperatur des Patch-Ziels und beide Nachbarbytes bleiben erhalten. |
+| Wiederanlauf | Eingebettete Achse, Bitmaske, Änderung beider Formeltexte, CDFX-Zuordnung, JSON, SQLite und Journal-Replay geprüft. |
+| `npm run record:learning` und `npm run build` | Alle sechs englischen Lernabläufe ausgeführt. Folgen 01 und 02 neu aufgezeichnet. Vier Aufnahmen mit unverändertem Quellnachweis erhalten. TypeScript, Vite, Offline-Paket, sechs Medienprüfungen und CycloneDX 1.5 mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 170 von 170 Browserfällen bestanden. Drei neue Abläufe prüfen Sprachwechsel und Entwürfe, fehlende und falsche Rückformeln, Sollwertübernahme, Offline-Neustart sowie HEX- und CDFX-Ausgaben. |
+| Zusätzliche Kontrollen | Nach Offline-Neuladen zeigen die deutsche Beispielauswahl, beide Vorschauen, das Sollwertfeld und die englische Vorschau bei 320 px keinen horizontalen Überlauf und keine automatischen axe-Befunde. Neun Python-Prüfungen, Formatierung, acht Invarianten in vier Dokumenten, lokale Verweise und SQLite-DDL bestanden. |
+
+**Abnahmegrenze.** Synthetische Daten im lokalen Formelprofil. Der Nachweis gilt für die diskreten Codes der geprüften Typen und die vereinbarten Grenzen. E7.1 erfordert die Rücklesung freigegebener Originale in einer benannten Zielversion. Der Kompatibilitätsbericht für drei Quellen folgt als A2L.06. UX.06 bleibt bei 0 von 5 Feldsitzungen zurückgestellt.
+
 ## A2L.04 · Dynamische und indirekte Speicherlayouts
 
 [Bedienung und Grenzen](A2L_DYNAMIC_LAYOUT.md) · [Testvektoren](../examples/a2l-dynamic) · [Modultests](../tests/a2l-dynamic-layout.test.ts) · [Browserfälle](../e2e/a2l-dynamic-layout.spec.ts) · [Gegenrechnung](../scripts/check-exchange.mjs)

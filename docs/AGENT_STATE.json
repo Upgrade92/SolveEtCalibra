@@ -98,9 +98,10 @@
     "A2L.01",
     "A2L.02",
     "A2L.03",
-    "A2L.04"
+    "A2L.04",
+    "A2L.05"
   ],
-  "next_task": "A2L.05 tests/a2l-formula.test.ts",
+  "next_task": "A2L.06 tests/a2l-compatibility.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
@@ -110,6 +111,7 @@
     "A2L.02 und E7.1 docs/A2L_STD_AXIS.md — Feste direkte Achsen durch ein zweites Verfahren anhand freigegebener Originale und tatsächlicher Rücklesewerte in INCA oder CANape prüfen.",
     "A2L.03 und E7.1 docs/A2L_BIT_MASK.md — Zwei Felder an einer Adresse und alle Fremdbits der Patch-Zieldatei mit einem benannten Zielwerkzeug an freigegebenen Eingaben rücklesen.",
     "A2L.04 und E7.1 docs/A2L_DYNAMIC_LAYOUT.md — Zwei Längen derselben Kennlinie, statische Restflächen und ein indirektes Ziel mit freigegebenen Originalen in einer benannten INCA- oder CANape-Version gegenlesen. Alle unveränderten Bytes unabhängig prüfen.",
+    "A2L.05 und E7.1 docs/A2L_FORMULA.md — Rohcodes, Einheiten, Betriebsgrenzen, nicht darstellbare Sollwerte und geschützte Nachbarbytes in einer benannten Version von INCA oder CANape mit freigegebenen Originalen gegenprüfen.",
     "docs/PRODUCT_ROADMAP.md — Kompatibilitätsbericht für mindestens drei freigegebene Quellen, dynamische Nachweise mit Widerruf, unabhängige Prüfung und portables Übergabepaket. Bezahlter Pilot und Wiederholung beim zweiten Kunden offen."
   ],
   "active_invariants_verified": {
@@ -122,5 +124,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: bind dynamic A2L axis counts and indirect layouts to verified parameter images"
+  "last_commit_message": "feat: verify bounded A2L FORMULA and FORMULA_INV conversions before writing"
 }

@@ -79,6 +79,12 @@ Bei [bildabhängigen Layouts](A2L_DYNAMIC_LAYOUT.md) reicht die A2L allein nicht
 
 Das lokale Profil behandelt einen Wechsel der Belegung oder der Zeigerziele als erneute Strukturprüfung. Eine Patch-Kopie stoppt bei abweichenden Steuerfeldern. Für den Einsatznachweis sind die Rücklesung mit dem benannten Zielwerkzeug und die unabhängige Kontrolle aller nicht gewählten Bytes noch offen.
 
+## A2L.05 · Aussagekraft der Umrechnung
+
+Ein vertauschtes Vorzeichen oder eine falsche Einheit kann zu einer rechnerisch umkehrbaren, fachlich falschen Kalibrierung führen. Bei [Formelwerten](A2L_FORMULA.md) deshalb Quellversion, Einheit, Betriebsgrenzen, Vorwärts- und Rückformel mit den zuständigen Fachleuten festlegen. Unabhängige Sollwerte vor dem Vergleich erfassen. Der Operator sieht vor dem Speichern den vorgeschlagenen Rohcode. Der Worker prüft die Umkehrbarkeit im unterstützten diskreten Bereich erneut beim Einlesen der Quelle.
+
+Ein fehlender Rückweg oder ein zu großer Codebereich lässt nur eine lokale Vorschau zu. Ungültige Rechenschritte stoppen die Verarbeitung. Eine synthetische Stichprobe belegt keine Eignung für ein Zielsteuergerät. Der Freigabeverantwortliche benötigt die [Gegenprüfung in der vereinbarten Werkzeugversion](OEM_PILOT.md).
+
 ## E4 · Verantwortung beim Dateiaustausch
 
 Das [lokale Austauschprofil](EXCHANGE_PROFILE.md) umfasst synthetisch geprüfte Achsen, tabellarische Texte, SEC-CDFX/1 und Arbeitskopien für Intel HEX und S-Record. Die Eingabe von Texten darf einen numerischen Code nur bei eindeutiger Zuordnung setzen. Gemeinsame Achsen mit nicht steigenden Stützstellen sperren die Freigabe. Die empfangende Stelle muss die konkrete Quelle, das Ziel und die Bedeutung aller Metadaten unabhängig prüfen.

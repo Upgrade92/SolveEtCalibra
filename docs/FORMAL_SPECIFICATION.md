@@ -66,6 +66,18 @@ Die Menge K der Zähler- und Zeigerbytes und die Menge R aller Füll-, Reserve- 
 
 Für den normalen Export E und das Eingangsbild B gilt `E[K ∪ R] = B[K ∪ R]`. Eine Patch-Kopie P des Ziels Z erfordert `Z[K] = B[K]` und vollständige Intervalle. Dann gilt `P[K ∪ R] = Z[K ∪ R]`. Die Auswahl darf nur aktive Wert- oder Achsenbytes umfassen. Abweichungen sperren die Ausgabe.
 
+### A2L.05 · Rückrichtung auf diskreten Rohcodes
+
+Sei D die gesamte Menge der Codes des angegebenen Typs `UBYTE`, `SBYTE`, `UWORD` oder `SWORD`. F bezeichnet `FORMULA`, G die explizite `FORMULA_INV`, ε = 2⁻⁵². Alle berechneten Zwischenergebnisse müssen endlich sein. Für die Vollprüfung gilt bei jedem x in D mit y = F(x) und k = round(G(y)) die folgende Bedingung.
+
+- Für je zwei benachbarte Codes muss die Differenz der Vorwärtswerte stets dasselbe Vorzeichen haben. Ihr Betrag muss größer als 32 ε · max(|y₁|, |y₂|) sein.
+- k ist eine sicher darstellbare ganze Zahl, |G(y) − k| ≤ 32 ε · max(1024, |k|) und k = x.
+- Die Vorwärtsprobe verlangt |F(k) − y| ≤ 8 ε · max(|F(k)|, |y|).
+
+Ein neuer physikalischer Sollwert y durchläuft dieselbe Rück- und Vorwärtsprobe. Sowohl y als auch F(k) müssen innerhalb der angegebenen Grenzen liegen. Die Speicherprobe verlangt k ∈ D und gegebenenfalls darstellbare Maskenbits. Auch ein direkt eingegebener Rohcode durchläuft die Rückprobe. Die Vollprüfung verwendet alle Codes des Speichertyps, bei Bitfeldern also eine Obermenge des tatsächlich nutzbaren Bereichs.
+
+Fehlt G oder ist der Typ außerhalb des Profils, entsteht kein bestätigbarer Import. Ein fehlerhafter Nachweis stoppt vor der Revision. Das [Formelprofil](A2L_FORMULA.md) legt die syntaktischen und numerischen Grenzen fest.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Bei kompakter Ablage hat der Speicherindex j die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

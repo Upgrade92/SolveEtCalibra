@@ -135,6 +135,14 @@ function attributes(a?: Param, b?: Param) {
   // Tables can contain thousands of points. Identify a changed conversion without returning its data.
   if (!sameDescriptor(a.grid, b.grid))
     changes.push({ name: 'grid', a: layoutLabel(a.grid), b: layoutLabel(b.grid) })
+  if (a.formula?.forward.source !== b.formula?.forward.source)
+    changes.push({ name: 'FORMULA', a: a.formula?.forward.source, b: b.formula?.forward.source })
+  if (a.formula?.inverse?.source !== b.formula?.inverse?.source)
+    changes.push({
+      name: 'FORMULA_INV',
+      a: a.formula?.inverse?.source,
+      b: b.formula?.inverse?.source,
+    })
   if (!sameDescriptor(a.table, b.table))
     changes.push({ name: 'table', a: a.table?.mode, b: b.table?.mode })
   return changes

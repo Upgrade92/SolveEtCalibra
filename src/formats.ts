@@ -19,6 +19,14 @@ import {
   type ResolvedRecord,
 } from './dynamic-layout'
 import { embeddedLayout, recordLayout, widths, type Kind } from './direct-layout'
+import {
+  compileFormula,
+  evaluateFormula,
+  formulaVerifier,
+  invertFormula,
+  formulaLock,
+  type Formula,
+} from './formula'
 export type Raw = Record<string, number>
 type NumericTable = {
   mode: 'TAB_INTP' | 'TAB_NOINTP'
@@ -26,7 +34,13 @@ type NumericTable = {
   fallback?: number
 }
 type VerbalTable = { mode: 'TAB_VERB'; ranges: [number, number, string][]; fallback?: string }
-type Scaling = { factor: number; offset: number; unit: string; table?: NumericTable | VerbalTable }
+type Scaling = {
+  formula?: Formula
+  factor: number
+  offset: number
+  unit: string
+  table?: NumericTable | VerbalTable
+}
 type Axis = { input: string; count: number; min: number; max: number; unit: string } & (
   | { kind: 'FIX_AXIS'; values: number[] }
   | { kind: 'COM_AXIS'; ref: string; direction: string; type: Kind; scale: Scaling }
@@ -65,6 +79,7 @@ export interface Param extends Scaling {
   protected: boolean
 }
 export interface Schema {
+  formulas?: { total: number; blocked: number; sample: string[] }
   records?: ResolvedRecord[]
   maskWords?: MaskWord[]
   source: string
@@ -469,16 +484,44 @@ export function parseA2L(source: string, image?: ImageData): Schema {
     tables = index(m, 'COMPU_TAB')
   const verbal = verbalTables(m, tables)
   check(!methods.has('NO_COMPU_METHOD'), 'SCHEMA')
-  for (const block of m.children)
-    if (['RECORD_LAYOUT', 'COMPU_TAB', 'COMPU_METHOD'].includes(block.tag))
+  const formulas = new Map<string, Formula>()
+  const verify = formulaVerifier()
+  for (const block of m.children) {
+    const w = block.words
+    if (block.tag === 'COMPU_METHOD' && w[2] === 'FORM') {
+      const child = block.children[0]
+      check(
+        w.length === 5 &&
+          block.children.length === 1 &&
+          child?.tag === 'FORMULA' &&
+          child.start > block.offsets[4]! &&
+          !child.children.length,
+        'FORMULA_SYNTAX',
+      )
+      const a = child.words
+      check(a.length === 1 || (a.length === 3 && a[1] === 'FORMULA_INV'), 'FORMULA_SYNTAX')
+      check(formulas.size < 256, 'FORMULA_LIMIT')
+      unquote(w[1])
+      unquote(w[3])
+      unquote(w[4])
+      formulas.set(w[0]!, {
+        forward: compileFormula(unquote(a[0])),
+        ...(a.length === 3 ? { inverse: compileFormula(unquote(a[2])) } : {}),
+      })
+    } else if (['RECORD_LAYOUT', 'COMPU_TAB', 'COMPU_METHOD'].includes(block.tag)) {
       check(!block.children.length, 'SCHEMA')
+    } else check(block.tag !== 'FORMULA' && block.tag !== 'FORMULA_INV', 'FORMULA_SYNTAX')
+  }
   const scales = new Map<string, Scaling>()
   function scaling(method: string) {
     const methodData = methods.get(method)
     check(method === 'NO_COMPU_METHOD' || methodData, 'SCHEMA')
     let scale = scales.get(method)
     if (!scale) {
-      scale = conversion(methodData, tables, verbal)
+      const formula = formulas.get(method)
+      scale = formula
+        ? { factor: 1, offset: 0, unit: unquote(methodData![4]), formula }
+        : conversion(methodData, tables, verbal)
       check(Number.isFinite(scale.factor) && Number.isFinite(scale.offset), 'SCHEMA')
       scales.set(method, scale)
     }
@@ -562,6 +605,7 @@ export function parseA2L(source: string, image?: ImageData): Schema {
     const size = widths[type],
       method = w[6]!,
       scale = scaling(method)
+    if (scale.formula) verify({ formula: scale.formula, type })
     if (scale.table?.mode === 'TAB_VERB') {
       check(!axis && !type.startsWith('FLOAT'), 'SCHEMA')
       const lo = scale.table.ranges[0]![0],
@@ -640,6 +684,7 @@ export function parseA2L(source: string, image?: ImageData): Schema {
         check(field && a.words.length === 6 && !a.children.length, 'STD_LAYOUT')
         const scale = scaling(method)
         check(scale.table?.mode !== 'TAB_VERB', 'STD_LAYOUT')
+        if (scale.formula) verify({ formula: scale.formula, type: field.type })
         const ref = k + (axisIndex === 0 ? '.X' : '.Y')
         check(safe(ref) && !names.has(ref), 'SCHEMA')
         names.add(ref)
@@ -693,7 +738,7 @@ export function parseA2L(source: string, image?: ImageData): Schema {
       }
       check(tag === 'FIX_AXIS', 'SCHEMA: AXIS_DESCR')
       const scale = scaling(method)
-      check(!scale.table, 'SCHEMA: FIX_AXIS')
+      check(!scale.table && !scale.formula, 'SCHEMA: FIX_AXIS')
       let values: number[]
       if (a.children.length) {
         const list = single(a, 'FIX_AXIS_PAR_LIST')
@@ -815,7 +860,17 @@ export function parseA2L(source: string, image?: ImageData): Schema {
   }
   check(count, 'SCHEMA')
   const maskWords = memoryLayout(params, info.segments)
+  const converted = formulas.size ? Object.values(params).filter((p) => p.formula) : []
+  const blocked = converted.filter(formulaLock)
+  const sample = blocked
+    .slice(0, 8)
+    .concat(converted.filter((p) => !formulaLock(p)).slice(0, 8))
+    .slice(0, 8)
+    .map((p) => p.key)
   return {
+    ...(converted.length
+      ? { formulas: { total: converted.length, blocked: blocked.length, sample } }
+      : {}),
     ...reader.finish(params),
     ...(maskWords.length ? { maskWords } : {}),
     source,
@@ -957,6 +1012,7 @@ export function coordinates(p: Param, raw: Raw) {
   })
 }
 export function physical(p: Scaling, raw: number) {
+  if (p.formula) return evaluateFormula(p.formula.forward, raw)
   let x = p.factor * raw + p.offset
   if (p.table?.mode === 'TAB_VERB') {
     verbalText(p, raw)
@@ -1009,7 +1065,24 @@ function unpack(p: Param, v: DataView) {
       return v.getInt32(0, l)
   }
 }
+export function formulaRaw(p: Param, value: number) {
+  check(p.formula && !formulaLock(p), 'FORMULA_READ_ONLY')
+  check(Number.isFinite(value) && value >= p.min && value <= p.max, 'FORMULA_DOMAIN')
+  const x = invertFormula(p.formula, value)
+  packValue(p, x)
+  return x
+}
 export function packValue(p: Param, x: number) {
+  if (p.formula) {
+    check(!formulaLock(p), 'FORMULA_READ_ONLY')
+    const y = physical(p, x)
+    check(y >= p.min && y <= p.max, 'FORMULA_DOMAIN')
+    check(invertFormula(p.formula, y) === x, 'FORMULA_INVERSE')
+  }
+  return checkedBytes(p, x)
+}
+// Reading evidence may evaluate a one-way formula. Writing must prove the inverse.
+function checkedBytes(p: Param, x: number) {
   check(Number.isFinite(x), 'TYPE')
   if (p.bitMask) {
     const bits = positionBits(p.bitMask, x)
@@ -1048,6 +1121,10 @@ export function embeddedPoints(s: Schema, keys: string[]) {
 export function readImage(s: Schema | undefined, img: ImageData): Raw {
   return readParameterImage(s, img).patch
 }
+function validateReading(p: Param, x: number) {
+  if (formulaLock(p)) checkedBytes(p, x)
+  else packValue(p, x)
+}
 export function readParameterImage(
   s: Schema | undefined,
   img: ImageData,
@@ -1059,7 +1136,7 @@ export function readParameterImage(
   for (const p of Object.values(s.params)) {
     if (!img.bytes.has(p.addr)) continue
     if (p.bitMask) {
-      packValue(p, raw[p.key]!)
+      validateReading(p, raw[p.key]!)
       continue
     }
     const buf = new Uint8Array(p.size)
@@ -1070,7 +1147,7 @@ export function readParameterImage(
       used++
     }
     const x = unpack(p, new DataView(buf.buffer))
-    packValue(p, x)
+    validateReading(p, x)
     raw[p.key] = x
   }
   check(used > 0 && used === img.bytes.size, 'ADDRESS')
@@ -1087,6 +1164,7 @@ export function readParameterImage(
     : { patch: raw }
 }
 export function encode(s: Schema, raw: Raw, fmt: Format, reserved?: ReservedBits) {
+  check(!s.formulas?.blocked, 'FORMULA_READ_ONLY')
   const bytes = new Map<number, number>()
   for (const [k, x] of Object.entries(raw)) {
     const p = s.params[k]
@@ -1100,4 +1178,30 @@ export function encode(s: Schema, raw: Raw, fmt: Format, reserved?: ReservedBits
     restoreRecords(s, bytes)
   }
   return serializeImage({ bytes }, fmt)
+}
+
+export function formulaPreview(s: Schema, raw?: Raw) {
+  if (!s.formulas) return {}
+  const { total, blocked, sample } = s.formulas
+  return {
+    formulas: {
+      total,
+      blocked,
+      paired: !!raw,
+      rows: sample.map((key) => {
+        const d = s.params[key]!,
+          f = d.formula!,
+          x = raw?.[key]
+        return {
+          key,
+          type: d.type,
+          unit: d.unit,
+          forward: f.forward.source,
+          inverse: f.inverse?.source,
+          lock: formulaLock(d),
+          ...(x === undefined ? {} : { raw: x, value: physical(d, x) }),
+        }
+      }),
+    },
+  }
 }

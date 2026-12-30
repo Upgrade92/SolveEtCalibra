@@ -304,6 +304,14 @@ Für `create` oder `migrate` prüft [core.ts](../src/core.ts) die vollständige 
 
 Vor einem Patch verlangt [patch.ts](../src/patch.ts) ein vollständiges Ziel mit denselben Zählern und Zeigern. Nur die aktive Auswahl ist schreibbar. Die nachgelagerte Prüfung der eingebetteten Achsen, des Ausgabebilds und der fremden Bits bleibt erhalten. [Beispiele und Grenzen](A2L_DYNAMIC_LAYOUT.md).
 
+## A2L.05 · Formelprüfung im Worker
+
+[`formats.ts`](../src/formats.ts) bindet im gewählten Modul genau einen verschachtelten `FORMULA`-Block an eine `FORM`-Methode. [`formula.ts`](../src/formula.ts) zerlegt die Ausdrücke in Literale, ein Argument und feste Rechenoperationen. Der Interpreter hat keinen Zugriff auf Variablennamen der Anwendung. Die Grenzen für Länge, Tiefe, Operationszahl und Prüfaufwand gelten vor der jeweiligen Ausführung. Die Vollprüfung wird nur innerhalb eines Parserlaufs pro Methode und Speichertyp wiederverwendet.
+
+Die A2L kann zusammen mit einem vollständigen Parameterabbild in die vorhandene Vorschau gelangen. Ein gesperrter Formelwert macht die ganze Vorschau schreibgeschützt. Der Worker verwirft den vorherigen Bestätigungszustand. Projektbefehle und Exportfunktionen prüfen die Sperre zusätzlich. Die UI erhält höchstens acht Formelzeilen und fragt den Rohwert eines Sollwerts im Worker ab. Der Vorschlag bleibt ein Entwurf, bis der Anwender ihn übernimmt und mit Kommentar speichert.
+
+Journal, SQLite und JSON halten an den ursprünglichen Quellen und Rohwerten fest. Beim Wiederaufbau prüft der Parser die Formeln erneut. Der Schemavergleich berücksichtigt beide Ausdrücke. Für einen geänderten Formeltext gilt `TYPE_CHANGED`, auch wenn ein einzelner Messpunkt gleich bleibt. [Profil und Ablauf](A2L_FORMULA.md)
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

@@ -32,6 +32,7 @@ import { MAX_BYTES, toJSON } from './database'
 import {
   packValue,
   verbalRaw,
+  formulaRaw,
   verbalText,
   decode,
   encode,
@@ -161,12 +162,13 @@ export function createSession(
     const result = await prepareIncludes(r.root, r.files, r.module)
     if (result.kind === 'modules') return { ...result, ticket }
     const { prepared } = result
-    staged = { kind: 'schema', ticket, prepared }
+    if (!prepared.formulas?.blocked) staged = { kind: 'schema', ticket, prepared }
     return {
       kind: 'schema',
       ticket,
       count: prepared.count,
       provenance: prepared.provenance,
+      ...(prepared.formulas ? { formulas: prepared.formulas } : {}),
       ...(prepared.layout ? { layout: prepared.layout } : {}),
     }
   }
@@ -216,8 +218,13 @@ export function createSession(
       if (names.length > 1 && !module) return { kind: 'modules', ticket, modules: names }
       const source = module ? selectModule(text, module) : text
       const prepared = prepareSchema(source)
-      staged = { kind: 'schema', ticket, prepared }
-      return { kind: 'schema', ticket, count: prepared.count }
+      if (!prepared.formulas?.blocked) staged = { kind: 'schema', ticket, prepared }
+      return {
+        kind: 'schema',
+        ticket,
+        count: prepared.count,
+        ...(prepared.formulas ? { formulas: prepared.formulas } : {}),
+      }
     }
     const fields = readParameterImage(active.s, decode(text, imageFormat(ext)))
     staged = { kind: 'values', ticket, ...fields }
@@ -533,6 +540,15 @@ export function createSession(
           const raw = typeof r.input === 'string' ? verbalRaw(d, r.input) : r.input
           packValue(d, raw)
           return { raw, text: verbalText(d, raw) }
+        } catch {
+          return null
+        }
+      }
+      case 'inverse': {
+        const d = active.s.params[r.key]
+        check(d?.formula, 'UNKNOWN')
+        try {
+          return formulaRaw(d, r.value)
         } catch {
           return null
         }

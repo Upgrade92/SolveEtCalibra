@@ -348,6 +348,12 @@ Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-d
 - [Browser](../e2e/a2l-dynamic-layout.spec.ts) prüft gemeinsame Übernahme, Migration, Sprachwechsel mit Entwurf, Offline-Neustart nach Bearbeitung, gesperrte Patch-Kopie und überprüften Download. Replay, JSON und SQLite müssen den ursprünglichen sowie den migrierten Stand reproduzieren.
 - Die synthetische Probe prüft das lokale Profil. Ein freigegebener Fremddatensatz mit unabhängig protokollierter Rücklesung und Vergleich der Originalbytes bleibt für E7.1 erforderlich.
 
+## A2L.05 · Formeln und Sollwerte
+
+Die [Testfälle](../tests/a2l-formula.test.ts) fixieren vorab Rohcodes, Einheiten, Offset, Nullpunkt und eine quadratische Kennlinie. Eine falsche Rückformel trifft die Randwerte und versagt bei nur einem inneren Rohcode. Weitere Gegenproben betreffen Definitionslücken, zu große Ausdrücke, Dezimalstellenverlust, Achsen, Bitmasken und eine überholte Bestätigung. Bei gesperrtem Schema müssen auch direkte Schreibbefehle, CDFX und der Patch scheitern.
+
+[Unabhängige Referenz](../scripts/check-exchange.mjs) mit Python `Decimal` für alle 1.017 im Betriebsbereich liegenden Codes beider Beispiele. CDFX, HEX, S-Record und ein abweichendes Patch-Ziel werden separat gelesen. [Playwright](../e2e/a2l-formula.spec.ts) prüft Eingaben in beiden Sprachen, die ungültige Rückformel einer lokalen Datei, Entwurfserhalt, Offline-Neustart und Export. Die Rücklesung in der Zielanwendung bleibt offen.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

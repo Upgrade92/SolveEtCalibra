@@ -117,6 +117,7 @@ function schemaDigest(s: Schema) {
   )
 }
 export async function cdfDocument(s: Schema, xcu: string, raw: Raw, metadata: Annotations) {
+  check(!s.formulas?.blocked, 'FORMULA_READ_ONLY')
   const params = Object.values(s.params).sort((a, b) => a.addr - b.addr)
   check(params.length === Object.keys(raw).length, 'INCOMPLETE')
   const cells: Record<string, { address: number; raw: number }> = {},
