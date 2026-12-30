@@ -205,6 +205,16 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 
 `npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).
 
+## E7.2a · Projektübergreifender Prüfplan
+
+| Kontrolle | Erwarteter Befund |
+| --- | --- |
+| [Modultests](../tests/evidence-plan.test.ts) | Zwei vollständige Projekte, umgekehrte Eingabereihenfolge und eine erst zur Laufzeit erzeugte Projektkennung. Die fremde Rücklesung stoppt, bis der neue Lauf durchgängig gebunden ist. Jeder Vorwärtsweg entspricht dem umgekehrten Rückweg. |
+| Negative Kontrollen | Fehlende, doppelte, zusätzliche und fremde Einträge sperren die Pfade. Erneuerte Prüfsummen dürfen einen ungültigen Auftrag, eine zweite Änderung, falsche Achsen, einen ungültigen Bericht oder ein anderes Fahrzeug nicht verdecken. |
+| [Browser](../e2e/evidence-plan.spec.ts) | Beide Sprachen, Tastatur, 320 px offline, Dateien austauschen und entfernen, bytegleiche Downloads an die CLI, identischer JSON-Befund. |
+| [Zweiter Leser](../scripts/check-evidence-plan.py) | Aus den öffentlichen Originalen beide Deltas, sichtbare CDFX-Werte der Änderungen, Standbindungen und drei Fahrzeugwege separat berechnen. Die reale Rücklesung im Einsatzumfeld bleibt offen. |
+| [Historische Kontrolle](CHANGE_TRACE.md) | `CR-291` liefert vor und nach Widerruf dieselbe historische Entscheidung. Nur B und C müssen erneut geprüft werden. |
+
 ## E7.1a · Unabhängige Rücklesung vorbereiten
 
 | Versuch | Sollbefund |

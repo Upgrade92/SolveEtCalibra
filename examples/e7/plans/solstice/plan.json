@@ -1,0 +1,58 @@
+{
+  "format": "solve-et-calibra/evidence-plan/1",
+  "tenantId": "South",
+  "projectId": "Solstice",
+  "planId": "Cooling",
+  "planVersion": 4,
+  "asOf": "2026-12-30",
+  "run": "SL-8",
+  "policy": {
+    "bench": "DYNO-S",
+    "setup": "Heat",
+    "version": 3
+  },
+  "requirements": [
+    {
+      "kind": "order",
+      "id": "FLOW-8",
+      "version": 2,
+      "sha256": "64e045657d45bf09d4457ab4396c308c80cab97d6668ee2a76abb5f1b0c62a75"
+    },
+    {
+      "kind": "build",
+      "id": "BLD-8",
+      "version": 1,
+      "sha256": "78eaed91e65b7ef4c4a767ca6e53679bce65f5effaccd0fdf62a0549e938e37d"
+    },
+    {
+      "kind": "a2l",
+      "id": "FlowControl",
+      "version": 3,
+      "sha256": "ad50a781b13f394363ebb796951a473021e2cf28744f3324e3d7c7d018f18bf7"
+    },
+    {
+      "kind": "delta",
+      "id": "D-8",
+      "version": 1,
+      "sha256": "236a583f035dd815b7b296793df1796341753af4722ab23216b2f5ec122b56b0"
+    },
+    {
+      "kind": "readback",
+      "id": "SL-8",
+      "version": 1,
+      "sha256": "442e1b7df0127547736cdac4cdd0fd24506e8d43624234bab311eb69c8f3e172"
+    },
+    {
+      "kind": "bench",
+      "id": "BENCH-02",
+      "version": 1,
+      "sha256": "455fe1c1c871ba402d428021c83aea837da4893e413bbae464bb198890ffca86"
+    },
+    {
+      "kind": "vehicle",
+      "id": "P-08",
+      "version": 8,
+      "sha256": "d23a022c3332dfafa51027ba5e586209e70e9208713c8b02428e11c8cd43667c"
+    }
+  ]
+}

@@ -270,6 +270,16 @@ Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../c
 
 Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.
 
+## E7.2a · Eindeutigkeit der Nachweiskette
+
+Für das [Profil E7.2a/1](EVIDENCE_PLAN.md) sei `H` SHA-256 der exakten Bytes und `C(x) = H(UTF8(canonical(x)))` mit [sortierten Objektschlüsseln](../src/digest.ts). Die gesonderte Referenz muss `H(plan.json)` entsprechen. Plan und Quellen stimmen in `(tenantId, projectId, planId, planVersion)` überein. Beide Listen enthalten pro `(kind, id)` genau einen Eintrag. Ihre Schlüsselmengen sind gleich. Für jede Anforderung gilt `(version, sha256) = (record.version, C(record))`. Jeder Beleg führt denselben Mandanten und dasselbe Projekt.
+
+Die geordnete Artenfolge ist `order, build, a2l, delta, readback, bench, vehicle`. Für die ersten sechs Arten beträgt die Kardinalität eins, für die letzte eins bis 32. Jeder Beleg außer dem Auftrag nennt über `parentSha256` den Hash des Vorgängers. Alle Knoten müssen erreichbar sein. Für jedes Fahrzeug gilt `reverse(backward(vehicle)) = forward(order, vehicle)` über alle sieben Knoten.
+
+Die Zielrevision ist `C({tenantId, projectId, buildSha256: C(build), imageSha256: H(image)})`. Der Bericht muss diese Revision, `C(plan.policy)`, Prüfstand, Aufbau und xCU bestätigen. Es gilt `Tag(readAt) ≤ date ≤ asOf ≤ until` mit Ergebnis `pass`. Fahrzeuge stimmen mit Build, Revision und Zielstand überein.
+
+Die Menge der Änderungszeilen entspricht exakt allen geänderten Rohwerten. Jeder geänderte Schlüssel muss mit seiner Einheit im Auftrag liegen, jeder physikalische Zielwert innerhalb des geschlossenen Intervalls. Der Bytevergleich über beide vollständigen Adressmengen schließt weitere Änderungen aus. Der Rückleselauf erfüllt E7.1a für dasselbe Modul und Zielabbild. Ein Fehler schließt sämtliche Pfade aus. `fieldAcceptance = open` bleibt invariant.
+
 ## E7.1a · Prüfplan und Rücklesung
 
 Sei H der SHA-256-Wert der unveränderten Dateibytes. Für [Plan P, A2L A, Abbild I, Übergabe U, Beleg B und Erfassung R](TOOL_READBACK.md) gelten folgende Vorbedingungen.

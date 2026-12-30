@@ -148,6 +148,21 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
 
+## Trace a work order to the vehicle and back
+
+[Verify evidence chain](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&plan=1&lang=en) · [Sample files](examples/e7/plans) · [File contract in German](docs/EVIDENCE_PLAN.md)
+
+Open **Pilot & evidence → Verify evidence chain**. In Boreal, select `V-17B` and **Back to order** to trace the 280 to 300 Nm edit to `WO-17`. Solstice uses the same report ID for a pump. Choose **Report swapped** to see why `BENCH-02` from the other project stops the check.
+
+**Local files** accepts a separately retained plan digest, a versioned plan and the actual sources, up to 256 KiB each. For the same check in the CLI, run the following from the repository root.
+
+```sh
+d=examples/e7/plans/solstice
+npm run check:evidence-plan -- "$d/plan.sha256" "$d/plan.json" "$d/sources.json"
+```
+
+Both trials are synthetic. Field acceptance and an independent readback in the target tool remain open.
+
 ## Prepare a tool readback
 
 [Verify tool readback](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=en) · [Test files](examples/e7/readback) · [File contract and CLI in German](docs/TOOL_READBACK.md)

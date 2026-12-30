@@ -76,7 +76,7 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Varianten | Vergleich, Verzweigen & zusammenführen, Variantenserien, Vorlagen |
 | Fahrzeug | Fahrzeugkonfiguration und Komponenten |
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
-| Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
+| Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), [Nachweiskette prüfen](EVIDENCE_PLAN.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf und [Gegenimport prüfen](TOOL_READBACK.md) |
 | Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
 

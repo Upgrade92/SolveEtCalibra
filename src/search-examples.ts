@@ -7,6 +7,8 @@ export const exampleTags: Record<Destination, string> = {
   'Geführte Änderung': 'CR-291 · IMP-291 · BENCH-02 · DEC-291',
   'Ein Auftrag, zwei Fahrzeugstände': 'CR-291 · BENCH-02 · Serie_01 · Winter_02',
   Winterversuch: 'Serie_01 · Winter_02 · THM_01 · ECM_01 · TCM_01',
+  'Nachweiskette prüfen':
+    'E7.2a · Prüfplan · Evidence plan · Boreal · Solstice · WO-17 · FLOW-8 · BENCH-02',
   Nachweisindex: 'E7 · SUMS · ISO 26262',
   Pilotversuch: 'E7 · CR-291',
   Qualifizierungsvorlagen: 'E7 · CR-291 · ISO 26262',

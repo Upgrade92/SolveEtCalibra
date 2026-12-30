@@ -156,6 +156,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
 
+## Vom Auftrag zum Fahrzeug und zurück
+
+[Nachweiskette prüfen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&plan=1&lang=de) · [Anleitung und CLI](docs/EVIDENCE_PLAN.md) · [Zwei Beispielsätze](examples/e7/plans)
+
+Unter **Pilot & Nachweise** bei Boreal das Fahrzeug `V-17B` wählen und über **Zurück zum Auftrag** die Änderung von 280 auf 300 Nm bis `WO-17` verfolgen. Solstice verwendet für eine Pumpe denselben Berichtsnamen `BENCH-02`. **Bericht vertauscht** zeigt, warum dieser Beleg für Boreal ausscheidet.
+
+Eigene Prüfpläne und Quellen lassen sich lokal mit einer separat gesicherten Planprüfsumme prüfen. Die Beispiele sind synthetisch. Der Feldversuch im Zielwerkzeug bleibt offen.
+
 ## Gegenimport im Zielwerkzeug vorbereiten
 
 [Gegenimport prüfen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=de) · [Prüfplan und Anleitung](docs/TOOL_READBACK.md) · [Dateisatz](examples/e7/readback)

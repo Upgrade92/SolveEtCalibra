@@ -73,6 +73,7 @@ export const english = {
   'Weitere Bereiche': 'More areas',
   'Kalibrierdaten im Rundlauf': 'Calibration round trip',
   'Gegenimport prüfen': 'Verify tool readback',
+  'Nachweiskette prüfen': 'Verify evidence chain',
   Nachweisindex: 'Evidence index',
   Pilotversuch: 'Pilot trial',
   Qualifizierungsvorlagen: 'Qualification kit',

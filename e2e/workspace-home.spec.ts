@@ -134,7 +134,7 @@ test('UX.01 · every independent guide is reachable through a named group withou
   for (const [group, paths] of [
     [
       'Pilot & evidence',
-      ['e7&evidence=1', 'e7&trace=1', 'e7&pilot=1', 'e7&kit=1', 'e8', 'e8&archive=1'],
+      ['e7&plan=1', 'e7&evidence=1', 'e7&trace=1', 'e7&pilot=1', 'e7&kit=1', 'e8', 'e8&archive=1'],
     ],
     [
       'Integration & API',

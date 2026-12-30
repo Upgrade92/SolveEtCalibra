@@ -1,0 +1,130 @@
+{
+  "format": "solve-et-calibra/evidence-sources/1",
+  "tenantId": "South",
+  "projectId": "Solstice",
+  "planId": "Cooling",
+  "planVersion": 4,
+  "records": [
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "order",
+      "id": "FLOW-8",
+      "version": 2,
+      "from": "Pump_07",
+      "to": "Flow_08",
+      "allowed": [
+        {
+          "key": "PumpFlow",
+          "unit": "l/h",
+          "min": 140,
+          "max": 230
+        }
+      ],
+      "owner": "LAB-C",
+      "reason": "Coolant flow at full load"
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "build",
+      "id": "BLD-8",
+      "version": 1,
+      "parentSha256": "64e045657d45bf09d4457ab4396c308c80cab97d6668ee2a76abb5f1b0c62a75",
+      "xcu": "THM_08",
+      "hardware": "BOARD-S",
+      "softwareId": "PUMP-8",
+      "rxswin": "RX-S-42",
+      "module": "CTRL",
+      "softwareSha256": "2b9718f329e5c8775ed3f775e6d8bd61d05193a8065b69b8c7fbc62a9f04505e",
+      "a2lSha256": "b6b443d1894f73f78159740338d0e011a747bea8dea102e6d3c7b608271e48e1"
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "a2l",
+      "id": "FlowControl",
+      "version": 3,
+      "parentSha256": "78eaed91e65b7ef4c4a767ca6e53679bce65f5effaccd0fdf62a0549e938e37d",
+      "module": "CTRL",
+      "a2lSha256": "b6b443d1894f73f78159740338d0e011a747bea8dea102e6d3c7b608271e48e1"
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "delta",
+      "id": "D-8",
+      "version": 1,
+      "parentSha256": "ad50a781b13f394363ebb796951a473021e2cf28744f3324e3d7c7d018f18bf7",
+      "from": "Pump_07",
+      "to": "Flow_08",
+      "baselineSha256": "cb6a2d426484e1379f00fd1cce5ae6775d9a3c69063fca0ed785d1ccfb2ac266",
+      "imageSha256": "a31319e4b70c69f86bbb6de260ea949fa3e18693ed9dc8ac83b6a206b7807d57",
+      "revision": "d4ba2c3152ca69f60cf96ab4ce1c946d6975d2142f6214195fa4560851af681a",
+      "changes": [
+        {
+          "key": "PumpFlow",
+          "unit": "l/h",
+          "fromRaw": 120,
+          "toRaw": 150
+        }
+      ]
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "readback",
+      "id": "SL-8",
+      "version": 1,
+      "parentSha256": "236a583f035dd815b7b296793df1796341753af4722ab23216b2f5ec122b56b0",
+      "planSha256": "afc593e624499a3cee09c876559cd7e2e1a6d253e469847451c98187c699394b",
+      "receiptSha256": "819e038bcb0dc0c9342c208236e52df384fc95af5750905da97fc12fe018606f",
+      "captureSha256": "81fde5b121b5b6e36c5a6e2b93a849823ed3e37ac08919b094414f54b0634ecc"
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "bench",
+      "id": "BENCH-02",
+      "version": 1,
+      "parentSha256": "442e1b7df0127547736cdac4cdd0fd24506e8d43624234bab311eb69c8f3e172",
+      "document": {
+        "format": "solve-et-calibra/bench/1",
+        "id": "BENCH-02",
+        "xcu": "THM_08",
+        "revision": "d4ba2c3152ca69f60cf96ab4ce1c946d6975d2142f6214195fa4560851af681a",
+        "policy": "894bb234e146ae65cde82d262bd4416a3839682557f8377af94bf4783b8a3f3e",
+        "bench": "DYNO-S",
+        "setup": "Heat",
+        "date": "2026-12-29",
+        "until": "2027-01-30",
+        "result": "pass",
+        "summary": "Flow verified"
+      }
+    },
+    {
+      "tenantId": "South",
+      "projectId": "Solstice",
+      "kind": "vehicle",
+      "id": "P-08",
+      "version": 8,
+      "parentSha256": "455fe1c1c871ba402d428021c83aea837da4893e413bbae464bb198890ffca86",
+      "xcu": "THM_08",
+      "hardware": "BOARD-S",
+      "softwareId": "PUMP-8",
+      "rxswin": "RX-S-42",
+      "stand": "Flow_08",
+      "revision": "d4ba2c3152ca69f60cf96ab4ce1c946d6975d2142f6214195fa4560851af681a"
+    }
+  ],
+  "originals": {
+    "software": "SYNTHETIC BUILD PUMP-8 / THM_08 / BOARD-S\n",
+    "a2l": "ASAP2_VERSION 1 71\n/begin PROJECT FlowBench \"Synthetic pump bench\"\n/begin MODULE CTRL \"\"\n/begin MOD_COMMON \"\" BYTE_ORDER MSB_FIRST /end MOD_COMMON\n/begin RECORD_LAYOUT TempWord FNC_VALUES 1 UWORD ROW_DIR DIRECT /end RECORD_LAYOUT\n/begin RECORD_LAYOUT FlowByte FNC_VALUES 1 UBYTE ROW_DIR DIRECT /end RECORD_LAYOUT\n/begin COMPU_METHOD Celsius \"\" FORM \"%8.2\" \"°C\"\n  /begin FORMULA \"X1 * 0.25 - 40\"\n    FORMULA_INV \"(X1 + 40) * 4\"\n  /end FORMULA\n/end COMPU_METHOD\n/begin COMPU_METHOD Flow \"\" FORM \"%7.2\" \"l/h\"\n  /begin FORMULA \"X1 * X1 / 100\"\n    FORMULA_INV \"sqrt(X1 * 100)\"\n  /end FORMULA\n/end COMPU_METHOD\n/begin CHARACTERISTIC PumpFlow \"Pump flow\" VALUE 0x3000 FlowByte 0 Flow 0 650.25 /end CHARACTERISTIC\n/begin CHARACTERISTIC Coolant \"Coolant\" VALUE 0x3001 TempWord 0 Celsius -40 150 /end CHARACTERISTIC\n/end MODULE\n/end PROJECT\n",
+    "baseline": "S106300078014010\nS5030001FB\nS9030000FC\n",
+    "image": "S1063000960140F2\nS5030001FB\nS9030000FC\n",
+    "readbackPlan": "{\n  \"format\": \"solve-et-calibra/readback-plan/1\",\n  \"run\": \"SL-8\",\n  \"project\": \"Solstice\",\n  \"scope\": \"Pump.2\",\n  \"module\": \"CTRL\",\n  \"xcu\": \"THM_08\",\n  \"tool\": {\n    \"name\": \"LAB\",\n    \"version\": \"2.0.0\",\n    \"configuration\": \"Flow-S19\"\n  },\n  \"preparedBy\": \"LAB-C\",\n  \"frozenAt\": \"2026-12-29T11:00:00Z\",\n  \"imageFormat\": \"s19\",\n  \"a2lSha256\": \"b6b443d1894f73f78159740338d0e011a747bea8dea102e6d3c7b608271e48e1\",\n  \"imageSha256\": \"a31319e4b70c69f86bbb6de260ea949fa3e18693ed9dc8ac83b6a206b7807d57\",\n  \"handoffSha256\": \"faa93bf53eecebf046e960e0150f45a72b38991875b1d411e5cedbd18f229b26\",\n  \"cells\": [\n    {\n      \"key\": \"PumpFlow\",\n      \"target\": \"FLOW\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    },\n    {\n      \"key\": \"Coolant\",\n      \"target\": \"T_WATER\",\n      \"quality\": \"checked\",\n      \"attributes\": {}\n    }\n  ]\n}\n",
+    "handoff": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<?sec-data {\"cells\":{\"Coolant\":{\"address\":12289,\"raw\":320},\"PumpFlow\":{\"address\":12288,\"raw\":150}},\"meta\":{\"Coolant\":{\"attributes\":{},\"label\":\"checked\"},\"PumpFlow\":{\"attributes\":{},\"label\":\"checked\"}},\"profile\":1,\"schema\":\"b6b443d1894f73f78159740338d0e011a747bea8dea102e6d3c7b608271e48e1\",\"xcu\":\"THM_08\"}?>\n<MSRSW><SHORT-NAME>CTRL</SHORT-NAME><CATEGORY>CDF20</CATEGORY>\n<SW-SYSTEMS><SW-SYSTEM><SHORT-NAME>THM_08</SHORT-NAME><SW-INSTANCE-SPEC><SW-INSTANCE-TREE><SHORT-NAME>CTRL</SHORT-NAME><CATEGORY>NO_VCD</CATEGORY>\n<SW-INSTANCE><SHORT-NAME>PumpFlow</SHORT-NAME><CATEGORY>VALUE</CATEGORY><SW-VALUE-CONT><UNIT-DISPLAY-NAME>l/h</UNIT-DISPLAY-NAME><SW-VALUES-PHYS><V>225</V></SW-VALUES-PHYS></SW-VALUE-CONT></SW-INSTANCE>\n<SW-INSTANCE><SHORT-NAME>Coolant</SHORT-NAME><CATEGORY>VALUE</CATEGORY><SW-VALUE-CONT><UNIT-DISPLAY-NAME>°C</UNIT-DISPLAY-NAME><SW-VALUES-PHYS><V>40</V></SW-VALUES-PHYS></SW-VALUE-CONT></SW-INSTANCE>\n</SW-INSTANCE-TREE></SW-INSTANCE-SPEC></SW-SYSTEM></SW-SYSTEMS></MSRSW>\n",
+    "receipt": "{\n  \"format\": \"solve-et-calibra/readback-receipt/1\",\n  \"run\": \"SL-8\",\n  \"project\": \"Solstice\",\n  \"scope\": \"Pump.2\",\n  \"module\": \"CTRL\",\n  \"xcu\": \"THM_08\",\n  \"tool\": {\n    \"name\": \"LAB\",\n    \"version\": \"2.0.0\",\n    \"configuration\": \"Flow-S19\"\n  },\n  \"readBy\": \"LAB-D\",\n  \"readAt\": \"2026-12-29T11:15:00Z\",\n  \"method\": \"separate-export\",\n  \"planSha256\": \"afc593e624499a3cee09c876559cd7e2e1a6d253e469847451c98187c699394b\",\n  \"handoffSha256\": \"faa93bf53eecebf046e960e0150f45a72b38991875b1d411e5cedbd18f229b26\",\n  \"captureSha256\": \"81fde5b121b5b6e36c5a6e2b93a849823ed3e37ac08919b094414f54b0634ecc\"\n}\n",
+    "capture": "{\n  \"format\": \"solve-et-calibra/readback-values/1\",\n  \"run\": \"SL-8\",\n  \"planSha256\": \"afc593e624499a3cee09c876559cd7e2e1a6d253e469847451c98187c699394b\",\n  \"values\": [\n    {\n      \"key\": \"PumpFlow\",\n      \"target\": \"FLOW\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"indices\": [],\n      \"axes\": [],\n      \"address\": 12288,\n      \"raw\": \"150\",\n      \"physical\": \"225\",\n      \"unit\": \"l/h\"\n    },\n    {\n      \"key\": \"Coolant\",\n      \"target\": \"T_WATER\",\n      \"quality\": \"checked\",\n      \"attributes\": {},\n      \"indices\": [],\n      \"axes\": [],\n      \"address\": 12289,\n      \"raw\": \"320\",\n      \"physical\": \"40\",\n      \"unit\": \"°C\"\n    }\n  ]\n}\n"
+  }
+}

@@ -1,0 +1,124 @@
+.ep-guide .rb-input label {
+  display: block;
+  margin-bottom: 16px;
+}
+.ep-route {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+.ep-route > li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 38px;
+}
+.ep-route > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--light);
+  color: #006458;
+  font-weight: 650;
+  font-size: 13px;
+}
+.ep-route > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 36px;
+  bottom: -9px;
+  border-left: 2px solid #cde3df;
+}
+.ep-route details {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.ep-route summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+  padding: 8px 0;
+  color: #36516b;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  font-weight: 550;
+}
+.ep-route summary::before {
+  content: none;
+}
+.ep-route summary::after {
+  content: '+';
+  font-size: 18px;
+  text-align: center;
+  color: #006458;
+}
+.ep-route details[open] summary::after {
+  content: '−';
+}
+.ep-route summary strong {
+  color: var(--ink);
+}
+.ep-route details code {
+  display: block;
+  margin: 8px 0;
+  color: #435c74;
+  font-size: 12px;
+}
+.ep-route small {
+  white-space: nowrap;
+}
+.ep-route small,
+.ep-delta span {
+  font-size: 12px;
+  color: #51627a;
+}
+.ep-delta {
+  padding: 8px 11px;
+  background: #eef8f7;
+  font-size: 13px;
+  color: #005c53;
+  border-radius: 6px;
+}
+.ep-delta li {
+  display: flex;
+  align-items: center;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+}
+.ep-delta li + li {
+  margin-top: 8px;
+}
+.ep-delta span {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .ep-route summary {
+    grid-template-columns: 1fr auto 16px;
+    gap: 4px 8px;
+  }
+  .ep-route summary strong {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .ep-route summary::after {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .ep-guide .rb-pick button {
+    white-space: normal;
+  }
+  .ep-delta span {
+    margin-left: 0;
+  }
+}

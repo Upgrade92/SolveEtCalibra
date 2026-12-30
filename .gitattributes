@@ -14,6 +14,7 @@
 /examples/e7/*.json text eol=lf
 /examples/e7/cold/* text eol=lf
 /examples/e7/readback/* text eol=lf
+/examples/e7/plans/*/* text eol=lf
 /contracts/e7/*.json text eol=lf
 /contracts/e7/change-trace.ts text eol=lf
 /contracts/e7/change-cases.ts text eol=lf

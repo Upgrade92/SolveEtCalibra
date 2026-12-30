@@ -91,6 +91,12 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, 
 
 Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
 
+## E7.2a · Falsche Zuordnung gleichnamiger Berichte
+
+Zwei gültige Prüfberichte mit demselben Namen können unterschiedliche Fahrzeuge betreffen. Der [projektübergreifende Prüfplan](EVIDENCE_PLAN.md) bindet jede Quelle an Projekt, Inhalt, Version und unmittelbaren Vorgänger. Bei einem Widerspruch unterbleibt die Anzeige der gesamten Kette. Der Export enthält zuordenbare Prüfsummen und ist entsprechend zu behandeln.
+
+Das Ergebnis gilt für den vereinbarten Bestand und den angegebenen Stichtag. Wer die Zuordnung prüft, muss Herkunft und Vollständigkeit des Plans sowie die Gültigkeit der Freigaben separat bestätigen. Spätere Widerrufe und Identitäten werden in diesem Profil nicht abgefragt. Für die feste Widerrufsprobe bleibt [CR-291](CHANGE_TRACE.md) verfügbar.
+
 ## E7.1a · Aussagekraft einer Rücklesung
 
 Ein korrekter Anzeigewert kann am falschen Betriebspunkt stehen. Die [lokale Vorprüfung](TOOL_READBACK.md) verbindet deshalb Rohwerte, Adressen, Achsen und Prozessdaten mit einem vor dem Versuch festgelegten Prüfplan. Ein unvollständiges Belegpaar oder ein abweichender Vergleich stoppt die technische Prüfung. Der Bericht kann keine Änderung oder Freigabe auslösen.

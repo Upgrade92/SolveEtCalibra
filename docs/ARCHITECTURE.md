@@ -366,6 +366,12 @@ Der [Prüfer](../contracts/e7/exchange-roundtrip.ts) berechnet die Prüfsummen �
 
 Die [statische Ansicht](../src/RoundtripGuide.tsx) unter `?contract=e7&roundtrip=1` lädt die Beispiele erst beim Öffnen. Sie stellt das ursprüngliche Kennfeld unabhängig vom gewählten Fehlerfall dar. Die Prüfung erhält dieselben Bytes wie der Download. Bei einem schnellen Wechsel der Auswahl bleiben verspätete Ergebnisse früherer Aufrufe unberücksichtigt. Die [CLI](../scripts/check-roundtrip.mjs) verwendet denselben Vergleich und die begrenzte Dateieingabe. Es gibt keinen Schreibpfad zum Projekt, zum Freigabejournal oder zu einem Herstellerwerkzeug.
 
+## E7.2a · Projektübergreifender Prüfplan
+
+Die [Ansicht](../src/EvidencePlanGuide.tsx) unter `?contract=e7&plan=1` und die [CLI](../scripts/check-evidence-plan.mjs) übergeben Planprüfsumme, Plan und Quellen an denselben [Prüfer](../contracts/e7/evidence-plan.ts). Nur die getrennte [Beispielauswahl](../src/evidence-files.ts) kennt die beiden synthetischen Datensätze. Der Prüfer liest weder Browserprojekte noch Pfade aus den Daten. Er kopiert alle drei Eingaben vor der ersten asynchronen Prüfung. Ein Dateitausch entwertet die Anzeige einschließlich früherer Downloads. Die Sprache gehört ausschließlich zur Ansicht.
+
+Nach dem Abgleich von Kontext, Pflichtbestand und Inhaltsprüfsummen indiziert der Prüfer die tatsächlichen Verweise in beide Richtungen. Er liest beide Parameterabbilder unter einem A2L-Layout, wiederholt E7.1a, prüft Bericht und Fahrzeuge und vergleicht jeden Rückweg mit dem Vorwärtsweg. Nur eine vollständige Kette ergibt einen sichtbaren Pfad. Der [Dateivertrag](EVIDENCE_PLAN.md) trennt den lokalen Detailbefund vom exportierten Bericht mit Prüfsummen, Zählern und festen Fehlercodes.
+
 ## E7.1a · Unabhängige Rücklesung vorbereiten
 
 [Browser](../src/ReadbackGuide.tsx) und [CLI](../scripts/check-readback.mjs) reichen sieben begrenzte Eingaben an den [Prüfer](../contracts/e7/tool-readback.ts). Die Planprüfsumme kommt aus einem separaten Eingang. Der Plan bindet die vollständige A2L, das Parameterabbild und die CDFX. Der Beleg verbindet den Plan mit Lauf, Werkzeug, Übergabe und Erfassung. Die Erfassung nennt selbst den Planhash und den Lauf. Die Prüfung verwendet ausschließlich die übergebenen Bytes. Sie lädt keine Pfade aus den Eingabedateien.

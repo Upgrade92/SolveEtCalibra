@@ -1,0 +1,64 @@
+{
+  "format": "solve-et-calibra/evidence-plan/1",
+  "tenantId": "North",
+  "projectId": "Boreal",
+  "planId": "ColdTorque",
+  "planVersion": 2,
+  "asOf": "2026-12-30",
+  "run": "RB-17",
+  "policy": {
+    "bench": "DYNO-N",
+    "setup": "Snow",
+    "version": 1
+  },
+  "requirements": [
+    {
+      "kind": "order",
+      "id": "WO-17",
+      "version": 2,
+      "sha256": "9d322c313fccabc9b6799df68574fa90dd301180d43e8eb076233356a1ae88b8"
+    },
+    {
+      "kind": "build",
+      "id": "BLD-17",
+      "version": 1,
+      "sha256": "f7bb1ab07ec0f76bf2a9ac3f1e2288ca28e9aad2b341992db6873bd386ae016d"
+    },
+    {
+      "kind": "a2l",
+      "id": "TorqueMap",
+      "version": 3,
+      "sha256": "abb783b04169411f00609e73a575279dd31e2de190480d88e89c953bf36c3dea"
+    },
+    {
+      "kind": "delta",
+      "id": "D-17",
+      "version": 1,
+      "sha256": "8b274910b22fb6be9fd6f88bdf351c5d87e18e743ea5c302de34c90ed5745bcc"
+    },
+    {
+      "kind": "readback",
+      "id": "RB-17",
+      "version": 1,
+      "sha256": "579c13e100bf6640d5a4bc49d3059f3676ccc3faadf0eaad10279fc40d4d7364"
+    },
+    {
+      "kind": "bench",
+      "id": "BENCH-02",
+      "version": 1,
+      "sha256": "b85de258eae64bf0f8953a75aee7ad6a798f85c54d07dfdf6df28149de83947b"
+    },
+    {
+      "kind": "vehicle",
+      "id": "V-17A",
+      "version": 2,
+      "sha256": "ef35b747a5e4c8374984745505e0cf8a7be960a83f3b75fa1b547909fb9a80bd"
+    },
+    {
+      "kind": "vehicle",
+      "id": "V-17B",
+      "version": 2,
+      "sha256": "f2abe045ff75c87626309540207c73fac599561cbdd11b30ea507bb524ca36d6"
+    }
+  ]
+}

@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## E7.2a · Projektübergreifender Prüfplan
+
+[Anleitung](EVIDENCE_PLAN.md) · [Prüfsätze](../examples/e7/plans) · [Modultests](../tests/evidence-plan.test.ts) · [Browsertests](../e2e/evidence-plan.spec.ts) · [Zweiter Leser](../scripts/check-evidence-plan.py)
+
+| Prüfung | Lokaler Befund am 30.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.050 von 1.050 Tests in 54 Dateien bestanden. Die 29 neuen Fälle sind auch in den 481 bestandenen Vertragstests aus 13 Dateien enthalten. |
+| Vorwärts- und Rückwärtssuche | Boreal verknüpft 8 Belege und 11 Zellen mit zwei Fahrzeugen. Solstice verknüpft 7 Belege und 2 Zellen mit einem Fahrzeug. Alle drei Pfade führen in sieben Schritten zurück zum jeweiligen Auftrag. Vertauschte Reihenfolge der Quelldaten ohne Einfluss. |
+| Grenzen der Zuordnung | `BENCH-02` aus dem anderen Projekt stoppt in beiden Tauschrichtungen mit `CONTEXT`. Eine neu erzeugte Projektkennung mit alter Rücklesung stoppt. Nach vollständiger Zuordnung stimmt die Kette. Fehlende, doppelte, zusätzliche und versionsfremde Belege verhindern die Ausgabe sämtlicher Pfade. |
+| Fachliche Gegenproben | Auch mit erneuerten Inhaltsprüfsummen stoppen eine verdeckte zweite Änderung, falsche Einheit, überschrittener Zielwert, Achsentausch, ungültige Berichte und abweichende Fahrzeugkonfigurationen. `CR-291` behält beim Widerruf die historische Entscheidung. Erneute Prüfung nur für B und C. |
+| Zweites Verfahren | Der Python-Leser bestätigt im HEX-Abbild 280 → 300 Nm und im S-Record-Abbild 120 → 150 roh bzw. 144 → 225 l/h. Er prüft Nachbarbytes und sichtbare XML-Werte und rekonstruiert die drei Prüfpfade. Seine Berichte stimmen mit beiden CLI-Ausgaben überein. |
+| `npm run build` | TypeScript, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. |
+| `npm run e2e -- --workers=2` | 182 von 182 Browserfällen bestanden. Drei neue Abläufe prüfen Sprachwechsel und Richtungswechsel, eigene Dateien, Offline-Betrieb bei 320 px, Stopp ohne alte Pfade sowie bytegleiche Downloads und CLI-Vergleich. |
+| Weitere Kontrollen | Zwei JSON-Schemas und vier Eingaben mit Draft 2020-12 geprüft. Alle zwölf Python-Prüfskripte, `npm run check:exchange`, Prettier, interne Verweise, acht Invarianten und die SQLite-Schemaprüfung bestanden. In den geprüften Ansichten keine automatischen axe-Befunde und kein horizontaler Überlauf. Die korrigierte Versionsspalte hat eine eigene Prüfung der Zeilenhöhe. |
+
+**Abnahmegrenze.** Synthetische Originale, lokale Stichtagsprüfung. `fieldAcceptance` bleibt `open`. Für eine fachliche Abnahme fehlen unabhängig bestätigte Sollzuordnungen und der reale Gegenimport beim Betreiber. Die projektabhängige Widerrufsauswertung im portablen Paket folgt in E7.2b.
+
 ## E7.1a · Unabhängigen Gegenimport vorbereiten
 
 [Versuchsanleitung](TOOL_READBACK.md) · [Prüfpaar](../examples/e7/readback) · [Modultests](../tests/tool-readback.test.ts) · [Browsertests](../e2e/tool-readback.spec.ts) · [Python-Gegenprüfung](../scripts/check-readback.py)

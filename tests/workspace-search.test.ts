@@ -101,6 +101,8 @@ describe('UX.02 · workspace search', () => {
     expect(searchExamples('IMP-291')).toEqual(['Geführte Änderung'])
     expect(searchExamples('Pilotarchiv')).toEqual(searchExamples('Pilot archive'))
     expect(searchExamples('Pilot archive')).toContain('Pilotarchiv')
+    for (const q of ['Boreal', 'Solstice', 'Prüfplan', 'evidence plan'])
+      expect(searchExamples(q)).toContain('Nachweiskette prüfen')
     for (const q of ['Rücklesung', 'readback', 'INCA', 'CANape'])
       expect(searchExamples(q)).toContain('Gegenimport prüfen')
     expect(await session({ op: 'open' })).toMatchObject({ v, tip: tip(p) })

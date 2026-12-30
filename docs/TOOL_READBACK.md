@@ -38,6 +38,8 @@ Bei den Gegenproben erstellt die Vorführung für die gezielt veränderten Beisp
 | 6 · Beleg der Rücklesung | [receipt.json](../examples/e7/readback/receipt.json) | [Schema](../contracts/e7/readback-receipt.schema.json) mit Lauf, Werkzeug, Zeit, getrennter Bearbeiterkennung und SHA-256 von Plan, Übergabe und Erfassung |
 | 7 · Beobachtete Werte | [capture.json](../examples/e7/readback/capture.json) | [Schema](../contracts/e7/readback-capture.schema.json) mit Lauf, Planprüfsumme und eigenständig erfassten Zellen. Die Liste darf anders sortiert sein. |
 
+**Verwendung in der Nachweiskette.** [E7.2a](EVIDENCE_PLAN.md) prüft `RB-17` zusammen mit Auftrag, Build, A2L, Änderung, Prüfbericht und Fahrzeugständen. Der spätere Nachweisplan verweist auf den zuvor gesicherten Rückleseplan. Die eigenständige Gegenprüfung vor der Stichtagsprüfung bleibt erforderlich.
+
 ## Vertrag und Grenzen von `E7.1a/1`
 
 - Pro Datei gelten 256 KiB. Der vorbereitende Vergleich umfasst ein vollständiges Modul mit 1 bis 512 gespeicherten Zellen aus einer eigenständigen A2L. Für Includes ist die [separate Diagnose](A2L_COMPATIBILITY.md) verfügbar. Vollständige Firmwareabbilder bleiben außerhalb dieses Profils.

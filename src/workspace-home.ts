@@ -17,6 +17,7 @@ export const destinations = {
   'ALM-Ereignisse prüfen': './?contract=e7',
   'Kalibrierdaten im Rundlauf': './?contract=e7&roundtrip=1',
   'Gegenimport prüfen': './?contract=e7&readback=1',
+  'Nachweiskette prüfen': './?contract=e7&plan=1',
   Nachweisindex: './?contract=e7&evidence=1',
   'Geführte Änderung': './?guide=CR-291',
   'Ein Auftrag, zwei Fahrzeugstände': './?contract=e7&trace=1',
@@ -30,6 +31,7 @@ export type Destination = keyof typeof destinations
 export const pilotLinks: Destination[] = [
   'Geführte Änderung',
   'Ein Auftrag, zwei Fahrzeugstände',
+  'Nachweiskette prüfen',
   'Nachweisindex',
   'Pilotversuch',
   'Qualifizierungsvorlagen',
