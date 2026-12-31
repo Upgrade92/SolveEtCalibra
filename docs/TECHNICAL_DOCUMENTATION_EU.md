@@ -95,6 +95,8 @@ Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbr
 
 Die [Leseprüfung](PARTIAL_IMAGE.md) verarbeitet die ausgewählten Dateien im lokalen Worker. Der Bericht enthält Kennungen, Adressen, Kalibrierwerte und Angaben zur Belegung fremder Bereiche. Auch ohne den Programmcode können diese Informationen vertraulich sein. Originale, Segmentkarte und Bericht verbleiben im vereinbarten Arbeitsbereich.
 
+Für BIN erfasst die Karte alle gelieferten Dateibereiche mit Prüfsummen. Auch kurze Blöcke und ihre Prüfsummen können Inhalte erkennbar machen. Der exportierte Bericht enthält die Dateipositionen und die Prüfsumme der Karte. Die einzelnen Blockprüfsummen verbleiben in der Karte. Die Prüfung umfasst nur die zugeordneten Bytes und macht keine Aussage zu unbelegten Adressen.
+
 Die zuständige Stelle bestätigt vorab Zielkennung, Basis und Kartenprüfsumme. Eine passende Kennung kann in unterschiedlichen Dateien vorkommen. Für Aussagen über den vollständigen Firmwarestand sind zusätzliche, unabhängige Herkunfts- und Integritätsnachweise erforderlich.
 
 ## E7.2c · Grenzen der Gegenprüfung

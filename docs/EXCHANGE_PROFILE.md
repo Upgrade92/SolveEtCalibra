@@ -69,7 +69,7 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) bezieht sich auf ein ausgew�
 
 ## A2L.07 · Vollabbild im Lesemodus
 
-[Die Vollabbildprüfung](PARTIAL_IMAGE.md) benötigt eine separat bestätigte Basisadresse, Zielkennung und Kartenprüfsumme. Sie vergleicht das Modul mit der Karte und liest alle vereinbarten Zellen aus genau einem HEX- oder S-Record-Abbild. Der Bericht weist auch belegte Fremdbereiche und Lücken je Segment aus. Er enthält keine Originalbytes dieser Bereiche. Die Funktion erteilt kein Import- oder Patch-Ticket. Die beiden älteren `bench`-Patchbeispiele besitzen keine passende Zielkennung und Segmentkarte.
+[Die Vollabbildprüfung](PARTIAL_IMAGE.md) benötigt eine separat bestätigte Basisadresse, Zielkennung und Kartenprüfsumme. Sie vergleicht das Modul mit der Karte und liest alle vereinbarten Zellen aus genau einem HEX-, S-Record- oder BIN-Abbild. HEX und S-Record verlangen das Profil `A2L.07/1`. BIN verlangt `A2L.07b/1` mit bestätigten Dateibereichen, absoluten Zieladressen und einer Prüfsumme je Block. Der Bericht weist auch belegte Fremdbereiche und Lücken je Segment aus. Er enthält keine Originalbytes dieser Bereiche. Die Funktion erteilt kein Import- oder Patch-Ticket. Die beiden älteren `bench`-Patchbeispiele besitzen keine passende Zielkennung und Segmentkarte.
 
 ## CDFX · Profil 1
 

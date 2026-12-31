@@ -407,6 +407,12 @@ Die [Testfälle](../tests/a2l-formula.test.ts) fixieren vorab Rohcodes, Einheite
 
 [Python und GNU objcopy](../scripts/check-exchange.mjs) prüfen die Belegung nach Wechsel der Satzfamilie. Die Referenz liest Rohwerte separat aus festen Adressen. Der [Lastversuch](../scripts/measure-partial-image.mjs) prüft 31 MiB zusätzliche Firmwaredaten und eine um genau ein Byte übergroße Segmentkarte. [Playwright](../e2e/partial-image.spec.ts) vergleicht Downloads und Entwürfe im Offline-Profil, die lokale Dateiauswahl, korrigierte Eingaben, die Fehleranzeige in DE/EN und die Ansicht bei 320 px.
 
+### A2L.07b · Explizite Zuordnung von BIN-Dateien
+
+[Die BIN-Tests](../tests/partial-binary.test.ts) vergleichen alle Zellen und alle Bereiche mit beiden Satzformaten. Die aus sieben Blöcken bestehende Datei wird an jeder inneren Position gekürzt und jedes Byte einmal einzeln geändert. Weitere Gegenproben betreffen vertauschte gültige Werte, unverändert bestätigte und neu bestätigte fehlerhafte Zuordnungen, doppelte Schlüssel, Lücken in der Datei, Überlappungen, Überlauf, letzte 32-Bit-Adresse und fehlende Identität. Eine mit `00` und `FF` belegte Fläche bleibt von der benachbarten Lücke getrennt.
+
+Der [Python-Leser](../scripts/read-exchange.py) verwendet fünf vorab festgelegte Abschnitte ohne Zugriff auf die Karte. Alle 48 Adressen samt Bytewert müssen mit HEX und S19 übereinstimmen. Der Lastversuch mit `--bin` erreicht das Kartenlimit und prüft den Abbruch ein Byte darüber. Die Browserfälle prüfen die Zuordnung eines über zwei Blöcke verteilten Worts, Tastatur und schmale Ansicht, Download, Entwurf und das Entfernen alter Ergebnisse nach Dateifehlern.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

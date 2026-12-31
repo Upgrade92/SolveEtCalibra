@@ -15,13 +15,14 @@ import { check, recordDecoder, type Format } from './image'
 const MiB = 1024 * 1024
 const addr = z.int().min(0).max(0xffffffff)
 const name = z.string().refine(safe)
-const imageMap = z.strictObject({
+const hash = z.string().regex(/^[a-f0-9]{64}$/)
+const recordMap = z.strictObject({
   profile: z.literal('A2L.07/1'),
   module: name,
   target: z.string().regex(/^[A-Za-z0-9._-]{1,64}$/),
   epkAddress: addr,
   base: addr,
-  a2lSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  a2lSha256: hash,
   segments: z
     .array(
       z.strictObject({
@@ -38,6 +39,14 @@ const imageMap = z.strictObject({
     .min(1)
     .max(4096),
 })
+const binaryMap = recordMap.extend({
+  profile: z.literal('A2L.07b/1'),
+  ranges: z
+    .array(z.strictObject({ offset: addr, start: addr, length: z.int().positive(), sha256: hash }))
+    .min(1)
+    .max(1024),
+})
+const imageMap = z.discriminatedUnion('profile', [recordMap, binaryMap])
 export type ImageMap = z.infer<typeof imageMap>
 export type ImageInput = {
   a2l: File
@@ -141,6 +150,26 @@ async function streamRecords(
   reader.finish()
 }
 
+// A BIN has no embedded addresses. Validate the entire routing before any
+// image read. File bytes have exactly one destination, in ascending order.
+function binaryRanges(plan: z.infer<typeof binaryMap>, size: number) {
+  let end = 0,
+    offset = 0,
+    segment = 0
+  check(plan.ranges[0]!.start === plan.base, 'IMAGE_BASE')
+  for (const r of plan.ranges) {
+    check(r.length <= MiB, 'IMAGE_BUDGET')
+    check(r.offset === offset && r.start >= end, 'IMAGE_BIN_MAP')
+    offset += r.length
+    end = r.start + r.length
+    let s = plan.segments[segment]
+    while (s && r.start >= s.start + s.length) s = plan.segments[++segment]
+    check(s && r.start >= s.start && end <= s.start + s.length, 'IMAGE_BIN_MAP')
+  }
+  check(offset === size, 'IMAGE_BIN_SIZE')
+  return plan.ranges
+}
+
 // One classification byte per mapped address. Address gaps between segments
 // require no allocation. Firmware values never enter the calibration map.
 function coverage(plan: ImageMap, marker: Uint8Array) {
@@ -158,7 +187,7 @@ function coverage(plan: ImageMap, marker: Uint8Array) {
     const s = segments[lo - 1]
     return s && at < s.start + s.length ? s : undefined
   }
-  function accept(start: number, data: number[]) {
+  function accept(start: number, data: number[] | Uint8Array) {
     let s = locate(start)
     for (let i = 0; i < data.length; i++) {
       const at = start + i
@@ -219,14 +248,28 @@ export async function partialImage(input: ImageInput) {
       map instanceof File &&
       /\.a2l$/i.test(a2l.name) &&
       /\.json$/i.test(map.name) &&
-      /\.(hex|s19|s28|s37|mot|srec)$/i.test(image.name),
+      /\.(hex|s19|s28|s37|mot|srec|bin)$/i.test(image.name),
     'IMAGE_FILES',
   )
-  check(image.size > 0 && image.size <= 96 * MiB, 'IMAGE_BUDGET')
-  const format: Format = /\.hex$/i.test(image.name) ? 'hex' : 's19'
+  const isBinary = /\.bin$/i.test(image.name)
+  check(image.size > 0 && image.size <= (isBinary ? 32 : 96) * MiB, 'IMAGE_BUDGET')
   const { plan, marker, mapSha256, text } = await approved(input)
+  check(isBinary === (plan.profile === 'A2L.07b/1'), 'IMAGE_FILES')
+  const blocks = plan.profile === 'A2L.07b/1' ? binaryRanges(plan, image.size) : undefined
   const scope = coverage(plan, marker)
-  await streamRecords(image, format, scope.accept)
+  let format: Format | 'bin'
+  if (blocks) {
+    format = 'bin'
+    for (const r of blocks) {
+      const data = new Uint8Array(await image.slice(r.offset, r.offset + r.length).arrayBuffer())
+      check(data.byteLength === r.length, 'IMAGE_BIN_SIZE')
+      check((await sha(data)) === r.sha256, 'IMAGE_BIN_DIGEST')
+      scope.accept(r.start, data)
+    }
+  } else {
+    format = /\.hex$/i.test(image.name) ? 'hex' : 's19'
+    await streamRecords(image, format, scope.accept)
+  }
   scope.verify()
   const s = parseFullImageA2L(text, { bytes: scope.bytes })
   check(
@@ -285,6 +328,9 @@ export async function partialImage(input: ImageInput) {
     base,
     mapSha256,
     a2lSha256,
+    ...(blocks && {
+      fileRanges: blocks.map(({ offset, start, length }) => ({ offset, start, length })),
+    }),
     segments: scope.report(),
     cells,
   }

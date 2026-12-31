@@ -1,9 +1,17 @@
 export const exchangeMessages = {
   'Vollabbild prüfen': 'Inspect full image',
-  'HEX oder S19 lokal lesen. Nur die vereinbarten Werte und Adressbereiche erscheinen im Bericht. Das Projekt bleibt unverändert.':
-    'Read HEX or S19 locally. The report shows only the agreed values and address ranges. The project stays unchanged.',
+  'HEX, S19 oder BIN lokal lesen. Der Bericht zeigt die vereinbarten Werte und Adressbereiche. Das Projekt bleibt unverändert.':
+    'Read HEX, S19 or BIN locally. The report shows the agreed values and address ranges. The project stays unchanged.',
   'Beispiel HEX': 'HEX example',
   'Beispiel S19': 'S19 example',
+  'Beispiel BIN': 'BIN example',
+  'Dateibereiche und Zieladressen': 'File ranges and target addresses',
+  'Die Dateiposition zählt ab 0. Die Prüfsumme jedes Bereichs stimmt mit der Karte überein.':
+    'File offsets start at 0. The digest of each range matches the map.',
+  'HEX und S19 verwenden A2L.07/1. Für BIN ist eine Karte A2L.07b/1 mit Dateipositionen, Zieladressen und Prüfsummen erforderlich.':
+    'HEX and S19 use A2L.07/1. BIN requires an A2L.07b/1 map with file offsets, target addresses and digests.',
+  Dateiposition: 'File offset',
+  Zieladresse: 'Target address',
   'Die Zielkennung, die Basisadresse und die Prüfsumme müssen aus einer getrennt bestätigten Vorgabe stammen.':
     'Use the target identifier, base address and digest from a separately confirmed specification.',
   'A2L, Segmentkarte (JSON) und Vollabbild': 'A2L, segment map (JSON) and full image',
@@ -23,8 +31,14 @@ export const exchangeMessages = {
   'Gemeinsame Speicherwörter zählen einmal. Die Bereiche enthalten keine Firmwareinhalte.':
     'Shared words count once. Address ranges omit firmware contents.',
   'Zielkennung und Segmentkarte bestätigt': 'Target and segment map confirmed',
-  'Nur eine A2L, eine JSON-Segmentkarte und ein HEX- oder S19-Abbild zusammen auswählen.':
-    'Select exactly one A2L, one JSON segment map and one HEX or S19 image together.',
+  'Eine A2L, die passende JSON-Segmentkarte und genau ein Abbild (HEX, S19 oder BIN) auswählen.':
+    'Select one A2L, its matching JSON segment map and one image (HEX, S19 or BIN).',
+  'Die BIN-Zuordnung ist ungültig. Reihenfolge, Überlappungen, Dateipositionen und Segmentgrenzen prüfen.':
+    'Invalid BIN mapping. Check the order, overlaps, file offsets and segment boundaries.',
+  'Die Länge der BIN-Datei weicht von der Karte ab. Vollständigkeit und Dateiversion prüfen.':
+    'The BIN file length differs from the map. Check the file version and completeness.',
+  'Die Prüfsumme eines BIN-Bereichs weicht ab. Datei und Reihenfolge der Datenblöcke prüfen.':
+    'A BIN range digest differs from the map. Check the file and block order.',
   'Die Segmentkarte stimmt nicht mit der getrennt bestätigten Prüfsumme überein.':
     'The segment map does not match the independently confirmed digest.',
   'Die Segmentkarte ist ungültig. Profil, Längen, Reihenfolge und Übereinstimmung mit der A2L prüfen.':

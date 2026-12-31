@@ -324,6 +324,8 @@ Die [Ansicht](../src/PartialImagePanel.tsx) übergibt drei lokale Dateien und dr
 
 Der [Satzleser](../src/image.ts) ist für beide Pfade identisch. Beim normalen Import sammelt `decode` alle Bytes mit den bisherigen Grenzen. Bei der [Vollabbildprüfung](../src/partial-image.ts) hält der Worker nur Zeilenblöcke, ein Belegungskennzeichen je kartierter Adresse und eine begrenzte Menge Daten aus Kalibriersegmenten. Er vergleicht die Zielkennung im Firmwaresegment während des Lesens. Die Lücken zwischen Segmenten kosten keinen Adressspeicher.
 
+Für BIN verlangt derselbe Worker die eigene Karte `A2L.07b/1`. Vor dem ersten Dateizugriff auf das Abbild prüft er alle Dateigrenzen und Zielintervalle in einem Durchlauf über die geordneten Bereiche und Segmente. Er liest je Block bis 1 MiB, vergleicht SHA-256 und verarbeitet genau die geprüften Bytes über dieselbe Belegungsfunktion wie für HEX und S19. Die Antwort ergänzt Dateipositionen, Längen und Zieladressen. Der Dialog berechnet daraus die Lage jeder angezeigten Zelle. Der Satzleser und die Schreibpfade bleiben auf ihre bisherigen Formate begrenzt.
+
 Nach dem Abgleich von A2L, Karte, Kennung und sämtlichen Zelladressen erhält `readImage` eine lokale Auswahl der vollständigen Speicherwörter und erforderlichen Layoutfelder. Erst nach gültigen Achsen und Grenzwerten gehen Werte, Quellprüfsummen und Bereichsbilanz an den Dialog. Fremde Byteinhalte, Reserven, Header und Einsprungadresse gelangen weder in die Antwort noch ins Journal. [Profil und Grenzen](PARTIAL_IMAGE.md).
 
 ## E5 · Lokale Serien und Prüfstandsberichte

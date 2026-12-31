@@ -1,0 +1,124 @@
+{
+  "profile": "A2L.07b/1",
+  "module": "ECM_01",
+  "target": "ORION-W2",
+  "epkAddress": 65288,
+  "base": 65280,
+  "a2lSha256": "3a83f48f9ab93c55bebc475058e99ccfa047042593aff27d6f4434a56fd74f55",
+  "segments": [
+    {
+      "name": "Boot",
+      "role": "firmware",
+      "start": 65280,
+      "length": 64
+    },
+    {
+      "name": "Cal",
+      "role": "calibration",
+      "start": 65520,
+      "length": 48
+    }
+  ],
+  "cells": [
+    {
+      "key": "IdleSpeed",
+      "addr": 65522
+    },
+    {
+      "key": "Torque[0]",
+      "addr": 65536
+    },
+    {
+      "key": "Torque[1]",
+      "addr": 65538
+    },
+    {
+      "key": "Torque[2]",
+      "addr": 65540
+    },
+    {
+      "key": "Torque[3]",
+      "addr": 65542
+    },
+    {
+      "key": "Torque[4]",
+      "addr": 65544
+    },
+    {
+      "key": "Torque[5]",
+      "addr": 65546
+    },
+    {
+      "key": "Torque.X[0]",
+      "addr": 65528
+    },
+    {
+      "key": "Torque.X[1]",
+      "addr": 65530
+    },
+    {
+      "key": "Torque.X[2]",
+      "addr": 65532
+    },
+    {
+      "key": "Torque.Y[0]",
+      "addr": 65534
+    },
+    {
+      "key": "Torque.Y[1]",
+      "addr": 65535
+    },
+    {
+      "key": "FanDuty",
+      "addr": 65552
+    },
+    {
+      "key": "HeatLevel",
+      "addr": 65552
+    }
+  ],
+  "ranges": [
+    {
+      "offset": 0,
+      "start": 65280,
+      "length": 4,
+      "sha256": "5f78c33274e43fa9de5659265c1d917e25c03722dcb0b8d27db8d5feaa813953"
+    },
+    {
+      "offset": 4,
+      "start": 65288,
+      "length": 9,
+      "sha256": "8a66a7ada6114c5b585204e8f603e75317438e62b661e606622e960e166ea678"
+    },
+    {
+      "offset": 13,
+      "start": 65341,
+      "length": 3,
+      "sha256": "8a2f5e62f7e30aab1f9800ecf82c204243f58dc4056abd30b9841d9586453de8"
+    },
+    {
+      "offset": 16,
+      "start": 65520,
+      "length": 5,
+      "sha256": "592386b43c914ebed277b843d0df9ddfb8b51ab9a8c6dea3fb317b1e4d6990de"
+    },
+    {
+      "offset": 21,
+      "start": 65528,
+      "length": 8,
+      "sha256": "c4ee6eff80b02125af1e67b60ccad5be7723a4bbffc2ad8c0c201582a8a5e625"
+    },
+    {
+      "offset": 29,
+      "start": 65536,
+      "length": 9,
+      "sha256": "86d928dbc6c50e12c9e8ee6995f7835ec2ba29bf659be6e239d1df3234ec268e"
+    },
+    {
+      "offset": 38,
+      "start": 65545,
+      "length": 10,
+      "sha256": "8ee53f8cb08b3a93a229a2c99b98af3372e5a018703ce15a10c5f2523bb3f213"
+    }
+  ]
+}

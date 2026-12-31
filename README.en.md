@@ -226,6 +226,8 @@ Under **Review**, the **Type Approval Authority** can require a test bench repor
 
 In [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) choose **Import → Inspect full image → HEX example**. Search for `Torque[4]` to find 300 Nm at `0x00010008`, split across two records. The **S19 example** reproduces all 14 cells. The calibration segment contains 24 parameter bytes, 8 other bytes and 16 unoccupied addresses.
 
+In the **BIN example**, expand **File ranges and target addresses**. File offsets 37 and 38 belong to different blocks and together yield the same 300 Nm. The [BIN map](examples/partial-image/orion.bin.map.json) binds all seven ranges to their addresses and SHA-256 digests. Truncation or swapped blocks stop the check.
+
 For **Check local files**, supply a single-module A2L, a segment map and an image. Confirm the target identifier, base address and map digest separately. This read-only check leaves the project and any draft unchanged. [Sample files](examples/partial-image) · [Instructions and limits](docs/PARTIAL_IMAGE.md#english-quick-start)
 
 ## Check an A2L before importing it

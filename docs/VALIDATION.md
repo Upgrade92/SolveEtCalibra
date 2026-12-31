@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 31.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.07b · BIN-Dateien mit bestätigter Adresszuordnung
+
+[Anleitung](PARTIAL_IMAGE.md#bin-mit-expliziter-zuordnung) · [BIN-Karte](../examples/partial-image/orion.bin.map.json) · [Modultests](../tests/partial-binary.test.ts) · [Browserabläufe](../e2e/partial-image.spec.ts) · [Lasttest](../scripts/measure-partial-image.mjs)
+
+| Prüfung | Lokaler Befund am 31.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.175 von 1.175 Tests in 58 Dateien bestanden. Die ersten 31 BIN-Fälle scheiterten vor der Umsetzung. Mit drei weiteren Grenzfällen bestehen alle 34. Der separate Vertragslauf bestand mit 544 von 544 Tests. |
+| `npm run check:exchange` | Der [Python-Leser](../scripts/read-exchange.py) ordnet die 48 BIN-Bytes ohne die Segmentkarte anhand von fünf festen Abschnitten zu. Die sieben Bereiche des BIN-Berichts ergeben dieselben Adressen und Bytes. Python und GNU objcopy prüfen die Satzformate. HEX, S19 und BIN stimmen bei allen 14 Zellen, Rohwerten, Einheiten und Bereichen überein. |
+| Gegenproben | Jedes der 48 Bytes einzeln geändert, alle 47 inneren Schnittpositionen, leere Datei, Zusatzbyte und vertauschte gültige Drehmomentwerte geprüft. Fehlende oder mehrdeutige Zuordnung, falsche Basis, Segmentübertritt, überlappende Bereiche und Überschreitung der 32-Bit-Grenze stoppen. Belegte Null- und FF-Bytes bleiben von Lücken getrennt. |
+| `node --max-old-space-size=128 scripts/measure-partial-image.mjs --bin` | 33.554.368 Byte, 39 Blöcke und 32 MiB kartierter Umfang. Ein Lauf dauerte 1.221 ms bei 172.904 KiB maximalem RSS des gesamten Node-Prozesses. Der kompakte JSON-Bericht umfasste 4.314 Byte. Der HEX-Vergleich mit 68.067.300 Byte dauerte 2.894 ms. Beide Läufe wiesen ein zusätzliches kartiertes Byte ab. |
+| Offline-Laststichprobe | Eine lokal ausgewählte BIN-Datei mit 33.554.368 Byte ergab in Chromium nach 881 ms 14 Zellen und fünf Seiten mit 39 Dateibereichen. Der Entwurf 832 blieb nach dem Schließen des Dialogs erhalten. Projekt-JSON vor und nach der Diagnose und nach Offline-Neustart bytegleich (17.508 Byte). Die Zeiten sind Einzelmessungen. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket und CycloneDX mit 136 Komponenten bestanden. Der Hinweis auf das Hauptpaket über 500 kB bleibt. Lernfolge 02 neu aufgezeichnet und alle zwölf Schritte gesichtet. `npm run check:learning` und `npm run record:demos -- --check` bestanden. |
+| `npm run e2e -- --workers=2` | 195 von 195 Chromium-Fällen bestanden. Drei neue Abläufe prüfen die Dateipositionen 37 und 38 für 300 Nm an `0x00010008`, die lokale Dateiauswahl, EN/DE, Entwurf, JSON, Abbruch ohne Altbefund und Tastaturbedienung bei 320 px. Keine Treffer in den geprüften axe-Regeln im geöffneten Dialog. |
+| Ergänzende Prüfungen | 13 Python-Prüfskripte, Prettier, SQLite-DDL, INV-01 bis INV-08, lokale Dokumentverweise und Aufgabenliste abgeglichen. |
+
+**Abnahmegrenze.** Synthetisches Profil `A2L.07b/1`. Das Verfahren bestätigt die Übereinstimmung mit der vorgegebenen Karte. Die Herkunft der Eingaben und eine unabhängige Rücklesung an freigegebenen Originalen im Zielwerkzeug sind offen. Keine Schreib- oder Fahrzeugfreigabe.
+
 ## A2L.07 · Vollständige Abbilder schreibgeschützt prüfen
 
 [Anleitung](PARTIAL_IMAGE.md) · [Orion-Dateisatz](../examples/partial-image) · [Modultests](../tests/partial-image.test.ts) · [Browserabläufe](../e2e/partial-image.spec.ts) · [Lasttest](../scripts/measure-partial-image.mjs)

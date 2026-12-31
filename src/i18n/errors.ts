@@ -2,7 +2,13 @@ import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
   IMAGE_FILES:
-    'Nur eine A2L, eine JSON-Segmentkarte und ein HEX- oder S19-Abbild zusammen auswählen.',
+    'Eine A2L, die passende JSON-Segmentkarte und genau ein Abbild (HEX, S19 oder BIN) auswählen.',
+  IMAGE_BIN_MAP:
+    'Die BIN-Zuordnung ist ungültig. Reihenfolge, Überlappungen, Dateipositionen und Segmentgrenzen prüfen.',
+  IMAGE_BIN_SIZE:
+    'Die Länge der BIN-Datei weicht von der Karte ab. Vollständigkeit und Dateiversion prüfen.',
+  IMAGE_BIN_DIGEST:
+    'Die Prüfsumme eines BIN-Bereichs weicht ab. Datei und Reihenfolge der Datenblöcke prüfen.',
   IMAGE_PIN: 'Die Segmentkarte stimmt nicht mit der getrennt bestätigten Prüfsumme überein.',
   IMAGE_MAP:
     'Die Segmentkarte ist ungültig. Profil, Längen, Reihenfolge und Übereinstimmung mit der A2L prüfen.',

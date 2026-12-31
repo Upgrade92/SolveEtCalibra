@@ -384,17 +384,21 @@ print(json.dumps(dict(PumpFlow=flow,Coolant=coolant),default=float))
   ].map(([key, at, raw, factor]) => [key, at, raw, raw * factor])
   deepStrictEqual(Object.keys(original).length, 48)
   deepStrictEqual(slice(0xff08, 9).toString('latin1'), 'ORION-W2\0')
-  for (const fmt of ['hex', 's19']) {
-    deepStrictEqual(read(fmt, full(fmt)), original)
-    verify(fmt, full(fmt), original)
+  let reference
+  for (const fmt of ['hex', 's19', 'bin']) {
+    const binary = fmt === 'bin'
+    deepStrictEqual(read(binary ? 'orion-bin' : fmt, full(fmt)), original)
+    if (!binary) verify(fmt, full(fmt), original)
     const result = await partialImage({
       a2l: new File([full('a2l')], 'orion.a2l'),
       image: new File([full(fmt)], 'orion.' + fmt),
-      map: new File([full('map.json')], 'orion.map.json'),
+      map: new File([full(binary ? 'bin.map.json' : 'map.json')], 'orion.map.json'),
       confirmation: {
         target: 'ORION-W2',
         base: '0xFF00',
-        mapSha256: 'a710e633378794bb79b4f590b6cb298348dfc364250038afe69b24368920be77',
+        mapSha256: binary
+          ? '485c5e13ab3ab0b9d87cc0515210526f31eb2aa2246b18507c3dcd5892d55db4'
+          : 'a710e633378794bb79b4f590b6cb298348dfc364250038afe69b24368920be77',
       },
     })
     deepStrictEqual(
@@ -408,8 +412,21 @@ print(json.dumps(dict(PumpFlow=flow,Coolant=coolant),default=float))
         [0xfff0, 48, 24, 8, 16],
       ],
     )
+    reference ??= result
+    deepStrictEqual(result.segments, reference.segments)
+    deepStrictEqual(result.cells, reference.cells)
+    if (binary) {
+      const assigned = {}
+      const file = full('bin')
+      for (const { offset, start, length } of result.fileRanges)
+        Object.assign(assigned, span(start, Array.from(file.subarray(offset, offset + length))))
+      deepStrictEqual(assigned, original)
+    }
     console.log(
-      'A2L.07 ' + fmt + ' · 48 bytes, 14 cells, shared word, EPK and both segment balances match',
+      result.profile +
+        ' ' +
+        fmt +
+        ' · 48 bytes, 14 cells, shared word, EPK and both segment balances match',
     )
   }
 } finally {

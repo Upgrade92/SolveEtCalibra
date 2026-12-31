@@ -94,6 +94,12 @@ Die Schlüssel und Anfangsadressen der Karte bilden exakt die aufgelösten Zelle
 
 Jeder Fehler stoppt die gesamte Ausgabe. Für Erfolg und Fehler bleiben Projekt, Revisionen und Journal identisch. Die Operation erzeugt keine Übernahmeberechtigung.
 
+### A2L.07b · Explizite BIN-Abbildung
+
+Für eine Datei der Länge N definiert die vorab bestätigte Karte 1 bis 1.024 Blöcke mit Dateiposition oᵢ, Zieladresse tᵢ, Länge lᵢ und SHA-256 hᵢ. Es gilt o₀ = 0, t₀ = bestätigte Basis, 1 ≤ lᵢ ≤ 2²⁰, oᵢ₊₁ = oᵢ + lᵢ, tᵢ₊₁ ≥ tᵢ + lᵢ. Das letzte Dateiende ist genau N ≤ 2²⁵. Jedes Zielintervall [tᵢ, tᵢ + lᵢ) liegt vollständig in einem Sⱼ.
+
+Für 0 ≤ k < lᵢ gilt f(oᵢ + k) = tᵢ + k. f ist total und streng monoton auf [0, N). D ist das Bild von f und unabhängig von den Bytewerten. Vor der Verarbeitung muss SHA-256 über die gelesenen lᵢ Bytes gleich hᵢ sein. Bei jeder Abweichung entfällt der gesamte Befund. Es gelten alle Belegungs- und Identitätsbedingungen aus A2L.07.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Bei kompakter Ablage hat der Speicherindex j die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

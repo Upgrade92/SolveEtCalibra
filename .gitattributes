@@ -25,3 +25,4 @@
 /examples/e7/review/*/* text eol=lf
 /scripts/read-independent.py text eol=lf
 /examples/partial-image/* text eol=lf
+/examples/partial-image/*.bin binary

@@ -69,7 +69,19 @@ def image(source, intel):
     return result
 
 
+def orion_binary(data):
+    """Fixed oracle for the 48-byte fixture. Do not consume the product map."""
+    assert len(data) == 48
+    result = {}
+    # Continuous spans, deliberately independent of the file's block boundaries.
+    for offset, start, length in [(0, 0xff00, 4), (4, 0xff08, 9), (13, 0xff3d, 3),
+                                  (16, 0xfff0, 5), (21, 0xfff8, 27)]:
+        for i in range(length):
+            result[start + i] = data[offset + i]
+    return result
+
+
 if __name__ == "__main__":
     readers = {"cdfx": cdfx, "hex": lambda data: image(data, True),
-               "s19": lambda data: image(data, False)}
+               "s19": lambda data: image(data, False), "orion-bin": orion_binary}
     print(json.dumps(readers[sys.argv[1]](sys.stdin.buffer.read())))

@@ -1,4 +1,4 @@
-// Synthetic stress case. Keep the 31 MiB code region in a file, not a JS string.
+// Synthetic stress cases. Generate large regions in a file, one block at a time.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
@@ -23,11 +23,14 @@ const {
 const read = (ext) =>
   readFileSync(new URL('../examples/partial-image/orion.' + ext, import.meta.url), 'utf8')
 const dir = mkdtempSync(join(tmpdir(), 'sec-image-'))
-const path = join(dir, 'large.hex')
-const length = 31 * 1024 * 1024
+const binary = process.argv.includes('--bin')
+const name = binary ? 'large.bin' : 'large.hex'
+const path = join(dir, name)
+const MiB = 1024 * 1024
+const length = binary ? 32 * MiB - 64 - 48 : 31 * MiB
 const digits = (n, width = 2) => n.toString(16).padStart(width, '0')
 
-try {
+function writeHex() {
   const source = read('hex')
   const split = source.indexOf(':04000005')
   assert(split > 0)
@@ -49,10 +52,30 @@ try {
     appendFileSync(path, upper + records)
   }
   appendFileSync(path, source.slice(split))
-  const image = new File([await openAsBlob(path)], 'large.hex')
-  const plan = JSON.parse(read('map.json'))
+}
+
+function writeBin(plan, extra) {
+  const source = readFileSync(new URL('../examples/partial-image/orion.bin', import.meta.url))
+  writeFileSync(path, source)
+  for (let i = 0; i < extra.length; i += MiB) {
+    const block = Buffer.alloc(Math.min(MiB, extra.length - i), i / MiB)
+    appendFileSync(path, block)
+    plan.ranges.push({
+      offset: source.length + i,
+      start: extra.start + i,
+      length: block.length,
+      sha256: createHash('sha256').update(block).digest('hex'),
+    })
+  }
+}
+
+try {
+  const plan = JSON.parse(read(binary ? 'bin.map.json' : 'map.json'))
   const extra = { role: 'firmware', name: 'Code', start: 0x20000, length }
   plan.segments.push(extra)
+  if (binary) writeBin(plan, extra)
+  else writeHex()
+  const image = new File([await openAsBlob(path)], name)
   function input() {
     const data = JSON.stringify(plan)
     return {
@@ -69,6 +92,7 @@ try {
   const start = performance.now()
   const report = await partialImage(input())
   const elapsedMs = Math.round(performance.now() - start)
+  if (binary) assert.equal(report.fileRanges.length, 39)
   assert.equal(report.cells.length, 14)
   assert.equal(report.cells.find((c) => c.key === 'Torque[4]').value, 300)
   assert.deepEqual(report.segments[2], {
@@ -85,6 +109,7 @@ try {
   await assert.rejects(partialImage(input()), /IMAGE_BUDGET/)
   console.log(
     JSON.stringify({
+      format: report.format,
       inputBytes: image.size,
       codeBytes: length,
       reportBytes,

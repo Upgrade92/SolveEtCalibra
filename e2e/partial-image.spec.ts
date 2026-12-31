@@ -126,6 +126,10 @@ test('A2L.07 · named ranges and accessible results at 320 px', async ({ page })
   await expect(d.getByText('Beispiel S19', { exact: true })).toBeVisible()
   await expect(d.getByRole('status')).toContainText('Nur lesbar')
   expect(await d.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+  await auditDialog(page)
+})
+
+async function auditDialog(page: Page) {
   await page.evaluate(axe.source)
   const issues = await page.evaluate(async () => {
     const result = await (window as Window & { axe?: typeof axe }).axe!.run('dialog', {
@@ -134,4 +138,105 @@ test('A2L.07 · named ranges and accessible results at 320 px', async ({ page })
     return result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])
   })
   expect(issues).toEqual([])
+}
+
+const binPin = '485c5e13ab3ab0b9d87cc0515210526f31eb2aa2246b18507c3dcd5892d55db4'
+
+test('A2L.07b · inspect a split word offline, keep the same report, query and draft in EN', async ({
+  page,
+  context,
+}) => {
+  await page.goto('./?view=editor&lang=de')
+  await expect(field(page, 'Rohwert')).toHaveValue('800')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await context.setOffline(true)
+  await page.reload()
+  await field(page, 'Rohwert').fill('832')
+  const d = await open(page)
+  await button(page, 'Beispiel HEX').click()
+  const hex = await download(page, 'Bericht als JSON speichern')
+  await button(page, 'Beispiel BIN').press('Enter')
+  await expect(d.getByRole('status')).toContainText('ECM_01 · BIN')
+  await expect(d.getByRole('status')).toContainText('14 Zellen')
+  const bin = await download(page, 'Bericht als JSON speichern')
+  expect(bin).toMatchObject({ profile: 'A2L.07b/1', format: 'bin', mapSha256: binPin })
+  expect(bin.fileRanges).toHaveLength(7)
+  expect(bin.cells).toEqual(hex.cells)
+  expect(bin.segments).toEqual(hex.segments)
+  await field(page, 'Zelle suchen').fill('Torque[4]')
+  await expect(d.getByRole('listitem')).toContainText('Dateiposition 37 – 38')
+  await d.getByRole('button', { name: 'EN', exact: true }).click()
+  const en = page.getByRole('dialog', { name: 'Inspect full image' })
+  await expect(field(page, 'Find cell')).toHaveValue('Torque[4]')
+  await expect(en.getByRole('listitem')).toContainText('File offset 37 – 38')
+  await expect(en.getByRole('listitem')).toContainText('300 Nm')
+  expect(await download(page, 'Save report as JSON')).toEqual(bin)
+  await button(page, 'S19 example').click()
+  await expect(en.getByRole('status')).toContainText('S19')
+  await expect(en.getByText(/File ranges and target addresses/)).toHaveCount(0)
+  await button(page, 'Close').click()
+  await expect(field(page, 'Raw value')).toHaveValue('832')
+})
+
+test('A2L.07b · local BIN requires the dedicated map and stops on a changed or truncated file', async ({
+  page,
+}) => {
+  await page.goto('./?view=editor&lang=de')
+  const d = await open(page)
+  await d.getByText('Eigene Dateien prüfen').click()
+  const picker = d.locator('input[type=file]')
+  const submit = button(page, 'Dateisatz prüfen')
+  await picker.setInputFiles([example + 'bin', example + 'map.json', example + 'a2l'])
+  await field(page, 'Zielkennung').fill('ORION-W2')
+  await field(page, 'Basisadresse').fill('65280')
+  await field(page, 'SHA-256 der Segmentkarte').fill(pin)
+  await submit.click()
+  await expect(d.getByRole('alert')).toContainText('IMAGE_FILES')
+  const file = async (ext: string) => ({
+    name: 'local.' + ext,
+    mimeType: 'application/octet-stream',
+    buffer: await readFile(example + ext),
+  })
+  const inputs = await Promise.all(['a2l', 'bin.map.json'].map(file))
+  const bin = await file('bin')
+  await picker.setInputFiles([...inputs, bin])
+  await submit.click()
+  await expect(d.getByRole('alert')).toContainText('IMAGE_PIN')
+  await field(page, 'SHA-256 der Segmentkarte').fill(binPin)
+  await submit.click()
+  await expect(d.getByRole('status')).toContainText('14 Zellen')
+  await expect(d.getByRole('status')).not.toContainText('Synthetische Daten')
+  await picker.setInputFiles([...inputs, { ...bin, buffer: bin.buffer.subarray(0, 47) }])
+  await expect(button(page, 'Bericht als JSON speichern')).toHaveCount(0)
+  await submit.click()
+  await expect(d.getByRole('alert')).toContainText('IMAGE_BIN_SIZE')
+  bin.buffer.writeUInt16BE(301, 37)
+  await picker.setInputFiles([bin, ...inputs])
+  await submit.click()
+  await expect(d.getByRole('alert')).toContainText('IMAGE_BIN_DIGEST')
+  await d.getByRole('button', { name: 'EN', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('BIN range digest')
+  await expect(button(page, 'Save report as JSON')).toHaveCount(0)
+  await expect(page.getByText('301 Nm')).toHaveCount(0)
+})
+
+test('A2L.07b · read file offsets and target ranges with the keyboard at 320 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.goto('./?view=editor&lang=de')
+  const d = await open(page)
+  await button(page, 'Beispiel BIN').click()
+  await d.getByText(/Dateibereiche und Zieladressen/).press('Enter')
+  await expect(d.getByText('29 – 37', { exact: true })).toBeVisible()
+  await expect(d.getByText('0x00010000 – 0x00010008', { exact: true })).toBeVisible()
+  await expect(d.getByText('0x00010009 – 0x00010012', { exact: true })).toBeVisible()
+  expect(await d.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+  await d.getByRole('button', { name: 'EN', exact: true }).click()
+  const en = page.getByRole('dialog', { name: 'Inspect full image' })
+  await expect(en.getByText(/File offsets start at 0/)).toBeVisible()
+  expect(await en.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+  await auditDialog(page)
 })

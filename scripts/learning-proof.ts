@@ -26,6 +26,8 @@ const inputs: Record<string, string[]> = {
     'examples/partial-image/orion.map.json',
     'examples/partial-image/orion.hex',
     'examples/partial-image/orion.s19',
+    'examples/partial-image/orion.bin',
+    'examples/partial-image/orion.bin.map.json',
     'src/compatibility.css',
     'examples/a2l-compatibility/mixed.a2l',
     'examples/a2l-compatibility/mixed.reference.json',
