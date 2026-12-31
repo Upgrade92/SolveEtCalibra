@@ -1,3 +1,4 @@
+import { partialImage } from './partial-image'
 import { compatibility } from './a2l-compatibility'
 import { benchStatus, benchAllows } from './bench'
 import { seriesExample } from './seriesExample'
@@ -495,6 +496,9 @@ export function createSession(
         staged = undefined
         return result
       }
+      case 'partialImage':
+        staged = undefined
+        return partialImage(r.input)
       case 'compatibility':
         // Diagnostics never prepare a write. Invalidate any previous import.
         staged = undefined

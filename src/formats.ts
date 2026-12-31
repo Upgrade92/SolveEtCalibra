@@ -18,7 +18,7 @@ import {
   type RecordPlan,
   type ResolvedRecord,
 } from './dynamic-layout'
-import { embeddedLayout, recordLayout, widths, type Kind } from './direct-layout'
+import { commonAlignment, embeddedLayout, recordLayout, widths, type Kind } from './direct-layout'
 import {
   compileFormula,
   evaluateFormula,
@@ -477,6 +477,12 @@ export function parseA2L(source: string, image?: ImageData): Schema {
   return parseModule(source, image, formulaVerifier())
 }
 
+// Only this inspection path requires an unambiguous firmware identity.
+// Regular parameter imports keep their existing MOD_PAR profile.
+export function parseFullImageA2L(source: string, image: ImageData) {
+  return parseModule(source, image, formulaVerifier(), true)
+}
+
 // Only data descriptors leave this diagnostic path. A failed inverse may
 // still have a definite address. Never return the intermediate schema.
 export function inspectA2LCells(source: string, image?: ImageData) {
@@ -521,6 +527,7 @@ function parseModule(
   source: string,
   image: ImageData | undefined,
   verify: ReturnType<typeof formulaVerifier>,
+  fullImage = false,
 ): Schema {
   const root = tree(source),
     project = single(root, 'PROJECT')
@@ -600,6 +607,35 @@ function parseModule(
     (!common.includes('DEPOSIT') ||
       (after(common, 'DEPOSIT') === 'ABSOLUTE' &&
         common.indexOf('DEPOSIT') === common.lastIndexOf('DEPOSIT')))
+  if (fullImage) {
+    check(
+      mod.filter((s) => s === 'EPK').length === 1 &&
+        mod.filter((s) => s === 'ADDR_EPK').length === 1,
+      'IMAGE_TARGET',
+    )
+    check(
+      m.words.length === 2 &&
+        project.words.length === 2 &&
+        project.children.every((b) => b.tag === 'MODULE' || b.tag === 'HEADER') &&
+        m.children.every(
+          (b) => moduleBlocks.has(b.tag) && b.tag !== 'IF_DATA' && b.tag !== 'A2ML',
+        ) &&
+        !single(m, 'MOD_COMMON')?.children.length &&
+        single(m, 'MOD_PAR')?.children.every((b) => b.tag === 'MEMORY_SEGMENT') &&
+        maskDefaults,
+      'IMAGE_A2L',
+    )
+    if (common.length) unquote(common[0])
+    commonAlignment(common)
+    // Reject offsets, paging or vendor-specific address rules in this profile.
+    for (let i = 1; i < mod.length; i += 2) {
+      check(
+        ['VERSION', 'EPK', 'ADDR_EPK'].includes(mod[i]!) && mod[i + 1] !== undefined,
+        'IMAGE_A2L',
+      )
+      if (mod[i] !== 'ADDR_EPK') unquote(mod[i + 1])
+    }
+  }
   const info = moduleInfo(single(m, 'MOD_PAR'), !!image)
   const reader = recordReader(info.segments, image)
   const params: Record<string, Param> = {},

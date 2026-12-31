@@ -352,6 +352,66 @@ print(json.dumps(dict(PumpFlow=flow,Coolant=coolant),default=float))
         ' · 1017 Decimal reference values, CDFX, addresses, export and single-byte patch match',
     )
   }
+
+  // The independent reader and GNU objcopy must preserve all 48 original
+  // bytes. Read the expected cells from their fixed positions, without A2L.
+  const {
+    module: { partialImage },
+  } = await runnerImport('./src/partial-image.ts', options)
+  const full = (ext) =>
+    readFileSync(new URL('../examples/partial-image/orion.' + ext, import.meta.url))
+  const original = read('hex', full('hex'))
+  const slice = (start, size) =>
+    Buffer.from(Array.from({ length: size }, (_, i) => original[start + i]))
+  const fullImageCells = [
+    ['IdleSpeed', 0xfff2, slice(0xfff2, 2).readUInt16LE(), 1],
+    ...Array.from({ length: 6 }, (_, i) => [
+      'Torque[' + i + ']',
+      0x10000 + i * 2,
+      slice(0x10000 + i * 2, 2).readUInt16BE(),
+      1,
+    ]),
+    ...Array.from({ length: 3 }, (_, i) => [
+      'Torque.X[' + i + ']',
+      0xfff8 + i * 2,
+      slice(0xfff8 + i * 2, 2).readUInt16BE(),
+      10,
+    ]),
+    ['Torque.Y[0]', 0xfffe, slice(0xfffe, 1).readInt8(), 1],
+    ['Torque.Y[1]', 0xffff, slice(0xffff, 1).readInt8(), 1],
+    ['FanDuty', 0x10010, (original[0x10011] >> 3) & 7, 10],
+    ['HeatLevel', 0x10010, original[0x10010] & 7, 1],
+  ].map(([key, at, raw, factor]) => [key, at, raw, raw * factor])
+  deepStrictEqual(Object.keys(original).length, 48)
+  deepStrictEqual(slice(0xff08, 9).toString('latin1'), 'ORION-W2\0')
+  for (const fmt of ['hex', 's19']) {
+    deepStrictEqual(read(fmt, full(fmt)), original)
+    verify(fmt, full(fmt), original)
+    const result = await partialImage({
+      a2l: new File([full('a2l')], 'orion.a2l'),
+      image: new File([full(fmt)], 'orion.' + fmt),
+      map: new File([full('map.json')], 'orion.map.json'),
+      confirmation: {
+        target: 'ORION-W2',
+        base: '0xFF00',
+        mapSha256: 'a710e633378794bb79b4f590b6cb298348dfc364250038afe69b24368920be77',
+      },
+    })
+    deepStrictEqual(
+      result.cells.map((c) => [c.key, c.addr, c.raw, c.value]),
+      fullImageCells,
+    )
+    deepStrictEqual(
+      result.segments.map((s) => [s.start, s.length, s.parameter, s.foreign, s.gap]),
+      [
+        [0xff00, 64, 0, 16, 48],
+        [0xfff0, 48, 24, 8, 16],
+      ],
+    )
+    console.log(
+      'A2L.07 ' + fmt + ' · 48 bytes, 14 cells, shared word, EPK and both segment balances match',
+    )
+  }
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

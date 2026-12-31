@@ -1,3 +1,4 @@
+import type { ImageInput, ImageReport } from './partial-image'
 import type { compatibility } from './a2l-compatibility'
 import type { layoutSummary } from './dynamic-layout'
 import type { benchStatus, BenchReason } from './bench'
@@ -218,6 +219,7 @@ export type Request =
   | CreateProject
   | ({ op: 'preparePatch'; file: File; keys: string[]; unsigned: boolean; user: User } & Context)
   | ({ op: 'patchFile'; ticket: number; source: string; user: User } & Context)
+  | ({ op: 'partialImage'; input: ImageInput } & Context)
   | ({ op: 'compatibility'; root: string; files: LocalSource[]; module?: string } & Context)
   | ({ op: 'importSet'; root: string; files: LocalSource[]; module?: string } & Context)
   | ({ op: 'original'; index: number } & Context)
@@ -239,6 +241,7 @@ export type Replies = Record<StateRequest['op'], View> & {
   createProject: ProjectEntry
   recoverProject: ProjectEntry
   recoverExample: ProjectEntry
+  partialImage: ImageReport
   compatibility: Awaited<ReturnType<typeof compatibility>>
   importSet: ImportResult
   original: Transfer

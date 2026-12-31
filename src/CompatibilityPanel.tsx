@@ -1,3 +1,4 @@
+import { ReportPages } from './ReportPages'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Download, FileSearch, FolderOpen } from 'lucide-react'
 import { useI18n, type Message } from './i18n'
@@ -33,37 +34,6 @@ const reasons = {
   MODULE_STOP: 'Modulprüfung abgebrochen. Keine Einzelbewertung möglich.',
 } as const satisfies Record<CompatibilityRow['reason'], Message>
 
-function Pages({
-  offset,
-  n,
-  move,
-  cells = false,
-}: {
-  offset: number
-  n: number
-  move: (x: number) => void
-  cells?: boolean
-}) {
-  const { tr } = useI18n()
-  if (n <= pageSize) return null
-  return (
-    <div className="compat-pages">
-      <button type="button" disabled={!offset} onClick={() => move(offset - pageSize)}>
-        {tr(cells ? 'Vorherige Zellen' : 'Vorherige Objekte')}
-      </button>
-      <span aria-live="polite">
-        {offset + 1}–{Math.min(n, offset + pageSize)} / {n}
-      </span>
-      <button
-        type="button"
-        disabled={offset + pageSize >= n}
-        onClick={() => move(offset + pageSize)}
-      >
-        {tr(cells ? 'Nächste Zellen' : 'Nächste Objekte')}
-      </button>
-    </div>
-  )
-}
 function ObjectRow({ row, filter }: { row: CompatibilityRow; filter: string }) {
   const { tr } = useI18n()
   const [offset, move] = useState(0)
@@ -97,7 +67,7 @@ function ObjectRow({ row, filter }: { row: CompatibilityRow; filter: string }) {
               {c.reason !== row.reason && <small>{tr(reasons[c.reason])}</small>}
             </div>
           ))}
-          <Pages cells offset={offset} n={cells.length} move={move} />
+          <ReportPages kind="cells" offset={offset} n={cells.length} move={move} />
         </details>
       )}
     </li>
@@ -225,7 +195,7 @@ function Findings({ report: r }: { report: CompatibilityReport }) {
               />
             ))}
           </ul>
-          <Pages offset={offset} n={hits.length} move={move} />
+          <ReportPages kind="objects" offset={offset} n={hits.length} move={move} />
         </>
       )}
     </section>

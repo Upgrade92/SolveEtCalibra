@@ -1,4 +1,8 @@
 export const hints = {
+  imageInput: [
+    'Drei Dateien auswählen und Zielkennung, Basisadresse und Kartenprüfsumme angeben.',
+    'Select three files and enter the target, base address and map digest.',
+  ],
   formula: [
     'Rohwert und physikalische Grenzen der Formel prüfen.',
     'Check the raw value and physical limits of the formula.',

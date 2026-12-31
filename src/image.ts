@@ -25,18 +25,19 @@ function insert(img: ImageData, at: number, data: number[]) {
   })
   check(img.bytes.size <= 2_000_000, 'SIZE')
 }
-export function decode(input: string, fmt: Format): ImageData {
-  check(input.length > 0 && input.length <= 16_000_000, 'SIZE')
-  const image: ImageData = { bytes: new Map() }
+// A single record grammar for strict value files and streaming inspection.
+// The caller owns storage, address coverage and the applicable byte budget.
+export function recordDecoder(fmt: Format, accept: (addr: number, data: number[]) => void) {
+  const image: Omit<ImageData, 'bytes'> = {}
   let base = 0,
     ended = false,
     count = 0,
     counted = false,
     widest = 0
   const sizes = [2, 2, 3, 4, 0, 2, 3, 4, 3, 2]
-  for (const raw of input.trim().split(/\r\n?|\n/)) {
+  function push(raw: string) {
     const line = raw.trim()
-    if (!line) continue
+    if (!line) return
     check(!ended && line.length < 530)
     const hex = fmt === 'hex'
     check(
@@ -56,8 +57,8 @@ export function decode(input: string, fmt: Format): ImageData {
         data = bytes.slice(4, -1)
       if (type === 0) {
         check(off + data.length <= 65536, 'ADDRESS')
-        insert(image, base + off, data)
-        continue
+        accept(base + off, data)
+        return
       }
       check(off === 0)
       switch (type) {
@@ -91,7 +92,7 @@ export function decode(input: string, fmt: Format): ImageData {
       } else if (t <= 3) {
         check(!counted && addr + data.length <= 256 ** size)
         widest = Math.max(widest, t)
-        insert(image, addr, data)
+        accept(addr, data)
         count++
       } else if (t === 5 || t === 6) {
         check(!counted && count === addr && !data.length)
@@ -103,8 +104,20 @@ export function decode(input: string, fmt: Format): ImageData {
       }
     }
   }
-  check(ended && image.bytes.size)
-  return image
+  function finish() {
+    check(ended)
+    return image
+  }
+  return { push, finish }
+}
+export function decode(input: string, fmt: Format): ImageData {
+  check(input.length > 0 && input.length <= 16_000_000, 'SIZE')
+  const image: ImageData = { bytes: new Map() }
+  const records = recordDecoder(fmt, (at, data) => insert(image, at, data))
+  for (const line of input.trim().split(/\r\n?|\n/)) records.push(line)
+  const metadata = records.finish()
+  check(image.bytes.size)
+  return Object.assign(image, metadata)
 }
 export function serializeImage(image: ImageData, fmt: Format): string {
   const keys = [...image.bytes.keys()].sort((a, b) => a - b),

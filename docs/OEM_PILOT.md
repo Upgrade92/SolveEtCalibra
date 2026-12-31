@@ -28,6 +28,8 @@ Die [kommerzielle Linie](PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-p
 
 **Umfang vorab sichern.** Für den [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) je vereinbarter Zielversion mindestens drei unterschiedliche, freigegebene Quellen auswählen. Eine unabhängige Stelle legt vor dem Lauf die erwarteten Objekte, Zellen, Quellorte, Adressen und Einstufungen fest. Quelldateien und Prüfbericht im vereinbarten Bereich aufbewahren. Einen Fall mit unveränderter Gesamtmenge und vertauschter Zelladresse wiederholen. Die Abdeckung muss offen bleiben. Fehlende Rücklesedaten im Zielwerkzeug können auch bei vollständig abgeglichenem Bestand nicht ersetzt werden.
 
+**Vollabbild lesen.** Die zuständige Stelle gibt [Karte, Zielkennung und Basis](PARTIAL_IMAGE.md) getrennt vom Bild vor. Ein zweites Team liest dieselben Zelladressen, Rohwerte und die Belegung der Segmente unabhängig aus. Je Format ein Parameterbyte entfernen und die Satzprüfsumme neu bilden. Bei fehlendem Byte, umgesetzter Adresse oder falscher Zielkennung darf kein Bericht entstehen. Die Übung mit `ORION-W2` ist synthetisch. Freigegebene Originale bleiben beim Betreiber.
+
 ## Drei Gegenproben mit heutigen Beispielen
 
 Der [Nachweisindex P4.28](QUALIFICATION_EVIDENCE.md) prüft diese Fälle und einen simulierten Widerruf an den getrennten synthetischen Beispielen. [P4.29](CHANGE_TRACE.md) führt die Gegenproben im gemeinsamen Projekt OrionCold zusammen und ermöglicht die Rückwärtssuche über mehrere Fahrzeugstände.

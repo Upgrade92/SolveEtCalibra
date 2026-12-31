@@ -2,6 +2,22 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 31.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## A2L.07 · Vollständige Abbilder schreibgeschützt prüfen
+
+[Anleitung](PARTIAL_IMAGE.md) · [Orion-Dateisatz](../examples/partial-image) · [Modultests](../tests/partial-image.test.ts) · [Browserabläufe](../e2e/partial-image.spec.ts) · [Lasttest](../scripts/measure-partial-image.mjs)
+
+| Prüfung | Lokaler Befund am 31.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.141 von 1.141 Tests in 57 Dateien bestanden, darunter 28 neue Fälle. Separater Vertragslauf mit 544 von 544 Tests in 15 Dateien bestanden. |
+| `npm run check:exchange` | Der [Python-Leser](../scripts/read-exchange.py) und GNU objcopy bestätigen 48 belegte Adressen über den Wechsel der Satzfamilie hinweg. Aus festen Adressen separat berechnete Rohwerte und physikalische Werte stimmen für alle 14 Zellen überein. Boot hat 16 Fremdbytes und 48 Lücken. Cal hat 24 Parameterbytes, 8 Fremdbytes und 16 Lücken. |
+| Abbruch ohne Teilbericht | Für jedes Format alle 24 Parameterbytes einzeln entfernt. Auch der Verlust einer Null, eine falsche Basis, eine überlappende Belegung im Firmwarebereich, eine fehlende oder falsche Kennung und eine verschobene indirekte Adresse bei gleichen Werten stoppen. Vorherige Importtickets sind ungültig. Keine Projektbuchung. |
+| Laststichprobe | `node --max-old-space-size=128 scripts/measure-partial-image.mjs` las 68.067.300 Byte HEX-Text mit 31 MiB zusätzlicher Firmware in 2.567 ms. Kompakter JSON-Bericht mit 2.324 Byte. Spitzenwert des gesamten Node-Prozesses 182.048 KiB RSS. Eine Karte mit 32 MiB plus einem Byte Adressumfang stoppt. Einzelmessung ohne Leistungszusage für Browser. |
+| `npm run build` | Die Aktualitätsprüfung stoppte zunächst bei Folge 02. Nach `npm run record:learning -- --episode=02` alle zwölf Schritte gesichtet. VP9 mit 1280 × 1000 Pixeln, 120 s. Typprüfung, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Vite weist auf die Größe des Hauptbündels von rund 515 kB hin. |
+| `npm run e2e -- --workers=2` | 192 von 192 Chromium-Fällen bestanden. Drei neue Abläufe prüfen Offline-Neustart, Sprachwechsel, Entwurfserhalt, unveränderte JSON-Inhalte, lokale Dateien, Wechsel zwischen Erfolg und Fehler sowie Bedienung bei 320 px. In der geprüften Dialogansicht meldete axe keine Befunde für die ausgewählten Regeln. |
+| Weitere Prüfungen | Alle 13 Python-Prüfskripte, Prettier, vier Kurzführungen und sechs Lernabläufe im Prüfmodus bestanden. |
+
+**Abnahmegrenze.** Synthetische Daten im Profil `A2L.07/1`. Der Bericht gibt weder fremde Byteinhalte noch eine Aussage über die Echtheit des gesamten Abbilds aus. Für den Einsatz beim Betreiber fehlen freigegebene Originale und die unabhängige Rücklesung in der vereinbarten Zielversion. Die UX.06-Feldprüfung bleibt zurückgestellt.
+
 ## E7.2c · Unabhängige Gegenprüfung
 
 [Anleitung](INDEPENDENT_REVIEW.md) · [Sollbefund](../examples/e7/review/boreal/reference.json) · [Zweitbefund](../examples/e7/review/boreal/reading.json) · [Modultests](../tests/independent-review.test.ts) · [Browserabläufe](../e2e/independent-review.spec.ts)

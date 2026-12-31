@@ -10,7 +10,7 @@ import stdExample from '../examples/a2l-std/torque.a2l?raw'
 import stdValues from '../examples/a2l-std/torque.hex?raw'
 import { useI18n, type Message } from './i18n'
 import { lazy, Suspense, useRef, useState, useEffect } from 'react'
-import { Download, FileUp, ShieldCheck } from 'lucide-react'
+import { Download, FileUp, FileSearch, ShieldCheck } from 'lucide-react'
 import { Dialog, Note, describe, request, useWorkspace, usePages, save } from './workspace'
 import { Destination, LocalLabel } from './ProjectPanel'
 import type { ProjectEntry } from './projects'
@@ -41,6 +41,7 @@ const samples = [
   ['bench.hex', new URL('../examples/e4/bench.hex', import.meta.url).href],
   ['bench.s19', new URL('../examples/e4/bench.s19', import.meta.url).href],
 ] as const
+const PartialImagePanel = lazy(() => import('./PartialImagePanel'))
 const PatchPanel = lazy(() => import('./PatchPanel'))
 const types: Record<Output, Message> = {
   json: 'Projekt als JSON',
@@ -110,7 +111,7 @@ export function TransferPanel({
     [name, setName] = useState(''),
     [ok, setOk] = useState(false),
     [loading, setLoading] = useState(false)
-  const [diagnosis, setDiagnosis] = useState(false)
+  const [diagnosis, setDiagnosis] = useState<'compatibility' | 'image'>()
   const [patchOpen, openPatch] = useState(false),
     [patchBusy, setPatchBusy] = useState(false)
   const [modules, setModules] = useState<string[]>([]),
@@ -234,6 +235,14 @@ export function TransferPanel({
     })
     if (done) go('Kalibrierdaten')
   }
+  if (diagnosis === 'image')
+    return (
+      <Dialog key="image" title={tr('Vollabbild prüfen')}>
+        <Suspense fallback={<p role="status">{tr('Prüfung läuft …')}</p>}>
+          <PartialImagePanel back={() => setDiagnosis(undefined)} />
+        </Suspense>
+      </Dialog>
+    )
   if (diagnosis)
     return (
       <Dialog key="compatibility" title={tr('A2L-Kompatibilität')}>
@@ -242,7 +251,7 @@ export function TransferPanel({
           initialModule={selected}
           back={() => {
             void parse()
-            setDiagnosis(false)
+            setDiagnosis(undefined)
           }}
         />
       </Dialog>
@@ -343,12 +352,24 @@ export function TransferPanel({
                   discard(pendingTicket.current)
                   pendingTicket.current = undefined
                   setData(undefined)
-                  setDiagnosis(true)
+                  setDiagnosis('compatibility')
                 }}
               >
                 <ShieldCheck /> {tr('A2L-Kompatibilität prüfen')}
               </button>
             )}
+          {!separate && !loading && !data && !modules.length && (
+            <button
+              type="button"
+              className="compat-start"
+              onClick={() => {
+                void parse()
+                setDiagnosis('image')
+              }}
+            >
+              <FileSearch /> {tr('Vollabbild prüfen')}
+            </button>
+          )}
           <label className="file">
             <FileUp />
             {folder ? tr('A2L-Ordner auswählen') : tr('Lokale Datei auswählen')}

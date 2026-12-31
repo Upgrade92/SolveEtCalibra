@@ -67,6 +67,10 @@ Beide Formeln gehören zur Schemaprüfung. Bei geänderten Ausdrücken ist das f
 
 Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) bezieht sich auf ein ausgewähltes Modul, seine lokalen Quellen und ein gegebenenfalls benötigtes Parameterabbild. Ein externer Sollbestand `*.reference.json` bindet die Eingabedateien, Objektarten und Zelladressen an das Profil `A2L.06/1`. Die Diagnose erzeugt einen eigenen JSON-Bericht. Dieser gehört weder zum Projektimport noch in die CDFX-Übergabe. Die Gegenprobe im Zielwerkzeug bleibt erforderlich.
 
+## A2L.07 · Vollabbild im Lesemodus
+
+[Die Vollabbildprüfung](PARTIAL_IMAGE.md) benötigt eine separat bestätigte Basisadresse, Zielkennung und Kartenprüfsumme. Sie vergleicht das Modul mit der Karte und liest alle vereinbarten Zellen aus genau einem HEX- oder S-Record-Abbild. Der Bericht weist auch belegte Fremdbereiche und Lücken je Segment aus. Er enthält keine Originalbytes dieser Bereiche. Die Funktion erteilt kein Import- oder Patch-Ticket. Die beiden älteren `bench`-Patchbeispiele besitzen keine passende Zielkennung und Segmentkarte.
+
 ## CDFX · Profil 1
 
 [ASAM MCD-2 MC](https://www.asam.net/standards/detail/mcd-2-mc/) und die [öffentlich beschriebene CDF-Struktur](https://www.asam.net/standards/detail/cdf/wiki/) dienen als fachliche Referenzen. [SEC-CDFX/1](../src/cdf.ts) ist ein enges Projektprofil. Eine XSD-Validierung, allgemeine CDF-Kompatibilität und ein Rundlauf in kommerziellen Werkzeugen sind nicht belegt.

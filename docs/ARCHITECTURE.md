@@ -318,6 +318,14 @@ Die Operation `compatibility` prüft Variante und Journalstand und verwirft eine
 
 Der [Diagnosepfad](../src/formats.ts) sammelt lokale Fehler der Rückprobe pro Methode und Typ. Aus diesem Pfad verlassen nur Zellbeschreibungen die Auswertung. Ein struktureller Abbruch verwirft die Zellliste. Der [Abgleich](../src/a2l-compatibility.ts) vergleicht den erwarteten Bestand einzeln mit allen Dateien, Objekten und zugeordneten Zellen. Erst danach erhält der Dialog den vollständigen Bericht. Suche und seitenweise Anzeige ändern die Zähler und den [JSON-Export](A2L_COMPATIBILITY.md) nicht. Die Antwort enthält weder einen Bestätigungsschlüssel noch ein verwendbares Projektschema.
 
+## A2L.07 · Lesender Zugriff auf vollständige Abbilder
+
+Die [Ansicht](../src/PartialImagePanel.tsx) übergibt drei lokale Dateien und drei getrennte Vorgaben an `partialImage`. Die [Sitzung](../src/session.ts) prüft Variante und Journalstand und verwirft die vorherige Importvorbereitung. Es gibt keinen Aufruf von `save`, keine Projektquelle und kein Ticket zur Bestätigung. Neue Eingaben verwerfen auch verspätete Ergebnisse.
+
+Der [Satzleser](../src/image.ts) ist für beide Pfade identisch. Beim normalen Import sammelt `decode` alle Bytes mit den bisherigen Grenzen. Bei der [Vollabbildprüfung](../src/partial-image.ts) hält der Worker nur Zeilenblöcke, ein Belegungskennzeichen je kartierter Adresse und eine begrenzte Menge Daten aus Kalibriersegmenten. Er vergleicht die Zielkennung im Firmwaresegment während des Lesens. Die Lücken zwischen Segmenten kosten keinen Adressspeicher.
+
+Nach dem Abgleich von A2L, Karte, Kennung und sämtlichen Zelladressen erhält `readImage` eine lokale Auswahl der vollständigen Speicherwörter und erforderlichen Layoutfelder. Erst nach gültigen Achsen und Grenzwerten gehen Werte, Quellprüfsummen und Bereichsbilanz an den Dialog. Fremde Byteinhalte, Reserven, Header und Einsprungadresse gelangen weder in die Antwort noch ins Journal. [Profil und Grenzen](PARTIAL_IMAGE.md).
+
 ## E5 · Lokale Serien und Prüfstandsberichte
 
 Die [Serienansicht](../src/SeriesDesk.tsx) fragt den [Worker](../src/session.ts) nach einer gespeicherten [Regelversion](../src/seriesPolicy.ts). [Die Planung](../src/variantSeries.ts) rekonstruiert Verwendungen und Verzweigungen aus dem Journal. Der Worker hält Vorschau, gelesene Seiten und Bestätigungsticket im Speicher. Zur UI gelangen die Summen und je Seite höchstens 20 Zeilen mit jeweils bis zu zehn Schlüsseln. Der Beispiel-Download entsteht in einem eigenen, leeren Projekt.

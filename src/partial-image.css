@@ -1,0 +1,67 @@
+.image-segment {
+  padding: 12px 14px;
+  border: 1px solid #dfe6ee;
+  border-radius: 10px;
+}
+.image-segment h3,
+.image-segment dl,
+.image-segment dd {
+  margin: 0;
+}
+.image-totals {
+  display: flex;
+  margin: 10px 0;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.image-parameter {
+  background: #087667;
+}
+.image-foreign {
+  background: #49628d;
+}
+.image-gap {
+  background: #e2e8f0;
+}
+.image-segment dl {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 6px;
+  font-size: 12px;
+}
+.image-segment dl div {
+  flex: 1 1 98px;
+}
+.image-segment i {
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.image-segment dd {
+  font-weight: 650;
+  margin-left: 14px;
+}
+.image-segment details {
+  margin-top: 10px;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid #dfe6ee;
+  padding: 9px 0 0;
+}
+.image-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px solid #dfe6ee;
+}
+.image-line > div:last-child {
+  margin-left: auto;
+  text-align: right;
+}

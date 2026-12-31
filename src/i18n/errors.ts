@@ -1,6 +1,22 @@
 import type { Message } from './messages'
 
 export const errors: Record<string, Message> = {
+  IMAGE_FILES:
+    'Nur eine A2L, eine JSON-Segmentkarte und ein HEX- oder S19-Abbild zusammen auswählen.',
+  IMAGE_PIN: 'Die Segmentkarte stimmt nicht mit der getrennt bestätigten Prüfsumme überein.',
+  IMAGE_MAP:
+    'Die Segmentkarte ist ungültig. Profil, Längen, Reihenfolge und Übereinstimmung mit der A2L prüfen.',
+  IMAGE_BASE:
+    'Die Basisadresse muss mit dem ersten Segment und der niedrigsten belegten Adresse übereinstimmen.',
+  IMAGE_TARGET: 'Zielkennung prüfen. Modul, EPK und ADDR_EPK müssen zu Vorgabe und Abbild passen.',
+  IMAGE_A2L: 'Prüfsumme oder Speicherbeschreibung der A2L passt nicht zur Segmentkarte.',
+  IMAGE_CELLS:
+    'Die Vorgabe muss alle Zellen und ihre genauen Adressen in den Kalibriersegmenten enthalten.',
+  IMAGE_OUTSIDE: 'Ein Datenbyte liegt außerhalb der bestätigten Segmente.',
+  IMAGE_MISSING: 'Mindestens ein Parameterbyte fehlt. Die Prüfung wurde ohne Ergebnis gestoppt.',
+  IMAGE_LIMIT: 'Ein Kalibrierwert liegt außerhalb der A2L-Grenzen.',
+  IMAGE_BUDGET:
+    'Das Größenlimit der Leseprüfung ist überschritten. Dateigröße, belegte Kalibrierbytes und Anzahl der Bereiche prüfen.',
   FORMULA_SYNTAX:
     'Die Formel ist ungültig oder enthält nicht unterstützte Ausdrücke. FORMULA und FORMULA_INV prüfen.',
   FORMULA_LIMIT: 'Die Formel überschreitet die Grenzen für Länge, Tiefe oder Rechenaufwand.',

@@ -82,6 +82,8 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf und [Gegenimport prüfen](TOOL_READBACK.md) |
 | Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
 
+Unter **Kalibrierdaten → Import** stehen zwei Leseprüfungen bereit. [A2L-Kompatibilität prüfen](A2L_COMPATIBILITY.md) vergleicht das Modul mit einem Sollbestand. [Vollabbild prüfen](PARTIAL_IMAGE.md) zeigt Werte, Fremdbereiche und Lücken in einer HEX- oder S-Record-Datei. Beide erhalten den offenen Bearbeitungsentwurf.
+
 **Zugriffsrechte** führt zur lokalen Rollenverwaltung. Die Vertragsansichten unter **Integration & API** veranschaulichen die Schnittstellen ohne Verbindung zu einem Unternehmensdienst.
 
 ## Mit dem Lernzentrum üben

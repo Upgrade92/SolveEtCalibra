@@ -401,6 +401,12 @@ Die [Testfälle](../tests/a2l-formula.test.ts) fixieren vorab Rohcodes, Einheite
 
 [Playwright](../e2e/a2l-compatibility.spec.ts) prüft den Offline-Ablauf mit erhaltenem Entwurf und identischem Export in beiden Sprachen, Kennfeld und indirekte Kennlinie, Wechsel zwischen fehlender, falscher und passender Referenz, Einstieg nach einem gesperrten Import und mobile Modulauswahl über mehrere Ergebnisseiten. Für die Feldabnahme getrennte freigegebene Quellen je Zielversion prüfen.
 
+## A2L.07 · Parameter im vollständigen Speicherabbild
+
+[Die Modultests](../tests/partial-image.test.ts) verlangen für beide Dateiformate dieselben Werte und adressgenauen Bereiche. Jedes der 24 Parameterbytes wird einzeln entfernt. Zusätzliche Kontrollen betreffen geteilte Wörter, Satzgrenzen, ungültige Zeigerziele trotz identischer Werte, Fremdbytes, Überlappungen, Prüfsummen, Basisadresse und den letzten 32-Bit-Speicherplatz. Ein ungültiger oder erfolgreicher Lauf lässt den Projektstand unverändert und sperrt ein vorheriges Importticket.
+
+[Python und GNU objcopy](../scripts/check-exchange.mjs) prüfen die Belegung nach Wechsel der Satzfamilie. Die Referenz liest Rohwerte separat aus festen Adressen. Der [Lastversuch](../scripts/measure-partial-image.mjs) prüft 31 MiB zusätzliche Firmwaredaten und eine um genau ein Byte übergroße Segmentkarte. [Playwright](../e2e/partial-image.spec.ts) vergleicht Downloads und Entwürfe im Offline-Profil, die lokale Dateiauswahl, korrigierte Eingaben, die Fehleranzeige in DE/EN und die Ansicht bei 320 px.
+
 ## UX.05a · Werkstatt vor der Feldprüfung
 
 - [Fachfälle](../tests/workshop.test.ts) prüfen fehlende Berechtigung und Begründung, veraltete Aufrufe, Entscheidungen auf zwei Zweigen mit identischem Hash und die neue Prüfpflicht nach einer Korrektur. Gegenproben verändern den Kommentar oder den SQLite-Index. Die ursprüngliche Generation bleibt über die Vertragstests bytegenau reproduzierbar.

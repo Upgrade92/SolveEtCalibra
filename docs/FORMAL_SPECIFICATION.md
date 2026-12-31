@@ -86,6 +86,14 @@ Der [Abgleich](A2L_COMPATIBILITY.md) verlangt dasselbe Profil, Modul und dieselb
 
 Bei vollständiger Übereinstimmung gilt für jede Ebene mit W schreibbaren von N erfassten Einträgen die Prozentangabe floor(1000 · W / N) / 10. Das Ergebnis ist unabhängig von Seitenposition, Sprache und Suchfilter. Für jeden Lauf bleibt der Projektstand unverändert. Eine Bestätigung mit einem früheren Importschlüssel scheitert.
 
+### A2L.07 · Belegung je Segment
+
+Die [Segmentkarte](PARTIAL_IMAGE.md) definiert paarweise disjunkte Intervalle Sᵢ = [aᵢ, aᵢ + nᵢ) im 32-Bit-Adressraum. D enthält alle gelieferten Datenadressen. Jede Adresse kommt höchstens einmal vor und liegt in genau einem Sᵢ. Es gilt min D = a₀ = bestätigte Basis. Zielkennung samt Nullbyte liegt vollständig im vereinbarten Firmwaresegment und entspricht der A2L und der Bestätigung.
+
+Die Schlüssel und Anfangsadressen der Karte bilden exakt die aufgelösten Zellen ab. P ist die Vereinigung ihrer vollständigen Speicherintervalle. Jedes Intervall liegt in einem Kalibriersegment und P ⊆ D. Nur disjunkte Bitmasken desselben Speicherworts dürfen Bytes teilen. Für jedes Sᵢ gilt die disjunkte Zerlegung in Parameter Sᵢ ∩ P, Fremdbytes (Sᵢ ∩ D) ∖ P und Lücken Sᵢ ∖ D. Die drei Anzahlen ergeben nᵢ. Reserven und Steuerfelder bleiben außerhalb von P.
+
+Jeder Fehler stoppt die gesamte Ausgabe. Für Erfolg und Fehler bleiben Projekt, Revisionen und Journal identisch. Die Operation erzeugt keine Übernahmeberechtigung.
+
 ### P4.21 · Weitergehende Dateibedingungen
 
 Für ein Feld mit Dimensionen d₀ bis dₙ₋₁ gilt N = ∏ dᵢ. Bei kompakter Ablage hat der Speicherindex j die Adresse a + j · Breite für 0 ≤ j < N. Bei ROW_DIR wird zuerst durch d₀ dividiert und der Rest ist der X-Index. COLUMN_DIR vertauscht für Felder ab zwei Dimensionen die ersten beiden Schritte. Grenzen und zugehörige Achsdefinitionen müssen konsistent sein. Für gemeinsam verwendete Achsen müssen nach Berücksichtigung der Ablagerichtung alle logischen Stützpunkte physikalisch streng steigen. Bei nicht auflösbarer Achse scheitert die Definition, bei mangelhafter Belegung die Freigabe.

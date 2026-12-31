@@ -222,6 +222,12 @@ The second command deliberately returns exit code `2` with `REVOKED`. Both runs 
 
 Under **Review**, the **Type Approval Authority** can require a test bench report for an xCU. The report must match the exact revision and policy. Obtain the expected SHA-256 separately. A checksum alone cannot identify the tester. [Rule and report details in German](docs/VARIANT_SERIES.md)
 
+## Find calibration values in a full image
+
+In [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) choose **Import → Inspect full image → HEX example**. Search for `Torque[4]` to find 300 Nm at `0x00010008`, split across two records. The **S19 example** reproduces all 14 cells. The calibration segment contains 24 parameter bytes, 8 other bytes and 16 unoccupied addresses.
+
+For **Check local files**, supply a single-module A2L, a segment map and an image. Confirm the target identifier, base address and map digest separately. This read-only check leaves the project and any draft unchanged. [Sample files](examples/partial-image) · [Instructions and limits](docs/PARTIAL_IMAGE.md#english-quick-start)
+
 ## Check an A2L before importing it
 
 Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Check A2L compatibility → Three outcomes**. One of three objects and three of six cells are technically writable. Search for `Flow[1]` and expand the row to check its source line and address. The missing inverse blocks the entire import. **Save report as JSON** exports all findings without changing the project.

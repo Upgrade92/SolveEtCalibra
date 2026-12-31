@@ -1,0 +1,80 @@
+{
+  "profile": "A2L.07/1",
+  "module": "ECM_01",
+  "target": "ORION-W2",
+  "epkAddress": 65288,
+  "base": 65280,
+  "a2lSha256": "3a83f48f9ab93c55bebc475058e99ccfa047042593aff27d6f4434a56fd74f55",
+  "segments": [
+    {
+      "name": "Boot",
+      "role": "firmware",
+      "start": 65280,
+      "length": 64
+    },
+    {
+      "name": "Cal",
+      "role": "calibration",
+      "start": 65520,
+      "length": 48
+    }
+  ],
+  "cells": [
+    {
+      "key": "IdleSpeed",
+      "addr": 65522
+    },
+    {
+      "key": "Torque[0]",
+      "addr": 65536
+    },
+    {
+      "key": "Torque[1]",
+      "addr": 65538
+    },
+    {
+      "key": "Torque[2]",
+      "addr": 65540
+    },
+    {
+      "key": "Torque[3]",
+      "addr": 65542
+    },
+    {
+      "key": "Torque[4]",
+      "addr": 65544
+    },
+    {
+      "key": "Torque[5]",
+      "addr": 65546
+    },
+    {
+      "key": "Torque.X[0]",
+      "addr": 65528
+    },
+    {
+      "key": "Torque.X[1]",
+      "addr": 65530
+    },
+    {
+      "key": "Torque.X[2]",
+      "addr": 65532
+    },
+    {
+      "key": "Torque.Y[0]",
+      "addr": 65534
+    },
+    {
+      "key": "Torque.Y[1]",
+      "addr": 65535
+    },
+    {
+      "key": "FanDuty",
+      "addr": 65552
+    },
+    {
+      "key": "HeatLevel",
+      "addr": 65552
+    }
+  ]
+}

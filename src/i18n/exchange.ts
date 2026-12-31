@@ -1,4 +1,50 @@
 export const exchangeMessages = {
+  'Vollabbild prüfen': 'Inspect full image',
+  'HEX oder S19 lokal lesen. Nur die vereinbarten Werte und Adressbereiche erscheinen im Bericht. Das Projekt bleibt unverändert.':
+    'Read HEX or S19 locally. The report shows only the agreed values and address ranges. The project stays unchanged.',
+  'Beispiel HEX': 'HEX example',
+  'Beispiel S19': 'S19 example',
+  'Die Zielkennung, die Basisadresse und die Prüfsumme müssen aus einer getrennt bestätigten Vorgabe stammen.':
+    'Use the target identifier, base address and digest from a separately confirmed specification.',
+  'A2L, Segmentkarte (JSON) und Vollabbild': 'A2L, segment map (JSON) and full image',
+  Zielkennung: 'Target identifier',
+  Basisadresse: 'Base address',
+  'SHA-256 der Segmentkarte': 'Segment map SHA-256',
+  'Dateisatz prüfen': 'Check file set',
+  Bereichsbilanz: 'Segment summary',
+  Parameterbytes: 'Parameter bytes',
+  Fremdbytes: 'Other bytes',
+  Lücken: 'Gaps',
+  Adressbereiche: 'Address ranges',
+  'Vorherige Bereiche': 'Previous ranges',
+  'Nächste Bereiche': 'Next ranges',
+  'Zelle suchen': 'Find cell',
+  Kalibrierwerte: 'Calibration values',
+  'Gemeinsame Speicherwörter zählen einmal. Die Bereiche enthalten keine Firmwareinhalte.':
+    'Shared words count once. Address ranges omit firmware contents.',
+  'Zielkennung und Segmentkarte bestätigt': 'Target and segment map confirmed',
+  'Nur eine A2L, eine JSON-Segmentkarte und ein HEX- oder S19-Abbild zusammen auswählen.':
+    'Select exactly one A2L, one JSON segment map and one HEX or S19 image together.',
+  'Die Segmentkarte stimmt nicht mit der getrennt bestätigten Prüfsumme überein.':
+    'The segment map does not match the independently confirmed digest.',
+  'Die Segmentkarte ist ungültig. Profil, Längen, Reihenfolge und Übereinstimmung mit der A2L prüfen.':
+    'Invalid segment map. Check the profile, lengths, order and agreement with the A2L.',
+  'Die Basisadresse muss mit dem ersten Segment und der niedrigsten belegten Adresse übereinstimmen.':
+    'The base address must match the first segment and the lowest occupied address.',
+  'Zielkennung prüfen. Modul, EPK und ADDR_EPK müssen zu Vorgabe und Abbild passen.':
+    'Check the target identifier. The module, EPK and ADDR_EPK must match the specification and image.',
+  'Prüfsumme oder Speicherbeschreibung der A2L passt nicht zur Segmentkarte.':
+    'The A2L digest or memory description does not match the segment map.',
+  'Die Vorgabe muss alle Zellen und ihre genauen Adressen in den Kalibriersegmenten enthalten.':
+    'The specification must include all cells and their exact addresses in the calibration segments.',
+  'Ein Datenbyte liegt außerhalb der bestätigten Segmente.':
+    'A data byte lies outside the confirmed segments.',
+  'Mindestens ein Parameterbyte fehlt. Die Prüfung wurde ohne Ergebnis gestoppt.':
+    'A missing parameter byte stopped the check. No results were returned.',
+  'Ein Kalibrierwert liegt außerhalb der A2L-Grenzen.':
+    'A calibration value is outside the A2L limits.',
+  'Das Größenlimit der Leseprüfung ist überschritten. Dateigröße, belegte Kalibrierbytes und Anzahl der Bereiche prüfen.':
+    'Read-only inspection limit exceeded. Check file size, occupied calibration bytes and number of ranges.',
   'A2L-Kompatibilität prüfen': 'Check A2L compatibility',
   'A2L-Kompatibilität': 'A2L compatibility',
   'Zurück zum Import': 'Back to import',

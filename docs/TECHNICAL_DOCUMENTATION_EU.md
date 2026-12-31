@@ -91,6 +91,12 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, 
 
 Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
 
+## A2L.07 · Vertraulichkeit von Vollabbildern
+
+Die [Leseprüfung](PARTIAL_IMAGE.md) verarbeitet die ausgewählten Dateien im lokalen Worker. Der Bericht enthält Kennungen, Adressen, Kalibrierwerte und Angaben zur Belegung fremder Bereiche. Auch ohne den Programmcode können diese Informationen vertraulich sein. Originale, Segmentkarte und Bericht verbleiben im vereinbarten Arbeitsbereich.
+
+Die zuständige Stelle bestätigt vorab Zielkennung, Basis und Kartenprüfsumme. Eine passende Kennung kann in unterschiedlichen Dateien vorkommen. Für Aussagen über den vollständigen Firmwarestand sind zusätzliche, unabhängige Herkunfts- und Integritätsnachweise erforderlich.
+
 ## E7.2c · Grenzen der Gegenprüfung
 
 Die [Gegenprüfung](INDEPENDENT_REVIEW.md) dient dem technischen Vergleich eines begrenzten Dateiprofils. Der Zweitbefund enthält Zelladressen, physikalische Werte, Rollenkennungen, Zeitangaben, Revisionen und Fahrzeugbezüge. Auch ein Abweichungsbericht kann vertrauliche Messwerte offenlegen. Eingaben und unverschlüsselte Berichte nur im genehmigten Empfängerkreis verwenden.

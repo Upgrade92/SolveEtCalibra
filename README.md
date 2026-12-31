@@ -223,6 +223,12 @@ Der zweite Aufruf liefert absichtlich Exitcode `2` mit `REVOKED`. Die Indexdatei
 
 Unter **Prüfung** kann die **Prüfstelle** für eine xCU Prüfstandsberichte vorschreiben. Die Dateiprüfsumme, Vorgabe und getestete Revision müssen übereinstimmen. Änderungen erzeugen neue Revisionen, für die ein eigener Bericht nötig ist. [Serienregeln, Berichtsvorlage und Grenzen](docs/VARIANT_SERIES.md)
 
+## Kalibrierwerte im Vollabbild finden
+
+Unter [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) **Import → Vollabbild prüfen → Beispiel HEX** öffnen. Nach `Torque[4]` suchen. Zwei getrennte Datensätze liefern zusammen 300 Nm an `0x00010008`. Beim **Beispiel S19** stimmen alle 14 Zellen überein. Das Kalibriersegment enthält 24 Parameterbytes, 8 Fremdbytes und 16 unbelegte Adressen.
+
+**Eigene Dateien prüfen** verlangt die A2L, die Segmentkarte und das Abbild sowie die getrennt bestätigte Zielkennung, Basisadresse und Kartenprüfsumme. Die Leseprüfung lässt Projekt und Entwurf unverändert. [Prüfsatz](examples/partial-image) · [Kartenformat, Grenzen und Gegenproben](docs/PARTIAL_IMAGE.md)
+
 ## Eine A2L vor dem Import prüfen
 
 In [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) **Import → A2L-Kompatibilität prüfen → Drei Einstufungen** wählen. Das Beispiel enthält ein schreibbares, ein nur lesbares und ein abgewiesenes Objekt. Von den sechs Speicherzellen sind drei technisch schreibbar. Nach `Flow[1]` suchen, die Zelladresse und Quellzeile aufklappen und den vollständigen Bericht als JSON speichern. Das Projekt bleibt unverändert.
@@ -460,6 +466,7 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 | --- | --- |
 | A2L | UTF-8, ein PROJECT, lokale Dateisätze mit [`/include`](docs/A2L_INCLUDES.md), explizite Modulauswahl bei mehreren MODULE-Blöcken, Blockstruktur, Kommentare, CHARACTERISTIC, AXIS_PTS, MOD_PAR mit Version, EPK, Adressen, Systemkonstanten und Speichersegmenten, Funktionsgruppen, MOD_COMMON-Byteordnung und direkte RECORD_LAYOUT mit einem Feld oder dem [Profil für eingebettete Achsen](docs/A2L_STD_AXIS.md). Der Export behält den Projektrahmen und das ausgewählte Modul einschließlich Kommentaren. Die TypeScript-Schnittstelle serializeA2L unterstützt zusätzlich validierte Feldänderungen in den fünf Kernblöcken. |
 | Kompatibilität | [A2L.06](docs/A2L_COMPATIBILITY.md) prüft Kalibrierobjekte und Zellen getrennt mit Quelle, Zeile, Adresse und Einstufung. Reine Diagnose ohne Schreibrechte. |
+| Vollabbild | [A2L.07](docs/PARTIAL_IMAGE.md) prüft HEX und S-Record separat im Lesemodus. Maximal 96 MiB Bildtext, 32 MiB kartierte Adressen, 512 KiB belegte Kalibriersegmentdaten und 4.096 Zellen. |
 | Bildabhängige Layouts | [A2L.04](docs/A2L_DYNAMIC_LAYOUT.md) für `CURVE` und `MAP` mit `STD_AXIS`, Zählern, expliziter Ausrichtung, Reserven und `STATIC_RECORD_LAYOUT`. Absolute `PWORD`- und `PLONG`-Ziele nur im selben eindeutig deklarierten Datensegment. |
 | Bitfelder | [`BIT_MASK`](docs/A2L_BIT_MASK.md) für direkte, vorzeichenlose Einzelwerte. Gemeinsame Speicherwörter nur mit disjunkten Masken. Unbelegte Bits stammen aus dem bestätigten Parameterabbild oder beim Patch aus der Zieldatei. |
 | Werte | Skalare und feste Blöcke, Kennlinien und Kennfelder mit festen, gemeinsam referenzierten und eingebetteten Achsen mit fester oder aus dem Bild gelesener Punktzahl. Flache Schlüssel bleiben in Speicherreihenfolge. Die Anzeige löst die Achsenkoordinaten auf. Vorzeichenbehaftete und vorzeichenlose 8-, 16-, 32- und begrenzt 64-Bit-Werte, IEEE Float32 und Float64. Nur exakt darstellbare, endliche Werte. |
@@ -470,7 +477,7 @@ Bei jedem Build entsteht `sbom.cdx.json` mit npm-Abhängigkeiten, SQLite-Laufzei
 | CDFX | [Profil 1](docs/EXCHANGE_PROFILE.md) für vollständige Werte mit Einheiten, Achsen und Qualitätsmetadaten. Ein Wiederimport ändert weder Rechte noch frühere Freigaben. |
 | Portabilität | Kanonisches JSON und SQLite-Datenbankabbild mit validiertem Replay. Für Wechsel der SQLite-Engine JSON verwenden. Abweichende DB-Abbilder werden abgelehnt. |
 | Audit | JSON mit Journal, CSV und Markdown als Zusammenfassungen. PDF über Browserdruck. Der lokale SHA-256-Vergleich erkennt keine vollständige Neuschreibung ohne vertrauenswürdige Referenz. |
-| Größen | Maximal 100.000 aufgelöste Parameter, acht Millionen Zeichen A2L, 16 MB Bildtext, zwei Millionen adressierte Bytes, 64 MiB Snapshots, 50.000 Ereignisse beim Replay. Diese Eingabegrenzen sind keine Zusage über Laufzeiten oder Gerätespeicher. |
+| Größen im regulären Import | Maximal 100.000 aufgelöste Parameter, acht Millionen Zeichen A2L, 16 MB Bildtext, zwei Millionen adressierte Bytes, 64 MiB Snapshots, 50.000 Ereignisse beim Replay. Diese Eingabegrenzen sind keine Zusage über Laufzeiten oder Gerätespeicher. |
 
 A2L-Dateien vor realer Nutzung unabhängig gegen die [ASAM-Spezifikation](https://www.asam.net/standards/detail/mcd-2-mc/) und Referenzdaten prüfen. Grenzwerte und statistische Befunde sind Entscheidungshilfen. Das System enthält keine fahrzeugspezifische Sicherheitsvalidierung.
 

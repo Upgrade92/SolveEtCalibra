@@ -49,17 +49,8 @@ function boundary(map: Map<string, number>, key: string, token: string | undefin
   check(labels.has(key) && !map.has(key) && [1, 2, 4, 8].includes(n), failure)
   map.set(key, n)
 }
-// Positions order fields, they are neither byte offsets nor source-line numbers.
-// Both profiles use the same grammar, alignment overrides and field ordering.
-export function recordLayout(
-  words: string[],
-  common: string[],
-  descriptors: readonly { words: string[] }[],
-  start: number,
-) {
-  check(descriptors.length >= 1 && descriptors.length <= 2 && words.length <= 96, failure)
-  const defaults = new Map<string, number>(),
-    local = new Map<string, number>()
+export function commonAlignment(common: string[]) {
+  const defaults = new Map<string, number>()
   let byteOrder = false,
     deposit = false
   for (let i = 1; i < common.length;) {
@@ -73,6 +64,19 @@ export function recordLayout(
       byteOrder = true
     } else check(false, failure)
   }
+  return defaults
+}
+// Positions order fields, they are neither byte offsets nor source-line numbers.
+// Both profiles use the same grammar, alignment overrides and field ordering.
+export function recordLayout(
+  words: string[],
+  common: string[],
+  descriptors: readonly { words: string[] }[],
+  start: number,
+) {
+  check(descriptors.length >= 1 && descriptors.length <= 2 && words.length <= 96, failure)
+  const defaults = commonAlignment(common),
+    local = new Map<string, number>()
   const fields = new Map<string, Field>(),
     ordered: Field[] = [],
     fixed = new Map<string, number>()
