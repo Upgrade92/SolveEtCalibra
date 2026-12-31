@@ -59,7 +59,7 @@ python3 scripts/check-evidence-package.py "$out/package.json" "$out/history.json
 | `2` und `REVOKED` | Die Prüfung hat einen passenden Widerruf bestätigt. `ok` ist `false`. `history` bleibt erhalten. `impact.affected` und `impact.excluded` nennen die beiden Mengen. |
 | `2` mit anderem Code | Abweichung in Vereinbarung, Umfang, Bestand, Prüfsummen, Nachweiskette, Entscheidung oder Mitteilung. Der Prüfer gibt weder Historie noch Betroffenenliste aus. |
 
-Das [zweite Verfahren in Python](../scripts/check-evidence-package.py) ist auf den öffentlichen Beispielsatz begrenzt. Es vergleicht den Paketinhalt, prüft beide Änderungen in den HEX-Bytes und verfolgt die Freigaben rückwärts bis zum Auftrag. Die unabhängige fachliche Gegenprüfung mit vorher festgelegten Sollbefunden bleibt offen.
+Das [zweite Verfahren in Python](../scripts/check-evidence-package.py) ist auf den öffentlichen Beispielsatz begrenzt. Es vergleicht den Paketinhalt, prüft beide Änderungen in den HEX-Bytes und verfolgt die Freigaben rückwärts bis zum Auftrag. Die weiterführende [Gegenprüfung E7.2c](INDEPENDENT_REVIEW.md) liest A2L, beide HEX-Stände, sichtbare CDFX-Werte und die Rücklesung ohne Sollzugriff. Sie vergleicht beide Widerrufsrichtungen. Die fachliche Abnahme beim Betreiber bleibt offen.
 
 ## Profil E7.2b/1
 

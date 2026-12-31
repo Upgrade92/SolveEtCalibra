@@ -22,3 +22,5 @@
 /examples/e8/*.json text eol=lf
 /contracts/e8/*.json text eol=lf
 /examples/e8/*.sha256 text eol=lf
+/examples/e7/review/*/* text eol=lf
+/scripts/read-independent.py text eol=lf

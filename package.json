@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run tests",
-    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts tests/alm-events.test.ts tests/exchange-roundtrip.test.ts tests/tool-readback.test.ts tests/evidence-plan.test.ts tests/evidence-package.test.ts tests/qualification-evidence.test.ts tests/change-trace.test.ts tests/pilot-cases.test.ts tests/qualification-kit.test.ts tests/pilot-handoff.test.ts tests/pilot-archive.test.ts",
+    "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts tests/alm-events.test.ts tests/exchange-roundtrip.test.ts tests/tool-readback.test.ts tests/evidence-plan.test.ts tests/evidence-package.test.ts tests/independent-review.test.ts tests/qualification-evidence.test.ts tests/change-trace.test.ts tests/pilot-cases.test.ts tests/qualification-kit.test.ts tests/pilot-handoff.test.ts tests/pilot-archive.test.ts",
     "check:kit": "node scripts/check-kit.mjs",
     "check:handoff": "node scripts/check-handoff.mjs",
     "check:archive": "node scripts/check-archive.mjs",
@@ -19,6 +19,7 @@
     "check:pilot": "node scripts/check-pilot.mjs",
     "check:trace": "node scripts/check-trace.mjs",
     "check:qualification": "node scripts/check-qualification.mjs",
+    "check:independent-review": "node scripts/check-independent-review.mjs",
     "check:evidence-package": "node scripts/check-evidence-package.mjs",
     "export:evidence-package": "node scripts/export-evidence-package.mjs",
     "check:evidence-plan": "node scripts/check-evidence-plan.mjs",

@@ -205,6 +205,15 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 
 `npm run check:contract` enthält die Rundlauftests. Nach dem Build kann der Browserlauf mit `npm run e2e -- e2e/exchange-roundtrip.spec.ts` einzeln wiederholt werden. [Anleitung und offene Zielsystemabnahme](EXCHANGE_ROUNDTRIP.md).
 
+## E7.2c · Unabhängige Gegenprüfung
+
+| Kontrolle | Erwarteter Befund |
+| --- | --- |
+| [Vergleich](../tests/independent-review.test.ts) | Zwei Byte Versatz bei 300 Nm stoppen. Fehlender Sollwert, zwei übereinstimmende Leser mit falschem Soll, Rollenüberschneidung, falscher Zeitpunkt, geänderte Prüfsumme und doppelte Mitteilung stoppen ebenfalls. |
+| [Zweitverfahren](../scripts/read-independent.py) | Python unter `-I -O` reproduziert die Datei aus einer leeren Arbeitsumgebung ohne Referenz. Geänderte Prüfsumme, Adressen, Achsen, XML-Werte, Speicherordnung oder Freigabeverweise liefern keinen Befund. Ein verschobenes Kennfeld folgt der erweiterten HEX-Adresse. |
+| Entscheidungen | Beide Widerrufe getrennt auswerten und bei identischer Historie jeweils betroffene und ausgenommene Fahrzeuge, Aufträge, Prüfungen und Freigaben prüfen. |
+| [Browser](../e2e/independent-review.spec.ts) | Sprachwechsel mit ausgewählter Zelle, deutscher Textbericht und sprachunabhängiges JSON, Negativfälle, Offline-Dateien bei 320 px und CLI-Gleichheit prüfen. Geänderte und fehlende Eingaben entwerten frühere Ergebnisse. |
+
 ## E7.2b · Portables Nachweispaket und Widerruf
 
 | Kontrolle | Erwarteter Befund |

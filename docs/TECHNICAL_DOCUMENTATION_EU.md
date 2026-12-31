@@ -91,6 +91,12 @@ Der [Kompatibilitätsbericht](A2L_COMPATIBILITY.md) nennt technische Kennungen, 
 
 Vor der Feldabnahme legt eine zweite Stelle den Sollbestand fest. Bei einem Abbruch dürfen die verbliebenen Deklarationen nicht als vollständiger Umfang gewertet werden. Der Fachbereich prüft Originale, Zielversion und Rücklesung gesondert.
 
+## E7.2c · Grenzen der Gegenprüfung
+
+Die [Gegenprüfung](INDEPENDENT_REVIEW.md) dient dem technischen Vergleich eines begrenzten Dateiprofils. Der Zweitbefund enthält Zelladressen, physikalische Werte, Rollenkennungen, Zeitangaben, Revisionen und Fahrzeugbezüge. Auch ein Abweichungsbericht kann vertrauliche Messwerte offenlegen. Eingaben und unverschlüsselte Berichte nur im genehmigten Empfängerkreis verwenden.
+
+Die getrennte Implementierung ist am synthetischen Beispiel nachprüfbar. Ein passender Skriptprüfwert bescheinigt weder die tatsächliche Ausführung noch die Unabhängigkeit der Beteiligten. Die verantwortliche Fachstelle muss beides und die Herkunft der Referenz außerhalb der Anwendung absichern. Eine Übereinstimmung erteilt keine Freigabe und schließt keine Werkzeugqualifizierung ab.
+
 ## E7.2b · Weitergabe und zeitliche Gültigkeit
 
 Ein [portables Paket](EVIDENCE_PACKAGE.md) enthält nur zugelassene Belege und Originale im Klartext. Vor dem Versand müssen die Verantwortlichen den tatsächlichen Inhalt einschließlich eingebetteter Kommentare und die Empfänger prüfen. Die getrennt gehaltene Vereinbarung bestimmt den Sollbestand. Der Empfängername ist eine Zuordnung und erzwingt keine Zugriffskontrolle.

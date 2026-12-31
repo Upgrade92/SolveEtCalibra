@@ -366,6 +366,14 @@ Der [Prüfer](../contracts/e7/exchange-roundtrip.ts) berechnet die Prüfsummen �
 
 Die [statische Ansicht](../src/RoundtripGuide.tsx) unter `?contract=e7&roundtrip=1` lädt die Beispiele erst beim Öffnen. Sie stellt das ursprüngliche Kennfeld unabhängig vom gewählten Fehlerfall dar. Die Prüfung erhält dieselben Bytes wie der Download. Bei einem schnellen Wechsel der Auswahl bleiben verspätete Ergebnisse früherer Aufrufe unberücksichtigt. Die [CLI](../scripts/check-roundtrip.mjs) verwendet denselben Vergleich und die begrenzte Dateieingabe. Es gibt keinen Schreibpfad zum Projekt, zum Freigabejournal oder zu einem Herstellerwerkzeug.
 
+## E7.2c · Zwei getrennte Verfahren
+
+Der [Python-Leser](../scripts/read-independent.py) erhält drei Dateien, eine Prüfkennung und den Zeitpunkt. Er interpretiert die eingeschränkte A2L-Grammatik, liest die beiden Intel-HEX-Abbilder jedes Plans und rekonstruiert den Betriebspunkt jeder Kennfeldzelle. Er vergleicht sichtbare XML-Werte und den separaten Capture, verfolgt jeden Fahrzeugbeleg rückwärts bis zum Auftrag und bildet beide Widerrufsmengen aus den Verweisen. Er importiert keine Projektmodule und liest weder das Soll noch einen Bericht des Primärverfahrens.
+
+[Browser](../src/IndependentReviewGuide.tsx) und [CLI](../scripts/check-independent-review.mjs) gehören gemeinsam zum [Primärverfahren](../contracts/e7/independent-review.ts). Es wiederholt E7.2b einmal historisch und zweimal mit je einer Mitteilung. Die in E7.2a aus A2L und Abbild bestätigten Rücklesefelder und das überprüfte Delta ergeben den Primärbefund. Der Vergleich ordnet Datensätze anhand der fachlichen Schlüssel zu. Eine Anzeige eines übereinstimmenden Gesamtsatzes setzt einen lückenlosen Dreifachvergleich voraus.
+
+Die eigene Route startet ohne Projekt-Worker. Eine geänderte Auswahl entwertet vorherige und noch laufende Vergleiche. Der Sprachwechsel behält die Auswahl. Die Beispielansicht lädt einen festen Zweitbefund, dessen Reproduzierbarkeit die Tests mit einem isolierten Python-Prozess prüfen. [Dateivertrag und Grenzen](INDEPENDENT_REVIEW.md).
+
 ## E7.2b · Portables Nachweispaket und Widerruf
 
 Die Route `?contract=e7&package=1` lädt die [Ansicht](../src/EvidencePackageGuide.tsx) getrennt vom Editor. Nur die [Dateiauswahl](../src/evidence-package-files.ts) enthält Beispieldaten. Die Prüfung eigener Dateien öffnet keine Datenbank, liest keine externen Pfade und ruft keinen Server auf. Eine unvollständige Dateiänderung entfernt sofort den vorherigen Befund. Beim Sprachwechsel bleiben laufende Eingaben erhalten.

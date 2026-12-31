@@ -156,6 +156,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 Die Beispiele für Jira und Codebeamer sind synthetisch und nach Installation offline nutzbar. Es gibt keine Verbindung zu einem Zielsystem. Ein geprüfter Vorgang erteilt keine Fahrzeugfreigabe.
 
+## Stimmen Adresse, Wert und betroffene Fahrzeuge überein?
+
+[Unabhängige Gegenprüfung öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&review=1&lang=de) · [Anleitung und CLI](docs/INDEPENDENT_REVIEW.md) · [Beispieldaten](examples/e7/review/boreal)
+
+Unter **Pilot & Nachweise → Unabhängige Gegenprüfung** den Fall **Adresse verschoben** wählen. Bei `Torque[4]` stimmen die 300 Nm. Die Gegenprüfung stoppt trotzdem, weil der Zweitbefund `0x1000A` statt `0x10008` ausweist. **Referenzlauf** zeigt beide Planstände und beide Widerrufsversuche. Der Bericht lässt sich als JSON und lesbarer Text speichern.
+
+Der separate Python-Leser rekonstruiert den Befund aus den Originalen ohne Zugriff auf das Soll. Die Werkstatt vergleicht seine Rückgabe mit der eigenen Auswertung und der vorab festgelegten Referenz. Die Beispiele sind synthetisch. Die unabhängige fachliche Abnahme beim Betreiber bleibt offen.
+
 ## Nachweispaket übergeben und Widerruf prüfen
 
 [Nachweispaket & Widerruf öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&package=1&lang=de) · [Anleitung und CLI](docs/EVIDENCE_PACKAGE.md) · [Synthetische Eingaben](examples/e7/packages/boreal)

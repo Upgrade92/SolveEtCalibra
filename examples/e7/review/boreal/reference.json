@@ -1,0 +1,573 @@
+{
+  "format": "solve-et-calibra/review-reference/1",
+  "author": "SPEC-C",
+  "reviewer": "LAB-D",
+  "frozenAt": "2026-12-30T15:00:00Z",
+  "agreementSha256": "bdcfffc9c2b5a8e26fc6a4b13b1a7ed9883e946befc568642eb42db853ee14ce",
+  "noticeSha256": [
+    "22f35b97c1b5c5ad70455faf5b20607114c8a233352d7077c4edccf01af65cb2",
+    "44252b0b3788d3fe858592b2d59d2a20d438089872b322f43f2703d2252b4643"
+  ],
+  "expected": {
+    "plans": [
+      {
+        "id": "ColdTorque",
+        "version": 1,
+        "cells": [
+          {
+            "key": "Torque.X[0]",
+            "address": 65528,
+            "before": "100",
+            "raw": "100",
+            "physical": "1000",
+            "unit": "rpm",
+            "indices": [
+              0
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.X[1]",
+            "address": 65530,
+            "before": "150",
+            "raw": "150",
+            "physical": "1500",
+            "unit": "rpm",
+            "indices": [
+              1
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.X[2]",
+            "address": 65532,
+            "before": "200",
+            "raw": "200",
+            "physical": "2000",
+            "unit": "rpm",
+            "indices": [
+              2
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.Y[0]",
+            "address": 65534,
+            "before": "-20",
+            "raw": "-20",
+            "physical": "-20",
+            "unit": "°C",
+            "indices": [
+              0
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.Y[1]",
+            "address": 65535,
+            "before": "30",
+            "raw": "30",
+            "physical": "30",
+            "unit": "°C",
+            "indices": [
+              1
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque[0]",
+            "address": 65536,
+            "before": "10",
+            "raw": "10",
+            "physical": "10",
+            "unit": "Nm",
+            "indices": [
+              0,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[0]",
+                "unit": "rpm",
+                "value": "1000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[1]",
+            "address": 65538,
+            "before": "20",
+            "raw": "20",
+            "physical": "20",
+            "unit": "Nm",
+            "indices": [
+              1,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[1]",
+                "unit": "rpm",
+                "value": "1500"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[2]",
+            "address": 65540,
+            "before": "30",
+            "raw": "30",
+            "physical": "30",
+            "unit": "Nm",
+            "indices": [
+              2,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[2]",
+                "unit": "rpm",
+                "value": "2000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[3]",
+            "address": 65542,
+            "before": "40",
+            "raw": "40",
+            "physical": "40",
+            "unit": "Nm",
+            "indices": [
+              0,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[0]",
+                "unit": "rpm",
+                "value": "1000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "key": "Torque[4]",
+            "address": 65544,
+            "before": "260",
+            "raw": "280",
+            "physical": "280",
+            "unit": "Nm",
+            "indices": [
+              1,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[1]",
+                "unit": "rpm",
+                "value": "1500"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "key": "Torque[5]",
+            "address": 65546,
+            "before": "60",
+            "raw": "60",
+            "physical": "60",
+            "unit": "Nm",
+            "indices": [
+              2,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[2]",
+                "unit": "rpm",
+                "value": "2000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ColdTorque",
+        "version": 2,
+        "cells": [
+          {
+            "key": "Torque.X[0]",
+            "address": 65528,
+            "before": "100",
+            "raw": "100",
+            "physical": "1000",
+            "unit": "rpm",
+            "indices": [
+              0
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.X[1]",
+            "address": 65530,
+            "before": "150",
+            "raw": "150",
+            "physical": "1500",
+            "unit": "rpm",
+            "indices": [
+              1
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.X[2]",
+            "address": 65532,
+            "before": "200",
+            "raw": "200",
+            "physical": "2000",
+            "unit": "rpm",
+            "indices": [
+              2
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.Y[0]",
+            "address": 65534,
+            "before": "-20",
+            "raw": "-20",
+            "physical": "-20",
+            "unit": "°C",
+            "indices": [
+              0
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque.Y[1]",
+            "address": 65535,
+            "before": "30",
+            "raw": "30",
+            "physical": "30",
+            "unit": "°C",
+            "indices": [
+              1
+            ],
+            "axes": []
+          },
+          {
+            "key": "Torque[0]",
+            "address": 65536,
+            "before": "10",
+            "raw": "10",
+            "physical": "10",
+            "unit": "Nm",
+            "indices": [
+              0,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[0]",
+                "unit": "rpm",
+                "value": "1000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[1]",
+            "address": 65538,
+            "before": "20",
+            "raw": "20",
+            "physical": "20",
+            "unit": "Nm",
+            "indices": [
+              1,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[1]",
+                "unit": "rpm",
+                "value": "1500"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[2]",
+            "address": 65540,
+            "before": "30",
+            "raw": "30",
+            "physical": "30",
+            "unit": "Nm",
+            "indices": [
+              2,
+              0
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[2]",
+                "unit": "rpm",
+                "value": "2000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[0]",
+                "unit": "°C",
+                "value": "-20"
+              }
+            ]
+          },
+          {
+            "key": "Torque[3]",
+            "address": 65542,
+            "before": "40",
+            "raw": "40",
+            "physical": "40",
+            "unit": "Nm",
+            "indices": [
+              0,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[0]",
+                "unit": "rpm",
+                "value": "1000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "key": "Torque[4]",
+            "address": 65544,
+            "before": "280",
+            "raw": "300",
+            "physical": "300",
+            "unit": "Nm",
+            "indices": [
+              1,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[1]",
+                "unit": "rpm",
+                "value": "1500"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "key": "Torque[5]",
+            "address": 65546,
+            "before": "60",
+            "raw": "60",
+            "physical": "60",
+            "unit": "Nm",
+            "indices": [
+              2,
+              1
+            ],
+            "axes": [
+              {
+                "input": "Engine",
+                "ref": "Torque.X[2]",
+                "unit": "rpm",
+                "value": "2000"
+              },
+              {
+                "input": "Air",
+                "ref": "Torque.Y[1]",
+                "unit": "°C",
+                "value": "30"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "vehicle": "V-16",
+        "order": "WO-16",
+        "report": "BENCH-01",
+        "reportVersion": 1,
+        "check": "QA-16",
+        "release": "REL-16",
+        "reviewer": "QA-A",
+        "authority": "TA-B",
+        "checkedAt": "2026-12-28T10:00:00Z",
+        "releasedAt": "2026-12-28T11:00:00Z",
+        "decision": "released",
+        "revision": "092afecab0abc2614cb4340caea1f38a0ea48d9439fde6ee3f19bcbaf07e69fd"
+      },
+      {
+        "vehicle": "V-17A",
+        "order": "WO-17",
+        "report": "BENCH-02",
+        "reportVersion": 1,
+        "check": "QA-17",
+        "release": "REL-17A",
+        "reviewer": "QA-A",
+        "authority": "TA-B",
+        "checkedAt": "2026-12-30T10:00:00Z",
+        "releasedAt": "2026-12-30T11:00:00Z",
+        "decision": "released",
+        "revision": "6502cc2a59248afa4b160d39896149478f6f08df651f5354d7a731546622d5cb"
+      },
+      {
+        "vehicle": "V-17B",
+        "order": "WO-17",
+        "report": "BENCH-02",
+        "reportVersion": 1,
+        "check": "QA-17",
+        "release": "REL-17B",
+        "reviewer": "QA-A",
+        "authority": "TA-B",
+        "checkedAt": "2026-12-30T10:00:00Z",
+        "releasedAt": "2026-12-30T11:00:00Z",
+        "decision": "released",
+        "revision": "6502cc2a59248afa4b160d39896149478f6f08df651f5354d7a731546622d5cb"
+      }
+    ],
+    "impacts": [
+      {
+        "notice": "RV-17",
+        "report": "BENCH-02",
+        "affected": {
+          "vehicles": [
+            "V-17A",
+            "V-17B"
+          ],
+          "orders": [
+            "WO-17"
+          ],
+          "checks": [
+            "QA-17"
+          ],
+          "releases": [
+            "REL-17A",
+            "REL-17B"
+          ]
+        },
+        "excluded": {
+          "vehicles": [
+            "V-16"
+          ],
+          "orders": [
+            "WO-16"
+          ],
+          "checks": [
+            "QA-16"
+          ],
+          "releases": [
+            "REL-16"
+          ]
+        }
+      },
+      {
+        "notice": "RV-16",
+        "report": "BENCH-01",
+        "affected": {
+          "vehicles": [
+            "V-16"
+          ],
+          "orders": [
+            "WO-16"
+          ],
+          "checks": [
+            "QA-16"
+          ],
+          "releases": [
+            "REL-16"
+          ]
+        },
+        "excluded": {
+          "vehicles": [
+            "V-17A",
+            "V-17B"
+          ],
+          "orders": [
+            "WO-17"
+          ],
+          "checks": [
+            "QA-17"
+          ],
+          "releases": [
+            "REL-17A",
+            "REL-17B"
+          ]
+        }
+      }
+    ]
+  }
+}

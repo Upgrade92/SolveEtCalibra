@@ -148,6 +148,14 @@ npm run --silent check:alm -- examples/e7/orion-events.json
 
 These synthetic Jira and Codebeamer examples work offline after installation. No external system is connected. Verifying an item cannot authorize a vehicle release.
 
+## Cross-check addresses, values and affected vehicles
+
+[Independent review](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&review=1&lang=en) · [Sample files](examples/e7/review/boreal) · [CLI and procedure in German](docs/INDEPENDENT_REVIEW.md)
+
+Open **Pilot & evidence → Independent review**. Select **Shifted address**. The display still reads 300 Nm at `Torque[4]`, but the second reading points to `0x1000A` instead of `0x10008`. **Reference run** compares both maps and shows how revoking either report affects the three vehicles. Download the machine-readable JSON or a text report.
+
+The standalone Python reader receives the package and two notices without the expected findings. The browser compares its recorded output with the workbench and the separately frozen reference. These are synthetic data. Independent field acceptance remains open.
+
 ## Hand over evidence and review a revocation
 
 [Evidence package & revocation](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&package=1&lang=en) · [Sample inputs](examples/e7/packages/boreal) · [Instructions in German](docs/EVIDENCE_PACKAGE.md)

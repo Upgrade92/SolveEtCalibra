@@ -270,6 +270,14 @@ Sei `K` die Schlüsselmenge der elf E4-Zellen und `M` die feste [Zuordnung](../c
 
 Der Vergleich ändert keinen Projektzustand. Seine Aussage ist auf die beiden geprüften Artefakte und das feste Testprofil beschränkt.
 
+## E7.2c · Soll, Primärbefund und Zweitbefund
+
+- Für jede Eingabe gilt das Limit von 256 KiB. Der [Sollbefund](../contracts/e7/review-reference.schema.json) und der [Zweitbefund](../contracts/e7/review-reading.schema.json) benötigen jeweils eine getrennte Prüfsumme. Die Referenz bindet die Vereinbarung, der Zweitbefund die Paketbytes. Beide binden dieselben zwei Mitteilungen in derselben Reihenfolge.
+- Die Mitteilungen betreffen verschiedene Berichtsprüfsummen und tragen verschiedene Kennungen. Für jede gilt `closedAt < revokedAt < frozenAt < observedAt`. Beide Szenarien verwenden dieselbe Historie. Deren SHA-256-Wert muss auch mit dem Zweitbefund übereinstimmen.
+- Die Kennungen für Soll und Gegenprüfung sind verschieden. Sie dürfen nach Umwandlung in Kleinbuchstaben weder mit Empfänger, Auftragseigner, Vorbereiter oder Rückleser noch mit einer historischen Prüf- oder Freigabestelle übereinstimmen. Der Zweitbefund nennt den vereinbarten Prüfer und die zugelassene Leserversion.
+- Verglichen werden Zellen über Plan, Version und Zellschlüssel, Freigaben über Fahrzeugkennung und Auswirkungen über Mitteilungskennung. Je Typ und Schlüssel ist genau ein Eintrag pro Verfahren und im Soll erforderlich. Achsen und Indizes sind geordnet. Fahrzeuge, Aufträge, Prüfungen und Freigaben sind pro Seite des Widerrufs duplikatfreie Mengen. Der Betroffenheit eines Auftrags kommt wie in E7.2b Vorrang vor seiner Ausnahme zu.
+- Nur vollständige Gleichheit liefert `ok: true` und `findings`. Jeder Widerspruch liefert `ok: false`. Bei einem vergleichbaren Satz enthält `differences` jedes abweichende Feld oder die fehlende Präsenz. Ein vorgelagerter Stopp darf keinen bestätigten Teilbestand ausgeben. `fieldAcceptance` bleibt `open`.
+
 ## E7.2b · Vollständigkeit und Widerruf
 
 Für das [Paketprofil](EVIDENCE_PACKAGE.md) gelten `H` und `C` aus E7.2a. Die getrennte Vereinbarung `A` benennt eine Folge eindeutiger Planstände und deren Dateiprüfsummen. Für `n` Planstände gilt `1 ≤ n ≤ 8` und `|files| = |manifest| = 2n + 1`. Die Namensfolgen sind identisch und vollständig vorgegeben. Für jeden Eintrag müssen Version, Zahl der UTF-8-Bytes und `H(Datei)` mit dem erwarteten Eintrag übereinstimmen. `manifestSha256 = C({format, scope, manifest})`. Der Geltungsbereich ist in Vereinbarung, Paket und Entscheidungen gleich.

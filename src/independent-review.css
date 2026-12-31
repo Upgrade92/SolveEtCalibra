@@ -1,0 +1,138 @@
+.ir-guide .rb-note a,
+.contract-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #006458;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ir-guide .rb-note a {
+  margin-top: 16px;
+}
+.ir-guide .rb-note a svg,
+.contract-note a svg {
+  width: 16px;
+  flex-shrink: 0;
+}
+.ir-guide .pkg-groups section {
+  background: #f8fafc;
+  min-width: 0;
+}
+.ir-guide .pkg-groups h3 {
+  margin-bottom: 5px;
+}
+.ir-plans code {
+  color: #006458;
+  font-size: 13px;
+}
+.ir-plans dl {
+  margin-top: 9px;
+}
+.ir-plans dl > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.ir-plans span,
+.ir-impacts span,
+.ir-impacts strong,
+.ir-guide .rb-files span {
+  display: block;
+}
+.ir-section,
+.ir-differences h2 {
+  margin-top: 20px;
+}
+.ir-guide .ir-section p {
+  margin: 4px 0 12px;
+  min-height: 0;
+  font-size: 13px;
+}
+.ir-impacts section > div {
+  margin: 9px 0;
+  font-size: 13px;
+  color: #465b74;
+}
+.ir-impacts section > div strong {
+  font-size: 15px;
+  margin-top: 3px;
+  color: #16314a;
+}
+.ir-impacts section > div:first-of-type strong {
+  color: #903d09;
+}
+.ir-guide .ir-impacts details {
+  padding: 8px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 13px;
+}
+.ir-impacts summary {
+  color: #006458;
+  min-height: 30px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.ir-impacts details div {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.ir-differences article {
+  margin: 12px 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ir-differences h3 {
+  font-size: 15px;
+}
+.ir-differences dl,
+.ir-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ir-differences dl > div {
+  background: #f3f6fa;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+.ir-differences dl > .ir-diff {
+  background: #fff0dd;
+  color: #803300;
+}
+.ir-differences dd {
+  margin-top: 6px;
+}
+.ir-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.ir-fields input {
+  width: 100%;
+  margin-top: 6px;
+}
+.ir-guide .trace-result strong {
+  line-height: 1.5;
+}
+.ir-guide .rb-files {
+  margin: 0;
+}
+.ir-guide .rb-files span {
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .ir-fields,
+  .ir-differences dl {
+    grid-template-columns: 1fr;
+  }
+  .ir-differences dl > div {
+    margin-top: 3px;
+  }
+  .ir-guide .demo-mast a {
+    margin-left: 0;
+  }
+}

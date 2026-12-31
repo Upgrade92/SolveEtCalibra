@@ -369,6 +369,11 @@ export default function EvidencePackageGuide() {
           )}
         </section>
       </div>
+      <div className="contract-note">
+        <a href={linkTo('./?contract=e7&review=1')}>
+          {tr('Unabhängige Gegenprüfung')} <ArrowRight />
+        </a>
+      </div>
       <p className="contract-note">
         <ShieldCheck />
         {t.hint}

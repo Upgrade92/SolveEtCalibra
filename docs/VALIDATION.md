@@ -1,6 +1,23 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 30.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 31.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## E7.2c · Unabhängige Gegenprüfung
+
+[Anleitung](INDEPENDENT_REVIEW.md) · [Sollbefund](../examples/e7/review/boreal/reference.json) · [Zweitbefund](../examples/e7/review/boreal/reading.json) · [Modultests](../tests/independent-review.test.ts) · [Browserabläufe](../e2e/independent-review.spec.ts)
+
+| Prüfung | Lokaler Befund am 31.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.113 von 1.113 Tests in 56 Dateien bestanden. Die 34 neuen Fälle sind in den 544 bestandenen Vertragstests aus 15 Dateien enthalten. |
+| Getrenntes Verfahren | Der [Leser](../scripts/read-independent.py) unter Python 3.12.16 mit `-I -O` erhält Paket und zwei Mitteilungen, ohne Soll oder TypeScript-Bericht. Die dokumentierte CLI-Folge reproduziert den gespeicherten Zweitbefund bytegenau. 22 Zellen, drei Freigaben, beide Auswirkungen und keine Abweichungen. |
+| Adresse und Betriebspunkt | Bei 300 Nm ergibt `0x1000A` gegenüber `0x10008` einen Stopp. Der isolierte Lesetest verschiebt das gesamte Kennfeld in die nächste HEX-Bank. Die alten Rückleseadressen stoppen, mit verschobenen Adressen erkennt der Leser `Torque[4]` an `0x20008`. Vertauschte Achsen, falsche XML-Werte, geänderte Byteprüfsumme und unzulässiges Layout stoppen. |
+| Auswirkungen und Historie | RV-17 trifft V-17A und V-17B, RV-16 trifft ausschließlich V-16. Beide Zuordnungen umfassen Auftrag, Prüfung und Freigabe. Der historische SHA-256-Wert bleibt `b49dc6551d21a4a9da97df58619bcb0e368377df66b72c5e704cb39bc441d9d7`. |
+| Widersprüche | Fehlende Sollzelle, vom Soll abweichende Leser trotz gegenseitiger Übereinstimmung, doppelte Kennungen, neue Prüfsummen bei widersprüchlichem Inhalt, falsche Reihenfolge der Zeitpunkte und mehrfach eingesetzte Prüfer stoppen. Kein bestätigter Teilbestand. |
+| `npm run build` | Typprüfung, Vite, Offline-Paket, sechs Lernfolgen und CycloneDX mit 136 Komponenten einschließlich SQLite 3.54.1 bestanden. Vite meldet den Größenhinweis für das Hauptbündel mit rund 510 kB. Die neue Ansicht wird separat geladen. |
+| `npm run e2e -- --workers=2` | 189 von 189 Fällen bestanden. Drei neue Browserabläufe prüfen Sprachwechsel, Gegenfälle, Text- und JSON-Ausgabe, lokale Prüfung im Offline-Browser bei 320 px und Ergebnisgleichheit mit der CLI. Keine automatischen axe-Befunde oder horizontaler Überlauf in den geprüften Ansichten. |
+| Ergänzende Kontrollen | Beide JSON-Schemas nach Draft 2020-12 und die Beispiele geprüft. Alle 13 bestehenden Python-Prüfskripte, Austauschprüfung, Prettier, vier Kurzführungen und sechs Lernabläufe im Prüfmodus, interne Dateiverweise, Invariantenverweise und SQLite-Schemaprüfung bestanden. |
+
+**Abnahmegrenze.** Die technische Vorprobe verwendet ein synthetisches Kennfeldprofil. Die Anwendungsoberfläche und die Node-CLI zählen als ein Verfahren. Eine unabhängige fachliche Stelle muss beim Betreiber die Originale, die unabhängige Sollfestlegung und die tatsächliche Durchführung belegen. Das Ergebnis ist keine Fahrzeugfreigabe. UX.06 bleibt bei null von fünf Feldsitzungen zurückgestellt.
 
 ## E7.2b · Portables Nachweispaket und Widerruf
 

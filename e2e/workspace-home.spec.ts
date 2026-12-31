@@ -135,6 +135,7 @@ test('UX.01 · every independent guide is reachable through a named group withou
     [
       'Pilot & evidence',
       [
+        'e7&review=1',
         'e7&package=1',
         'e7&plan=1',
         'e7&evidence=1',
