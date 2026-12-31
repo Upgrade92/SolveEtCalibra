@@ -231,6 +231,12 @@ Im **Beispiel BIN** zeigt **Dateibereiche und Zieladressen**, wie die 48 Dateiby
 
 **Eigene Dateien prüfen** verlangt die A2L, die Segmentkarte und das Abbild sowie die getrennt bestätigte Zielkennung, Basisadresse und Kartenprüfsumme. Die Leseprüfung lässt Projekt und Entwurf unverändert. [Prüfsatz](examples/partial-image) · [Kartenformat, Grenzen und Gegenproben](docs/PARTIAL_IMAGE.md)
 
+## Vollabbild und Rücklesung vergleichen
+
+Unter [Vollabbild abgleichen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&imageReadback=1&lang=de) erst **Referenzlauf**, dann **Falscher Betriebspunkt** wählen. Wie im Referenzlauf stehen 300 Nm an `0x00010008`. Die Rücklesung meldet aber 2000 statt 1500 rpm. Damit stimmen nur 13 von 14 Zellen überein und die Prüfung stoppt. Die Beispieldateien lassen sich direkt im Browser herunterladen.
+
+[Eigene Dateien und CLI](docs/IMAGE_READBACK.md) · [Prüfsatz](examples/e7/image-readback) · [Zweiter Leser](scripts/check-image-readback.py). Die lokale Prüfung gibt nur Status, Feldnamen und Zähler weiter. Der reale Gegenimport in INCA oder CANape bleibt offen.
+
 ## Eine A2L vor dem Import prüfen
 
 In [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) **Import → A2L-Kompatibilität prüfen → Drei Einstufungen** wählen. Das Beispiel enthält ein schreibbares, ein nur lesbares und ein abgewiesenes Objekt. Von den sechs Speicherzellen sind drei technisch schreibbar. Nach `Flow[1]` suchen, die Zelladresse und Quellzeile aufklappen und den vollständigen Bericht als JSON speichern. Das Projekt bleibt unverändert.

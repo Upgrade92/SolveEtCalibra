@@ -65,3 +65,11 @@
   margin-left: auto;
   text-align: right;
 }
+.image-readback-link {
+  color: #006458;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 5px 0;
+}

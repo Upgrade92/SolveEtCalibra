@@ -3,6 +3,9 @@ import { decodeDocument, maxBytes } from '../contracts/json'
 import { address } from './protocol'
 import { sha } from './digest'
 import {
+  axisKey,
+  axisValue,
+  indices,
   invalidAxisPoints,
   parseFullImageA2L,
   physical,
@@ -241,6 +244,12 @@ function coverage(plan: ImageMap, marker: Uint8Array) {
 }
 
 export async function partialImage(input: ImageInput) {
+  return (await inspectFullImage(input)).report
+}
+
+// Keep the A2L coordinates available to the local E7.1b comparison only.
+// Neither the schema nor its retained record bytes enter a worker reply.
+export async function inspectFullImage(input: ImageInput) {
   const { image, a2l, map } = input
   check(
     image instanceof File &&
@@ -320,7 +329,7 @@ export async function partialImage(input: ImageInput) {
     return { key, addr, size: p.size, raw: x, value, unit: p.unit }
   })
   const { profile, module, target, base, a2lSha256 } = plan
-  return {
+  const report = {
     profile,
     format,
     module,
@@ -334,6 +343,23 @@ export async function partialImage(input: ImageInput) {
     segments: scope.report(),
     cells,
   }
+  function pointFor(key: string) {
+    const p = s.params[key]!
+    const pos = p.grid ? indices(p.grid, p.index!) : []
+    const axes =
+      p.grid?.axes.map((a, i) => {
+        const value = axisValue(a, pos[i]!, raw)
+        check(value !== undefined && Number.isFinite(value), 'STD_AXIS')
+        return {
+          input: a.input,
+          ref: a.kind === 'FIX_AXIS' ? null : axisKey(a, pos[i]!),
+          value: String(value),
+          unit: a.unit,
+        }
+      }) ?? []
+    return { bitMask: p.bitMask ?? null, indices: pos, axes }
+  }
+  return { report, pointFor }
 }
 
 function sameSpan(a: Segment, b?: Pick<Segment, 'start' | 'length'>) {

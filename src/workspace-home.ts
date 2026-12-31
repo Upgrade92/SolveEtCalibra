@@ -17,6 +17,7 @@ export const destinations = {
   'ALM-Ereignisse prüfen': './?contract=e7',
   'Kalibrierdaten im Rundlauf': './?contract=e7&roundtrip=1',
   'Gegenimport prüfen': './?contract=e7&readback=1',
+  'Vollabbild abgleichen': './?contract=e7&imageReadback=1',
   'Unabhängige Gegenprüfung': './?contract=e7&review=1',
   'Nachweispaket & Widerruf': './?contract=e7&package=1',
   'Nachweiskette prüfen': './?contract=e7&plan=1',
@@ -49,6 +50,7 @@ export const integrationLinks: Destination[] = [
   'ALM-Ereignisse prüfen',
   'Kalibrierdaten im Rundlauf',
   'Gegenimport prüfen',
+  'Vollabbild abgleichen',
 ]
 
 export const workPages = [

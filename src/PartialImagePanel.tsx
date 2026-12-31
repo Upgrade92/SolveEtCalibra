@@ -120,7 +120,7 @@ function FilePosition({ ranges, at, size }: { ranges: Routing; at: number; size:
 }
 
 function Findings({ report: r, example }: { report: ImageReport; example: boolean }) {
-  const { tr, language } = useI18n()
+  const { tr, language, linkTo } = useI18n()
   const [query, search] = useState(''),
     [offset, move] = useState(0)
   const term = query.trim().toLowerCase()
@@ -171,6 +171,14 @@ function Findings({ report: r, example }: { report: ImageReport; example: boolea
         <Download />
         {tr('Bericht als JSON speichern')}
       </button>
+      <a
+        className="image-readback-link"
+        href={linkTo('./?contract=e7&imageReadback=1')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {tr('Vollabbild abgleichen')} · {tr('Neuer Tab ohne Dateiübernahme')}
+      </a>
       <label>
         {tr('Zelle suchen')}
         <input

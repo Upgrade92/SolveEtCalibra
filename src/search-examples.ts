@@ -24,6 +24,8 @@ export const exampleTags: Record<Destination, string> = {
   'ALM-Ereignisse prüfen': 'E7 · Jira · Codebeamer',
   'Kalibrierdaten im Rundlauf': 'E7 · CDFX',
   'Gegenimport prüfen': 'E7.1a · INCA · CANape · Rücklesung · Readback · RB-17',
+  'Vollabbild abgleichen':
+    'E7.1b · IR-42 · ORION-W2 · BIN · HEX · S19 · Rücklesung · Full image readback',
 }
 export function searchExamples(term: string) {
   const q = term.trim().toLowerCase()

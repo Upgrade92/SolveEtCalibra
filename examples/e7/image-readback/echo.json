@@ -1,0 +1,254 @@
+{
+  "profile": "A2L.07b/1",
+  "format": "bin",
+  "module": "ECM_01",
+  "target": "ORION-W2",
+  "base": 65280,
+  "mapSha256": "485c5e13ab3ab0b9d87cc0515210526f31eb2aa2246b18507c3dcd5892d55db4",
+  "a2lSha256": "3a83f48f9ab93c55bebc475058e99ccfa047042593aff27d6f4434a56fd74f55",
+  "fileRanges": [
+    {
+      "offset": 0,
+      "start": 65280,
+      "length": 4
+    },
+    {
+      "offset": 4,
+      "start": 65288,
+      "length": 9
+    },
+    {
+      "offset": 13,
+      "start": 65341,
+      "length": 3
+    },
+    {
+      "offset": 16,
+      "start": 65520,
+      "length": 5
+    },
+    {
+      "offset": 21,
+      "start": 65528,
+      "length": 8
+    },
+    {
+      "offset": 29,
+      "start": 65536,
+      "length": 9
+    },
+    {
+      "offset": 38,
+      "start": 65545,
+      "length": 10
+    }
+  ],
+  "segments": [
+    {
+      "name": "Boot",
+      "role": "firmware",
+      "start": 65280,
+      "length": 64,
+      "parameter": 0,
+      "foreign": 16,
+      "gap": 48,
+      "ranges": [
+        {
+          "kind": "foreign",
+          "start": 65280,
+          "length": 4
+        },
+        {
+          "kind": "gap",
+          "start": 65284,
+          "length": 4
+        },
+        {
+          "kind": "foreign",
+          "start": 65288,
+          "length": 9
+        },
+        {
+          "kind": "gap",
+          "start": 65297,
+          "length": 44
+        },
+        {
+          "kind": "foreign",
+          "start": 65341,
+          "length": 3
+        }
+      ]
+    },
+    {
+      "name": "Cal",
+      "role": "calibration",
+      "start": 65520,
+      "length": 48,
+      "parameter": 24,
+      "foreign": 8,
+      "gap": 16,
+      "ranges": [
+        {
+          "kind": "foreign",
+          "start": 65520,
+          "length": 2
+        },
+        {
+          "kind": "parameter",
+          "start": 65522,
+          "length": 2
+        },
+        {
+          "kind": "foreign",
+          "start": 65524,
+          "length": 1
+        },
+        {
+          "kind": "gap",
+          "start": 65525,
+          "length": 3
+        },
+        {
+          "kind": "parameter",
+          "start": 65528,
+          "length": 20
+        },
+        {
+          "kind": "foreign",
+          "start": 65548,
+          "length": 4
+        },
+        {
+          "kind": "parameter",
+          "start": 65552,
+          "length": 2
+        },
+        {
+          "kind": "foreign",
+          "start": 65554,
+          "length": 1
+        },
+        {
+          "kind": "gap",
+          "start": 65555,
+          "length": 13
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "key": "IdleSpeed",
+      "addr": 65522,
+      "size": 2,
+      "raw": 824,
+      "value": 824,
+      "unit": "rpm"
+    },
+    {
+      "key": "Torque[0]",
+      "addr": 65536,
+      "size": 2,
+      "raw": 10,
+      "value": 10,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque[1]",
+      "addr": 65538,
+      "size": 2,
+      "raw": 20,
+      "value": 20,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque[2]",
+      "addr": 65540,
+      "size": 2,
+      "raw": 30,
+      "value": 30,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque[3]",
+      "addr": 65542,
+      "size": 2,
+      "raw": 40,
+      "value": 40,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque[4]",
+      "addr": 65544,
+      "size": 2,
+      "raw": 300,
+      "value": 300,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque[5]",
+      "addr": 65546,
+      "size": 2,
+      "raw": 60,
+      "value": 60,
+      "unit": "Nm"
+    },
+    {
+      "key": "Torque.X[0]",
+      "addr": 65528,
+      "size": 2,
+      "raw": 100,
+      "value": 1000,
+      "unit": "rpm"
+    },
+    {
+      "key": "Torque.X[1]",
+      "addr": 65530,
+      "size": 2,
+      "raw": 150,
+      "value": 1500,
+      "unit": "rpm"
+    },
+    {
+      "key": "Torque.X[2]",
+      "addr": 65532,
+      "size": 2,
+      "raw": 200,
+      "value": 2000,
+      "unit": "rpm"
+    },
+    {
+      "key": "Torque.Y[0]",
+      "addr": 65534,
+      "size": 1,
+      "raw": -20,
+      "value": -20,
+      "unit": "°C"
+    },
+    {
+      "key": "Torque.Y[1]",
+      "addr": 65535,
+      "size": 1,
+      "raw": 30,
+      "value": 30,
+      "unit": "°C"
+    },
+    {
+      "key": "FanDuty",
+      "addr": 65552,
+      "size": 2,
+      "raw": 3,
+      "value": 30,
+      "unit": "%"
+    },
+    {
+      "key": "HeatLevel",
+      "addr": 65552,
+      "size": 2,
+      "raw": 6,
+      "value": 6,
+      "unit": ""
+    }
+  ]
+}

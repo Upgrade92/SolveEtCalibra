@@ -1,0 +1,64 @@
+.imr-caption,
+.imr-fields > div,
+.imr-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.imr-caption,
+.imr-fields > div {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #425774;
+}
+.imr-caption {
+  margin: 22px 0 12px;
+}
+.imr-fields > div {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.imr-fields dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.imr-guide .imr-privacy {
+  margin: 10px 0 14px;
+  font-size: 13px;
+  min-height: 0;
+}
+.imr-guide .rb-table tbody tr:first-child td {
+  font-size: 13px;
+}
+.imr-guide .rb-table th,
+.imr-guide .rb-table td {
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.imr-guide .rb-files {
+  padding-bottom: 0;
+}
+.imr-guide .trace-result h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.imr-guide .trace-result h2 svg {
+  flex-shrink: 0;
+}
+.imr-guide .rb-input input {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 500px) {
+  .imr-guide .rb-table {
+    font-size: 12px;
+  }
+  .imr-guide .rb-table tbody tr:first-child td {
+    font-size: 12px;
+  }
+  .imr-guide .trace-result h2 {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "format": "solve-et-calibra/image-receipt/1",
+  "run": "IR-42",
+  "readBy": "Bench-B",
+  "readAt": "2026-12-16T13:30:00Z",
+  "planSha256": "0b1d2f76bccd89600f22e9ae3a2d66c64abd6692c28890b4a8a1b28d4849a9ec",
+  "method": "separate-export",
+  "captureSha256": "5cf1e70b124593b375d0fd949eaec8e5b01bdc40338079f2c4f54d0a0cf11ebd"
+}

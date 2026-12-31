@@ -230,6 +230,12 @@ In the **BIN example**, expand **File ranges and target addresses**. File offset
 
 For **Check local files**, supply a single-module A2L, a segment map and an image. Confirm the target identifier, base address and map digest separately. This read-only check leaves the project and any draft unchanged. [Sample files](examples/partial-image) · [Instructions and limits](docs/PARTIAL_IMAGE.md#english-quick-start)
 
+## Compare a full image with a separate readback
+
+Open [Compare full image](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&imageReadback=1&lang=en). Switch from **Reference run** to **Wrong operating point**. The address `0x00010008` and the value of 300 Nm still match, but the readback reports 2000 rpm instead of 1500 rpm. The check stops with 13 of 14 cells matching. Expand **Sample files** to download the inputs.
+
+[Local files and CLI](docs/IMAGE_READBACK.md#english-quick-start) · [Fixtures](examples/e7/image-readback) · [Second reader](scripts/check-image-readback.py). Local results contain status, field names and counts only. A real INCA or CANape readback is still pending.
+
 ## Check an A2L before importing it
 
 Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Check A2L compatibility → Three outcomes**. One of three objects and three of six cells are technically writable. Search for `Flow[1]` and expand the row to check its source line and address. The missing inverse blocks the entire import. **Save report as JSON** exports all findings without changing the project.

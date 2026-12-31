@@ -26,3 +26,4 @@
 /scripts/read-independent.py text eol=lf
 /examples/partial-image/* text eol=lf
 /examples/partial-image/*.bin binary
+/examples/e7/image-readback/* text eol=lf

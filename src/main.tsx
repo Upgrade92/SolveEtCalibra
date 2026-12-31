@@ -22,6 +22,7 @@ const IndependentReviewGuide = lazy(() => import('./IndependentReviewGuide'))
 const EvidencePackageGuide = lazy(() => import('./EvidencePackageGuide'))
 const EvidencePlanGuide = lazy(() => import('./EvidencePlanGuide'))
 const ReadbackGuide = lazy(() => import('./ReadbackGuide'))
+const ImageReadbackGuide = lazy(() => import('./ImageReadbackGuide'))
 const RoundtripGuide = lazy(() => import('./RoundtripGuide'))
 const AlmGuide = lazy(() => import('./AlmGuide'))
 const RecoveryGuide = lazy(() => import('./RecoveryGuide'))
@@ -69,6 +70,8 @@ createRoot(document.getElementById('root')!).render(
           <EvidencePlanGuide />
         ) : params.get('readback') === '1' ? (
           <ReadbackGuide />
+        ) : params.get('imageReadback') === '1' ? (
+          <ImageReadbackGuide />
         ) : params.get('roundtrip') === '1' ? (
           <RoundtripGuide />
         ) : (

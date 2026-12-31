@@ -2,6 +2,23 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 31.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## E7.1b · Vollabbild mit getrennter Rücklesung abgleichen
+
+[Anleitung](IMAGE_READBACK.md) · [Prüfsatz](../examples/e7/image-readback) · [Modultests](../tests/image-readback.test.ts) · [Browserabläufe](../e2e/image-readback.spec.ts) · [Zweiter Leser](../scripts/check-image-readback.py)
+
+| Prüfung | Lokaler Befund am 31.12.2026 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.223 von 1.223 Tests in 59 Dateien bestanden. Davon 48 neue Prüfungen zu E7.1b. Die erste Ausführung schlug wegen des noch fehlenden Prüfmoduls fehl. |
+| `npm run check:contract -- --maxWorkers=1` | 592 von 592 Tests in 16 Dateien bestanden. Diese Prüfungen sind auch im Gesamtlauf enthalten. Der Vertrag E7.1a bleibt unverändert. |
+| `npm run check:image-readback` | Referenzlauf `IR-42` mit 14 von 14 Treffern und Exit 0. Bei 2000 statt 1500 rpm trotz 300 Nm an `0x00010008` genau ein abweichendes Feld `axes`, 13 Treffer und Exit 2. Fehlende Datei und unvollständiger Aufruf ergeben Exit 1. |
+| `python3 scripts/check-image-readback.py` | BIN mit 48 Byte anhand fester Positionen unabhängig gelesen. Alle 14 Zellen einschließlich Achsen und beider Masken stimmen überein. Im zweiten Satz weicht nur die Drehzahl für `Torque[4]` ab. |
+| Gegenproben | Eine abweichende Adresse, eine fehlende Zelle, ein vertauschter Stand und ein zurückgegebener Vollabbildbericht stoppen. Ein geändertes Fremdbyte mit gültiger HEX-Satzprüfsumme ändert den Zellbericht nicht, scheitert aber an der Bildbindung. Ein tatsächlich geänderter Achsenwert stoppt selbst bei gleichlautendem Plan und Beleg. Reihenfolge von MiB-Blöcken und kurzer Schlussblock geprüft. |
+| `npm run build` | Typprüfung, Produktionsbuild, Offline-Dateien und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet einzelne JavaScript-Dateien über 500 kB nach der Minifizierung. |
+| `npm run e2e -- --workers=2` | Alle 199 Browserabläufe bestanden. Vier neue Tests prüfen die Beispieldownloads gegen die CLI, fünf Gegenproben, Sprachwechsel, automatisierte Zugänglichkeitsprüfungen, 320 Pixel Breite, lokale Auswahl ohne ausgehende Anfragen oder Projektdatenbank und den erhaltenen Entwurf mit Rohwert 832 im Editor. |
+| Ergänzende Prüfungen | `npm run check:exchange`, alle 14 Python-Prüfskripte und Prettier bestanden. Lernfolge 02 nach der Änderung am Importdialog neu aufgezeichnet. Alle sechs Lernfolgen und vier Kurzvideos mit `npm run check:learning` und `npm run record:demos -- --check` geprüft. |
+
+**Abnahmegrenze.** Die Ergebnisse gelten für den synthetischen Satz `LAB`. Browser und CLI verwenden denselben Prüfcode. Der Python-Leser ist ein zweites Verfahren für dieses Beispiel. Der tatsächliche Lauf in einer benannten INCA- oder CANape-Version, die unabhängige Fachstelle und die freigegebenen Originale bleiben offen.
+
 ## A2L.07b · BIN-Dateien mit bestätigter Adresszuordnung
 
 [Anleitung](PARTIAL_IMAGE.md#bin-mit-expliziter-zuordnung) · [BIN-Karte](../examples/partial-image/orion.bin.map.json) · [Modultests](../tests/partial-binary.test.ts) · [Browserabläufe](../e2e/partial-image.spec.ts) · [Lasttest](../scripts/measure-partial-image.mjs)

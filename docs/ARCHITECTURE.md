@@ -398,6 +398,12 @@ Die [Ansicht](../src/EvidencePlanGuide.tsx) unter `?contract=e7&plan=1` und die 
 
 Nach dem Abgleich von Kontext, Pflichtbestand und Inhaltsprüfsummen indiziert der Prüfer die tatsächlichen Verweise in beide Richtungen. Er liest beide Parameterabbilder unter einem A2L-Layout, wiederholt E7.1a, prüft Bericht und Fahrzeuge und vergleicht jeden Rückweg mit dem Vorwärtsweg. Nur eine vollständige Kette ergibt einen sichtbaren Pfad. Der [Dateivertrag](EVIDENCE_PLAN.md) trennt den lokalen Detailbefund vom exportierten Bericht mit Prüfsummen, Zählern und festen Fehlercodes.
 
+## E7.1b · Vollabbild und getrennte Rücklesung
+
+[ImageReadbackGuide](../src/ImageReadbackGuide.tsx) öffnet einen [eigenen Worker](../src/image-readback.worker.ts) ohne Projektzugang. Beim Wechsel der Dateiauswahl wird er beendet. Nur die aktive Auswahl kann einen Befund veröffentlichen. Die Oberfläche zeigt Eingabewerte ausschließlich bei den öffentlichen Beispielen. Das lokale Ergebnis enthält feste Status- und Feldnamen sowie Zähler.
+
+[Browser und CLI](IMAGE_READBACK.md) verwenden denselben [Abgleich](../contracts/e7/image-readback.ts). Nach der Bindung von Prüfplan, Beleg, Rücklesung und Bildblöcken prüft `inspectFullImage` die Originale nach A2L.07 oder A2L.07b. Die interne Funktion `pointFor` liefert zusätzlich Maske, Indizes und Achsen aus der tatsächlichen Speicherbelegung. Der öffentliche Vollabbildbericht behält sein Schema. Der Vertrag für reine Parameterdateien bleibt unverändert. Ein [separater Python-Leser](../scripts/check-image-readback.py) prüft den öffentlichen BIN-Satz anhand fester Dateipositionen.
+
 ## E7.1a · Unabhängige Rücklesung vorbereiten
 
 [Browser](../src/ReadbackGuide.tsx) und [CLI](../scripts/check-readback.mjs) reichen sieben begrenzte Eingaben an den [Prüfer](../contracts/e7/tool-readback.ts). Die Planprüfsumme kommt aus einem separaten Eingang. Der Plan bindet die vollständige A2L, das Parameterabbild und die CDFX. Der Beleg verbindet den Plan mit Lauf, Werkzeug, Übergabe und Erfassung. Die Erfassung nennt selbst den Planhash und den Lauf. Die Prüfung verwendet ausschließlich die übergebenen Bytes. Sie lädt keine Pfade aus den Eingabedateien.

@@ -109,6 +109,8 @@ describe('UX.02 · workspace search', () => {
       expect(searchExamples(q)).toContain('Nachweiskette prüfen')
     for (const q of ['Rücklesung', 'readback', 'INCA', 'CANape'])
       expect(searchExamples(q)).toContain('Gegenimport prüfen')
+    for (const q of ['IR-42', 'E7.1b', 'Full image readback', 'Vollabbild'])
+      expect(searchExamples(q)).toContain('Vollabbild abgleichen')
     expect(await session({ op: 'open' })).toMatchObject({ v, tip: tip(p) })
     expect(deny).not.toHaveBeenCalled()
   })

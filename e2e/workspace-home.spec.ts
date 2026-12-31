@@ -148,7 +148,15 @@ test('UX.01 · every independent guide is reachable through a named group withou
     ],
     [
       'Integration & API',
-      ['e6', 'e6&trace=1', 'e6&recovery=1', 'e7', 'e7&roundtrip=1', 'e7&readback=1'],
+      [
+        'e6',
+        'e6&trace=1',
+        'e6&recovery=1',
+        'e7',
+        'e7&roundtrip=1',
+        'e7&readback=1',
+        'e7&imageReadback=1',
+      ],
     ],
   ] as const) {
     await action(page, group).click()

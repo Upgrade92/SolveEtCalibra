@@ -234,6 +234,12 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Zweiter Leser](../scripts/check-evidence-plan.py) | Aus den öffentlichen Originalen beide Deltas, sichtbare CDFX-Werte der Änderungen, Standbindungen und drei Fahrzeugwege separat berechnen. Die reale Rücklesung im Einsatzumfeld bleibt offen. |
 | [Historische Kontrolle](CHANGE_TRACE.md) | `CR-291` liefert vor und nach Widerruf dieselbe historische Entscheidung. Nur B und C müssen erneut geprüft werden. |
 
+## E7.1b · Prüfplan, Vollabbild und Rücklesung
+
+[Modultests](../tests/image-readback.test.ts) ändern nach jeder gezielten Abweichung die synthetischen Prüfsummen passend mit. So prüfen sie die Feldsemantik auch bei gültiger äußerer Bindung. Gleiche Fehler in Plan und Rücklesung müssen gegen das Bild auffallen. Ein geändertes Fremdbyte bei weiterhin gültigem HEX-Satz und unverändertem Zellbericht muss an der Bildbindung scheitern. Blockreihenfolge und kurzer Schlussblock sind getrennt zu prüfen.
+
+Der [Python-Leser](../scripts/check-image-readback.py) rekonstruiert alle 14 Zellen ohne den A2L-Parser oder die JSON-Karte zur Adressbestimmung. [Playwright](../e2e/image-readback.spec.ts) vergleicht Downloads und CLI, prüft die fünf Gegenproben, DE/EN, Barrierefreiheit, Offline-Nutzung bei 320 Pixeln und einen offenen Entwurf. Die echte Rücklesung mit freigegebenen Originalen im Zielwerkzeug bleibt gesondert nachzuweisen.
+
 ## E7.1a · Unabhängige Rücklesung vorbereiten
 
 | Versuch | Sollbefund |

@@ -117,6 +117,12 @@ Zwei gültige Prüfberichte mit demselben Namen können unterschiedliche Fahrzeu
 
 Das Ergebnis gilt für den vereinbarten Bestand und den angegebenen Stichtag. Wer die Zuordnung prüft, muss Herkunft und Vollständigkeit des Plans sowie die Gültigkeit der Freigaben separat bestätigen. Spätere Widerrufe und Identitäten werden in diesem Profil nicht abgefragt. Für die feste Widerrufsprobe bleibt [CR-291](CHANGE_TRACE.md) verfügbar.
 
+## E7.1b · Vertraulichkeit und Herkunft der Rücklesung
+
+Der [Abgleich](IMAGE_READBACK.md) verarbeitet die ausgewählten Originale lokal. Die auszugebenden Befunde beschränken sich auf Schema, Status, fest definierte Feldnamen, Fehlercodes und Zählwerte. Der detaillierte Vollabbildbericht, die Eingabedateien, Pfade, Kennungen und Prüfsummen verbleiben beim Betreiber. Nur für den veröffentlichten Beispielsatz zeigt die Oberfläche Vergleichswerte.
+
+Der Betreiber muss die separat verwahrte Vorgabe, die Identität und Unabhängigkeit der lesenden Stelle sowie den tatsächlichen Werkzeuglauf belegen. Ein umetikettierter Werkstattbericht wird abgewiesen. Plausible neu erstellte Dokumente allein beweisen die Herkunft nicht. Der Befund erteilt keine Fahrzeugfreigabe.
+
 ## E7.1a · Aussagekraft einer Rücklesung
 
 Ein korrekter Anzeigewert kann am falschen Betriebspunkt stehen. Die [lokale Vorprüfung](TOOL_READBACK.md) verbindet deshalb Rohwerte, Adressen, Achsen und Prozessdaten mit einem vor dem Versuch festgelegten Prüfplan. Ein unvollständiges Belegpaar oder ein abweichender Vergleich stoppt die technische Prüfung. Der Bericht kann keine Änderung oder Freigabe auslösen.

@@ -2,6 +2,8 @@
 
 [Deutsch](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=de) · [English](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&readback=1&lang=en) · [Beispieldaten](../examples/e7/readback) · [Prüfbericht](VALIDATION.md)
 
+Dieses Profil gilt für die Übergabe reiner Parameterdateien. Für eine vollständige HEX-, S-Record- oder BIN-Datei mit gesonderter Segmentkarte steht der [Vollabbildabgleich E7.1b](IMAGE_READBACK.md) bereit.
+
 **Stehen die 300 Nm noch am richtigen Betriebspunkt?** Das Beispiel `RB-17` verwendet das [eingebettete Kennfeld](A2L_STD_AXIS.md) mit drei Drehzahlpunkten, zwei Temperaturen und sechs Drehmomentwerten. Das fiktive Werkzeug `LAB 1.0.0` steht für eine synthetische Rücklesung. Das Ergebnis gilt für den vorgelegten Dateisatz. Die Abnahme in INCA oder CANape ist offen.
 
 ## Im Browser ausprobieren

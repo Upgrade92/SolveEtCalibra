@@ -310,6 +310,14 @@ Die Zielrevision ist `C({tenantId, projectId, buildSha256: C(build), imageSha256
 
 Die Menge der Änderungszeilen entspricht exakt allen geänderten Rohwerten. Jeder geänderte Schlüssel muss mit seiner Einheit im Auftrag liegen, jeder physikalische Zielwert innerhalb des geschlossenen Intervalls. Der Bytevergleich über beide vollständigen Adressmengen schließt weitere Änderungen aus. Der Rückleselauf erfüllt E7.1a für dasselbe Modul und Zielabbild. Ein Fehler schließt sämtliche Pfade aus. `fieldAcceptance = open` bleibt invariant.
 
+## E7.1b · Vergleich einer Beobachtung mit dem Vollabbild
+
+Für [E7.1b/1](IMAGE_READBACK.md) sei `P` die Menge der geplanten Zellschlüssel, `B` die aus den Originalen rekonstruierten und `R` die zurückgelesenen Schlüssel. Voraussetzung sind eine getrennt verwahrte Planprüfsumme, gebundene Originale, übereinstimmender Kontext und ein späterer Rücklesebeleg einer anderen Kennung. Jeder Schlüssel kommt je Quelle höchstens einmal vor.
+
+- `P = B` und `R ⊆ P` müssen gelten. Für jede Zelle in `P` stimmen Adresse, Breite, Maske, Einheit, Indizes und geordnete Achsen mit `B` überein. Bei einem Verstoß gilt `checked = 0`.
+- Bei erfüllten Voraussetzungen zählt `total = |P|`. `checked` zählt die Schlüssel in `R`, bei denen alle genannten Felder sowie Rohwert und physikalische Darstellung exakt mit `B` übereinstimmen. `missing` zählt die Schlüssel in `P` ohne Rücklesung. Weitere Fehlerzähler zählen pro Feld und Zelle höchstens einmal.
+- `ok` gilt genau bei erfüllten Voraussetzungen und `checked = total > 0`. Auch dann bleibt `fieldAcceptance = open`. Der Vorgang ändert weder den Projektdatenbestand noch den Entwurf.
+
 ## E7.1a · Prüfplan und Rücklesung
 
 Sei H der SHA-256-Wert der unveränderten Dateibytes. Für [Plan P, A2L A, Abbild I, Übergabe U, Beleg B und Erfassung R](TOOL_READBACK.md) gelten folgende Vorbedingungen.

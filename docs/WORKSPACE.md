@@ -79,7 +79,7 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Fahrzeug | Fahrzeugkonfiguration und Komponenten |
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
 | Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), [Nachweiskette prüfen](EVIDENCE_PLAN.md), [Nachweispaket & Widerruf](EVIDENCE_PACKAGE.md), [Unabhängige Gegenprüfung](INDEPENDENT_REVIEW.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
-| Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf und [Gegenimport prüfen](TOOL_READBACK.md) |
+| Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf, [Gegenimport prüfen](TOOL_READBACK.md) und [Vollabbild abgleichen](IMAGE_READBACK.md) |
 | Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
 
 Unter **Kalibrierdaten → Import** stehen zwei Leseprüfungen bereit. [A2L-Kompatibilität prüfen](A2L_COMPATIBILITY.md) vergleicht das Modul mit einem Sollbestand. [Vollabbild prüfen](PARTIAL_IMAGE.md) zeigt Werte, Fremdbereiche und Lücken in einer HEX- oder S-Record-Datei. Beide erhalten den offenen Bearbeitungsentwurf.
