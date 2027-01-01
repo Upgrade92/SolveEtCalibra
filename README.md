@@ -237,6 +237,12 @@ Unter [Vollabbild abgleichen](https://upgrade92.github.io/SolveEtCalibra/?contra
 
 [Eigene Dateien und CLI](docs/IMAGE_READBACK.md) · [Prüfsatz](examples/e7/image-readback) · [Zweiter Leser](scripts/check-image-readback.py). Die lokale Prüfung gibt nur Status, Feldnamen und Zähler weiter. Der reale Gegenimport in INCA oder CANape bleibt offen.
 
+## Drei Rücklesungen für eine Werkzeugversion prüfen
+
+[**Rücklesungen bündeln**](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&corpus=1&lang=de) unter **Integration & API** öffnen. Der synthetische Versuch `RC-31` prüft ein Kennfeld, eine indirekte Kennlinie und ein Vollabbild. **Achse verschoben** wählen. Trotz identischer 300 Nm passen nur 30 von 31 Zellen. Lauf 03 stoppt den Gesamtbefund. **Pflichtlauf fehlt** zeigt, warum sich der Nenner auch bei einer unvollständigen Lieferung nicht ändert.
+
+[Eigene Dateien und CLI](docs/READBACK_CORPUS.md) · [Prüfsatz](examples/e7/readback-corpus) · [Zweiter Leser](scripts/check-readback-corpus.py). Für den realen Nachweis sind drei freigegebene Quellen je Zielversion und eine unabhängige Rücklesung beim Betreiber erforderlich.
+
 ## Eine A2L vor dem Import prüfen
 
 In [Kalibrierdaten](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) **Import → A2L-Kompatibilität prüfen → Drei Einstufungen** wählen. Das Beispiel enthält ein schreibbares, ein nur lesbares und ein abgewiesenes Objekt. Von den sechs Speicherzellen sind drei technisch schreibbar. Nach `Flow[1]` suchen, die Zelladresse und Quellzeile aufklappen und den vollständigen Bericht als JSON speichern. Das Projekt bleibt unverändert.

@@ -236,6 +236,12 @@ Open [Compare full image](https://upgrade92.github.io/SolveEtCalibra/?contract=e
 
 [Local files and CLI](docs/IMAGE_READBACK.md#english-quick-start) · [Fixtures](examples/e7/image-readback) · [Second reader](scripts/check-image-readback.py). Local results contain status, field names and counts only. A real INCA or CANape readback is still pending.
 
+## Check three readbacks for one tool version
+
+Open [**Check readback corpus**](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&corpus=1&lang=en) under **Integration & API**. The synthetic `RC-31` case checks a map, an indirect curve and a full image. Select **Shifted axis**. The torque is still 300 Nm, yet only 30 of 31 cells match. Run 03 fails the whole corpus. **Missing run** shows why the denominator stays fixed when a delivery is incomplete.
+
+[Local files and CLI](docs/READBACK_CORPUS.md#english-quick-start) · [Fixtures](examples/e7/readback-corpus) · [Second reader](scripts/check-readback-corpus.py). Field acceptance requires three approved sources per target version and independent readback at the operator’s site.
+
 ## Check an A2L before importing it
 
 Open [Calibration data](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) and choose **Import → Check A2L compatibility → Three outcomes**. One of three objects and three of six cells are technically writable. Search for `Flow[1]` and expand the row to check its source line and address. The missing inverse blocks the entire import. **Save report as JSON** exports all findings without changing the project.

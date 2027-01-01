@@ -74,6 +74,7 @@ export const english = {
   'Kalibrierdaten im Rundlauf': 'Calibration round trip',
   'Gegenimport prüfen': 'Verify tool readback',
   'Vollabbild abgleichen': 'Compare full image',
+  'Rücklesungen bündeln': 'Check readback corpus',
   'Unabhängige Gegenprüfung': 'Independent review',
   'Nachweispaket & Widerruf': 'Evidence package & revocation',
   'Nachweiskette prüfen': 'Verify evidence chain',

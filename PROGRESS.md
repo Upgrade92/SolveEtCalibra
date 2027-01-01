@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster technischer Schritt `E7.1c tests/readback-corpus.test.ts` · Rücklesungen je Werkzeugversion zusammenführen
+**PHASE_4_HARDENING** · Nächster technischer Schritt `P4.34 tests/pilot-runbook.test.ts` · Störung und Rücknahme am synthetischen Beispiel durchspielen
 
 **Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. [Die geführte Änderung](docs/GUIDED_TRACE.md) verbindet `CR-291` mit dem geprüften Pilotarchiv. Das [Lernzentrum](docs/LEARNING_CENTRE.md) bietet sechs Folgen mit englischer Oberfläche sowie Kapitel und Untertitel in DE und EN. Die [Feldprüfung UX.06](docs/FIRST_USE.md) bleibt vorerst zurückgestellt (0 von 5 Sitzungen). Arbeitsauftrag und Moderation sind getrennt verfügbar. Es liegen keine Feldbeobachtungen vor. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
@@ -225,5 +225,9 @@
 - **E7.1b · [Vollabbild mit unabhängiger Rücklesung abgleichen](docs/IMAGE_READBACK.md)** · Der [Vergleich](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&imageReadback=1&lang=de) prüft HEX, S-Record und BIN gegen einen vorher festgelegten Plan und einen getrennten Beleg. Für `IR-42` bestätigt der zweite Leser alle 14 Zellen. 300 Nm bei der falschen Drehzahl stoppen mit 13 Treffern. DE/EN, eigene lokale Dateien, CLI und [Gegenproben](docs/VALIDATION.md) geprüft. Reale Rücklesung und Feldabnahme bleiben offen.
 
 - **SEO.01 · [Auffindbarkeit der Werkstatt](docs/SEO.md)** · Die [Sitemap](https://upgrade92.github.io/SolveEtCalibra/sitemap.xml) enthält ausschließlich die Startadresse. Die beiden zusätzlichen Seiten und ihre Verlinkungen sind entfernt. Suchmetadaten, JSON-LD, die Vorschau des Arbeitsplatzes und die optionale Google-Bestätigung bleiben erhalten.
+
+- **SEO.01 · Auslieferung** · Die öffentliche Startseite enthält den Bestätigungs-Tag. Die Search Console ist laut Projektinhaber eingerichtet. Die Indexierung ist offen.
+
+- **E7.1c · [Rücklesungen bündeln](docs/READBACK_CORPUS.md)** · Die [Prüfansicht](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&corpus=1&lang=de) und `check:readback-corpus` prüfen für eine konkrete Werkzeugversion alle vereinbarten Originale erneut. Beim synthetischen `RC-31` bestätigen beide Verfahren 31 von 31 Zellen und den Stopp bei einem verschobenen Betriebspunkt mit 30 von 31 Treffern. Feldabnahme offen. [Prüfbericht](docs/VALIDATION.md).
 
 - **[Kommerzielle Linie](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten) · Planung** · Kompatibilitätsbericht für drei freigegebene Quellen, unabhängiger Gegenimport, reale Nachweise mit prüfender Stelle und Betreiberübergabe, bezahlter Pilot und Wiederholung beim zweiten Kunden. E7.1 und diese Praxisnachweise bleiben offen. UX.06 ist bei 0 von 5 Feldsitzungen zurückgestellt.

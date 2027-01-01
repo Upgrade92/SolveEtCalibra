@@ -1,0 +1,19 @@
+{
+  "format": "solve-et-calibra/readback-receipt/1",
+  "run": "RB-18",
+  "project": "Solstice",
+  "scope": "Curve.1",
+  "module": "ECU",
+  "xcu": "ECM_02",
+  "tool": {
+    "name": "LAB",
+    "version": "2.0.0",
+    "configuration": "Unified-1"
+  },
+  "readBy": "LAB-B",
+  "method": "separate-export",
+  "handoffSha256": "d43cff3a7e7f9cb244e689d5e353dfec70fd3342b924c63861d865c7c5cd1045",
+  "planSha256": "a257e92501a095f64b7773d1faa25eb542686bd5246ae79f17dadf0f77d40a16",
+  "readAt": "2026-12-30T10:00:00Z",
+  "captureSha256": "39ea6dff44fbd3a22a641d16141fa6b31f52a5b43cdc4c19c5a3d00c18f0b3ab"
+}

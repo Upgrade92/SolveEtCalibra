@@ -117,6 +117,10 @@ Zwei gültige Prüfberichte mit demselben Namen können unterschiedliche Fahrzeu
 
 Das Ergebnis gilt für den vereinbarten Bestand und den angegebenen Stichtag. Wer die Zuordnung prüft, muss Herkunft und Vollständigkeit des Plans sowie die Gültigkeit der Freigaben separat bestätigen. Spätere Widerrufe und Identitäten werden in diesem Profil nicht abgefragt. Für die feste Widerrufsprobe bleibt [CR-291](CHANGE_TRACE.md) verfügbar.
 
+## E7.1c · Grenzen des Gesamtbefunds
+
+Der [Korpusvergleich](READBACK_CORPUS.md) liest Einzelpläne und Originale lokal. Im Bericht stehen nur Profil, Positionen, Status, Fehlerfelder und Zähler. Die Zuordnung zu den Versuchsunterlagen sowie die getrennte Verwahrung der Prüfsumme liegen beim Betreiber. Unterschiedliche Dateibytes belegen weder eine unabhängige Herkunft noch die Identität der prüfenden Personen. Ein positives Ergebnis erteilt keine Freigabe und bestätigt keine Werkzeugqualifizierung.
+
 ## E7.1b · Vertraulichkeit und Herkunft der Rücklesung
 
 Der [Abgleich](IMAGE_READBACK.md) verarbeitet die ausgewählten Originale lokal. Die auszugebenden Befunde beschränken sich auf Schema, Status, fest definierte Feldnamen, Fehlercodes und Zählwerte. Der detaillierte Vollabbildbericht, die Eingabedateien, Pfade, Kennungen und Prüfsummen verbleiben beim Betreiber. Nur für den veröffentlichten Beispielsatz zeigt die Oberfläche Vergleichswerte.

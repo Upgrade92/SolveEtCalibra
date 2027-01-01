@@ -404,6 +404,12 @@ Der [Vite-Build](../vite.config.ts) verwendet nur die [Startseite](../index.html
 
 Der [Service Worker](../scripts/offline.mjs) löst Navigationen unter seinem eigenen Pfad auf. Die Abfrageparameter der Werkstatt bleiben erhalten. Die Sitemap und die [Vorschau](../public/share/solve-et-calibra.png) sind nach der ersten vollständigen Installation offline verfügbar. Nur versionierte Ressourcen unter `assets/` können aus älteren Caches nachgeladen werden. Die lokale Vorschau liefert für entfernte Dokumente wie GitHub Pages HTTP 404.
 
+## E7.1c · Ein Prüfplan für mehrere Rücklesungen
+
+[ReadbackCorpusGuide](../src/ReadbackCorpusGuide.tsx) startet für jede Auswahl einen eigenen [Worker](../src/readback-corpus.worker.ts). Die Prüfung hat keinen Projektzugang. Beim Wechsel der Dateien oder des Falls endet der alte Worker. Der Sprachwechsel lässt Auswahl und Ergebnis bestehen. Die [öffentlichen Beispiele](../src/readback-corpus-files.ts) und eigene Eingaben bleiben getrennt.
+
+[Browser und CLI](READBACK_CORPUS.md) verwenden den [Korpusprüfer](../contracts/e7/readback-corpus.ts). Er prüft erst die getrennt gesicherte Referenz, dann den strikten Plan, eindeutige Quellen und die Dateizuordnung. Die Reihenfolge der Planpositionen bestimmt den Ablauf. Es läuft immer nur eine Einzelprüfung gleichzeitig. Jede Position erhält ihre Sollprüfsumme aus dem bestätigten Plan und durchläuft E7.1a oder E7.1b. Frühere Berichte sind keine Eingaben. Nach der Zuordnung bleiben Fehler pro Lauf sichtbar, auch wenn bereits ein anderer Lauf gescheitert ist. Der Worker liefert nur einen zusammengefassten Befund.
+
 ## E7.1b · Vollabbild und getrennte Rücklesung
 
 [ImageReadbackGuide](../src/ImageReadbackGuide.tsx) öffnet einen [eigenen Worker](../src/image-readback.worker.ts) ohne Projektzugang. Beim Wechsel der Dateiauswahl wird er beendet. Nur die aktive Auswahl kann einen Befund veröffentlichen. Die Oberfläche zeigt Eingabewerte ausschließlich bei den öffentlichen Beispielen. Das lokale Ergebnis enthält feste Status- und Feldnamen sowie Zähler.

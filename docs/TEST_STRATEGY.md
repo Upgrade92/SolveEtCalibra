@@ -238,6 +238,12 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 
 Die [Modultests](../tests/seo.test.ts) verlangen genau eine kanonische Adresse, konsistente Metadaten, die strukturierte Beschreibung der DE/EN-Anwendung und einen optionalen, geprüften Bestätigungswert. Die [Browsertests](../e2e/seo.spec.ts) prüfen HTML ohne JavaScript, die Linkvorschau, die Sitemap, beide Sprachen und den Offline-Zugriff. Entfernte Seiten müssen HTTP 404 liefern. Der [Update-Test](../e2e/update.spec.ts) simuliert eine Version, die diese Seiten bereits im Cache hatte. Alte Dokumente dürfen nach der Aktualisierung nicht wieder erscheinen. Entwürfe und benötigte Ressourcen aus älteren Tabs bleiben erhalten.
 
+## E7.1c · Rücklesungen je Werkzeugversion
+
+Die [Vertragstests](../tests/readback-corpus.test.ts) prüfen Manifest, Dateizuordnung, Einzelplan, Werkzeug, Zeitreihenfolge und beide Auswerter. Der Referenzfall muss 11 + 6 + 14 Treffer liefern. Für die Gegenprobe wird eine gültig gebundene Rücklesung mit falscher Achse verwendet. Gegenläufige Fehler bei Sollzahlen, eine umbenannte Kopie und das Weglassen eines ganzen Laufs sind eigene Prüfungen. Der [zweite Leser](../scripts/check-readback-corpus.py) verwendet für die öffentlichen Beispiele Python und die Originaldateien.
+
+Die [Browserfälle](../e2e/readback-corpus.spec.ts) vergleichen CLI und JSON-Download, prüfen die fünf Gegenproben, Sprachwechsel, Tastatur, 320 Pixel Breite, axe, Offline-Neustart und den Wechsel lokaler Eingaben ohne Projektzugriff. Die Feldabnahme bleibt nach [Versuchsplan](OEM_PILOT.md) separat.
+
 ## E7.1b · Prüfplan, Vollabbild und Rücklesung
 
 [Modultests](../tests/image-readback.test.ts) ändern nach jeder gezielten Abweichung die synthetischen Prüfsummen passend mit. So prüfen sie die Feldsemantik auch bei gültiger äußerer Bindung. Gleiche Fehler in Plan und Rücklesung müssen gegen das Bild auffallen. Ein geändertes Fremdbyte bei weiterhin gültigem HEX-Satz und unverändertem Zellbericht muss an der Bildbindung scheitern. Blockreihenfolge und kurzer Schlussblock sind getrennt zu prüfen.

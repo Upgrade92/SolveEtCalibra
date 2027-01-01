@@ -14,9 +14,11 @@ npm run e2e -- e2e/seo.spec.ts e2e/workshop.spec.ts e2e/update.spec.ts
 
 Der Build enthält nur `dist/index.html` als HTML-Dokument. Die kanonische URL, `og:url`, der URL-Eintrag in JSON-LD und die einzige Adresse in `dist/sitemap.xml` müssen übereinstimmen. Der Offline-Cache trennt Anwendung, Sitemap und Vorschaugrafik. Die Prüfungen umfassen auch den Wechsel von einer älteren Version mit inzwischen entfernten Dokumenten.
 
-## Google Search Console später einrichten
+## Google Search Console
 
-Die Anmeldung ist vorbereitet. Eine Bestätigung der Inhaberschaft, Einreichung und Indexierung werden durch den Build allein nicht nachgewiesen.
+Die Einrichtung ist laut Projektinhaber abgeschlossen. [Auslieferung 58](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/53103290382) hat den Bestätigungs-Tag auf der öffentlichen Startseite bereitgestellt. Verarbeitung der Sitemap, Indexierung und Suchposition sind separat in der Search Console zu prüfen.
+
+Für einen späteren Wechsel der Property oder des Zugangs gilt folgender Ablauf.
 
 1. Im eigenen Google-Konto die [Search Console](https://search.google.com/search-console/) öffnen und eine [URL-Präfix-Property](https://support.google.com/webmasters/answer/34592?hl=de) mit exakt `https://upgrade92.github.io/SolveEtCalibra/` anlegen. Das Präfix beschränkt den Umfang auf das Projekt.
 2. Bei der [Bestätigung per HTML-Tag](https://support.google.com/webmasters/answer/9008080?hl=de) den Wert des Attributs `content` kopieren. Der Tag muss zum eigenen Google-Konto und zur richtigen Property gehören. Keine Zugangsdaten oder Bestätigungswerte Dritter verwenden.

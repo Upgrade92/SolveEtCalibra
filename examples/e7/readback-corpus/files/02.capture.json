@@ -1,0 +1,112 @@
+{
+  "format": "solve-et-calibra/readback-values/1",
+  "run": "RB-18",
+  "values": [
+    {
+      "key": "Torque.X[0]",
+      "target": "RPM[0]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8256,
+      "raw": "1000",
+      "physical": "1000",
+      "unit": "rpm",
+      "indices": [
+        0
+      ],
+      "axes": []
+    },
+    {
+      "key": "Torque.X[1]",
+      "target": "RPM[1]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8258,
+      "raw": "2000",
+      "physical": "2000",
+      "unit": "rpm",
+      "indices": [
+        1
+      ],
+      "axes": []
+    },
+    {
+      "key": "Torque.X[2]",
+      "target": "RPM[2]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8260,
+      "raw": "3000",
+      "physical": "3000",
+      "unit": "rpm",
+      "indices": [
+        2
+      ],
+      "axes": []
+    },
+    {
+      "key": "Torque[0]",
+      "target": "TQ[0]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8320,
+      "raw": "100",
+      "physical": "100",
+      "unit": "Nm",
+      "indices": [
+        0
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[0]",
+          "unit": "rpm",
+          "value": "1000"
+        }
+      ]
+    },
+    {
+      "key": "Torque[1]",
+      "target": "TQ[1]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8322,
+      "raw": "200",
+      "physical": "200",
+      "unit": "Nm",
+      "indices": [
+        1
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[1]",
+          "unit": "rpm",
+          "value": "2000"
+        }
+      ]
+    },
+    {
+      "key": "Torque[2]",
+      "target": "TQ[2]",
+      "quality": "checked",
+      "attributes": {},
+      "address": 8324,
+      "raw": "300",
+      "physical": "300",
+      "unit": "Nm",
+      "indices": [
+        2
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[2]",
+          "unit": "rpm",
+          "value": "3000"
+        }
+      ]
+    }
+  ],
+  "planSha256": "a257e92501a095f64b7773d1faa25eb542686bd5246ae79f17dadf0f77d40a16"
+}

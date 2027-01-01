@@ -310,6 +310,12 @@ Die Zielrevision ist `C({tenantId, projectId, buildSha256: C(build), imageSha256
 
 Die Menge der Änderungszeilen entspricht exakt allen geänderten Rohwerten. Jeder geänderte Schlüssel muss mit seiner Einheit im Auftrag liegen, jeder physikalische Zielwert innerhalb des geschlossenen Intervalls. Der Bytevergleich über beide vollständigen Adressmengen schließt weitere Änderungen aus. Der Rückleselauf erfüllt E7.1a für dasselbe Modul und Zielabbild. Ein Fehler schließt sämtliche Pfade aus. `fieldAcceptance = open` bleibt invariant.
 
+## E7.1c · Vollständigkeit des Korpus
+
+Für [E7.1c/1](READBACK_CORPUS.md) sei `n` die Zahl der vorab festgelegten Läufe, `3 ≤ n ≤ 32`. Der separat gesicherte SHA-256-Wert muss die exakten Manifestbytes bestätigen. Laufkennung ohne Beachtung der Großschreibung, Einzelplan- und A2L-Prüfsumme müssen jeweils über alle Positionen eindeutig sein. Jede Position besitzt genau sechs Dateifunktionen gemäß Profil. Werkzeugname, Version und Konfiguration sind für alle Einzelpläne gleich. Es gilt `Planzeit[i] ≤ Korpuszeit < Rücklesezeit[i]`.
+
+Die Quellbytes bestätigen die vereinbarten Prüfsummen. Für jede Position muss `cells[i] = Länge(Einzelplan[i].cells) = Einzelbefund[i].total` gelten. `total = Σ cells[i]` wird vor dem Vergleich festgelegt. Fehlende Pflichtläufe reduzieren keinen Nenner. `passed` zählt positive Einzelbefunde, `checked` die Summe bestätigter Zellen. Ein positiver Gesamtbefund verlangt alle Strukturprüfungen, `passed = n`, `checked = total` und keinen Fehler. Ein Ausgleich zweier gegenläufiger Einzelfehler ist unzulässig. `fieldAcceptance = open` bleibt invariant.
+
 ## E7.1b · Vergleich einer Beobachtung mit dem Vollabbild
 
 Für [E7.1b/1](IMAGE_READBACK.md) sei `P` die Menge der geplanten Zellschlüssel, `B` die aus den Originalen rekonstruierten und `R` die zurückgelesenen Schlüssel. Voraussetzung sind eine getrennt verwahrte Planprüfsumme, gebundene Originale, übereinstimmender Kontext und ein späterer Rücklesebeleg einer anderen Kennung. Jeder Schlüssel kommt je Quelle höchstens einmal vor.

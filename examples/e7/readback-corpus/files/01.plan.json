@@ -1,0 +1,90 @@
+{
+  "format": "solve-et-calibra/readback-plan/1",
+  "run": "RB-17",
+  "project": "Boreal",
+  "scope": "Torque-map.1",
+  "module": "ECU",
+  "xcu": "ECM_01",
+  "tool": {
+    "name": "LAB",
+    "version": "2.0.0",
+    "configuration": "Unified-1"
+  },
+  "preparedBy": "LAB-A",
+  "frozenAt": "2026-12-30T08:00:00Z",
+  "imageFormat": "hex",
+  "a2lSha256": "01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4",
+  "imageSha256": "d7dfc0ed78e97862badfc2887223803c2ba7c873bd6e024889a75925fe14bd73",
+  "handoffSha256": "125101cfe53f66dad8c6ea204cfbbce2ca2da7e0f4ebd6818ae2814ff90de32b",
+  "cells": [
+    {
+      "key": "Torque.X[0]",
+      "target": "RPM[0]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque.X[1]",
+      "target": "RPM[1]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque.X[2]",
+      "target": "RPM[2]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque.Y[0]",
+      "target": "TEMP[0]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque.Y[1]",
+      "target": "TEMP[1]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque[0]",
+      "target": "TQ[0,0]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque[1]",
+      "target": "TQ[1,0]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque[2]",
+      "target": "TQ[2,0]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque[3]",
+      "target": "TQ[0,1]",
+      "quality": "checked",
+      "attributes": {}
+    },
+    {
+      "key": "Torque[4]",
+      "target": "TQ[1,1]",
+      "quality": "critical",
+      "attributes": {
+        "Comment": "Cold start",
+        "Process": "RB-17"
+      }
+    },
+    {
+      "key": "Torque[5]",
+      "target": "TQ[2,1]",
+      "quality": "checked",
+      "attributes": {}
+    }
+  ]
+}

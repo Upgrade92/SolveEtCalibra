@@ -1,0 +1,33 @@
+{
+  "format": "solve-et-calibra/readback-corpus/1",
+  "tool": {
+    "name": "LAB",
+    "version": "2.0.0",
+    "configuration": "Unified-1"
+  },
+  "frozenAt": "2026-12-30T09:00:00Z",
+  "total": 31,
+  "runs": [
+    {
+      "run": "RB-17",
+      "profile": "E7.1a/1",
+      "planSha256": "38576f1741f2eef504a14397d8383543dcca41a64592b4bce56b2c2234829a7b",
+      "a2lSha256": "01f4885a20fe39ca8ecc766e82ef182559a797d4f7a20be1ca04143e9c7a41e4",
+      "cells": 11
+    },
+    {
+      "run": "RB-18",
+      "profile": "E7.1a/1",
+      "planSha256": "a257e92501a095f64b7773d1faa25eb542686bd5246ae79f17dadf0f77d40a16",
+      "a2lSha256": "346e6f24f534dce1f7a64b32e0bebec0ff6b14aa693e6ff1fc7c67ff8788faa9",
+      "cells": 6
+    },
+    {
+      "run": "IR-42",
+      "profile": "E7.1b/1",
+      "planSha256": "e856286fa9e32288188ba9b7ca26b4dcd94e98e0affc75f8c26c56c37ac4fc85",
+      "a2lSha256": "3a83f48f9ab93c55bebc475058e99ccfa047042593aff27d6f4434a56fd74f55",
+      "cells": 14
+    }
+  ]
+}

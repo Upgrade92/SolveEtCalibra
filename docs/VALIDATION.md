@@ -2,6 +2,21 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## E7.1c · Rücklesungen je Werkzeugversion
+
+[Anleitung](READBACK_CORPUS.md) · [Prüfsatz](../examples/e7/readback-corpus) · [Vertragstests](../tests/readback-corpus.test.ts) · [Browsertests](../e2e/readback-corpus.spec.ts) · [Zweiter Leser](../scripts/check-readback-corpus.py)
+
+| Prüfung | Lokaler Befund am 01.01.2027 |
+| --- | --- |
+| `npm test -- --maxWorkers=2` | 1.246 von 1.246 Tests in 61 Dateien bestanden. Die neue Suite umfasst 18 Fälle. Vor der Implementierung fehlte das Prüfmodul. |
+| `npm run check:contract -- --maxWorkers=2` | 610 von 610 Tests in 17 Dateien bestanden. Im Gesamtlauf enthalten. |
+| `npm run build` | Typprüfung, Build, sechs Lernfolgen, Offline-Paket und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet weiterhin eine JavaScript-Datei über 500 kB. |
+| `npm run --silent check:readback-corpus` | Drei Pflichtläufe bestanden, 31/31 Treffer und Exit 0. Mit beiden Dateien aus `shift` nur 2/3 Läufe und 30/31 Treffer. Lauf 03 stoppt wegen `DIFFERENCE · axes` mit Exit 2. Ungültiger Aufruf und Verzeichnis mit Unterordner ergeben Exit 1. |
+| Python-Gegenprobe | Der getrennte Leser bestätigt die drei synthetischen Quellen, die 31 Übereinstimmungen und genau eine Abweichung bei `Torque[4]` in Lauf 03. |
+| `npm run e2e -- --workers=2` im Git-Archiv | 207 von 207 Browserabläufen bestanden. Darunter drei neue Abläufe mit Browser-/CLI-Vergleich, fünf Gegenproben, Tastatur, axe, DE/EN, Offline-Neustart bei 320 Pixeln und verworfenen Altbefunden. Kein Projektzugriff während der lokalen Prüfung. |
+
+`fieldAcceptance` bleibt offen. Der synthetische Korpus belegt weder eine externe Werkzeugausführung noch die Herkunft realer Eingaben. Die Feldprüfung UX.06 bleibt zurückgestellt.
+
 ## SEO.01 · Suchmetadaten und Sitemap der Werkstatt
 
 [Auslieferung und optionale Google-Einrichtung](SEO.md) · [Modultests](../tests/seo.test.ts) · [Browsertests](../e2e/seo.spec.ts) · [Versionswechsel](../e2e/update.spec.ts)
@@ -11,11 +26,11 @@ Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux
 | `npm test -- --maxWorkers=2` | 1.228 von 1.228 Tests in 60 Dateien bestanden. Die fünf SEO-Fälle prüfen Sitemap, kanonische Adresse, Vorschau, strukturierte Angaben und den optionalen Bestätigungswert. |
 | `npm run build` | Typprüfung, Offline-Build und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet weiterhin eine JavaScript-Datei über 500 kB. |
 | Auslieferungsdateien | Nur `index.html` als HTML-Dokument. Die einzige Adresse in der Sitemap stimmt mit Canonical, Open Graph und JSON-LD überein. Das PNG zeigt die Werkstatt mit den synthetischen Daten von Orion GT bei 1200 × 630 Pixeln. Kein Verweis auf die entfernten Seiten im Build. |
-| Google-Bestätigung | Ein isolierter Build mit einem künstlichen Prüfwert erzeugte den optionalen Tag. Im regulären lokalen Build fehlt er. Es erfolgte keine Anmeldung oder Einreichung. |
+| Google-Bestätigung | Ein isolierter Build mit einem künstlichen Prüfwert erzeugte den optionalen Tag. Im regulären lokalen Build fehlt er. Im lokalen Test erfolgte keine Anmeldung oder Einreichung. |
 | `npm run e2e -- --workers=2` im Git-Archiv | 204 von 204 Browserabläufen bestanden. Geprüft wurden unter anderem der HTML-Inhalt ohne JavaScript, die drei Footer-Links in DE und EN, HTTP 404 für entfernte Dokumente und Bilder sowie der Offline-Zugriff auf Werkstatt, XML und PNG. |
 | Wechsel vom vorherigen Build | Beide Sprachseiten kamen zuvor mit HTTP 200 aus dem Offline-Cache. Nach dem Wechsel lieferten beide Verzeichnisse und beide expliziten HTML-Dateien HTTP 404. Ein offener Entwurf blieb erhalten. Die aktualisierte Sitemap enthielt offline genau eine Adresse. |
 
-Eine Indexierung durch Suchmaschinen bleibt offen.
+Nach [Auslieferung 58](https://github.com/Upgrade92/SolveEtCalibra/actions/runs/53103290382) wurde der erwartete Bestätigungs-Tag genau einmal im Kopf der öffentlichen Startseite gefunden. Die Einrichtung ist laut Projektinhaber abgeschlossen. Eine Indexierung durch Suchmaschinen bleibt offen.
 
 ## E7.1b · Vollabbild mit getrennter Rücklesung abgleichen
 

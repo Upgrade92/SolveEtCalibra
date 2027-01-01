@@ -108,9 +108,10 @@
     "A2L.07",
     "A2L.07b",
     "E7.1b",
-    "SEO.01"
+    "SEO.01",
+    "E7.1c"
   ],
-  "next_task": "E7.1c tests/readback-corpus.test.ts",
+  "next_task": "P4.34 tests/pilot-runbook.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
@@ -125,9 +126,10 @@
     "A2L.07 und A2L.07b docs/PARTIAL_IMAGE.md — Freigegebene Vollabbilder und separat bestätigte Karten vor Ort gegen ein zweites Verfahren prüfen. Alle vereinbarten Werte und Adressbereiche je Zielversion abgleichen. Bei BIN zusätzlich Dateipositionen, absolute Zieladressen und Blockprüfsummen vorab bestätigen.",
     "E7.1 docs/TOOL_READBACK.md — Freigegebene Originale, gesondert verwahrte Planprüfsumme, konkrete INCA- oder CANape-Version und unabhängige Rücklesung einschließlich beobachteter Qualitäts- und Prozessdaten im Betreiberumfeld belegen. Die Vorprobe E7.1a bleibt synthetisch.",
     "E7.1b docs/IMAGE_READBACK.md — Freigegebene Vollabbilder und vorab getrennt verwahrte Pläne im Betreiberumfeld mit einer tatsächlichen Rücklesung durch eine unabhängige Stelle in einer benannten INCA- oder CANape-Version abgleichen. IR-42 ist synthetisch.",
+    "E7.1c docs/READBACK_CORPUS.md — Für jede benannte Zielversion drei freigegebene A2L-Quellen, separat gesicherte Vereinbarung, unabhängige Rücklesungen und Herkunft beim Betreiber nachweisen. RC-31 bleibt synthetisch.",
     "E7.2c docs/INDEPENDENT_REVIEW.md — Zwei Verfahren und ein fester Sollbefund stimmen im synthetischen Profil überein. Im Betreiberumfeld fachliche Unabhängigkeit, vorherige Sollfestlegung, Ausführung und freigegebene Originale belegen. Beide Widerrufe, Zellwerte, Adressen, Achsen und Freigaben vor Ort prüfen.",
     "docs/PRODUCT_ROADMAP.md — Unabhängige fachliche Gegenprüfung, bezahlter Pilot und Wiederholung beim zweiten Kunden offen.",
-    "SEO.01 docs/SEO.md — Google Search Console vorbereitet. Anmeldung, Inhaberschaft und Einreichung nur auf gesonderten Wunsch. Indexierung und Suchposition sind offen."
+    "SEO.01 docs/SEO.md — Search Console laut Projektinhaber eingerichtet. Verarbeitung der Sitemap, Indexierung und Suchposition sind nicht geprüft."
   ],
   "active_invariants_verified": {
     "INV-01": true,
@@ -139,5 +141,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "fix: remove both portfolio pages and keep SEO and sitemap on the app only (SEO.01)"
+  "last_commit_message": "feat: verify a frozen readback corpus per tool version in browser and CLI (E7.1c)"
 }

@@ -2,6 +2,8 @@
 
 [Beispiel öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&imageReadback=1&lang=de) · [English quick start](#english-quick-start) · [Prüfsatz](../examples/e7/image-readback) · [Abbild, Karte und A2L](../examples/partial-image) · [Prüfbericht](VALIDATION.md)
 
+Mit [E7.1c](READBACK_CORPUS.md) lassen sich mindestens drei vorab festgelegte Einzelprüfungen für dieselbe Werkzeugversion und Konfiguration gemeinsam auswerten.
+
 **Sind 300 Nm wirklich derselbe Messpunkt?** Im synthetischen Lauf `IR-42` liegt `Torque[4]` bei `0x00010008`, 1500 rpm und 30 °C. Unter **Integration & API → Vollabbild abgleichen** stimmen im Referenzlauf alle 14 Zellen überein. Unter **Falscher Betriebspunkt** meldet die zweite Stelle denselben Wert an derselben Adresse bei 2000 rpm. Jetzt stimmen 13 Zellen überein. Der Abgleich stoppt mit `DIFFERENCE · axes`. Im Beispiel hebt die Tabelle die abweichende Angabe hervor.
 
 Vom [Vollabbildbericht](PARTIAL_IMAGE.md) öffnet sich die Prüfung in einem eigenen Tab. Es werden keine Dateien oder Entwürfe übernommen. Die Suche findet die Ansicht über `IR-42`. Für reine Parameterdateien mit CDFX gilt weiterhin der separate [Vertrag E7.1a](TOOL_READBACK.md).

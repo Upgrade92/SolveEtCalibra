@@ -1,0 +1,61 @@
+.corpus-runs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.corpus-runs li {
+  --meter-color: #007566;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.corpus-runs li.failed {
+  --meter-color: #a04a09;
+}
+.corpus-line,
+.corpus-line span,
+.corpus-links,
+.corpus-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.corpus-line {
+  justify-content: space-between;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.corpus-line span:last-child {
+  font-weight: 600;
+  color: var(--meter-color);
+}
+.corpus-line:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.corpus-line svg,
+.corpus-links svg {
+  width: 16px;
+  height: 16px;
+}
+.corpus-meter {
+  margin: 7px 0;
+  height: 6px;
+  border-radius: 3px;
+  background: #dfe6ee;
+  overflow: hidden;
+}
+.corpus-meter div {
+  height: 100%;
+  background: var(--meter-color);
+}
+.corpus-links {
+  margin-top: 14px;
+  column-gap: 18px;
+}
+.corpus-links a {
+  min-height: 32px;
+  color: #006458;
+  font-size: 13px;
+  font-weight: 600;
+}

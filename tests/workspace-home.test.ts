@@ -72,16 +72,17 @@ describe('UX.01 · task-based workspace', () => {
     expect(rows.counts.all).toBe(2)
     expect(rows.total).toBe(openTasks(rows.counts))
   })
-  it('provides six primary destinations and all sixteen independent E6 to E8 sessions with localised URLs', () => {
+  it('provides six primary destinations and all seventeen independent E6 to E8 sessions with localised URLs', () => {
     expect(areas).toHaveLength(6)
     expect(new Set(areas).size).toBe(6)
     const paths = Object.values(destinations).filter((d) => d.startsWith('./?contract='))
-    expect(new Set(paths).size).toBe(16)
+    expect(new Set(paths).size).toBe(17)
     expect(destinations['Unabhängige Gegenprüfung']).toBe('./?contract=e7&review=1')
     expect(destinations['Nachweispaket & Widerruf']).toBe('./?contract=e7&package=1')
     expect(destinations['Nachweiskette prüfen']).toBe('./?contract=e7&plan=1')
     expect(destinations['Gegenimport prüfen']).toBe('./?contract=e7&readback=1')
     expect(destinations['Vollabbild abgleichen']).toBe('./?contract=e7&imageReadback=1')
+    expect(destinations['Rücklesungen bündeln']).toBe('./?contract=e7&corpus=1')
     expect(destinations.Pilotarchiv).toBe('./?contract=e8&archive=1')
     expect(destinations['Ein Auftrag, zwei Fahrzeugstände']).toBe('./?contract=e7&trace=1')
     for (const name of [

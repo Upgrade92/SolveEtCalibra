@@ -1,0 +1,288 @@
+{
+  "format": "solve-et-calibra/image-capture/1",
+  "run": "IR-42",
+  "project": "Orion",
+  "scope": "ECM-All.1",
+  "xcu": "Engine",
+  "module": "ECM_01",
+  "target": "ORION-W2",
+  "revision": "WINTER-02",
+  "tool": {
+    "name": "LAB",
+    "version": "2.0.0",
+    "configuration": "Unified-1"
+  },
+  "a2lSha256": "3a83f48f9ab93c55bebc475058e99ccfa047042593aff27d6f4434a56fd74f55",
+  "mapSha256": "485c5e13ab3ab0b9d87cc0515210526f31eb2aa2246b18507c3dcd5892d55db4",
+  "base": 65280,
+  "imageFormat": "bin",
+  "imageBytes": 48,
+  "imageBlocks": [
+    "3f8710c4ae2fb9d4bad53dfe8559c765be64104f208762bcf540aa77f611e885"
+  ],
+  "readBy": "Bench-B",
+  "readAt": "2026-12-30T10:00:00Z",
+  "planSha256": "e856286fa9e32288188ba9b7ca26b4dcd94e98e0affc75f8c26c56c37ac4fc85",
+  "values": [
+    {
+      "key": "HeatLevel",
+      "address": 65552,
+      "size": 2,
+      "bitMask": "0x0700",
+      "unit": "",
+      "indices": [],
+      "axes": [],
+      "raw": "6",
+      "physical": "6"
+    },
+    {
+      "key": "FanDuty",
+      "address": 65552,
+      "size": 2,
+      "bitMask": "0x0038",
+      "unit": "%",
+      "indices": [],
+      "axes": [],
+      "raw": "3",
+      "physical": "30"
+    },
+    {
+      "key": "Torque.Y[1]",
+      "address": 65535,
+      "size": 1,
+      "bitMask": null,
+      "unit": "°C",
+      "indices": [
+        1
+      ],
+      "axes": [],
+      "raw": "30",
+      "physical": "30"
+    },
+    {
+      "key": "Torque.Y[0]",
+      "address": 65534,
+      "size": 1,
+      "bitMask": null,
+      "unit": "°C",
+      "indices": [
+        0
+      ],
+      "axes": [],
+      "raw": "-20",
+      "physical": "-20"
+    },
+    {
+      "key": "Torque.X[2]",
+      "address": 65532,
+      "size": 2,
+      "bitMask": null,
+      "unit": "rpm",
+      "indices": [
+        2
+      ],
+      "axes": [],
+      "raw": "200",
+      "physical": "2000"
+    },
+    {
+      "key": "Torque.X[1]",
+      "address": 65530,
+      "size": 2,
+      "bitMask": null,
+      "unit": "rpm",
+      "indices": [
+        1
+      ],
+      "axes": [],
+      "raw": "150",
+      "physical": "1500"
+    },
+    {
+      "key": "Torque.X[0]",
+      "address": 65528,
+      "size": 2,
+      "bitMask": null,
+      "unit": "rpm",
+      "indices": [
+        0
+      ],
+      "axes": [],
+      "raw": "100",
+      "physical": "1000"
+    },
+    {
+      "key": "Torque[5]",
+      "address": 65546,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        2,
+        1
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[2]",
+          "value": "2000",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[1]",
+          "value": "30",
+          "unit": "°C"
+        }
+      ],
+      "raw": "60",
+      "physical": "60"
+    },
+    {
+      "key": "Torque[4]",
+      "address": 65544,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        1,
+        1
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[1]",
+          "value": "2000",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[1]",
+          "value": "30",
+          "unit": "°C"
+        }
+      ],
+      "raw": "300",
+      "physical": "300"
+    },
+    {
+      "key": "Torque[3]",
+      "address": 65542,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        0,
+        1
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[0]",
+          "value": "1000",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[1]",
+          "value": "30",
+          "unit": "°C"
+        }
+      ],
+      "raw": "40",
+      "physical": "40"
+    },
+    {
+      "key": "Torque[2]",
+      "address": 65540,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        2,
+        0
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[2]",
+          "value": "2000",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[0]",
+          "value": "-20",
+          "unit": "°C"
+        }
+      ],
+      "raw": "30",
+      "physical": "30"
+    },
+    {
+      "key": "Torque[1]",
+      "address": 65538,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        1,
+        0
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[1]",
+          "value": "1500",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[0]",
+          "value": "-20",
+          "unit": "°C"
+        }
+      ],
+      "raw": "20",
+      "physical": "20"
+    },
+    {
+      "key": "Torque[0]",
+      "address": 65536,
+      "size": 2,
+      "bitMask": null,
+      "unit": "Nm",
+      "indices": [
+        0,
+        0
+      ],
+      "axes": [
+        {
+          "input": "Engine",
+          "ref": "Torque.X[0]",
+          "value": "1000",
+          "unit": "rpm"
+        },
+        {
+          "input": "Air",
+          "ref": "Torque.Y[0]",
+          "value": "-20",
+          "unit": "°C"
+        }
+      ],
+      "raw": "10",
+      "physical": "10"
+    },
+    {
+      "key": "IdleSpeed",
+      "address": 65522,
+      "size": 2,
+      "bitMask": null,
+      "unit": "rpm",
+      "indices": [],
+      "axes": [],
+      "raw": "824",
+      "physical": "824"
+    }
+  ]
+}

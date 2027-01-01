@@ -156,6 +156,7 @@ test('UX.01 · every independent guide is reachable through a named group withou
         'e7&roundtrip=1',
         'e7&readback=1',
         'e7&imageReadback=1',
+        'e7&corpus=1',
       ],
     ],
   ] as const) {

@@ -18,6 +18,7 @@ export const destinations = {
   'Kalibrierdaten im Rundlauf': './?contract=e7&roundtrip=1',
   'Gegenimport prüfen': './?contract=e7&readback=1',
   'Vollabbild abgleichen': './?contract=e7&imageReadback=1',
+  'Rücklesungen bündeln': './?contract=e7&corpus=1',
   'Unabhängige Gegenprüfung': './?contract=e7&review=1',
   'Nachweispaket & Widerruf': './?contract=e7&package=1',
   'Nachweiskette prüfen': './?contract=e7&plan=1',
@@ -51,6 +52,7 @@ export const integrationLinks: Destination[] = [
   'Kalibrierdaten im Rundlauf',
   'Gegenimport prüfen',
   'Vollabbild abgleichen',
+  'Rücklesungen bündeln',
 ]
 
 export const workPages = [
