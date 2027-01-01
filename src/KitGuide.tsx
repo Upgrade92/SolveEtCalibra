@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -407,7 +408,8 @@ export default function KitGuide() {
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
-        <a href={linkTo('./?contract=e7&pilot=1')} target="_blank" rel="noopener noreferrer">
+        <WorkshopLink />
+        <a href={linkTo('./?contract=e7&pilot=1')}>
           <ArrowLeft />
           {tr('Pilotversuch')}
         </a>
@@ -476,10 +478,10 @@ export default function KitGuide() {
       )}
       <div className="kit-footer">
         <span>{t.privacy}</span>
-        <a href={linkTo('./?contract=e8')} target="_blank" rel="noopener noreferrer">
+        <a href={linkTo('./?contract=e8')}>
           {tr('Pilotübergabe')} <ArrowRight />
         </a>
-        <a href={linkTo('./?contract=e7&trace=1')} target="_blank" rel="noopener noreferrer">
+        <a href={linkTo('./?contract=e7&trace=1')}>
           {tr('Ein Auftrag, zwei Fahrzeugstände')} <ArrowRight />
         </a>
       </div>

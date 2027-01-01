@@ -2,6 +2,16 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## UX.07 · Ein Lernzentrum und Rückkehr zum Entwurf
+
+[Bedienung](LEARNING_CENTRE.md) · [Navigation](../e2e/in-app-navigation.spec.ts) · [Medienprüfung](../tests/learning-centre.test.ts) · [Aufnahmen](demos/README.md)
+
+- Sechs Folgen mit englischer Oberfläche und vier Kurzvideos mit deutscher Oberfläche neu aufgezeichnet. `npm run check:learning` und `npm run record:demos -- --check` spielten alle Abläufe erneut ab. 69 + 50 Kapitel mit deutscher und englischer Anweisung ergeben 15:07 Minuten. Die Dateigrößen und Prüfsummen aller zehn WebM-Dateien stimmen mit den Aufnahmeverzeichnissen überein.
+- Der Test öffnet aus dem Entwurf `839` per Tastatur die Folge, wechselt zum Kurzvideo und zum Winterversuch, ergänzt `THM_01` und kehrt nach dem Sprachwechsel mit unverändertem Kommentar zurück. Derselbe Projekt-Worker bleibt aktiv. Weitere Gegenproben betreffen Suche, Vor und Zurück, bewusstes Öffnen eines zweiten Tabs, Übergabeformular, mobile Offline-Kopie und mehrdeutige Links.
+- Beim ersten Gesamtlauf scheiterte ein Zugriff des JSON-Wiederherstellungstests auf die OPFS-Datei. Der Test wartet jetzt auf den sichtbaren Journaleintrag und das geleerte Kommentarfeld. Je vier Wiederholungen mit JSON und SQLite bestanden. Der Produktivcode der Speicherung blieb unverändert.
+- Lokaler Gesamtlauf mit zwei parallelen Testprozessen. `npm test` bestand mit 1.248 Tests in 61 Dateien, `npm run build` mit Typprüfung, Medienprüfung und 136 Komponenten im CycloneDX-Nachweis. `npm audit --audit-level=high` meldete keine Schwachstellen. `npm run e2e` bestand mit 211 Browserfällen. SQLite-DDL, Fremdschlüssel, Integrität, lokale Dokumentverweise und Aufgabenstand zusätzlich geprüft.
+- Die Entwürfe bleiben im laufenden Dokument erhalten. Schließen und Neuladen sind keine Wiederherstellung. Native Screenreader und Zielbrowser stehen zur manuellen Gegenprobe aus. Die Feldprüfung UX.06 bleibt bei 0 von 5. Der unabhängige Gegenimport in INCA oder CANape ist offen.
+
 ## E7.1c · Rücklesungen je Werkzeugversion
 
 [Anleitung](READBACK_CORPUS.md) · [Prüfsatz](../examples/e7/readback-corpus) · [Vertragstests](../tests/readback-corpus.test.ts) · [Browsertests](../e2e/readback-corpus.spec.ts) · [Zweiter Leser](../scripts/check-readback-corpus.py)

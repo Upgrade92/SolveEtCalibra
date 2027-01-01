@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -199,6 +200,7 @@ export default function ImageReadbackGuide() {
     <main className="contract-guide trace-guide rb-guide imr-guide">
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&readback=1')}>
           {tr('Gegenimport prüfen')} <ArrowRight />
         </a>

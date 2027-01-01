@@ -211,7 +211,7 @@ Ein zweites Browserprofil kann den Befund wiederholen. Beide Sitzungen verwenden
 
 ## UX.01 · Orientierung in der lokalen Werkstatt
 
-Der [Arbeitsplatz](WORKSPACE.md) zeigt Projekt, Variante und Steuergerät an. Statuszahlen und Aufgaben beziehen sich auf das aktive Projekt. Demonstrationen und Vertragsprüfungen öffnen synthetische Beispiele in getrennten Tabs. Das begrenzt die Verwechslung eines Beispielbefunds mit einer fachlichen Freigabe. Die lokale Rollenwahl und die Verantwortung für eine externe Sicherung bleiben unverändert.
+Der [Arbeitsplatz](WORKSPACE.md) zeigt Projekt, Variante und Steuergerät an. Statuszahlen und Aufgaben beziehen sich auf das aktive Projekt. Demonstrationen und Vertragsprüfungen öffnen im selben Tab. Die Werkstatt bleibt währenddessen ausgeblendet. Der Winterversuch verwendet einen separaten Worker. Ein Beispielbefund erteilt keine fachliche Freigabe. Die lokale Rollenwahl und die Verantwortung für eine externe Sicherung bleiben unverändert.
 
 Der Browser kann unter `SolveEtCalibra.lastArea.v1.<Projektkennung>` den Namen des zuletzt gewählten Bereichs speichern. Eingaben im Editor sind davon ausgenommen. Ungespeicherte Eingaben können beim Neuladen, Schließen oder Kontextwechsel verloren gehen. Die [lokalen Prüfungen](VALIDATION.md) decken ausgewählte Tastaturwege und Bildschirmbreiten ab. Eine vollständige Bewertung der Barrierefreiheit und eine unabhängige Abnahme durch Fachanwender stehen aus.
 
@@ -229,13 +229,13 @@ Das [Prüfprotokoll](ACCESSIBILITY.md) unterscheidet automatisierte Regelprüfun
 
 ## UX.04 · Geltungsbereich der geführten Übung
 
-Die [Übung zu CR-291](GUIDED_TRACE.md) verarbeitet ausschließlich mitgelieferte Beispieldaten. Der separate Tab liest keine Datenbank eines lokalen Projekts. Seine Adresse kann Sprache, Schritt, Fahrzeug, Belegwahl und Rücksprungziel enthalten. Die Werkstatt speichert die Sprache wie bei den übrigen Ansichten. Ein ausdrücklich angeforderter Download enthält die ausgewählte synthetische Originaldatei.
+Die [Übung zu CR-291](GUIDED_TRACE.md) verarbeitet ausschließlich mitgelieferte Beispieldaten. Die Übung liest keine Datenbank eines lokalen Projekts. Ihre Adresse kann Sprache, Schritt, Fahrzeug, Belegwahl und Rücksprungziel enthalten. Die Werkstatt speichert die Sprache wie bei den übrigen Ansichten. Ein ausdrücklich angeforderter Download enthält die ausgewählte synthetische Originaldatei.
 
 Archiv und Prüfwert werden zusammen ausgeliefert. Die Prüfung belegt Konsistenz und Wiederholbarkeit für diese Auslieferung. Sie bestätigt weder eine unabhängige Herkunft noch eine Identität. Die Anzeige trennt die frühere Entscheidung vom späteren Widerruf und lässt den Prüfbedarf von B und C offen. Der Ablauf erteilt keine Betriebsfreigabe. Die Grenzen der [Zugänglichkeitsprüfung](ACCESSIBILITY.md) gelten auch hier.
 
 ## UX.05 · Schulungsmedien und lokale Kopien
 
-Das [Lernzentrum](LEARNING_CENTRE.md) zeigt synthetische Übungen in englischer Oberfläche. Kapitel und Untertitel sind auf Deutsch und Englisch verfügbar. Für die Aufnahmen verwendet der Recorder frische Browserkontexte. Der Aufruf der Lernseite liest keine lokalen Kalibrierdaten. Die Adresse kann Sprache, Folge und Kapitel enthalten. Die Sprachwahl folgt der vorhandenen lokalen Einstellung.
+Das [Lernzentrum](LEARNING_CENTRE.md) zeigt sechs synthetische Übungen mit englischer und vier Kurzvideos mit deutscher Oberfläche. Kapitel und Untertitel sind auf Deutsch und Englisch verfügbar. Für die Aufnahmen verwendet der Recorder frische Browserkontexte. Der Aufruf der Lernseite liest keine lokalen Kalibrierdaten. Die Adresse kann Sprache, Folge und Kapitel enthalten. Die Sprachwahl folgt der vorhandenen lokalen Einstellung.
 
 Beim bewussten Abruf eines Videos kann der ausliefernde Host die angeforderte Datei erkennen. Es gibt keinen externen Videoplayer und keine Lernstandsübermittlung. **Offline speichern** nutzt den Speicher des Browsers. **Offline-Kopie löschen** entfernt dort nur die ausgewählte Folge. Exportierte WebM- und VTT-Dateien müssen separat verwaltet werden. Auf gemeinsam genutzten Geräten können andere Personen im selben Browserprofil die Kopien sehen.
 

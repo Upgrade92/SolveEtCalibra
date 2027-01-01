@@ -6,6 +6,8 @@ Der [Vite-Build](../scripts/seo.ts) schreibt Titel, Beschreibung, Urheber, Open 
 
 ## Auslieferung prüfen
 
+In **Settings → Pages → Build and deployment → Source** muss **GitHub Actions** gewählt sein. Der [Workflow](../.github/workflows/ci.yml) übergibt nur den geprüften Ordner `dist/` an GitHub Pages. Eine zweite Veröffentlichung aus dem Hauptzweig kann die gebaute Anwendung durch die Quellfassung ersetzen. Nach einer Veröffentlichung Startseite, Service Worker und Sitemap prüfen. Die Startseite muss ein gebautes Skript aus `assets/` laden und den Bestätigungs-Tag genau einmal enthalten.
+
 ```sh
 npm test -- tests/seo.test.ts
 npm run build

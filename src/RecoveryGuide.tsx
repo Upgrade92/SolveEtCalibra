@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
@@ -188,6 +189,7 @@ export default function RecoveryGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e6')}>
           {t.back}
           <ArrowRight />

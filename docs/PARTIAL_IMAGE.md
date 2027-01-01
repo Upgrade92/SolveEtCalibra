@@ -2,7 +2,7 @@
 
 [Editor öffnen](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) · [Prüfsatz](../examples/partial-image) · [English quick start](#english-quick-start) · [Prüfbericht](VALIDATION.md)
 
-**Vollabbild abgleichen** öffnet die [Prüfung einer getrennten Rücklesung](IMAGE_READBACK.md) in einem eigenen Tab. Dort die vorab verwahrte Planprüfsumme, die Originale und die Rücklesebelege neu auswählen. Projekt und Entwurf bleiben im Editor.
+**Vollabbild abgleichen** öffnet die [Prüfung einer getrennten Rücklesung](IMAGE_READBACK.md) im selben Tab. Dort die vorab verwahrte Planprüfsumme, die Originale und die Rücklesebelege neu auswählen. Projekt und Entwurf bleiben im Editor.
 
 Ein Steuergeräteabbild kann Programme, Daten und unbelegte Adressen enthalten. Wie viele Bytes gehören zu den vereinbarten Kalibrierwerten? Die Werkstatt liest die Datei lokal und zeigt pro Segment die Belegung sowie die ausdrücklich vereinbarten Zellen. Diese Prüfung erzeugt weder eine Variante noch eine Patch-Kopie.
 

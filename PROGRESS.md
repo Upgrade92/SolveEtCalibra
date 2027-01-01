@@ -230,4 +230,6 @@
 
 - **E7.1c · [Rücklesungen bündeln](docs/READBACK_CORPUS.md)** · Die [Prüfansicht](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&corpus=1&lang=de) und `check:readback-corpus` prüfen für eine konkrete Werkzeugversion alle vereinbarten Originale erneut. Beim synthetischen `RC-31` bestätigen beide Verfahren 31 von 31 Zellen und den Stopp bei einem verschobenen Betriebspunkt mit 30 von 31 Treffern. Feldabnahme offen. [Prüfbericht](docs/VALIDATION.md).
 
+- **UX.07 · [Lernzentrum und Navigation](docs/LEARNING_CENTRE.md)** · 01.01.2027 · Sechs Folgen und vier Kurzvideos mit 119 zweisprachigen Kapiteln in einem Player. Alle zehn Aufnahmen erneuert und einzeln geprüft. Übungen und Prüfungen bleiben im selben Tab. Der [Rückweg](e2e/in-app-navigation.spec.ts) erhält Eingaben und Projektkontext. Die Beobachtung UX.06 bleibt zurückgestellt. Nächster technischer Schritt bleibt P4.34.
+
 - **[Kommerzielle Linie](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten) · Planung** · Kompatibilitätsbericht für drei freigegebene Quellen, unabhängiger Gegenimport, reale Nachweise mit prüfender Stelle und Betreiberübergabe, bezahlter Pilot und Wiederholung beim zweiten Kunden. E7.1 und diese Praxisnachweise bleiben offen. UX.06 ist bei 0 von 5 Feldsitzungen zurückgestellt.

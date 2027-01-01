@@ -113,7 +113,9 @@ for (const format of ['SQLite', 'JSON'] as const) {
       await page.goto('./?view=editor')
       const file = await backup(page, format)
       await edit(page, '829')
-      await expect(page.getByText('Versuch 829')).toBeVisible()
+      // Wait for the persisted journal entry, not the text in the open draft.
+      await expect(page.getByRole('paragraph').filter({ hasText: 'Versuch 829' })).toBeVisible()
+      await expect(field(page, 'Kommentar')).toHaveValue('')
       const before = await legacy(page)
       await button(page, 'Import').click()
       await page.locator('input[type=file]').setInputFiles(file)

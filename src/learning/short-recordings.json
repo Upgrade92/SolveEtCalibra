@@ -1,0 +1,30 @@
+[
+  {
+    "id": "01",
+    "file": "demo-01-winterversuch.webm",
+    "bytes": 1753193,
+    "sha256": "5210fde903926eacfbf73b85520cf21a655cdd23284a6aabebe1cb9ba240da9d",
+    "proof": "4298ce5019cb967744a4c2eb12dc5fa9f13223c9e5d25efc2c596f220cb9b885"
+  },
+  {
+    "id": "02",
+    "file": "demo-02-delta-merge.webm",
+    "bytes": 2307875,
+    "sha256": "e43323f3b60501f249cb0032d283624cbcacd44fd51ee268907b220221e5b78e",
+    "proof": "127078b0ff98165315aead0475660995107e04ef4e9a1082ed1abc5f3d567678"
+  },
+  {
+    "id": "03",
+    "file": "demo-03-sums-freigabe.webm",
+    "bytes": 2066296,
+    "sha256": "872049a41c6c484ef0abdab26c81568c75ae083be46a3713ba57654da6ff8a90",
+    "proof": "9a0b64c6ce0507d67a01aeda469c853d57b7c3729721c04c981ccc6f409cb39d"
+  },
+  {
+    "id": "04",
+    "file": "demo-04-multi-projekt-recovery.webm",
+    "bytes": 2121898,
+    "sha256": "e31bc15458755adcad23bd84123151d419e1a3c4a7b2261e15cf11cdf11f70b2",
+    "proof": "a3deec8cb4885b1db095c5a300657f4b0e9adf23e49a7de9c6622508910043fa"
+  }
+]

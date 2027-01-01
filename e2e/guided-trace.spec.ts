@@ -26,9 +26,9 @@ test('UX.04 · start from a live edit, follow one archive and return to the same
   await button(page, 'Arbeitsplatz').click()
   const link = page.getByRole('link', { name: 'Änderung verfolgen', exact: true })
   await expect(link).toHaveAttribute('href', route + '&lang=de')
-  const opening = page.waitForEvent('popup')
   await link.click()
-  const tour = await opening
+  const tour = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(step(tour)).toHaveText('Was darf sich ändern?')
   await expect(tour.getByRole('main')).toContainText('DEMO-EU')
   await expect(tour.getByRole('main')).toContainText('OrionCold')
@@ -59,8 +59,8 @@ test('UX.04 · start from a live edit, follow one archive and return to the same
     './?contract=e8&archive=1&lang=de',
   )
   await expect(tour).not.toHaveURL(/#project|843/)
-  expect(tour.workers()).toHaveLength(0)
-  await tour.close()
+  expect(tour.workers().filter((w) => w.url().includes('engine.worker-'))).toHaveLength(1)
+  await tour.getByRole('link', { name: 'Zurück zur Werkstatt' }).click()
   await page.getByRole('button', { name: /Fortsetzen/ }).click()
   await expect(field).toHaveValue('843')
 })

@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { ActionButton } from './ActionButton'
 import { useState } from 'react'
 import {
@@ -51,9 +52,7 @@ export default function ContractGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
-        <a href={linkTo('./')}>
-          {tr('Zur Werkstatt')} <ArrowRight />
-        </a>
+        <WorkshopLink />
       </div>
       <div className="contract-intro">
         <div>

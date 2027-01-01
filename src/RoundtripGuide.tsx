@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeftRight,
@@ -232,6 +233,7 @@ export default function RoundtripGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7')}>
           {tr('ALM-Ereignisse prüfen')} <ArrowRight />
         </a>

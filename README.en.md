@@ -8,9 +8,9 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 
 **Development build 0.1.0** uses synthetic Orion GT data and locally simulated roles. It does not connect to a vehicle or establish regulatory compliance. Keep independent backups outside the browser. Deleting site data can remove all local projects.
 
-## Learning centre · Six episodes in 11 minutes 30 seconds
+## Learning centre · 6 episodes and 4 short videos
 
-[**Start with Orion GT**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en) or jump straight to a question. The silent recordings show the English interface. All 69 chapters include written instructions and subtitles in English and German.
+[**Start with Orion GT**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en) or jump straight to a question. One player covers six episodes in the English interface (11:30) and four short videos in the German interface (3:37). All 119 chapters include written instructions and subtitles in English and German. The videos are silent.
 
 | Episode | Time | What to check |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L para
 | [05 · End-to-End Traceability](https://upgrade92.github.io/SolveEtCalibra/?learn=05&lang=en) | 2:30 | Find out why withdrawing `BENCH-02` affects B and C while A is unaffected. |
 | [06 · Pilot & Evidence](https://upgrade92.github.io/SolveEtCalibra/?learn=06&lang=en) | 2:00 | Spot a duplicate event, a unit mismatch and an unresolved finding in the returned archive. |
 
-Read the steps without fetching a video. **Play video** loads the selected episode. **Save offline** keeps it in this browser. You can also download the video and subtitles separately. [Playback and offline use](docs/LEARNING_CENTRE.md#english-quick-start) · [Four original guides](#four-short-guides)
+Read the steps without fetching a video. **Play video** loads the selected video. **Save offline** keeps it in this browser. You can also download the video and subtitles separately. [Playback and offline use](docs/LEARNING_CENTRE.md#english-quick-start) · [Four short videos](#four-short-guides)
 
 ## Try the Orion GT sample
 
@@ -36,13 +36,13 @@ Hover, focus or tap a disabled action to find out what is missing. **Escape** di
 ## Where to start
 
 - **Work on a project** – Choose **Open calibration** or pick a local copy under **Projects**. Use **Workspace** and **Resume** to return to an edit in the same tab. Save before reloading or changing variants. Only the last area is remembered for each project.
-- **Find a specific item** – Press **Ctrl + K** or **⌘ + K** and try `StartSpeed`, `Startdrehzahl` or `CR-291`. Use the arrow keys to choose a hit, Enter to open it and Escape to cancel. **Back to …** returns to the previous form with its draft intact. Parameter results cover the active variant. Work orders and evidence cover the active project. Other projects appear by catalogue name and ID only. Those projects and synthetic examples open in separate tabs after selection.
+- **Find a specific item** – Press **Ctrl + K** or **⌘ + K** and try `StartSpeed`, `Startdrehzahl` or `CR-291`. Use the arrow keys to choose a hit, Enter to open it and Escape to cancel. **Back to …** returns to the previous form with its draft intact. Parameter results cover the active variant. Work orders and evidence cover the active project. Other projects appear by catalogue name and ID only. Other projects open in a separate tab when selected. The learning centre and examples open in the current tab. Use **Back to workbench** to resume your draft before reloading or closing the tab.
 - **Work by keyboard** – After opening a parameter result, press **Tab** and **Enter** on **Go to selected parameter**. The raw value field gives the parameter ID, physical limits and preview. **Escape** closes the current dialog and restores focus. [Keyboard guide and test scope](docs/ACCESSIBILITY.md#keyboard-guide)
 - **Investigate a block** – Select **Blocked variants** under **Saved variants** to see the affected variants. **Open tasks** covers the whole project.
-- **Try a guided example** – **Start Winter Trial**, [**Trace a change**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) and **Check pilot archive** each open a separate tab with synthetic data. Find the evidence index and handoff under **Pilot & evidence**.
+- **Try a guided example** – **Start Winter Trial**, [**Trace a change**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) and **Check pilot archive** use synthetic data in the current tab. Find the evidence index and handoff under **Pilot & evidence**.
 - **Observe first use** – Share only the [assignment](https://upgrade92.github.io/SolveEtCalibra/?first-use=task&lang=en) with the participant. Open the [moderator view](https://upgrade92.github.io/SolveEtCalibra/?first-use=observe&lang=en) on a separate screen. It starts in rehearsal mode. Save the private record locally before closing the tab. The [five-person field test](docs/FIRST_USE.md#moderator-quick-start) is still pending.
 
-Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. The original four guides use the German interface and have bilingual instructions.
+Use the first Tab stop to skip navigation. Escape closes the mobile menu and returns focus to the menu button. Use Ctrl-click or Cmd-click to open a link alongside the workbench.
 
 ## Why do two vehicles need another review?
 
@@ -311,7 +311,7 @@ The sample uses synthetic measurements. The workbench compares submitted evidenc
 
 ## Four short guides
 
-Each guide has an English step list synchronized with the original German screen recording. Use the arrows to pause at a chapter. The 50 steps remain readable offline once the app is cached. To keep the videos offline, choose **Save WebM** while connected.
+Each guide has an English step list synchronized with the original German screen recording. Use the arrows to pause at a chapter. The 50 steps remain readable offline once the app is cached. To keep the videos offline, choose **Save offline** while connected.
 
 | Guide | What to look for |
 | --- | --- |

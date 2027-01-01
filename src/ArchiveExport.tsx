@@ -42,7 +42,7 @@ export function ArchiveExport({ bytes, blocked }: { bytes: Uint8Array; blocked: 
           <FileArchive />
           {t.outgoing}
         </h2>
-        <a href={linkTo('./?contract=e8&archive=1')} target="_blank" rel="noopener noreferrer">
+        <a href={linkTo('./?contract=e8&archive=1')}>
           {t.verify}
           <ArrowRight />
         </a>

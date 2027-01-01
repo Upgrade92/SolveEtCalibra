@@ -25,9 +25,8 @@ test('UX.01 · fresh workspace separates project data from the three guided path
     'href',
     './?contract=e8&archive=1&lang=de',
   )
-  await expect(
-    page.getByRole('region', { name: 'Videoanleitungen' }).getByRole('link'),
-  ).toHaveCount(4)
+  await expect(page.locator('.ws-learn')).toContainText('6 Lernfolgen · 4 Kurzvideos')
+  await expect(page.locator('a[href*="film="]')).toHaveCount(0)
   expect(movies).toEqual([])
   await action(page, 'Projekte').click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -38,12 +37,12 @@ test('UX.01 · fresh workspace separates project data from the three guided path
   await action(page, 'EN').click()
   await expect(heading(page, 'Workspace')).toBeVisible()
   await expect(page).toHaveTitle('SolveEtCalibra · Workspace')
-  const opened = page.waitForEvent('popup')
   await link(page, 'Check pilot archive').click()
-  const archive = await opened
+  const archive = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(archive.getByRole('status')).toContainText('Return verified')
-  expect(archive.workers()).toHaveLength(0)
-  await archive.close()
+  expect(archive.workers().filter((w) => w.url().includes('engine.worker-'))).toHaveLength(1)
+  await archive.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(heading(page, 'Workspace')).toBeVisible()
 })
 
@@ -81,11 +80,11 @@ test('UX.01 · return to a live edit, including after switching languages and op
   await action(page, 'Arbeitsplatz').click()
   await expect(heading(page, 'Arbeitsplatz')).toBeFocused()
   await action(page, 'EN').click()
-  const opening = page.waitForEvent('popup')
   await link(page, 'Trace a change').click()
-  const guide = await opening
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(guide).toHaveURL(/guide=CR-291&lang=en/)
-  await guide.close()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
   await action(page, 'Resume · Calibration data').click()
   await expect(page.getByLabel('Raw value', { exact: true })).toHaveValue('821')
   await expect(page.getByRole('textbox', { name: 'Comment', exact: true })).toHaveValue('offen 42')
@@ -164,11 +163,14 @@ test('UX.01 · every independent guide is reachable through a named group withou
     for (const path of paths) {
       const dest = navigation.locator('a[href="./?contract=' + path + '&lang=en"]')
       await expect(dest).toBeVisible()
-      await expect(dest).toHaveAttribute('target', '_blank')
+      await expect(dest).not.toHaveAttribute('target', '_blank')
     }
   }
-  await action(page, 'Learning centre').click()
-  await expect(navigation.locator('a[href*="film="]')).toHaveCount(4)
+  await expect(navigation.getByRole('link', { name: 'Learning centre' })).toHaveAttribute(
+    'href',
+    './?learn=01&lang=en',
+  )
+  await expect(navigation.locator('a[href*="film="]')).toHaveCount(0)
 })
 
 test('UX.01 · inputs survive a detour through the project overview for the same variant', async ({

@@ -1,6 +1,6 @@
 export const exchangeMessages = {
   'Vollabbild prüfen': 'Inspect full image',
-  'Neuer Tab ohne Dateiübernahme': 'New tab without transferring files',
+  'Ohne Dateiübernahme': 'No files transferred',
   'HEX, S19 oder BIN lokal lesen. Der Bericht zeigt die vereinbarten Werte und Adressbereiche. Das Projekt bleibt unverändert.':
     'Read HEX, S19 or BIN locally. The report shows the agreed values and address ranges. The project stays unchanged.',
   'Beispiel HEX': 'HEX example',

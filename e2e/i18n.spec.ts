@@ -29,7 +29,10 @@ test('DE ↔ EN keeps an unsaved edit, variant, role, project hash and saved exp
   await expect(field(page, 'Active variant')).toHaveValue('Basis')
   await expect(field(page, 'Role')).toHaveValue('pilot')
   await expect(page.getByRole('heading', { name: 'Idle speed', exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Video guides' }).getByRole('link')).toHaveCount(4)
+  await expect(page.getByRole('link', { name: 'Learning centre', exact: true })).toHaveAttribute(
+    'href',
+    './?learn=01&lang=en',
+  )
   await button(page, 'DE').click()
   await expect(field(page, 'Rohwert')).toHaveValue('826')
   await expect(page.getByRole('textbox', { name: 'Kommentar', exact: true })).toHaveValue(note)
@@ -106,16 +109,21 @@ test('video steps switch in place on mobile, including with storage blocked', as
     }),
   )
   await page.goto('./?film=01&lang=en')
-  await button(page, 'Next step').click()
-  await expect(page.locator('.demo-steps [aria-live]')).toContainText('Add thermal management')
+  await button(page, 'Play video').click()
+  await expect(page.locator('video')).toBeVisible()
+  await expect
+    .poll(() => page.locator('video').evaluate((v: HTMLVideoElement) => v.readyState))
+    .toBeGreaterThan(0)
+  await button(page, 'Next chapter').click()
+  await expect(page.locator('.lc-note')).toContainText('Add thermal management')
   const player = page.locator('video')
   await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBe(5)
   await button(page, 'DE').click()
-  await expect(page.locator('.demo-steps [aria-live]')).toContainText('Thermik ergänzen')
+  await expect(page.locator('.lc-note')).toContainText('Thermik ergänzen')
   expect(await player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBe(5)
-  await expect(page).toHaveURL(/\?film=01&lang=de$/)
+  await expect(page).toHaveURL(/\?film=01&lang=de&chapter=step-02$/)
   await button(page, 'EN').click()
-  await expect(page.getByRole('link', { name: 'Start Winter Trial' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Open example' })).toHaveAttribute(
     'href',
     './?demo=winter&lang=en',
   )

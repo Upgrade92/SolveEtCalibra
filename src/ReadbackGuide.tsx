@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -252,6 +253,7 @@ export default function ReadbackGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&roundtrip=1')}>
           {tr('Kalibrierdaten im Rundlauf')} <ArrowRight />
         </a>

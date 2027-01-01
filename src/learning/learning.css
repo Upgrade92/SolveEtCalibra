@@ -25,7 +25,6 @@ main.lc {
 .lc-status,
 .lc-playing > div,
 .lc-pager,
-.lc-legacy a,
 .lc-try a,
 .lc-series a {
   display: flex;
@@ -46,8 +45,7 @@ main.lc {
   width: 29px;
 }
 .lc-top a,
-.lc-try a,
-.lc-legacy a {
+.lc-try a {
   color: #00675e;
   font-size: 13px;
   letter-spacing: normal;
@@ -221,7 +219,6 @@ main.lc {
   border-radius: 8px;
 }
 .lc-reader,
-.lc-legacy,
 .lc-stop,
 .lc-try {
   padding: 22px;
@@ -289,7 +286,7 @@ main.lc {
 .lc-series a {
   border: 1px solid transparent;
   border-radius: 11px;
-  padding: 13px 11px;
+  padding: 9px 11px;
   font-size: 14px;
   gap: 13px;
   margin-bottom: 3px;
@@ -331,30 +328,22 @@ main.lc {
   gap: 6px;
   width: fit-content;
 }
-.lc-legacy {
-  margin-top: var(--gap);
+.lc-series nav + nav {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
 }
-.lc-legacy p {
-  margin: 6px 0 14px;
-}
-.lc-legacy > div {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.lc-legacy a {
-  background: #f4f7fb;
-  border-radius: 10px;
-  padding: 14px;
-  line-height: 1.45;
-  justify-content: space-between;
+.lc-series h2 small {
+  margin-left: auto;
+  color: #425774;
+  background: #edf2f7;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 9px;
 }
 @media (max-width: 1030px) {
   .lc-reader ol {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .lc-legacy > div {
-    grid-template-columns: repeat(2, 1fr);
   }
   .lc-cover p {
     max-width: 65%;
@@ -381,12 +370,7 @@ main.lc {
     grid-template-columns: minmax(0, 1fr);
   }
   .lc-series {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
-  }
-  .lc-series h2 {
-    grid-column: 1/-1;
+    display: none;
   }
   .lc-heading {
     margin: 14px 0;
@@ -436,7 +420,6 @@ main.lc {
   }
   .lc-tools,
   .lc-reader,
-  .lc-legacy,
   .lc-try,
   .lc-stop {
     padding: 15px;
@@ -450,10 +433,6 @@ main.lc {
   }
   .lc-pager {
     gap: 6px;
-  }
-  .lc-series,
-  .lc-legacy > div {
-    grid-template-columns: minmax(0, 1fr);
   }
   .lc-reader li button {
     padding: 7px;

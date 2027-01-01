@@ -49,7 +49,8 @@
 .ws-nav > .eyebrow:first-child {
   margin-top: 11px;
 }
-.ws-nav button {
+.ws-nav button,
+.ws-nav .ws-centre {
   gap: 10px;
   font-size: 13px;
   min-height: 43px;
@@ -539,25 +540,12 @@
   font-size: 11.5px;
   text-align: right;
 }
-.ws-content .demo-index h2 {
-  margin-top: 0;
-}
-.ws-content .demo-grid {
-  margin: 12px 0 0;
-  gap: 15px;
-}
-.ws-content .demo-grid p,
-.ws-content .demo-grid small {
-  color: #52677f;
-}
-.ws-content .demo-index h2 svg {
-  color: #007a6e;
-}
 @media (min-width: 991px) and (max-width: 1300px) {
   .ws-home {
     --side: 230px;
   }
-  .ws-nav button {
+  .ws-nav button,
+  .ws-nav .ws-centre {
     padding: 0 10px;
   }
 }

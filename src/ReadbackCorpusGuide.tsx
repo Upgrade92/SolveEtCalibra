@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -145,7 +146,7 @@ function Findings({ report: r, demo }: { report: CorpusCheck; demo?: CorpusSelec
 }
 
 export default function ReadbackCorpusGuide() {
-  const { language, tr, linkTo } = useI18n()
+  const { language, tr } = useI18n()
   const t = corpusCopy[language],
     common = imageCopy[language],
     context = readbackCopy[language]
@@ -187,9 +188,7 @@ export default function ReadbackCorpusGuide() {
     <main className="contract-guide trace-guide rb-guide imr-guide">
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra <LanguageSwitch />
-        <a href={linkTo('./')}>
-          {tr('Arbeitsplatz')} <ArrowRight />
-        </a>
+        <WorkshopLink />
       </div>
       <div className="contract-intro">
         <div>

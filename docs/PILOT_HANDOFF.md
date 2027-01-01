@@ -18,7 +18,7 @@ Die [geführte Übung](GUIDED_TRACE.md) zeigt in Schritt 7 den vollständigen Be
 
 ## Rückgabe an eine zweite Sitzung
 
-Unter **Rückgabe an eine zweite Sitzung** mit **Pilotarchiv speichern** die gesamte synthetische Akte und mit **Prüfwert speichern** den Vergleichswert sichern. Die Schaltflächen beziehen sich auf den aktuell ausgewählten Bogen. Wechselt der Lauf, beide Dateien erneut sichern. **Pilotarchiv prüfen** öffnet die [Empfangsansicht](PILOT_ARCHIVE.md) in einem eigenen Tab. Dort das gespeicherte Archiv auswählen. Der Tab beginnt mit dem mitgelieferten Beispiel. Ein offener Vorgang bleibt auch nach dem Export sichtbar.
+Unter **Rückgabe an eine zweite Sitzung** mit **Pilotarchiv speichern** die gesamte synthetische Akte und mit **Prüfwert speichern** den Vergleichswert sichern. Die Schaltflächen beziehen sich auf den aktuell ausgewählten Bogen. Wechselt der Lauf, beide Dateien erneut sichern. **Pilotarchiv prüfen** öffnet die [Empfangsansicht](PILOT_ARCHIVE.md) im selben Tab. Dort das gespeicherte Archiv auswählen. Die Ansicht beginnt mit dem mitgelieferten Beispiel. Ein offener Vorgang bleibt auch nach dem Export sichtbar.
 
 ## Wer prüft was?
 

@@ -8,7 +8,7 @@
 
 Wähle am [Arbeitsplatz](WORKSPACE.md) **Änderung verfolgen**. Alternativ öffne **Pilot & Nachweise → Geführte Änderung** oder suche mit **Strg + K** nach `CR-291` und wähle den Treffer unter **Synthetische Beispiele**. Ein gleichnamiger lokaler Auftrag bleibt ein eigener Treffer.
 
-Der neue Tab zeigt den schreibgeschützten Übungsfall `DEMO-EU / OrionCold`. Ein offener Entwurf im Werkstatt-Tab bleibt dort. Schließe für die Rückkehr den Übungs-Tab und wähle im ursprünglichen Tab **Fortsetzen**. Der Link **Arbeitsplatz** im Übungs-Tab öffnet die Werkstatt dort neu.
+Im selben Tab erscheint der schreibgeschützte Übungsfall `DEMO-EU / OrionCold`. Die Zurück-Taste des Browsers geht einen Schritt zurück. **Zurück zur Werkstatt** führt direkt zum offenen Entwurf, solange du den Tab nicht neu lädst oder schließt.
 
 ## Acht Schritte
 
@@ -41,7 +41,7 @@ Unter **Belege** öffnet jeder Dateiname einen Dialog. Gekennzeichnete Auszüge 
 
 ## English walkthrough
 
-Choose [Trace a change](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) in the workspace or **Pilot & evidence → Guided change**. The exercise opens in a separate tab and uses the read-only `OrionCold` example. Return to the original tab and choose **Resume** to continue an edit.
+Choose [Trace a change](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=en) in the workspace or **Pilot & evidence → Guided change**. The exercise uses the read-only `OrionCold` example in the same tab. Browser Back retraces a step. **Back to workbench** returns directly to your draft.
 
 1. Check order `CR-291` v3, build `BLD-291` and the two changed cells. Only `IdleSpeed` and `StartSpeed[0]` at −20 °C and 10 V may change.
 2. In [CDFX return](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&step=return&lang=en), choose **Try winter.cdfx**. The values match, but the outgoing file has the wrong digest for `IMP-291`. Choose **Check return.cdfx** to proceed.

@@ -363,17 +363,19 @@ Die automatische Prüfung verwendet axe-core mit den WCAG-Tags für A und AA bis
 
 Der [E7-Referenzfall](CHANGE_TRACE.md), die [Übergabe](PILOT_HANDOFF.md) und die [Archivprüfung](PILOT_ARCHIVE.md) bleiben eigenständig prüfbar. Die Übung simuliert weder eine weitere Abnahme noch den Eingang einer Datei aus einem Zielwerkzeug.
 
-## UX.05 · Lernzentrum
+## UX.05 und UX.07 · Lernzentrum
 
 [Modultests](../tests/learning-centre.test.ts) · [Browserfälle](../e2e/learning-centre.spec.ts) · [Recorder](demos/README.md)
 
 | Risiko | Prüfung | Stoppbedingung |
 | --- | --- | --- |
-| Eine Aufnahme zeigt ein veraltetes Beispiel | `npm run check:learning` gegen eine temporäre Produktionsfassung. Alle Ziele in sechs frischen Browserkontexten bedienen. Zusätzlich die Aufnahmeverzeichnisse, Quellprüfwerte und WebM-Dateien prüfen. | Abweichendes Ergebnis, falsche Zielreihenfolge, verdecktes oder fehlendes Ziel, widersprüchlicher Prüfwert |
-| Eine Übung greift auf ein lokales Projekt zu | Aus einem Entwurf mit Wert `834` öffnen, Kapitel und Sprache wechseln, ins Ursprungsfenster zurückkehren. Die einzelnen Folgen in leeren Profilen testen. | Geänderter Entwurf, Projekt-Worker oder angelegte Projektdatenbank beim Lesen |
-| Die Untertitel laufen auseinander | Beide WebVTT-Dateien über alle 69 Kapitel prüfen. Bei pausiertem Video Sprache wechseln und dasselbe Kapitel erneut anwählen. | Falsche Sprache, mehrere aktive Anweisungen auf der Kapitelgrenze oder verlorene Zeitposition |
+| Eine Aufnahme zeigt ein veraltetes Beispiel | `npm run check:learning` und `npm run record:demos -- --check` gegen eine temporäre Produktionsfassung. Alle Ziele in zehn frischen Browserkontexten bedienen. Zusätzlich die Aufnahmeverzeichnisse, Quellprüfwerte und WebM-Dateien prüfen. | Abweichendes Ergebnis, falsche Zielreihenfolge, verdecktes oder fehlendes Ziel, widersprüchlicher Prüfwert |
+| Eine Übung greift auf ein lokales Projekt zu | Aus einem Entwurf mit Wert `834` öffnen, Kapitel und Sprache wechseln, zur Werkstatt zurückkehren. Die einzelnen Folgen in leeren Profilen testen. | Geänderter Entwurf, zusätzlicher Projekt-Worker oder angelegte Projektdatenbank beim Lesen |
+| Die Untertitel laufen auseinander | Beide WebVTT-Dateien über alle 119 Kapitel prüfen. Bei pausiertem Video Sprache wechseln und dasselbe Kapitel erneut anwählen. | Falsche Sprache, mehrere aktive Anweisungen auf der Kapitelgrenze oder verlorene Zeitposition |
 | Ungewollte Übertragung oder fehlende Offline-Kopie | Beim Start WebM-Anfragen zählen. Jede Folge einzeln speichern, Netzwerk abschalten, neu laden, abspielen, exportieren und die Kopie löschen. | Abruf vor Zustimmung, weitere Folge geladen, falscher Export oder gesperrte Textnavigation ohne Video |
 | Ein ungültiger Link oder eine fremde Datei wird akzeptiert | Projektfragment, doppelte Folge, falsches Kapitel und ein Bit Differenz bei gleicher Dateilänge prüfen. Den Speicher bei 320 CSS-Pixeln sperren. | Stiller Rückfall, Speicherung oder Wiedergabe veränderter Bytes, nicht erreichbare Warnung oder verlorener Tastaturweg |
+
+Die [Navigationsfälle](../e2e/in-app-navigation.spec.ts) prüfen Tastatur und Suche, den direkten Rücksprung zum Eingabefeld, getrennte Worker, Vor und Zurück im Browser, den Übergabebogen sowie die mobile Offline-Kopie. Ein ungefragter neuer Tab, ein Projektfragment auf einer Übungsseite, ein verlorener Entwurf oder ein geänderter Projektwert stoppen die Abnahme. Ein bewusst angeforderter weiterer Tab bleibt möglich.
 
 Die vier alten Direktlinks, die vorhandenen Filmtests und `node scripts/record-demos.mjs --check` bleiben getrennte Gegenproben. Vor einer fachlichen Bewertung zusätzlich die [manuellen Prüfungen](ACCESSIBILITY.md) im Zielbrowser durchführen. Der Erstnutzungstest UX.06 benötigt neue Personen.
 

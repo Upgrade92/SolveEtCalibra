@@ -1,3 +1,5 @@
+import { shorts } from '../src/learning/shorts'
+import shortRecords from '../src/learning/short-recordings.json'
 import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -92,5 +94,46 @@ describe('UX.05 · reproducible learning episodes', () => {
     ]) {
       expect(readLesson(url(q), episodes)).toBeNull()
     }
+  })
+})
+
+describe('UX.07 · one player for both video series', () => {
+  it('checks all short video files and both subtitle tracks against the same chapter clock', () => {
+    expect(shorts).toHaveLength(4)
+    expect(shorts.flatMap((s) => s.chapters)).toHaveLength(50)
+    expect(new Set([...episodes, ...shorts].map((e) => e.file)).size).toBe(10)
+    for (const ep of shorts) {
+      const rec = recordingFor(ep, shortRecords, fingerprint(ep))
+      const file = readFileSync('docs/demos/' + ep.file)
+      expect(rec?.bytes).toBe(file.length)
+      expect(rec?.sha256).toBe(createHash('sha256').update(file).digest('hex'))
+      expect(recordingFor(ep, records, fingerprint(ep))).toBeNull()
+      for (const lang of ['en', 'de'] as const) {
+        const text = webVtt(ep, lang)
+        for (const [index, c] of ep.chapters.entries()) {
+          expect(
+            readLesson(
+              url('film=' + ep.id + '&lang=' + lang + '&chapter=' + c.key),
+              shorts,
+              'film',
+            ),
+          ).toEqual({ episode: ep, chapter: index })
+          expect(text).toContain(c.key + '\n00:00:' + String(c.start).padStart(2, '0') + '.000')
+          expect(text).toContain(
+            c[lang].instruction.replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
+          )
+        }
+      }
+    }
+  })
+  it('rejects unknown, mixed and ambiguous short links instead of switching recordings', () => {
+    for (const q of [
+      'film=99',
+      'film=01&learn=01',
+      'film=01&film=02',
+      'film=01&chapter=not-here',
+      'film=01#project=default',
+    ])
+      expect(readLesson(url(q), shorts, 'film')).toBeNull()
   })
 })

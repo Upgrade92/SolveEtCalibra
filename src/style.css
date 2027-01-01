@@ -241,7 +241,8 @@ nav {
 nav > div:first-child .eyebrow {
   margin-top: 20px;
 }
-aside button {
+aside button,
+aside .ws-centre {
   display: flex;
   width: 100%;
   justify-content: flex-start;
@@ -257,12 +258,14 @@ aside button {
   margin: 3px 0;
   border-radius: 7px;
 }
-aside button svg {
+aside button svg,
+aside .ws-centre svg {
   width: 18px;
   height: 18px;
   color: #96a9c1;
 }
-aside button:hover:not(:disabled) {
+aside button:hover:not(:disabled),
+aside .ws-centre:hover {
   color: white;
   background: #1f3047;
 }

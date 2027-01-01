@@ -8,9 +8,9 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 
 **Entwicklungsstand 0.1.0** · Enthält das synthetische Beispiel Orion GT. Keine Verbindung zu einem Fahrzeug, keine Qualifikation für Serienfreigaben. Die Anwendung bildet Rollen lokal ab. Für unabhängige Freigaben sind externe Identitäts- und Integritätsnachweise erforderlich.
 
-## Lernzentrum · Sechs Folgen in 11 Minuten und 30 Sekunden
+## Lernzentrum · 6 Folgen und 4 Kurzvideos
 
-[**Mit dem Einstieg beginnen**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) oder direkt zu einer Frage springen. Die Aufnahmen zeigen die englische Oberfläche ohne Ton. Alle 69 Schritte und Untertitel sind auf Deutsch und Englisch verfügbar.
+[**Mit dem Einstieg beginnen**](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) oder direkt zu einer Frage springen. Im selben Player findest du sechs Folgen mit englischer Oberfläche (11:30 Min.) und vier Kurzvideos mit deutscher Oberfläche (3:37 Min.). Alle 119 Kapitel haben eine Anleitung und Untertitel auf Deutsch und Englisch. Die Videos sind ohne Ton.
 
 | Folge | Dauer | Was du am Beispiel prüfst |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt 
 | [05 · Änderungen nachvollziehen](https://upgrade92.github.io/SolveEtCalibra/?learn=05&lang=de) | 2:30 | Warum betrifft der Widerruf von `BENCH-02` die Fahrzeuge B und C, aber nicht A? |
 | [06 · Pilot & Nachweise](https://upgrade92.github.io/SolveEtCalibra/?learn=06&lang=de) | 2:00 | Wie erkenne ich doppelte Ereignisse, einen Einheitenfehler und eine offene Abweichung im Archiv? |
 
-Die Texte kannst du sofort lesen. **Video abspielen** lädt nur die aktuelle Folge. **Offline speichern** legt sie in diesem Browser ab. Für einen externen Player kannst du Video und Untertitel einzeln herunterladen. [Bedienung und Grenzen](docs/LEARNING_CENTRE.md) · [Vier Kurzvideos mit deutscher Oberfläche](#vier-kurzvideos-mit-interaktiver-schrittfolge)
+Die Texte kannst du sofort lesen. **Video abspielen** lädt nur das gewählte Video. **Offline speichern** legt es in diesem Browser ab. Für einen externen Player kannst du Video und Untertitel einzeln herunterladen. [Bedienung und Grenzen](docs/LEARNING_CENTRE.md) · [Vier Kurzvideos mit deutscher Oberfläche](#vier-kurzvideos-mit-interaktiver-schrittfolge)
 
 ## Orion GT ausprobieren
 
@@ -36,7 +36,7 @@ Bei einer gesperrten Aktion zeigt ein Hinweis, welche Voraussetzung fehlt. Beweg
 ## Wo möchtest du anfangen?
 
 - **Am eigenen Projekt arbeiten** – Öffne die Kalibrierung oder wähle unter **Projekte** eine lokale Kopie. Über **Arbeitsplatz** und **Fortsetzen** kehrst du im selben Tab zur laufenden Bearbeitung zurück.
-- **Direkt zum Treffer springen** – Drücke **Strg + K** oder **⌘ + K** und suche nach `StartSpeed`, `Cranking speed` oder `CR-291`. Die [Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) zeigt Variante, Herkunft und Aktion. **Zurück zu …** bringt dich zum laufenden Entwurf. Andere Projekte und synthetische Beispiele öffnen erst nach Auswahl in einem eigenen Tab.
+- **Direkt zum Treffer springen** – Drücke **Strg + K** oder **⌘ + K** und suche nach `StartSpeed`, `Cranking speed` oder `CR-291`. Die [Suche](docs/WORKSPACE.md#werkstatt-durchsuchen) zeigt Variante, Herkunft und Aktion. **Zurück zu …** bringt dich zum laufenden Entwurf. Beispiele und Lernzentrum öffnen im selben Tab. **Zurück zur Werkstatt** bringt dich direkt zum Entwurf. Andere Projekte aus der Suche öffnen in einem eigenen Tab.
 - **Mit der Tastatur bearbeiten** – Nach einem Parametertreffer führt **Tab** zu **Zum ausgewählten Parameter**. Drücke **Eingabe**, um direkt zum Rohwert zu springen. **Escape** schließt einen Dialog und bringt dich zum Auslöser zurück. [Tastaturwege und Prüfgrenzen](docs/ACCESSIBILITY.md)
 - **Eine Sperre untersuchen** – Wähle **Gesperrte Varianten** unter **Gespeicherte Varianten**. Die Projektübersicht zeigt die betroffenen Varianten. **Offene Aufgaben** umfasst das ganze Projekt.
 - **Den Ablauf kennenlernen** – **Winterversuch starten**, [**Änderung verfolgen**](https://upgrade92.github.io/SolveEtCalibra/?guide=CR-291&lang=de) und **Pilotarchiv prüfen** öffnen jeweils ein separates synthetisches Beispiel. Über **Pilot & Nachweise** erreichst du auch Nachweisindex und Übergabe.
@@ -314,7 +314,7 @@ Zwei einzeln zugelassene Softwarestände können zusammen gesperrt sein. Unter *
 
 ## Vier Kurzvideos mit interaktiver Schrittfolge
 
-[Videoanleitungen öffnen](https://upgrade92.github.io/SolveEtCalibra/?film=01) oder in **Kalibrierdaten → 4 Kurzvideos** starten. Wähle eine Karte und dann Wiedergabe. Die Pfeile und die Kapitelliste pausieren am gewählten Schritt. Die Anleitung öffnet in einem eigenen Tab ohne Zugriff auf den Projektspeicher. Für Details das Video im Vollbild ansehen.
+[Kurzvideos im Lernzentrum öffnen](https://upgrade92.github.io/SolveEtCalibra/?film=01) oder in der Werkstatt **Lernzentrum → Kurzvideos** wählen. Wähle einen Schritt und dann **Video abspielen**. Die Kapitelliste und die Pfeile pausieren am gewählten Schritt. Text, Untertitel und Offline-Speicher funktionieren wie bei den sechs Folgen.
 
 | Ablauf | Was du im Beispiel prüfst | Video |
 | --- | --- | --- |
@@ -327,7 +327,7 @@ Alle vier Filme verwenden synthetische Daten und Texteinblendungen ohne Ton. Die
 
 ## Winterversuch mit fünf Steuergeräten
 
-[Winterversuch direkt starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) öffnet nur das Beispiel. Dieser Einstieg benötigt keinen Projektspeicher. Er eignet sich zum Vorführen auf einem geteilten Bildschirm. Die Schaltfläche **Werkstatt öffnen** öffnet die vollständige Anwendung in einem neuen Tab mit den lokalen Projektdaten. Bei einer älteren Offline-Version zunächst den Updatehinweis abwarten und neu laden.
+[Winterversuch direkt starten](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) öffnet nur das Beispiel. Dieser Einstieg benötigt keinen Projektspeicher. Er eignet sich zum Vorführen auf einem geteilten Bildschirm. Mit **Zurück zur Werkstatt** gelangst du im selben Tab zum lokalen Projekt. Bei einem Wechsel aus der Werkstatt bleiben Eingaben bis zum Neuladen oder Schließen des Tabs erhalten. Bei einer älteren Offline-Version zunächst den Updatehinweis abwarten und neu laden.
 
 Im [Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) ist derselbe Versuch unter **Fahrzeug → Winterversuch** verfügbar. Vom Arbeitsplatz aus wähle **Fahrzeug → Fahrzeug konfigurieren → Winterversuch**. Hier bleibt der Projektkopf der Werkstatt sichtbar. **Separat vorführen** öffnet die isolierte Ansicht.
 

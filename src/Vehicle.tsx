@@ -23,7 +23,7 @@ import { Pager } from './Overview'
 import { Checksum } from './TransferPanel'
 import { DiffRow } from './Comparison'
 import { diffSize, type Replies, type Transfer } from './protocol'
-import { describe, Note, request, save, short, useRead, useWorkspace } from './workspace'
+import { describe, Note, save, short, useRead, useWorkspace } from './workspace'
 import './vehicle.css'
 
 type Fleet = Replies['vehicles']
@@ -524,7 +524,7 @@ function Unit({ row, example }: { row: Proof['units'][number]; example: boolean 
 function EvidenceFiles({ id, example }: { id: string; example: boolean }) {
   const { tr, named } = useI18n()
 
-  const { v, tip: expected, report } = useWorkspace()
+  const { v, tip: expected, report, request } = useWorkspace()
   const [busy, wait] = useState(false)
   const [output, setOutput] = useState<Pick<Transfer, 'name' | 'hash'>>()
   const [result, verify] = useState<Replies['verifyVehicle']>()
@@ -711,13 +711,8 @@ export function Trial({ standalone = false }: { standalone?: boolean }) {
                   'Das Beispiel läuft im Arbeitsspeicher. Dein geöffnetes Projekt bleibt unverändert.',
                 )}
               </p>
-              <a
-                className="vh-open"
-                href={linkTo('?demo=winter')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {tr('Separat vorführen')} <ArrowRight />
+              <a className="vh-open" href={linkTo('?demo=winter')}>
+                {tr('Winterversuch starten')} <ArrowRight />
               </a>
             </>
           )}

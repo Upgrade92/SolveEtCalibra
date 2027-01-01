@@ -109,14 +109,15 @@
     "A2L.07b",
     "E7.1b",
     "SEO.01",
-    "E7.1c"
+    "E7.1c",
+    "UX.07"
   ],
   "next_task": "P4.34 tests/pilot-runbook.test.ts",
   "open_verifications": [
     "UX.06 docs/FIRST_USE.md — Feldprüfung vorerst zurückgestellt. Moderation und Auswertung vorbereitet. 0 von 5 echten Erstnutzungen für CR-291 beobachtet. Fünf Sitzungen am selben Stand privat auswerten. Jede falsche Freigabe von B oder C stoppt die Abnahme.",
     "UX.03 docs/ACCESSIBILITY.md — Native Screenreader, Browserzoom und weitere Fachabläufe",
     "UX.04 docs/GUIDED_TRACE.md — Native Gegenprobe der Schrittwechsel und Belegdialoge im Einsatzumfeld",
-    "UX.05 docs/LEARNING_CENTRE.md — Native Screenreader und Untertitelsteuerung in den Zielbrowsern prüfen",
+    "UX.05 / UX.07 docs/LEARNING_CENTRE.md — Native Screenreader und Untertitelsteuerung in den Zielbrowsern prüfen",
     "A2L.01 und E7.1 docs/A2L_INCLUDES.md — Dateisätze mit freigegebenem Korpus in einer benannten Version von INCA oder CANape gegenlesen. #include bleibt ohne Lieferantenprofil gesperrt.",
     "A2L.02 und E7.1 docs/A2L_STD_AXIS.md — Feste direkte Achsen durch ein zweites Verfahren anhand freigegebener Originale und tatsächlicher Rücklesewerte in INCA oder CANape prüfen.",
     "A2L.03 und E7.1 docs/A2L_BIT_MASK.md — Zwei Felder an einer Adresse und alle Fremdbits der Patch-Zieldatei mit einem benannten Zielwerkzeug an freigegebenen Eingaben rücklesen.",
@@ -141,5 +142,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: verify a frozen readback corpus per tool version in browser and CLI (E7.1c)"
+  "last_commit_message": "feat: unify ten learning videos and keep workshop navigation in one tab (UX.07)"
 }

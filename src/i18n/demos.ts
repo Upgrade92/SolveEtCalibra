@@ -1,4 +1,4 @@
-import originals from '../demos.json'
+import originals from '../demos.json' with { type: 'json' }
 
 // Keyed by film and start time so a language change never changes the media or the timeline.
 type Guide = {

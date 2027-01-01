@@ -25,11 +25,9 @@ test('UX.05 · open the series without a movie request and keep the original wor
   const field = page.getByRole('spinbutton', { name: 'Rohwert' })
   await field.fill('834')
   await button(page, 'Arbeitsplatz').click()
-  const opened = page.waitForEvent('popup')
-  await page
-    .getByRole('link', { name: /^Lernzentrum öffnen.*6 Folgen.*Öffnet in einem neuen Tab/ })
-    .click()
-  const centre = await opened
+  await page.getByRole('link', { name: /^Lernzentrum öffnen.*6 Lernfolgen.*4 Kurzvideos/ }).click()
+  const centre = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(centre).toHaveURL(/\?learn=01&lang=de$/)
   await expect(centre.getByRole('heading', { name: 'Lernzentrum' })).toBeVisible()
   await expect(centre.getByRole('navigation', { name: 'Folgen' }).getByRole('link')).toHaveCount(6)
@@ -40,11 +38,11 @@ test('UX.05 · open the series without a movie request and keep the original wor
   await expect(step(centre)).toContainText('0:10')
   await expect(centre.getByRole('heading', { name: 'Learning centre' })).toBeVisible()
   await expect(centre.locator('video')).toHaveCount(0)
-  expect(centre.workers()).toHaveLength(0)
+  expect(centre.workers().filter((w) => w.url().includes('engine.worker-'))).toHaveLength(1)
   expect(movies).toEqual([])
-  await centre.close()
-  await page.getByRole('button', { name: /Fortsetzen/ }).click()
-  await expect(field).toHaveValue('834')
+  await centre.getByRole('link', { name: 'Back to workbench' }).click()
+  await page.getByRole('button', { name: /Resume/ }).click()
+  await expect(page.getByRole('spinbutton', { name: 'Raw value' })).toHaveValue('834')
 })
 
 for (const ep of episodes) {

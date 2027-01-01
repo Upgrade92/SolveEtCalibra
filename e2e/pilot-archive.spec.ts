@@ -144,19 +144,18 @@ test('E8 · invalid or oversized archives hide all stale outputs and are not ech
   await archive(page).setInputFiles('examples/e8/pilot-archive.json')
   await expect(page.getByRole('status')).toContainText('Return verified')
 })
-test('E8 · the workbench opens the archive separately without touching the current edit', async ({
+test('E8 · the workbench opens the archive in place without touching the current edit', async ({
   page,
-  context,
 }) => {
   await page.goto('./?view=editor&lang=en')
   const input = page.getByRole('textbox', { name: 'Comment', exact: true })
   await input.fill('My local edit')
   await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
-  const opening = context.waitForEvent('page')
-  await page.getByRole('link', { name: /^Pilot archive.*Opens in a new tab$/ }).click()
-  const target = await opening
+  await page.getByRole('link', { name: /^Pilot archive$/ }).click()
+  const target = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(target).toHaveTitle('SolveEtCalibra · Pilot archive')
   await expect(target.getByRole('status')).toContainText('12/12')
-  await target.close()
+  await target.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(input).toHaveValue('My local edit')
 })

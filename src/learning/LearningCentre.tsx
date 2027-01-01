@@ -1,8 +1,14 @@
+import { WorkshopLink } from '../WorkshopLink'
+import { useNavigate } from '../navigation'
+import { shorts } from './shorts'
+import shortRecords from './short-recordings.json'
 import { ActionButton } from '../ActionButton'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import {
   ArrowLeft,
-  ArrowUpRight,
+  Snowflake,
+  GitMerge,
+  History,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -36,7 +42,7 @@ import './learning.css'
 
 declare const __LEARNING_PROOFS__: Record<string, string>
 const symbols = [MonitorPlay, GitBranch, Gauge, ShieldCheck, Route, FileCheck2]
-const blank = { target: '_blank', rel: 'noopener noreferrer' }
+const shortIcons = [Snowflake, GitMerge, ShieldCheck, History]
 const languages = ['de', 'en'] as const
 const subtitles = (episode: Episode, lang: 'de' | 'en') =>
   episode.file.replace('.webm', '.' + lang + '.vtt')
@@ -196,7 +202,8 @@ function Player({
         <div className="lc-cover">
           <img src={car} alt="" />
           <div className="lc-kicker">
-            {t.episode} {episode.id} · {clock(episode.duration)} min
+            {shorts.includes(episode) ? t.short : t.episode} {episode.id} ·{' '}
+            {clock(episode.duration)} min
           </div>
           <h2>{episode[language].title}</h2>
           <p>{episode[language].summary}</p>
@@ -241,7 +248,7 @@ function Player({
             {t[issue]}
           </p>
         )}
-        <p>{stored ? t.help : t.silent}</p>
+        <p>{stored ? t.help : shorts.includes(episode) ? t.old : t.silent}</p>
       </div>
     </>
   )
@@ -329,45 +336,55 @@ function Lesson({
 }
 
 export default function LearningCentre() {
-  const { language, linkTo, demos } = useI18n()
+  const { language, linkTo } = useI18n()
+  const navigate = useNavigate()
   const t = copy[language]
-  const [route] = useState(() => readLesson(new URL(location.href), episodes))
+  const [url] = useState(() => new URL(location.href))
+  const short = url.searchParams.has('film')
+  const route = readLesson(url, short ? shorts : episodes, short ? 'film' : 'learn')
   const episode = route?.episode
-  const record = episode ? recordingFor(episode, records, __LEARNING_PROOFS__[episode.id]) : null
+  const record = episode
+    ? recordingFor(episode, short ? shortRecords : records, __LEARNING_PROOFS__[episode.file])
+    : null
   const local = episode?.practice === './' || episode?.practice === './?view=editor'
+  const groups = [
+    { label: t.episodes, items: episodes, icons: symbols, kind: 'learn', Icon: ListVideo },
+    { label: t.shorts, items: shorts, icons: shortIcons, kind: 'film', Icon: Clapperboard },
+  ]
+  const path = (kind: string, id: string) => linkTo('./?' + kind + '=' + id)
   return (
     <main className="lc">
       <header className="lc-top">
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
-        <a href={linkTo('./')}>
-          <ArrowLeft />
-          {t.workspace}
-        </a>
+        <WorkshopLink />
       </header>
       <div className="lc-heading">
         <h1>{t.title}</h1>
         <p>
-          {episodes.length} {t.episodes} · {clock(episodes.reduce((sum, e) => sum + e.duration, 0))}{' '}
-          min · {t.intro}
+          {episodes.length} {t.episodes} · {shorts.length} {t.shorts} · {t.captions} DE / EN
         </p>
       </div>
       <select
         className="lc-choose"
-        aria-label={t.episodes}
-        value={episode?.id ?? ''}
-        onChange={(event) => location.assign(linkTo('./?learn=' + event.currentTarget.value))}
+        aria-label={t.pick}
+        value={episode ? path(short ? 'film' : 'learn', episode.id) : ''}
+        onChange={(e) => navigate(e.currentTarget.value)}
       >
         {!episode && (
           <option value="" disabled>
-            {t.episodes}
+            {t.pick}
           </option>
         )}
-        {episodes.map((e) => (
-          <option key={e.id} value={e.id}>
-            {e.id} · {e[language].title} · {clock(e.duration)}
-          </option>
+        {groups.map(({ label, items, kind }) => (
+          <optgroup key={kind} label={label}>
+            {items.map((e) => (
+              <option key={e.id} value={path(kind, e.id)}>
+                {e.id} · {e[language].title} · {clock(e.duration)}
+              </option>
+            ))}
+          </optgroup>
         ))}
       </select>
       <div className="lc-grid">
@@ -383,60 +400,49 @@ export default function LearningCentre() {
           </section>
         )}
         <div className="lc-aside">
-          <nav className="lc-panel lc-series" aria-label={t.episodes}>
-            <h2>
-              <ListVideo />
-              {t.episodes}
-            </h2>
-            {episodes.map((e, i) => {
-              const Icon = symbols[i]!
-              return (
-                <a
-                  key={e.id}
-                  href={linkTo('./?learn=' + e.id)}
-                  aria-current={episode === e ? 'page' : undefined}
-                >
+          <div className="lc-panel lc-series">
+            {groups.map(({ label, items, icons, kind, Icon }) => (
+              <nav aria-label={label} key={kind}>
+                <h2>
                   <Icon />
-                  <span>
-                    <strong>
-                      {e.id} · {e[language].title}
-                    </strong>
-                    <small>
-                      {clock(e.duration)} min · {e.chapters.length} {t.chapters}
-                    </small>
-                  </span>
-                </a>
-              )
-            })}
-          </nav>
+                  {label}
+                  <small>{items.length}</small>
+                </h2>
+                {items.map((e, i) => {
+                  const Symbol = icons[i]!
+                  return (
+                    <a
+                      key={e.id}
+                      href={path(kind, e.id)}
+                      aria-current={episode === e ? 'page' : undefined}
+                    >
+                      <Symbol />
+                      <span>
+                        <strong>
+                          {e.id} · {e[language].title}
+                        </strong>
+                        <small>
+                          {clock(e.duration)} min · {e.chapters.length} {t.chapters}
+                        </small>
+                      </span>
+                    </a>
+                  )
+                })}
+              </nav>
+            ))}
+          </div>
           {episode && record && (
             <section className="lc-panel lc-try">
               <h2>{t.try}</h2>
               <p>{local ? t.local : t.safe}</p>
-              <a {...blank} href={linkTo(episode.practice)}>
+              <a href={linkTo(episode.practice)}>
                 {local ? t.workspace : t.open}
-                <ArrowUpRight />
-                <span className="sr-only">{t.newTab}</span>
+                <ArrowRight />
               </a>
             </section>
           )}
         </div>
       </div>
-      <section className="lc-panel lc-legacy" aria-labelledby="old-title">
-        <h2 id="old-title">
-          <Clapperboard />
-          {t.legacy}
-        </h2>
-        <p>{t.old}</p>
-        <div>
-          {demos.map((f) => (
-            <a key={f.id} href={linkTo('./?film=' + f.id)}>
-              {f.id} · {f.title}
-              <ArrowRight />
-            </a>
-          ))}
-        </div>
-      </section>
       <SourceLinks />
     </main>
   )

@@ -44,9 +44,10 @@ export const english = {
   'Pilot & Nachweise': 'Pilot & evidence',
   'Integration & API': 'Integration & API',
   Lernzentrum: 'Learning centre',
+  'Beispiel öffnen': 'Open example',
   'Lernzentrum öffnen': 'Open learning centre',
-  '6 Folgen · Englische Oberfläche · Untertitel in DE und EN':
-    '6 episodes · English interface · Subtitles in DE and EN',
+  '6 Lernfolgen · 4 Kurzvideos · Untertitel in DE und EN':
+    '6 episodes · 4 short videos · Subtitles in DE and EN',
   'Verzweigen & zusammenführen': 'Branch & merge',
   'Fahrzeug konfigurieren': 'Configure vehicle',
   'Aktives Projekt': 'Active project',
@@ -250,6 +251,7 @@ export const english = {
   'Kurzvideos zur Werkstatt': 'Workbench walkthroughs',
   Videoanleitungen: 'Video guides',
   'Zur Werkstatt': 'Open workbench',
+  'Zurück zur Werkstatt': 'Back to workbench',
   'In einer Minute durch die Werkstatt': 'Explore the workbench in a minute',
   'Wähle einen Ablauf und spiele ihn ab oder gehe die Schritte einzeln durch. Alle Beispiele verwenden synthetische Daten.':
     'Choose a workflow and play the video or follow the steps at your own pace. The recordings show the German interface with synthetic data. Follow the steps in English below.',

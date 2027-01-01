@@ -71,11 +71,10 @@ const inputs: Record<string, string[]> = {
 
 export function fingerprint(episode: Episode) {
   const hash = createHash('sha256').update(JSON.stringify(episode))
-  for (const path of [
-    ...inputs[episode.id]!,
-    'scripts/learning-scenes.mjs',
-    'scripts/demo-video.mjs',
-  ]) {
+  const files = episode.file.startsWith('demo-')
+    ? ['scripts/demo-scenes.mjs', 'src/WorkspaceHome.tsx', 'src/App.tsx', 'src/Vehicle.tsx']
+    : [...inputs[episode.id]!, 'scripts/learning-scenes.mjs']
+  for (const path of [...files, 'scripts/demo-video.mjs']) {
     const content = readFileSync(new URL('../' + path, import.meta.url))
     hash.update(path).update(createHash('sha256').update(content).digest())
   }

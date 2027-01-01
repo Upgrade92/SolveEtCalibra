@@ -144,17 +144,15 @@ test('E7 · first trace visit offline at 320px preserves the selected vehicle an
   expect(requests).toEqual([])
 })
 
-test('E7 · standalone trace keeps a workbench draft intact', async ({ page, context }) => {
+test('E7 · standalone trace keeps a workbench draft intact', async ({ page }) => {
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Working on the baseline')
   await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
-  const open = context.waitForEvent('page')
-  await page
-    .getByRole('link', { name: /^One order, two vehicle configurations.*Opens in a new tab$/ })
-    .click()
-  const guide = await open
+  await page.getByRole('link', { name: /^One order, two vehicle configurations$/ }).click()
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(guide.getByRole('status')).toContainText('Order traced · CR-291')
-  await guide.close()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(draft).toHaveValue('Working on the baseline')
 })

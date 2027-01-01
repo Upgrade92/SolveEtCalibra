@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -298,6 +299,7 @@ export default function EvidencePackageGuide() {
     <main className="contract-guide trace-guide rb-guide pkg-guide">
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&plan=1')}>
           {tr('Nachweiskette prüfen')} <ArrowRight />
         </a>

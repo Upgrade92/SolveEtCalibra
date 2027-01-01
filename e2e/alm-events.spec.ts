@@ -112,17 +112,16 @@ test('E7 · open offline and preserve selection and event bytes across languages
 
 test('E7 · opening ALM events from the workbench keeps an unsaved draft intact', async ({
   page,
-  context,
 }) => {
   await page.goto('./?view=editor&lang=en')
   const note = page.getByRole('textbox', { name: 'Comment', exact: true })
   await note.fill('Keep this local')
   await page.getByRole('button', { name: 'Integration & API', exact: true }).click()
-  const next = context.waitForEvent('page')
-  await page.getByRole('link', { name: /^Check ALM events.*Opens in a new tab$/ }).click()
-  const guide = await next
+  await page.getByRole('link', { name: /^Check ALM events$/ }).click()
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(guide.getByRole('heading', { name: 'Check ALM events' })).toBeVisible()
   await expect(guide).toHaveURL(/\?contract=e7&lang=en$/)
-  await guide.close()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(note).toHaveValue('Keep this local')
 })

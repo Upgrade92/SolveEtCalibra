@@ -1,9 +1,10 @@
+import { WorkshopLink } from './WorkshopLink'
+import { pushVisit } from './navigation'
 import { ActionButton } from './ActionButton'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   ArrowRightLeft,
   CarFront,
   CheckCircle2,
@@ -48,7 +49,6 @@ const stepNumber = (n: number) => String(n + 1).padStart(2, '0')
 const day = (stamp: string) => stamp.slice(0, 10)
 const point = (axes: { value: number; unit: string }[]) =>
   axes.map((a) => a.value + ' ' + a.unit).join(' · ')
-const external = 'noopener noreferrer'
 
 function Facts({ rows }: { rows: [string, ReactNode][] }) {
   return (
@@ -535,15 +535,9 @@ function Lesson(props: Panel) {
             </button>
           )}
         </div>
-        <a
-          className="gt-external"
-          target="_blank"
-          rel={external}
-          href={linkTo(destinations[target])}
-        >
+        <a className="gt-external" href={linkTo(destinations[target])}>
           {tr(target)}
-          <span className="sr-only"> {t.external}</span>
-          <ArrowUpRight />
+          <ArrowRight />
         </a>
         {file?.step === step && (
           <Evidence
@@ -560,7 +554,7 @@ function Lesson(props: Panel) {
 }
 
 export default function GuidedTrace() {
-  const { language, linkTo, tr } = useI18n()
+  const { language, linkTo } = useI18n()
   const t = guidedCopy[language]
   const [pos, position] = useState(() => readPosition(new URL(location.href)))
   const [result, set] = useState<Awaited<ReturnType<typeof openTour>>>()
@@ -583,7 +577,7 @@ export default function GuidedTrace() {
       const url = new URL(location.href)
       const restored = readPosition(url)
       if (restored && url.searchParams.get('lang') !== language)
-        history.replaceState(null, '', positionUrl(restored, language))
+        history.replaceState(history.state, '', positionUrl(restored, language))
       position(restored)
     }
     window.addEventListener('popstate', restore)
@@ -595,8 +589,8 @@ export default function GuidedTrace() {
   }, [language])
   function move(next: Position) {
     const url = positionUrl(next, language)
-    if (next.step === pos?.step) history.replaceState(null, '', url)
-    else history.pushState(null, '', url)
+    if (next.step === pos?.step) history.replaceState(history.state, '', url)
+    else pushVisit(url)
     position(next)
   }
   return (
@@ -605,10 +599,7 @@ export default function GuidedTrace() {
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
-        <a href={linkTo('./')}>
-          <ArrowLeft />
-          {tr('Arbeitsplatz')}
-        </a>
+        <WorkshopLink />
       </div>
       {!pos || result?.ok === false ? (
         <div className="gt-stop" role="alert">

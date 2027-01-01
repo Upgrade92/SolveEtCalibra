@@ -168,13 +168,13 @@ test('E7.1b · open the isolated comparison from an image report without transfe
   await button(page, 'Beispiel BIN').click()
   const link = page.getByRole('link', { name: /Vollabbild abgleichen/ })
   await expect(link).toHaveAttribute('href', route + 'de')
-  const next = page.waitForEvent('popup')
   await link.click()
-  const other = await next
+  const other = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(other.getByRole('status')).toContainText('14 / 14')
   await button(other, 'Eigene Dateien prüfen').click()
   await expect(other.getByRole('status')).toContainText('Bitte die Prüfsumme')
-  await other.close()
+  await other.getByRole('link', { name: 'Zurück zur Werkstatt' }).click()
   await expect(page.getByRole('dialog').getByRole('status')).toContainText('14 Zellen')
   await button(page, 'Schließen').click()
   await expect(page.getByLabel('Rohwert', { exact: true })).toHaveValue('832')

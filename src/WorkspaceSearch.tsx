@@ -89,7 +89,7 @@ function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
   if (typeof hit === 'string') {
     title = tr(hit)
     info = exampleTags[hit]
-    action = tr('Im neuen Tab öffnen')
+    action = tr('Beispiel öffnen')
     href = linkTo(destinations[hit])
   } else if (hit.kind === 'project') {
     title = projectName(hit)
@@ -125,7 +125,7 @@ function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
       </span>
       <span className="finder-action">
         {action}
-        {href ? <ArrowUpRight /> : <ArrowRight />}
+        {href && kind === 'project' ? <ArrowUpRight /> : <ArrowRight />}
       </span>
     </>
   )
@@ -133,7 +133,7 @@ function Result({ hit, open }: { hit: SearchHit | Destination; open: Open }) {
     <a
       className="finder-row"
       href={href}
-      target="_blank"
+      target={kind === 'project' ? '_blank' : undefined}
       rel="noopener noreferrer"
       onClick={() => modal(null)}
     >

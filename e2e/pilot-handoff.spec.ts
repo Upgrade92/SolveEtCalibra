@@ -142,9 +142,9 @@ test('E8 · launch offline from the kit at 320px and retain recovery state acros
   await page.goto('./?contract=e7&kit=1&lang=en')
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   await context.setOffline(true)
-  const opened = context.waitForEvent('page')
   await page.getByRole('link', { name: 'Pilot handoff' }).click()
-  const tab = await opened
+  const tab = page
+  expect(page.context().pages()).toHaveLength(1)
   await tab.setViewportSize({ width: 320, height: 820 })
   const status = tab.getByRole('status')
   await expect(status).toContainText('6/6')
@@ -164,18 +164,15 @@ test('E8 · launch offline from the kit at 320px and retain recovery state acros
   expect(await tab.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   expect(await tab.evaluate(() => indexedDB.databases())).toEqual([])
 })
-test('E8 · opening the handoff does not change an unsaved workbench input', async ({
-  page,
-  context,
-}) => {
+test('E8 · opening the handoff does not change an unsaved workbench input', async ({ page }) => {
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Still working')
   await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
-  const opened = context.waitForEvent('page')
-  await page.getByRole('link', { name: /^Pilot handoff.*Opens in a new tab$/ }).click()
-  const tab = await opened
+  await page.getByRole('link', { name: /^Pilot handoff$/ }).click()
+  const tab = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(tab.getByRole('status')).toContainText('Exercise file complete')
-  await tab.close()
+  await tab.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(draft).toHaveValue('Still working')
 })

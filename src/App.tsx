@@ -1,6 +1,7 @@
+import { WorkshopLink } from './WorkshopLink'
 import { benchReasons } from './i18n/series'
 import { useI18n, LanguageSwitch } from './i18n'
-import { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
+import { lazy, Suspense, useContext, useEffect, useState, useRef, useMemo } from 'react'
 import { SearchButton, WorkspaceSearch } from './WorkspaceSearch'
 import type { SearchHit } from './workspace-search'
 import { WorkspaceHome, WorkspaceNav } from './WorkspaceHome'
@@ -11,7 +12,6 @@ import {
   ArrowLeft,
   Check,
   ChevronDown,
-  ChevronRight,
   CircleAlert,
   Cpu,
   Database,
@@ -30,7 +30,8 @@ import {
   ProjectOpenError,
   Dialog,
   describe,
-  request,
+  request as projectRequest,
+  createEngine,
   type Page,
   type TaskLink,
   type Modal,
@@ -45,7 +46,7 @@ import { primary, type ProjectEntry } from './projects'
 import { TransferPanel } from './TransferPanel'
 import logo from './mark.svg'
 import { SourceLinks } from './SourceLinks'
-import { DemoIndex, DemoLink } from './DemoGuide'
+import { WorkspaceActive, isWorkspace } from './navigation'
 
 const Vehicle = lazy(() => import('./Vehicle').then((m) => ({ default: m.Vehicle })))
 const Trial = lazy(() => import('./Vehicle').then((m) => ({ default: m.Trial })))
@@ -68,12 +69,14 @@ type Jump = {
   origin: HTMLElement | null
 }
 
-export default function App() {
+export default function App({ exampleOnly = false }: { exampleOnly?: boolean }) {
   const { tr, roles, errorText, linkTo, projectName, originalTitle } = useI18n()
 
-  const [exampleOnly] = useState(
-    () => new URLSearchParams(location.search).get('demo') === 'winter',
-  )
+  const active = useContext(WorkspaceActive)
+  // Even when the project stays mounted the Winter Trial owns an isolated worker.
+  const [trial] = useState(() => (exampleOnly ? createEngine() : undefined))
+  const request = trial?.request ?? projectRequest
+  useEffect(() => () => trial?.dispose(), [trial])
   const [projectId] = useState(() =>
     exampleOnly
       ? undefined
@@ -208,9 +211,9 @@ export default function App() {
     return () => media.removeEventListener('change', resize)
   }, [open])
   useEffect(() => {
-    if (!exampleOnly)
+    if (active && !exampleOnly)
       document.title = originalTitle.replace(/Kalibrierdaten$/, tr(home ? 'Arbeitsplatz' : page))
-  }, [exampleOnly, home, page, tr, originalTitle])
+  }, [active, exampleOnly, home, page, tr, originalTitle])
   const run = async (req: StateRequest) => {
     setBusy(true)
     setError('')
@@ -241,7 +244,7 @@ export default function App() {
     void run({ op: 'open', example: exampleOnly, projectId })
     const original = location.hash
     const guard = () => {
-      if (!exampleOnly && location.hash !== original) {
+      if (!exampleOnly && isWorkspace(new URL(location.href)) && location.hash !== original) {
         history.replaceState(null, '', location.pathname + location.search + original)
         setError('PROJECT_SWITCH')
       }
@@ -276,7 +279,9 @@ export default function App() {
         {error ? (
           <>
             <p role="alert">{errorText(error)}</p>
-            <DemoLink />
+            <a className="demo-link" href={linkTo('./?learn=01')}>
+              {tr('Lernzentrum öffnen')}
+            </a>
             <SourceLinks />
             <button onClick={() => location.reload()}>{tr('Erneut öffnen')}</button>
             {projectId !== undefined && alternatives.length > 0 && (
@@ -303,6 +308,7 @@ export default function App() {
   }
   const context = {
     ...view,
+    request,
     user,
     busy,
     commit,
@@ -321,9 +327,7 @@ export default function App() {
             <img src={logo} alt="" />
             <strong>SolveEtCalibra</strong>
             <LanguageSwitch />
-            <a href={linkTo('./')} target="_blank" rel="noopener noreferrer">
-              {tr('Werkstatt öffnen')} <ChevronRight />
-            </a>
+            <WorkshopLink />
           </div>
           {error && (
             <div role="alert" className="notice">
@@ -498,7 +502,7 @@ export default function App() {
                 </>
               )}
             </div>
-            <SearchButton blocked={open || !!modal} />
+            <SearchButton blocked={!active || open || !!modal} />
             {home && (
               <button
                 className="ws-import"
@@ -599,7 +603,6 @@ export default function App() {
                   </span>
                 ) : (
                   <div className="flex gap-2">
-                    {page === 'Kalibrierdaten' && <DemoLink />}
                     <button onClick={() => setModal('Import')}>
                       <Upload />
                       Import
@@ -672,10 +675,7 @@ export default function App() {
                 ) : basePage === 'Vergleich' ? (
                   <Comparison key={v + view.tip} />
                 ) : basePage === 'Kalibrierdaten' ? (
-                  <>
-                    <Workbench key={v + a.schema} draft={draft} />
-                    <DemoIndex />
-                  </>
+                  <Workbench key={v + a.schema} draft={draft} />
                 ) : basePage === 'Audit-Log' ? (
                   <Audit key={view.tip} />
                 ) : (

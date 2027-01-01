@@ -1,3 +1,4 @@
+import { WorkspaceActive } from './navigation'
 import { useI18n, LanguageSwitch } from './i18n'
 import {
   createContext,
@@ -31,41 +32,55 @@ export class ProjectOpenError extends Error {
     super(message)
   }
 }
-let seq = 0,
-  worker: Worker | undefined
-const pending = new Map<number, { ok: (x: Result) => void; fail: (e: Error) => void }>()
-export function request<R extends WorkerRequest>(request: R): Promise<Replies[R['op']]> {
-  if (!worker) {
-    worker = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })
-    worker.onmessage = ({ data }: MessageEvent<Response>) => {
-      const job = pending.get(data.id)
-      if (!job) return
-      pending.delete(data.id)
-      if ('result' in data) job.ok(data.result)
-      else if (data.alternatives) job.fail(new ProjectOpenError(data.error, data.alternatives))
-      else job.fail(Error(data.error ?? 'WORKER'))
+export function createEngine() {
+  let seq = 0,
+    worker: Worker | undefined
+  const pending = new Map<number, { ok: (x: Result) => void; fail: (e: Error) => void }>()
+  function request<R extends WorkerRequest>(request: R): Promise<Replies[R['op']]> {
+    if (!worker) {
+      worker = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })
+      worker.onmessage = ({ data }: MessageEvent<Response>) => {
+        const job = pending.get(data.id)
+        if (!job) return
+        pending.delete(data.id)
+        if ('result' in data) job.ok(data.result)
+        else if (data.alternatives) job.fail(new ProjectOpenError(data.error, data.alternatives))
+        else job.fail(Error(data.error ?? 'WORKER'))
+      }
+      worker.onerror = (e) => {
+        for (const job of pending.values()) job.fail(Error(e.message || 'WORKER'))
+        pending.clear()
+      }
     }
-    worker.onerror = (e) => {
-      for (const job of pending.values()) job.fail(Error(e.message || 'WORKER'))
-      pending.clear()
-    }
+    const id = ++seq
+    return new Promise<Replies[R['op']]>((resolve, fail) => {
+      pending.set(id, { ok: (x) => resolve(x as Replies[R['op']]), fail })
+      try {
+        worker!.postMessage({ id, request })
+      } catch (e) {
+        pending.delete(id)
+        fail(e)
+      }
+    })
   }
-  const id = ++seq
-  return new Promise<Replies[R['op']]>((resolve, fail) => {
-    pending.set(id, { ok: (x) => resolve(x as Replies[R['op']]), fail })
-    try {
-      worker!.postMessage({ id, request })
-    } catch (e) {
-      pending.delete(id)
-      fail(e)
-    }
-  })
+
+  return {
+    request,
+    dispose() {
+      worker?.terminate()
+      worker = undefined
+      for (const job of pending.values()) job.fail(Error('WORKER'))
+      pending.clear()
+    },
+  }
 }
+export const { request } = createEngine()
 export type Page = import('./workspace-home').WorkPage
 export type Modal =
   'Suche' | 'Projekte' | 'Projektimport' | 'Import' | 'Export' | 'Datenschutz' | null
 export type TaskLink = { id: string; group: string; v: string }
 type Workspace = View & {
+  request: typeof request
   user: User
   busy: boolean
   commit: (cmd: Command, note: string) => Promise<boolean>
@@ -85,7 +100,7 @@ export function useSampleLabels(trial = false) {
 }
 // A late reply must never supply a row, edit preview or permission from another view.
 export function useQuery<R extends Read>(query: R | undefined) {
-  const { tip: expected, v, report } = useWorkspace()
+  const { tip: expected, v, report, request } = useWorkspace()
   const key = query && JSON.stringify({ ...query, v, expected })
   const [reply, setReply] = useState<{
     key: string
@@ -111,7 +126,7 @@ export function useQuery<R extends Read>(query: R | undefined) {
     return () => {
       active = false
     }
-  }, [key, v, expected, report])
+  }, [key, v, expected, report, request])
   return {
     value: key && key === reply?.key ? reply.value : undefined,
     previous: reply?.v === v && reply.expected === expected ? reply.value : undefined,
@@ -165,16 +180,18 @@ export function Note({ value, change }: { value: string; change: (n: string) => 
 // Set the initial target before showModal, so the language switch never receives
 // transient focus. Close while the element is still mounted for native focus return.
 export function useDialog<T extends HTMLElement>() {
+  const active = useContext(WorkspaceActive)
   const dialog = useRef<HTMLDialogElement>(null)
   const initial = useRef<T>(null)
   const origin = useRef<HTMLElement | null>(null)
   useLayoutEffect(() => {
+    if (!active) return
     const el = dialog.current!
     origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     if (initial.current) initial.current.autofocus = true
     el.showModal()
     return () => el.close()
-  }, [])
+  }, [active])
   return { dialog, initial, origin }
 }
 

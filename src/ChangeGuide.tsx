@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { ActionButton } from './ActionButton'
 import { useState, useMemo, useEffect } from 'react'
 import {
@@ -267,6 +268,7 @@ export default function ChangeGuide() {
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&evidence=1')}>
           <ArrowLeft />
           {tr('Nachweisindex')}

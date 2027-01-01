@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useMemo, useState } from 'react'
 import {
   ArrowRight,
@@ -87,6 +88,7 @@ export default function AlmGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e6')}>
           {t.back}
           <ArrowRight />

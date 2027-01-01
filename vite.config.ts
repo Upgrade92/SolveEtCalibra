@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { shorts } from './src/learning/shorts.ts'
 import { episodes } from './src/learning/episodes.ts'
 import { fingerprint } from './scripts/learning-proof.ts'
 import { appSeo } from './scripts/seo.ts'
@@ -11,7 +12,7 @@ export default defineConfig({
   plugins: [appSeo(), react(), tailwind()],
   define: {
     __LEARNING_PROOFS__: JSON.stringify(
-      Object.fromEntries(episodes.map((e) => [e.id, fingerprint(e)])),
+      Object.fromEntries([...episodes, ...shorts].map((e) => [e.file, fingerprint(e)])),
     ),
     'import.meta.env.VITE_SOURCE_URL': JSON.stringify(
       process.env.VITE_SOURCE_URL ??

@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from 'react'
 import { readRoute } from '../first-use/route'
-import { demos } from './demos'
 import { initialLanguage, preference, localLink, translator, type Language } from './locale'
 import { sampleLabels } from './samples'
 export type { Message } from './messages'
@@ -21,7 +20,6 @@ function languageTools(
     ...translator(language),
     choose,
     originalTitle,
-    demos: demos[language],
     trialName: sampleLabels(language === 'en').groupName,
     linkTo: (path: string) =>
       localLink(path, language, new URLSearchParams(location.search).has('lang')),
@@ -36,7 +34,7 @@ export function useI18n() {
 }
 
 // The locale lives above all routes. It is never a workspace key or worker input.
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, route }: { children: ReactNode; route: string }) {
   // The host can add a release or environment label to the HTML title.
   const [originalTitle] = useState(() =>
     document.title.replace(/Kalibrierdaten für Steuergeräte prüfen$/, 'Kalibrierdaten'),
@@ -62,7 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         : url.searchParams.has('guide')
           ? 'Geführte Änderung'
           : url.searchParams.has('film')
-            ? 'Videoanleitungen'
+            ? 'Lernzentrum'
             : url.searchParams.get('contract') === 'e8'
               ? url.searchParams.get('archive') === '1'
                 ? 'Pilotarchiv'
@@ -110,7 +108,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // The active tab can still switch languages without browser storage.
     }
-  }, [language, originalTitle, tools])
+  }, [language, originalTitle, tools, route])
   return <Context.Provider value={tools}>{children}</Context.Provider>
 }
 

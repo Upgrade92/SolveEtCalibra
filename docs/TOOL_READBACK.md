@@ -10,7 +10,7 @@ Dieses Profil gilt für die Übergabe reiner Parameterdateien. Für eine vollst�
 
 ## Im Browser ausprobieren
 
-1. Im Arbeitsplatz **Integration & API → Gegenimport prüfen** öffnen. Alternativ in der Werkstattsuche nach `RB-17` oder „Rücklesung“ suchen. Die Prüfung läuft in einem eigenen Tab ohne Zugriff auf das aktive Projekt.
+1. Im Arbeitsplatz **Integration & API → Gegenimport prüfen** öffnen. Alternativ in der Werkstattsuche nach `RB-17` oder „Rücklesung“ suchen. Die Prüfung läuft im selben Tab ohne das aktive Projekt auszulesen.
 2. **Referenzlauf** zeigt elf übereinstimmende Zellen. Bei `Torque[4]` stehen links die erwarteten Angaben aus Plan und Originalen, rechts die beobachteten. Am Speicherort `0x00010008` liegen 300 Nm bei 1.500 rpm und 30 °C.
 3. **Achsen vertauscht** zeigt denselben Rohwert und dieselbe Adresse. Rechts steht jetzt die Temperatur auf X und die Drehzahl auf Y. Der Bericht markiert die Achsenzeile und meldet `AXES` an Position 10 des Prüfplans. Zehn Zellen stimmen überein. Das Ergebnis ist gesperrt.
 4. Über **Zelle auswählen** die gespeicherten Stützstellen ansehen. `Torque.X[1]` enthält den Rohcode 150 und damit 1.500 rpm. `Torque.Y[0]` belegt genau ein Byte und hat den Wert −20 °C.

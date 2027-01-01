@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -420,6 +421,7 @@ export default function IndependentReviewGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" />
         SolveEtCalibra <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&package=1')}>
           {tr('Nachweispaket & Widerruf')} <ArrowRight />
         </a>

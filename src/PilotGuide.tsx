@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { ActionButton } from './ActionButton'
 import { useEffect, useState } from 'react'
 import {
@@ -498,6 +499,7 @@ export default function PilotGuide() {
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         {!run && !review && (
           <a href={linkTo('./?contract=e7&trace=1')}>
             <ArrowLeft />

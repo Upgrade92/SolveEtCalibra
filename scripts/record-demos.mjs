@@ -1,6 +1,5 @@
 import { chromium } from '@playwright/test'
 import { build, preview } from 'vite'
-import { existsSync } from 'node:fs'
 import { render } from './demo-video.mjs'
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -11,6 +10,7 @@ import { scenes } from './demo-scenes.mjs'
 import { createHash } from 'node:crypto'
 import previous from '../src/learning/recordings.json' with { type: 'json' }
 import { playLesson } from './learning-scenes.mjs'
+import { shorts } from '../src/learning/shorts.ts'
 import { episodes } from '../src/learning/episodes.ts'
 import { fingerprint } from './learning-proof.ts'
 import { checkLearning } from './check-learning.mjs'
@@ -27,8 +27,9 @@ if (single) {
   checkLearning({ replacing: selected[0].id })
   assert.equal(previous.filter((r) => r.id === selected[0].id).length, 1)
 }
-if (learning && check) checkLearning()
-const proofs = learning ? episodes.map(fingerprint) : []
+if (check) checkLearning()
+const series = learning ? episodes : shorts
+const proofs = series.map(fingerprint)
 const films = learning
   ? selected.map((e) => ({
       ...e,
@@ -126,32 +127,27 @@ try {
     const records = []
     for (const [i, film] of films.entries()) {
       await render(join(dir, film.id), film, recordings[i])
-      if (learning) {
-        const bytes = await readFile(join(dir, film.id, film.file))
-        records.push({
-          id: film.id,
-          file: film.file,
-          bytes: bytes.length,
-          sha256: createHash('sha256').update(bytes).digest('hex'),
-          proof: proofs[episodes.indexOf(selected[i])],
-        })
-      }
+      const bytes = await readFile(join(dir, film.id, film.file))
+      records.push({
+        id: film.id,
+        file: film.file,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        proof: proofs[series.indexOf(learning ? selected[i] : shorts[i])],
+      })
     }
-    if (learning)
-      assert.deepEqual(episodes.map(fingerprint), proofs, 'Examples changed during capture')
+    assert.deepEqual(series.map(fingerprint), proofs, 'Examples changed during capture')
     // Publish only after every scenario and media check has passed.
-    const destinations = ['docs/demos']
-    if (!learning && existsSync('dist/index.html')) destinations.push('dist/demos')
-    for (const destination of destinations) {
-      await mkdir(destination, { recursive: true })
-      for (const { id, file } of films) await cp(join(dir, id, file), join(destination, file))
-    }
-    if (learning) {
-      const updated = single
-        ? previous.map((r) => (r.id === records[0].id ? records[0] : r))
-        : records
-      await writeFile('src/learning/recordings.json', JSON.stringify(updated, null, 2) + '\n')
-    }
+    const destination = 'docs/demos'
+    await mkdir(destination, { recursive: true })
+    for (const { id, file } of films) await cp(join(dir, id, file), join(destination, file))
+    const updated = single
+      ? previous.map((r) => (r.id === records[0].id ? records[0] : r))
+      : records
+    await writeFile(
+      learning ? 'src/learning/recordings.json' : 'src/learning/short-recordings.json',
+      JSON.stringify(updated, null, 2) + '\n',
+    )
   }
 } finally {
   await rm(dir, { recursive: true, force: true })

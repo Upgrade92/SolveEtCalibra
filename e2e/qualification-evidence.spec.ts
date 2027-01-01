@@ -160,17 +160,16 @@ test('E7 · inspect the cold offline index at 320px with no project or service a
 
 test('E7 · workbench opens the independent evidence view without losing a draft', async ({
   page,
-  context,
 }) => {
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Keep this comment')
   await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
-  const opened = context.waitForEvent('page')
-  await page.getByRole('link', { name: /^Evidence index.*Opens in a new tab$/ }).click()
-  const guide = await opened
+  await page.getByRole('link', { name: /^Evidence index$/ }).click()
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(guide.getByRole('status')).toContainText('5/5 valid references')
   await expect(guide).toHaveURL(/\?contract=e7&evidence=1&lang=en$/)
-  await guide.close()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(draft).toHaveValue('Keep this comment')
 })

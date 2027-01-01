@@ -27,13 +27,13 @@ export function recordingFor(episode: Episode, records: Recording[], expected: s
   return r
 }
 
-export function readLesson(url: URL, series: Episode[]) {
+export function readLesson(url: URL, series: Episode[], param: 'learn' | 'film' = 'learn') {
   if (url.hash) return null
   for (const k of url.searchParams.keys()) {
-    if (!['learn', 'lang', 'chapter'].includes(k) || url.searchParams.getAll(k).length !== 1)
+    if (![param, 'lang', 'chapter'].includes(k) || url.searchParams.getAll(k).length !== 1)
       return null
   }
-  const episode = series.find((e) => e.id === url.searchParams.get('learn'))
+  const episode = series.find((e) => e.id === url.searchParams.get(param))
   if (!episode) return null
   const key = url.searchParams.get('chapter')
   const chapter = key === null ? 0 : episode.chapters.findIndex((c) => c.key === key)

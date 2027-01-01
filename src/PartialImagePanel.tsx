@@ -171,13 +171,8 @@ function Findings({ report: r, example }: { report: ImageReport; example: boolea
         <Download />
         {tr('Bericht als JSON speichern')}
       </button>
-      <a
-        className="image-readback-link"
-        href={linkTo('./?contract=e7&imageReadback=1')}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {tr('Vollabbild abgleichen')} · {tr('Neuer Tab ohne Dateiübernahme')}
+      <a className="image-readback-link" href={linkTo('./?contract=e7&imageReadback=1')}>
+        {tr('Vollabbild abgleichen')} · {tr('Ohne Dateiübernahme')}
       </a>
       <label>
         {tr('Zelle suchen')}

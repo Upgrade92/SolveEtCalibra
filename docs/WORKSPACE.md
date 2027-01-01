@@ -36,7 +36,7 @@ Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ +
 | Lokale Projekte | ID und Katalogname. Im geöffneten Projekt zusätzlich der Projektname. | Das aktive Projekt führt in die Übersicht. Andere Einträge öffnen im neuen Tab. Der Eintrag allein bestätigt keine erfolgreiche Wiederherstellung. |
 | Aufträge | ID, Titel, Gruppe und Variante aller Aufgaben im aktiven Projekt, einschließlich abgeschlossener Aufgaben. | Die Aufgabenliste zeigt den gewählten Auftrag projektweit. Die aktive Variante und die Rolle bleiben erhalten. |
 | Nachweise | Lokales Journal, unter anderem Ereignisse, Kommentare, IDs und SHA-256. Gebundene Prüfstandsberichte sind über ihre Kennung und ihren Prüfwert auffindbar. | Der gewählte Beleg wird im Audit-Log aufgeklappt. Auch der Druck bezieht sich auf diesen Hash. Eine geänderte Suchanfrage wechselt wieder zur Volltextsuche. |
-| Beispiele | Die festen Einstiege in Winterversuch, geführte Änderung und E6 bis E8 mit deutschen und englischen Titeln sowie ausgewählten Beispiel-IDs. | Der getrennte Tab übernimmt die Sprache. Er erhält weder die Suchanfrage noch den lokalen Projektverweis. |
+| Beispiele | Die festen Einstiege in Winterversuch, geführte Änderung und E6 bis E8 mit deutschen und englischen Titeln sowie ausgewählten Beispiel-IDs. | Das Beispiel im selben Tab übernimmt die Sprache. Es erhält weder die Suchanfrage noch den lokalen Projektverweis. |
 
 **Entwürfe erhalten.** Kehr mit **Zurück zu …** schrittweise zum Ausgangsformular zurück. Das funktioniert auch über mehrere Suchtreffer hinweg. Eine normale Bereichswahl über die Seitenleiste beendet diese Folge. Speichere vor einem Wechsel von Variante, Projekt oder Revision und vor einem Neuladen. Eine Suche speichert keine Entwürfe auf dem Datenträger und ändert keinen Freigabestatus.
 
@@ -58,7 +58,7 @@ Wähle die Lupe im Kopfbereich oder drücke **Strg + K** beziehungsweise **⌘ +
 
 ### Wie führe ich den Pilotfall vor?
 
-Die Beispiele starten in einem eigenen Tab. Der Link übernimmt die Sprache und enthält keine lokale Projektkennung.
+Ein gewöhnlicher Klick auf ein Beispiel, eine Prüfung oder das Lernzentrum bleibt im selben Tab. Der Link übernimmt die Sprache, ohne die Projektkennung oder Eingaben mitzunehmen. **Zurück zur Werkstatt** führt direkt zum Entwurf. Mit der Zurück-Taste des Browsers gehst du einen Besuch zurück. Zum parallelen Lesen öffne den Link mit Strg-Klick, ⌘-Klick oder der mittleren Maustaste. Andere Projekte aus der Suche öffnen weiterhin separat. Schließen und Neuladen verwerfen ungespeicherte Eingaben.
 
 | Einstieg | Was lässt sich daran zeigen? |
 | --- | --- |
@@ -80,7 +80,7 @@ Die Beispiele arbeiten mit synthetischen Daten. Das Ergebnis gilt jeweils für d
 | Prüfen & Freigeben | Aufgaben, Prüfung und Audit-Log |
 | Pilot & Nachweise | Geführte Änderung, [Referenzauftrag](CHANGE_TRACE.md), [Nachweiskette prüfen](EVIDENCE_PLAN.md), [Nachweispaket & Widerruf](EVIDENCE_PACKAGE.md), [Unabhängige Gegenprüfung](INDEPENDENT_REVIEW.md), Nachweisindex, Pilotversuch, Qualifizierungsvorlagen, Pilotübergabe und Pilotarchiv |
 | Integration & API | API-Vertrag, Antwortfolgen, Wiederanlauf, ALM-Ereignisse, Kalibrierdaten im Rundlauf, [Gegenimport prüfen](TOOL_READBACK.md), [Vollabbild abgleichen](IMAGE_READBACK.md) und [Rücklesungen bündeln](READBACK_CORPUS.md) |
-| Lernzentrum | [Sechs Folgen](LEARNING_CENTRE.md) mit englischer Oberfläche, Winterversuch und [vier frühere Kurzvideos](demos/README.md) |
+| Lernzentrum | [Sechs Folgen und vier Kurzvideos](LEARNING_CENTRE.md) in einem Player mit zweisprachiger Kapitelwahl, Untertiteln und Offline-Speicher |
 
 Unter **Kalibrierdaten → Import** stehen zwei Leseprüfungen bereit. [A2L-Kompatibilität prüfen](A2L_COMPATIBILITY.md) vergleicht das Modul mit einem Sollbestand. [Vollabbild prüfen](PARTIAL_IMAGE.md) zeigt Werte, Fremdbereiche und Lücken in einer HEX- oder S-Record-Datei. Beide erhalten den offenen Bearbeitungsentwurf.
 
@@ -88,7 +88,7 @@ Unter **Kalibrierdaten → Import** stehen zwei Leseprüfungen bereit. [A2L-Komp
 
 ## Mit dem Lernzentrum üben
 
-**Lernzentrum öffnen** am Arbeitsplatz, im Menü oder in der Suche öffnet einen eigenen Tab. [Direkt zum Widerruf in Folge 05](https://upgrade92.github.io/SolveEtCalibra/?learn=05&chapter=withdrawal&lang=de). Der Kapitellink lädt nur die Anleitung. **Video abspielen** und **Offline speichern** laden die gewählte Folge auf Wunsch. Über **DE | EN** wechselst du auch die Untertitel. Für die Übungen in der lokalen Werkstatt ein separates Testprofil verwenden. Den ursprünglichen Tab für eine laufende Bearbeitung offen lassen.
+**Lernzentrum öffnen** findest du am Arbeitsplatz, im Menü und in der Suche. [Direkt zum Widerruf in Folge 05](https://upgrade92.github.io/SolveEtCalibra/?learn=05&chapter=withdrawal&lang=de). Der Kapitellink lädt nur die Anleitung. **Video abspielen** und **Offline speichern** laden das gewählte Video auf Wunsch. **DE** und **EN** wechseln auch die Untertitel. Verwende für Übungen, die lokale Projektdaten bearbeiten, ein eigenes Testprofil.
 
 ## Mit der Tastatur
 

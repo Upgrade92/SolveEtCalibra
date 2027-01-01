@@ -165,23 +165,24 @@ test('E7 · cold offline entry, active timer, language switch and saved abort su
   expect(await page.evaluate(() => indexedDB.databases())).toEqual([])
 })
 
-test('E7 · workbench draft survives a new pilot tab, invalid saved runs cannot be resumed or graded', async ({
+test('E7 · workbench draft survives a pilot visit, invalid saved runs cannot be resumed or graded', async ({
   page,
-  context,
 }) => {
   await page.goto('./?view=editor&lang=en')
   const draft = page.getByRole('textbox', { name: 'Comment', exact: true })
   await draft.fill('Do not lose this draft')
   await page.getByRole('button', { name: 'Pilot & evidence', exact: true }).click()
-  const open = context.waitForEvent('page')
-  await page.getByRole('link', { name: /^Pilot trial.*Opens in a new tab$/ }).click()
-  const guide = await open
+  await page.getByRole('link', { name: /^Pilot trial$/ }).click()
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
+  await expect(button(guide, 'Open first case')).toBeVisible()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
+  await expect(draft).toHaveValue('Do not lose this draft')
+  await page.goForward()
   await expect(button(guide, 'Open first case')).toBeVisible()
   await guide.evaluate(() => sessionStorage.setItem('SolveEtCalibra.pilot.v1', '{}'))
   await guide.reload()
   await expect(guide.getByRole('alert')).toContainText('invalid')
   await expect(button(guide, 'Open first case')).toHaveCount(0)
   await expect(button(guide, 'Review submissions')).toHaveCount(0)
-  await guide.close()
-  await expect(draft).toHaveValue('Do not lose this draft')
 })

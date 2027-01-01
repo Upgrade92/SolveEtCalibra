@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import {
   ArrowRight,
-  ArrowUpRight,
   Boxes,
   CarFront,
   ChevronDown,
@@ -38,11 +37,10 @@ import {
   type Destination,
 } from './workspace-home'
 import type { VariantStatus } from './overview'
-import { DemoIndex } from './DemoGuide'
 import vehicle from './project-vehicle.svg'
 import './workspace-home.css'
 
-type Area = (typeof areas)[number] | 'Integration & API' | 'Lernzentrum'
+type Area = (typeof areas)[number] | 'Integration & API'
 
 const sections: Partial<Record<Page, Area>> = {
   Kalibrierdaten: areas[1],
@@ -68,7 +66,7 @@ export function WorkspaceNav({
   focusHome: () => void
   closeMenu: () => void
 }) {
-  const { tr, linkTo, demos } = useI18n()
+  const { tr, linkTo } = useI18n()
   const { go } = useWorkspace()
   const active = current && sections[current]
   const [expanded, expand] = useState<Area | undefined>(active)
@@ -100,17 +98,10 @@ export function WorkspaceNav({
       </div>
     )
   }
-  function external(name: Destination) {
+  function guide(name: Destination) {
     return (
-      <a
-        key={name}
-        href={linkTo(destinations[name])}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={closeMenu}
-      >
-        {tr(name)} <ArrowUpRight />
-        <span className="sr-only">{tr('Öffnet in einem neuen Tab')}</span>
+      <a key={name} href={linkTo(destinations[name])} onClick={closeMenu}>
+        {tr(name)} <ArrowRight />
       </a>
     )
   }
@@ -161,30 +152,16 @@ export function WorkspaceNav({
           {local('Audit-Log')}
         </>,
       )}
-      {section(areas[5], FileArchive, pilotLinks.map(external))}
+      {section(areas[5], FileArchive, pilotLinks.map(guide))}
       <div className="eyebrow">{tr('Weitere Bereiche')}</div>
-      {section('Integration & API', Plug, integrationLinks.map(external))}
-      {section(
-        'Lernzentrum',
-        CirclePlay,
-        <>
-          {external('Lernzentrum öffnen')}
-          {external('Winterversuch')}
-          {demos.map((f) => (
-            <a
-              key={f.id}
-              href={linkTo('./?film=' + f.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-            >
-              {f.id} · {f.title}
-              <ArrowUpRight />
-              <span className="sr-only">{tr('Öffnet in einem neuen Tab')}</span>
-            </a>
-          ))}
-        </>,
-      )}
+      {section('Integration & API', Plug, integrationLinks.map(guide))}
+      <a
+        className="ws-centre"
+        href={linkTo(destinations['Lernzentrum öffnen'])}
+        onClick={closeMenu}
+      >
+        <CirclePlay /> {tr('Lernzentrum')}
+      </a>
       <button
         aria-current={current === 'Zugriffsrechte' ? 'page' : undefined}
         onClick={() => go('Zugriffsrechte')}
@@ -396,20 +373,12 @@ export function WorkspaceHome({ resume, openArea, resumeArea }: HomeActions) {
                 <Icon />
               </span>
               <div>
-                <a
-                  href={linkTo(destinations[to])}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-describedby={'ws-' + tone}
-                >
+                <a href={linkTo(destinations[to])} aria-describedby={'ws-' + tone}>
                   <strong>{tr(title)}</strong>
                 </a>
-                <p id={'ws-' + tone}>
-                  {tr(description)}
-                  <span className="sr-only"> {tr('Öffnet in einem neuen Tab')}</span>
-                </p>
+                <p id={'ws-' + tone}>{tr(description)}</p>
               </div>
-              <ArrowUpRight />
+              <ArrowRight />
             </div>
           ))}
         </div>
@@ -418,21 +387,14 @@ export function WorkspaceHome({ resume, openArea, resumeArea }: HomeActions) {
         <Status openArea={openArea} />
         <Recent />
       </div>
-      <a
-        className="ws-learn"
-        href={linkTo(destinations['Lernzentrum öffnen'])}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a className="ws-learn" href={linkTo(destinations['Lernzentrum öffnen'])}>
         <CirclePlay />
         <span>
           <strong>{tr('Lernzentrum öffnen')}</strong>
-          <small>{tr('6 Folgen · Englische Oberfläche · Untertitel in DE und EN')}</small>
-          <span className="sr-only">{tr('Öffnet in einem neuen Tab')}</span>
+          <small>{tr('6 Lernfolgen · 4 Kurzvideos · Untertitel in DE und EN')}</small>
         </span>
-        <ArrowUpRight />
+        <ArrowRight />
       </a>
-      <DemoIndex />
     </div>
   )
 }

@@ -1,4 +1,4 @@
-# Aufnahmen für das Lernzentrum und die vier Kurzvideos
+# Zehn Aufnahmen für das Lernzentrum
 
 ## Lernzentrum · Englische Oberfläche
 
@@ -13,7 +13,7 @@
 | [End-to-End Traceability](learn-05-traceability.webm) | 2:30 | 15 |
 | [Pilot & Evidence](learn-06-pilot-evidence.webm) | 2:00 | 12 |
 
-Die WebM-Dateien enthalten das englische Bild mit Lesetext. Die [Zeitachse](../../src/learning/episodes.ts) liefert zusätzlich zwei WebVTT-Spuren für den Player und den separaten Download. Die [Szenen](../../scripts/learning-scenes.mjs) prüfen die fachlichen Ergebnisse mit Playwright. Pro Kapitel bleiben zehn Sekunden für Aktion und Ergebnis.
+Die sechs WebM-Dateien dieser Reihe enthalten das englische Bild mit Lesetext. Die [Zeitachse](../../src/learning/episodes.ts) liefert zusätzlich zwei WebVTT-Spuren für den Player und den separaten Download. Die [Szenen](../../scripts/learning-scenes.mjs) prüfen die fachlichen Ergebnisse mit Playwright. Pro Kapitel bleiben zehn Sekunden für Aktion und Ergebnis.
 
 ## Vier Kurzvideos · Deutsche Oberfläche
 
@@ -26,7 +26,7 @@ Die WebM-Dateien enthalten das englische Bild mit Lesetext. Die [Zeitachse](../.
 | [Prüfung und SUMS-Audit](demo-03-sums-freigabe.webm) | 56 s | Der Engineer kann weder bestätigen noch freigeben. Getrennte Einträge belegen die simulierten Entscheidungen von Prüfstelle und Pilot. |
 | [Projektkopie und Wiederherstellung](demo-04-multi-projekt-recovery.webm) | 55 s | Zwei Tabs zeigen 819 und 824 rpm. Nach simuliertem Schaden erhält die Sicherung einen neuen Speicherort. Der erneute Export ist bytegleich, die defekte Stammdatei unverändert. |
 
-Alle zehn Aufnahmen zeigen die aktualisierte Werkstatt vom 29.12.2026. **Calibration & Variants** führt über die Gruppe **Variants** in den Vergleich. In **Review & Release** sind die beiden Entscheidungen der Prüfstelle sichtbar. Die Aufnahme folgt der Bestätigung. Der [Ablehnungsfall](../WORKSPACE.md#ein-review-ablehnen) kann separat im eigenen Orion-GT-Beispiel ausprobiert werden.
+Alle zehn Aufnahmen zeigen die aktualisierte Werkstatt vom 01.01.2027. **Calibration & Variants** führt über die Gruppe **Variants** in den Vergleich. In **Review & Release** sind die beiden Entscheidungen der Prüfstelle sichtbar. Die Aufnahme folgt der Bestätigung. Der [Ablehnungsfall](../WORKSPACE.md#ein-review-ablehnen) kann separat im eigenen Orion-GT-Beispiel ausprobiert werden.
 
 ## Aufnahme
 
@@ -43,7 +43,7 @@ npm run build
 npm run e2e
 ```
 
-Für eine einzelne geänderte Folge genügt etwa `npm run record:learning -- --episode=01`. Die übrigen fünf Aufnahmen müssen weiterhin zu ihren Beispielen passen. Nach jeder Aufnahme `npm run build` ausführen. `npm run check:learning` wiederholt alle sechs Abläufe ohne neue Videos zu schreiben. Für die vier deutschen Filme leistet `node scripts/record-demos.mjs --check` dieselbe Ablaufprüfung.
+Für eine einzelne geänderte Folge genügt etwa `npm run record:learning -- --episode=01`. Die übrigen fünf Aufnahmen müssen weiterhin zu ihren Beispielen passen. Nach jeder Aufnahme `npm run build` ausführen. `npm run check:learning` wiederholt alle sechs Abläufe ohne neue Videos zu schreiben. Für die vier deutschen Filme leistet `npm run record:demos -- --check` dieselbe Ablaufprüfung.
 
 Alternativ kann `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` auf ein vorhandenes kompatibles Chromium zeigen. Für den vierten Film muss OPFS verfügbar sein. Der normale Build und das Abspielen der eingecheckten Filme benötigen kein FFmpeg.
 
@@ -53,6 +53,6 @@ Die Aufnahme erfasst die echten Browserbilder vor und nach den Aktionen. Der [Vi
 
 ## Veröffentlichung
 
-Der Recorder schreibt erst nach allen gewählten Szenarien und Medienprüfungen in `docs/demos/`. Bei den vier Kurzvideos aktualisiert er zusätzlich ein vorhandenes `dist/demos/`. Die sechs Folgen erhalten im [Aufnahmeverzeichnis](../../src/learning/recordings.json) jeweils Dateigröße, SHA-256 und den [Prüfwert von Zeitachse, Szenen, Schnitt und ausgewählten Quellen](../../scripts/learning-proof.ts). Der Build prüft diese Angaben vor der Übernahme in `dist/demos/`. Bei einem Konflikt zuerst den abweichenden Schritt und das Beispiel abgleichen, dann neu aufnehmen. Eine manuelle Änderung des Prüfwerts ersetzt keine Aufnahme. Änderungen an Szenen, Zeitachse und Videos zusammen prüfen und versionieren. Vor Freigabe jede Einblendung, jeden Zielsprung und jede Schlussanzeige sichten. GitHub Actions prüft die eingecheckten Filme im Browser und veröffentlicht sie mit dem statischen Build. Die Videos werden aus dem Offline-Installationscache ausgenommen.
+Der Recorder schreibt erst nach allen gewählten Szenarien und Medienprüfungen in `docs/demos/`. Die Verzeichnisse für [Folgen](../../src/learning/recordings.json) und [Kurzvideos](../../src/learning/short-recordings.json) binden jede Aufnahme an Dateigröße, SHA-256 und den [Prüfwert von Zeitachse, Szenen, Schnitt und ausgewählten Quellen](../../scripts/learning-proof.ts). Nur der Build übernimmt die geprüften Dateien zusammen mit dem passenden Player in `dist/demos/`. Bei einem Konflikt zuerst den abweichenden Schritt und das Beispiel abgleichen, dann die betroffene Reihe oder Folge neu aufnehmen.
 
 Die Kapitel sind auch lesbar, wenn der Browser WebM/VP9 nicht unterstützt. Der Rollenwechsel demonstriert einen Ablauf mit Bezug zu UN ECE R156. Er liefert keine unabhängige Bestätigung der Identität oder der Konformität eines SUMS.

@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -530,7 +531,8 @@ export default function HandoffGuide() {
         <img src={logo} alt="" />
         SolveEtCalibra
         <LanguageSwitch />
-        <a href={linkTo('./?contract=e7&kit=1')} target="_blank" rel="noopener noreferrer">
+        <WorkshopLink />
+        <a href={linkTo('./?contract=e7&kit=1')}>
           <ArrowLeft />
           {tr('Qualifizierungsvorlagen')}
         </a>
@@ -590,9 +592,7 @@ export default function HandoffGuide() {
       )}
       <div className="kit-footer">
         <span>{t.privacy}</span>
-        <a href={linkTo('./?contract=e7&trace=1')} target="_blank" rel="noopener noreferrer">
-          {tr('Ein Auftrag, zwei Fahrzeugstände')}
-        </a>
+        <a href={linkTo('./?contract=e7&trace=1')}>{tr('Ein Auftrag, zwei Fahrzeugstände')}</a>
       </div>
       <SourceLinks />
     </main>

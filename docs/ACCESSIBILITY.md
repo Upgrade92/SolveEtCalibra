@@ -113,10 +113,10 @@ Bei 320 CSS-Pixeln die englische Rolle **Type Approval Authority** wählen und *
 
 | Aktion | Erwartete Rückmeldung |
 | --- | --- |
-| Am Arbeitsplatz mit **Tab** zu **Lernzentrum öffnen** und **Eingabe** drücken | Der Link enthält den sichtbaren Hinweis auf sechs Folgen und kündigt einen neuen Tab an. Der ursprüngliche Tab behält den Entwurf. |
-| Eine Folge über die Liste oder auf schmalen Bildschirmen über die Auswahl **Folgen** aufrufen | Die Anleitung erscheint ohne Filmabruf. Das aktuelle Kapitel ist gekennzeichnet. Die Zeit steht vor dem Kapitelnamen. |
+| Am Arbeitsplatz mit **Tab** zu **Lernzentrum öffnen** und **Eingabe** drücken | Der Link nennt sechs Folgen und vier Kurzvideos. Die Zielüberschrift erhält im selben Tab den Fokus. **Zurück zur Werkstatt** führt zur vorherigen Eingabe oder zum auslösenden Link. |
+| Eine Folge oder ein Kurzvideo über die Liste oder auf schmalen Bildschirmen über die Auswahl **Video wählen** aufrufen | Die Anleitung erscheint ohne Filmabruf. Das aktuelle Kapitel ist gekennzeichnet. Die Zeit steht vor dem Kapitelnamen. |
 | **Nächstes Kapitel** oder einen Kapiteltitel mit **Eingabe** aktivieren | Titel und Anweisung stehen zusammen in der Statusregion. Ein laufendes Video pausiert genau dort. Die erneute Auswahl startet den Abschnitt wieder am Anfang. |
-| **Video abspielen**, pausieren und **DE** oder **EN** wählen | Der Player behält seine Position. Nur die Untertitelspur der gewählten Sprache wird eingeblendet. Der englische Text im Bild bleibt erhalten. |
+| **Video abspielen**, pausieren und **DE** oder **EN** wählen | Der Player behält seine Position. Nur die Untertitelspur der gewählten Sprache wird eingeblendet. Der aufgezeichnete Text im Bild bleibt erhalten. |
 | **Video schließen** aktivieren | Der Fokus kehrt zu **Video abspielen** zurück. Die Textanleitung bleibt bedienbar. |
 | Bei fehlendem Speicher eine Folge sichern | Die Fehlermeldung ist als Warnung ausgezeichnet. Kapitel und Untertiteldatei sind weiterhin erreichbar. |
 

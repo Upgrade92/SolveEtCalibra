@@ -79,19 +79,18 @@ test('E6 · eight examples without a project, API request or login, including of
   expect(await page.evaluate(async () => await indexedDB.databases())).toEqual([])
   expect(unexpected).toEqual([])
 })
-test('E6 · the workbench opens the contract in its own tab and keeps the unsaved draft', async ({
+test('E6 · the workbench opens the contract in the same tab and keeps the unsaved draft', async ({
   page,
-  context,
 }) => {
   await page.goto('./?view=editor&lang=en')
   const note = page.getByRole('textbox', { name: 'Comment', exact: true })
   await note.fill('Keep this local')
   await page.getByRole('button', { name: 'Integration & API', exact: true }).click()
-  const next = context.waitForEvent('page')
   await page.getByRole('link', { name: 'API contract' }).click()
-  const guide = await next
+  const guide = page
+  expect(page.context().pages()).toHaveLength(1)
   await expect(guide.getByRole('heading', { name: 'Orion GT API contract' })).toBeVisible()
   await expect(guide).toHaveURL(/\?contract=e6&lang=en$/)
-  await guide.close()
+  await guide.getByRole('link', { name: 'Back to workbench' }).click()
   await expect(note).toHaveValue('Keep this local')
 })

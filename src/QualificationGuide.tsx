@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
@@ -213,6 +214,7 @@ export default function QualificationGuide() {
       <div className="demo-mast">
         <img src={logo} alt="" /> SolveEtCalibra
         <LanguageSwitch />
+        <WorkshopLink />
         <a href={linkTo('./?contract=e7&roundtrip=1')}>
           {tr('Kalibrierdaten im Rundlauf')}
           <ArrowRight />
