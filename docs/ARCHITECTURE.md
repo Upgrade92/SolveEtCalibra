@@ -470,6 +470,14 @@ Der [gemeinsame Prüfer](../contracts/e8/pilot-archive.ts) trennt den [festen Pl
 
 Die [CLI](PILOT_ARCHIVE.md) verwendet dieselben Funktionen für Export und Prüfung. Der [zweite Leser](../scripts/check-archive.py) rekonstruiert den vollständigen Beispielfall separat. Übertragung, Vertrauensweg für den Prüfwert und Zugriff auf Originalsysteme liegen außerhalb der Anwendung.
 
+## E8 · Störung und Rücknahme
+
+Die Route `?contract=e8&runbook=1` lädt die [Übung](../src/RunbookGuide.tsx) bei Bedarf. Der Direkteinstieg öffnet kein Projekt. Die [Fallauswahl](../src/runbook-examples.ts) erzeugt aus der Referenz sieben Gegenproben. Für die offene Abweichung erzeugt sie mit `createPilotArchive` ein neues konsistentes Archiv, einschließlich des tatsächlich gesperrten Berichts. Der Regler verändert nur den Eskalationszeitpunkt. Bei einer verspäteten Antwort zeigt die Ansicht ausschließlich das Ergebnis zur aktuellen Auswahl. Der Weg zum Referenzarchiv und zurück bewahrt die Auswahl.
+
+Der [Prüfer](../contracts/e8/pilot-runbook.ts) erhält das Protokoll samt Archivbytes und berücksichtigt ausschließlich die extern im Modul festgelegte Planfassung. `readPilotArchive` rekonstruiert den Auftrag, das Qualifizierungspaket und den Bogen. Der Prüfer gleicht vier Zeitpunkte mit der referenzierten Rücksicherung und die beiden Ereignisbelege mit den geprüften Dateiwerten ab. `check:runbook` nutzt dieselbe Implementierung. Der [zweite Leser](../scripts/check-runbook.py) ist auf den unveränderten Referenzfall begrenzt.
+
+Die öffentliche Ansicht vergleicht importierte Bytes zunächst mit den lokal erzeugbaren Übungsfällen. Die Vorschau stammt nur aus diesem Katalog. Eine beliebige Eingabe liefert weder einen angezeigten Fremdtext noch einen exportierbaren Befund. Die CLI unterstützt darüber hinaus gezielte synthetische Mutationen.
+
 ## UX.01 · Arbeitsplatz und Fachansicht
 
 [App](../src/App.tsx) trennt den Einstieg vom zuletzt besuchten Werkzeug. Beim Öffnen des [Arbeitsplatzes](WORKSPACE.md) bleibt die besuchte Ansicht verborgen im Tab. **Fortsetzen** zeigt dieselbe Instanz. Ein ausdrücklich gewählter Status oder ein Klick auf **Offene Aufgaben** initialisiert die jeweilige Ansicht erneut. Die Besuchsnummer trennt diese Einstiege auch nach einer manuellen Filteränderung.
@@ -516,7 +524,7 @@ Die URL enthält nur Übungskennung, Sprache und Navigationszustand. Ein Schritt
 
 ## UX.05 und UX.07 · Lernzentrum und Navigation
 
-Die [Navigation](../src/navigation.tsx) folgt internen Links im aktuellen Dokument. Die [Routen](../src/main.tsx) laden die Zielansicht bei Bedarf. Ein bereits gestartetes Arbeitsprojekt bleibt währenddessen ausgeblendet und für Tastatureingaben gesperrt. Offene Dialoge pausieren. Bei der Rückkehr stellt die Navigation Fokus und Scrollposition wieder her, soweit das Ziel noch existiert. Für den Winterversuch erzeugt [createEngine](../src/workspace.tsx) einen eigenen Worker. Er wird beim Verlassen beendet. Nur bereits besuchte Formulare für Qualifizierung und Übergabe bleiben während eines solchen Ausflugs über React Activity erhalten. Die Trennung der Ansichten ist keine Sicherheitsgrenze.
+Die [Navigation](../src/navigation.tsx) folgt internen Links im aktuellen Dokument. Die [Routen](../src/main.tsx) laden die Zielansicht bei Bedarf. Ein bereits gestartetes Arbeitsprojekt bleibt währenddessen ausgeblendet und für Tastatureingaben gesperrt. Offene Dialoge pausieren. Bei der Rückkehr stellt die Navigation Fokus und Scrollposition wieder her, soweit das Ziel noch existiert. Für den Winterversuch erzeugt [createEngine](../src/workspace.tsx) einen eigenen Worker. Er wird beim Verlassen beendet. Nur bereits besuchte Formulare für Qualifizierung, Übergabe und Betriebsprobe bleiben während eines solchen Ausflugs über React Activity erhalten. Die Trennung der Ansichten ist keine Sicherheitsgrenze.
 
 Der Verlauf speichert als Rücksprunghilfe nur die Anzahl interner Schritte. **Zurück zur Werkstatt** geht von einer laufenden Sitzung zum ursprünglichen Eintrag, bei Direkteinstieg zur lokalen Werkstatt. Die Zurück-Taste des Browsers geht jeweils einen Eintrag zurück. Ziel-URLs von Beispielen enthalten weder Projektfragment noch Entwurf. Neuladen und Schließen verwerfen ungespeicherte Eingaben. Modifizierte Klicks, Downloads, externe Links, Projekttabs und die getrennte Erstnutzung behalten das normale Browserverhalten.
 

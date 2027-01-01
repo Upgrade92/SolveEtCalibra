@@ -330,6 +330,17 @@ Die Tests kontrollieren [Vollständigkeit und Zuordnung](QUALIFICATION_KIT.md). 
 | [Browser](../e2e/pilot-archive.spec.ts) | Tatsächlichen Download in einem frischen Kontext offline öffnen. Ersten und wiederholten Bericht bytegenau vergleichen. CLI, Sprachwechsel, Gegenproben, schmale Ansicht, Fehlerwechsel und unveränderte Werkstatteingabe prüfen. |
 | [Python-Leser](../scripts/check-archive.py) | Für die [Beispielrückgabe](PILOT_ARCHIVE.md) Schema, Quelldateien, externen Plan, Inhaltsverzeichnis und Prüfwert separat abgleichen. Bericht aus Regeln, Belegen und Zeitpunkten erneut zusammensetzen. |
 
+## P4.34 · Störung und Rücknahme
+
+[Vertragstests](../tests/pilot-runbook.test.ts) · [Browserfälle](../e2e/pilot-runbook.spec.ts) · [Prüfanleitung](PILOT_RUNBOOK.md)
+
+| Risiko | Gegenprobe | Stoppbedingung |
+| --- | --- | --- |
+| Rollen oder Reihenfolge vertauscht | Jede Rolle ersetzen, ein Ereignis entfernen oder wiederholen, alle 15 Ereignispaare und 15 Zeitpaare vertauschen. | Annahme eines fehlerhaften Verlaufs |
+| Falscher Beginn einer Frist | Stopp 60/61 und Eskalation 180/181 Sekunden ab Ausfall vergleichen. Prüfung eine Sekunde zu spät und Sicherung eine Sekunde zu alt setzen. Auch die vier festgelegten Zeitpunkte einzeln verändern. | Verspätung oder unpassende Rücksicherung bleibt unentdeckt |
+| Fremder Beleg | Anderen gültigen Lauf `DR-02`, offene Abweichung, falsche Werkzeugversion, vertauschten Beleg und fremde Prüfsummen verwenden. | Erfolgsbericht trotz Abweichung |
+| Wiederholung im zweiten Team | Frisches Offline-Profil bei 320 px, Sprachen wechseln, Berichte mit der CLI und die Referenz mit dem Python-Leser vergleichen. | Fachlicher Unterschied, Projektzugriff, gespeicherter Altbefund bei ungültiger Eingabe oder ungefragter neuer Tab |
+
 ## UX.01 · Einstieg und Rückkehr
 
 [Modultests](../tests/workspace-home.test.ts) prüfen Routen, Projekttrennung der letzten Ansicht, ungültige Einstellungen, Zählweise der offenen Aufgaben und die getrennten Ziele in beiden Sprachen. [Browsertests](../e2e/workspace-home.spec.ts) starten am Arbeitsplatz und über den Direkteinstieg. Sie prüfen die Projekt- und Importdialoge, unabhängige Beispiele, Sprachwechsel, Filter auch beim zweiten Aufruf, Rückkehr zum Entwurf, Verwerfen beim Variantenwechsel, mobile Fokusfolge und Offline-Start ohne Zugriff auf Einstellungen.

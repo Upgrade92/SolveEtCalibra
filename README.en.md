@@ -52,6 +52,14 @@ Follow cold-start order `CR-291` through two value changes to the pilot archive.
 
 In step 6, select **Vehicle C**, open the order and return to the vehicle. Revoking `BENCH-02` affects B and C. A still uses the earlier revision. Replaying the archive reproduces the original decision and leaves the new review open.
 
+## One second past the escalation deadline
+
+[Open Incident and rollback](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&runbook=1&lang=en) · [Example protocol](examples/e8/pilot-runbook.json) · [Test cases](tests/pilot-runbook.test.ts)
+
+The update fails its startup check. Select **Late escalation**, focus the slider and press Left to move from 181 to 180 seconds. Both runs verify the previous version after 1,080 seconds. Only the second meets the escalation deadline. Choose **Save protocol**, then **Open protocol** in a fresh offline session to repeat the checks. The protocol includes the pilot archive.
+
+This synthetic rehearsal for `INC-291` changes no system and grants no operating approval. Run `npm run --silent check:runbook -- examples/e8/pilot-runbook.json` to reproduce the result locally.
+
 ## Verify a pilot archive in a fresh session
 
 [Open the archive checker](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=en) · [Example archive](examples/e8/pilot-archive.json) · [Digest](examples/e8/pilot-archive.sha256) · [Guide and CLI in German](docs/PILOT_ARCHIVE.md)

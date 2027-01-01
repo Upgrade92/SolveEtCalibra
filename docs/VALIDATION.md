@@ -2,6 +2,18 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
+## P4.34 · Störung und Rücknahme im synthetischen Pilotversuch
+
+[Prüfanleitung](PILOT_RUNBOOK.md) · [Prüfplan](../contracts/e8/runbook-plan.json) · [Modultests](../tests/pilot-runbook.test.ts) · [Browserfälle](../e2e/pilot-runbook.spec.ts) · [Zweiter Leser](../scripts/check-runbook.py)
+
+- Der Starttest von `0.1.1-rc.1` scheitert im Beispiel `INC-291`. Die Kalibrierung stoppt nach 45 Sekunden. Die Pilotleitung eskaliert nach 120 Sekunden an den Betrieb. Erst die Nachprüfung der Version `0.1.0` durch QA schließt den Lauf nach 1.080 Sekunden ab. Das Datenalter beträgt 120 Sekunden. Der Lauf ist an `CR-291` Version 3, `BLD-291`, `DR-01` und den vollständigen Inhalt der Referenzlieferung gebunden.
+- Alle 15 Vertauschungen zweier Ereignisse und alle 15 Vertauschungen zweier Zeitpunkte scheiterten. Rollenwechsel, fehlende Schritte, falsche Version, kopierter Beleg, manipulierte Zeiten, gesperrtes Archiv und Verwechslung mit einer für sich gültigen Lieferung `DR-02` verhinderten den Abschluss.
+- In einer ergänzenden lokalen Reihe wurden alle 181 ganzzahligen Reglerwerte von 60 bis 240 Sekunden erzeugt und als Datei wieder eingelesen. 121 fristgerechte Werte bestanden. Die übrigen 60 endeten mit `ESCALATION_LATE`. Sechs weitere Störfälle ergaben den jeweils erwarteten Stopp. Alle 187 Wiederholungen reproduzierten den ursprünglichen Bericht.
+- Die unabhängige Python-Auswertung und `npm run --silent check:runbook -- examples/e8/pilot-runbook.json` ergaben für den unveränderten Referenzfall bytegleiche JSON-Ausgaben. Die Browserprüfung wechselte von DE in eine frische englische Offline-Sitzung bei 320 px und verglich die gespeicherten Berichte. Browser und CLI verwendeten denselben TypeScript-Prüfer. Nach ungültigem Import war kein früherer Bericht mehr verfügbar.
+- In Chromium fand axe-core 4.14.1 mit den Prüfgruppen für WCAG A und AA bis 2.2 in DE und EN bei 1.366 px im Referenzfall sowie bei 320 px im verspäteten Fall mit geöffneten Belegen keine automatischen Befunde. Tastatur, Fokus, Browserverlauf und Rückkehr zum Entwurf wurden zusätzlich geprüft. Die native Screenreader-Prüfung steht aus.
+- `npm test` bestand mit 1.258 Tests in 62 Dateien. Davon liefen 620 Vertragsprüfungen in 18 Dateien zusätzlich über `npm run check:contract`. `npm run build` prüfte Typen, zehn Videos und 136 Komponenten im CycloneDX-Nachweis. `npm audit --audit-level=high` meldete keine Schwachstellen. `npm run e2e` bestand mit 214 Browserfällen. SQLite-DDL, Fremdschlüssel, Integrität, lokale Links und Aufgabenstand zusätzlich geprüft.
+- Alle Zeiten sind simuliert. Die Prüfung umfasst keine Installation, Betreiberidentitäten, echte Systemrücknahme oder Betriebsfreigabe. UX.06 bleibt bei 0 von 5 Feldsitzungen. Der unabhängige Gegenimport in INCA oder CANape ist offen.
+
 ## UX.07 · Ein Lernzentrum und Rückkehr zum Entwurf
 
 [Bedienung](LEARNING_CENTRE.md) · [Navigation](../e2e/in-app-navigation.spec.ts) · [Medienprüfung](../tests/learning-centre.test.ts) · [Aufnahmen](demos/README.md)

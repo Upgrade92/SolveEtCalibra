@@ -29,6 +29,7 @@ export const destinations = {
   Qualifizierungsvorlagen: './?contract=e7&kit=1',
   Pilotübergabe: './?contract=e8',
   Pilotarchiv: './?contract=e8&archive=1',
+  'Störung und Rücknahme': './?contract=e8&runbook=1',
   Winterversuch: './?demo=winter',
 } as const satisfies Partial<Record<Message, string>>
 export type Destination = keyof typeof destinations
@@ -43,6 +44,7 @@ export const pilotLinks: Destination[] = [
   'Qualifizierungsvorlagen',
   'Pilotübergabe',
   'Pilotarchiv',
+  'Störung und Rücknahme',
 ]
 export const integrationLinks: Destination[] = [
   'API-Vertrag',

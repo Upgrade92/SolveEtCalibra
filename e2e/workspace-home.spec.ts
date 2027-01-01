@@ -143,6 +143,7 @@ test('UX.01 · every independent guide is reachable through a named group withou
         'e7&kit=1',
         'e8',
         'e8&archive=1',
+        'e8&runbook=1',
       ],
     ],
     [

@@ -80,3 +80,7 @@ npm run check:contract
 Nur die synthetischen Beispieldaten verwenden. Die Prüfung benötigt weder eine Projektdatenbank noch eine Anmeldung und überträgt die geöffneten Inhalte nicht an einen Dienst. Heruntergeladene Dateien bleiben außerhalb des Tabs. Ein erfolgreicher Vergleich erteilt keine Betriebsfreigabe, Lizenz oder unabhängige Unterschrift. Die Prüfung echter Originale, Empfangsbestätigung, Aufbewahrung und Löschung bleiben Aufgaben des [Betreibers](OEM_PILOT.md).
 
 [Prüfergebnisse](VALIDATION.md) · [Vertragstests](../tests/pilot-archive.test.ts) · [Browsertests](../e2e/pilot-archive.spec.ts)
+
+## Mit dem Archiv eine Störung nachspielen
+
+Die [Übung P4.34](PILOT_RUNBOOK.md) verwendet die vollständige Lieferung für `DR-01`. Die Ereignisse und das Archiv reisen in einer Datei. Das Beispiel `DR-02` ist als eigenständige Lieferung zulässig, gehört aber nicht zu `INC-291`. Eine offene Abweichung im enthaltenen Bogen sperrt auch den Abschluss der Störungsübung.

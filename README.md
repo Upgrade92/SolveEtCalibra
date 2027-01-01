@@ -52,6 +52,14 @@ Folge dem Kaltstartauftrag `CR-291` durch zwei Wertänderungen bis zum Pilotarch
 
 Wähle in Schritt 6 **Fahrzeug C** und öffne den Auftrag. Auf dem Rückweg siehst du, warum der Widerruf von `BENCH-02` nur B und C betrifft. A fährt mit der alten Revision. Die Archivprüfung bestätigt die damalige Entscheidung. Die Nachprüfung bleibt offen.
 
+## Eine Sekunde über der Eskalationsfrist
+
+[Störung und Rücknahme öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&runbook=1&lang=de) · [Anleitung und Gegenproben](docs/PILOT_RUNBOOK.md) · [Protokoll](examples/e8/pilot-runbook.json)
+
+Der Starttest des Updates schlägt fehl. Im Fall **Eskalation verspätet** den Regler mit der linken Pfeiltaste von 181 auf 180 Sekunden stellen. Die Vorversion ist in beiden Fällen nach 1.080 Sekunden geprüft. Nur der zweite Lauf hält auch die Eskalationsfrist ein. **Protokoll speichern** bündelt die Ereignisse und das Pilotarchiv für eine zweite Offline-Sitzung.
+
+Die synthetische Probe `INC-291` verändert kein System und erteilt keine Betriebsfreigabe. Lokal nachprüfen mit `npm run --silent check:runbook -- examples/e8/pilot-runbook.json`.
+
 ## Pilotarchiv in einer zweiten Sitzung prüfen
 
 [Pilotarchiv öffnen](https://upgrade92.github.io/SolveEtCalibra/?contract=e8&archive=1&lang=de) · [Beispielarchiv](examples/e8/pilot-archive.json) · [Prüfwert](examples/e8/pilot-archive.sha256) · [Anleitung und CLI](docs/PILOT_ARCHIVE.md)

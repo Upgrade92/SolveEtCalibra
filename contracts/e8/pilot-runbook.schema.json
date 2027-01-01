@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "solve-et-calibra/pilot-runbook/1"
+    },
+    "profile": {
+      "type": "string",
+      "maxLength": 96
+    },
+    "planSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "incidentId": {
+      "type": "string",
+      "maxLength": 96
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "orderVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "build": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "toolVersion": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 96
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "orderId",
+        "orderVersion",
+        "source",
+        "target",
+        "build",
+        "toolVersion",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "BASELINE",
+              "UPDATE_FAILED",
+              "STOP",
+              "ESCALATE",
+              "ROLLBACK",
+              "VERIFY"
+            ]
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "when": {
+                    "type": "string",
+                    "enum": [
+                      "BASELINE",
+                      "VERIFY"
+                    ]
+                  },
+                  "at": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "incidentId": {
+                    "type": "string",
+                    "maxLength": 96
+                  },
+                  "orderId": {
+                    "type": "string",
+                    "maxLength": 96
+                  },
+                  "orderVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "version": {
+                    "type": "string",
+                    "maxLength": 96
+                  },
+                  "archiveSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "traceSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "kitSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "when",
+                  "at",
+                  "incidentId",
+                  "orderId",
+                  "orderVersion",
+                  "version",
+                  "archiveSha256",
+                  "traceSha256",
+                  "kitSha256"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "owner",
+          "target",
+          "version",
+          "at",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "archive": {
+      "type": "string",
+      "maxLength": 262144,
+      "pattern": "^[^\\uD800-\\uDFFF]*$"
+    }
+  },
+  "required": [
+    "format",
+    "profile",
+    "planSha256",
+    "incidentId",
+    "context",
+    "events",
+    "archive"
+  ],
+  "additionalProperties": false
+}

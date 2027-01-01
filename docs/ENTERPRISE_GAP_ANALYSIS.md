@@ -146,4 +146,6 @@ Die Zeiten der Beispielprotokolle tragen keine Aussage über die Leistung eines 
 
 Mit [P4.33](PILOT_ARCHIVE.md) kann eine zweite Sitzung die zwölf Dateien ohne Projektzustand prüfen. Ein neu berechnetes Inhaltsverzeichnis verdeckt weder einen fremden Beleg noch einen geänderten Bericht. Zwei intern gültige Archivstände lassen sich erst mit einem vorab getrennt übermittelten Prüfwert der erwarteten Lieferung zuordnen.
 
+[P4.34](PILOT_RUNBOOK.md) ergänzt die Übergabe um eine synthetische Störung. Die zweite Sitzung prüft die vereinbarte Versionsrückkehr, vier Zeitgrenzen und die Zuordnung der Belege. Die Beispielzeiten stammen aus dem Übungsprotokoll.
+
 Offen bleiben die unabhängige Prüfung der Originalquellen, eine authentisierte Empfangsbestätigung und die Betriebsprobe beim Kunden. Insbesondere fehlen gemessene Zeiten und Verantwortungsnachweise für Eskalation und Rücknahme eines fehlgeschlagenen Updates.

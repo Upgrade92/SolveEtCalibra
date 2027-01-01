@@ -19,6 +19,8 @@ export const exampleTags: Record<Destination, string> = {
   Qualifizierungsvorlagen: 'E7 · CR-291 · ISO 26262',
   Pilotübergabe: 'E8 · CR-291 · OBS-01',
   Pilotarchiv: 'E8 · CR-291 · OBS-01',
+  'Störung und Rücknahme':
+    'E8 · P4.34 · CR-291 · INC-291 · DR-01 · Runbook · Betriebsprobe · Update · Eskalation · Escalation · RTO · RPO',
   'API-Vertrag': 'E6 · REST · OpenAPI',
   'Antwortfolgen prüfen': 'E6 · API',
   'Wiederanlauf prüfen': 'E6 · Recovery',

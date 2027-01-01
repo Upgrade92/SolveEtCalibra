@@ -209,6 +209,12 @@ Das [Pilotarchiv](PILOT_ARCHIVE.md) enthält zwölf lesbare Texte einschließlic
 
 Ein zweites Browserprofil kann den Befund wiederholen. Beide Sitzungen verwenden dieselbe fachliche Implementierung. Der separate Prüfwert ermöglicht einen Vergleich mit einer zuvor festgelegten Datei. Die Herkunft dieses Werts, die Identität des Absenders und eine tatsächliche Empfangsbestätigung sind außerhalb der Übung zu prüfen. Für eine gesperrte Übergabe bleibt der Grund im rekonstruierten Bericht erhalten.
 
+## E8 · Synthetische Betriebsprobe
+
+Die [Rücknahmeübung](PILOT_RUNBOOK.md) liest sechs vorgegebene Ereignisse und ein eingebettetes Archiv. Der Browser akzeptiert ausschließlich die reproduzierbaren Beispieldateien dieser Version. Der Regler verändert eine synthetische Zeitangabe. Die Anzeige veranlasst keine Änderung an der installierten Anwendung, dem Projektspeicher oder einem Steuergerät.
+
+Eine Wiederholung bestätigt nur die Konsistenz des Beispiels. Die angegebenen Rollen sind Funktionsbezeichnungen. Authentisierte Entscheidungen, vertragliche Fristen, Überwachung und Messwerte einer Betreiberumgebung erfordern gesonderte Nachweise.
+
 ## UX.01 · Orientierung in der lokalen Werkstatt
 
 Der [Arbeitsplatz](WORKSPACE.md) zeigt Projekt, Variante und Steuergerät an. Statuszahlen und Aufgaben beziehen sich auf das aktive Projekt. Demonstrationen und Vertragsprüfungen öffnen im selben Tab. Die Werkstatt bleibt währenddessen ausgeblendet. Der Winterversuch verwendet einen separaten Worker. Ein Beispielbefund erteilt keine fachliche Freigabe. Die lokale Rollenwahl und die Verantwortung für eine externe Sicherung bleiben unverändert.

@@ -393,6 +393,15 @@ Die zulässige Prüfbasis ist das Profil `orion-kit/1` des [Prüfplans](../contr
 
 **Ergebnis.** Erst nach vollständiger Wiederholung entspricht `ok` dem Gesamtbefund des Bogens. Bei `ok = false` nach erfolgreichem Berichtvergleich bleiben `issue.code = BLOCKED` und die ursprünglichen Gründe im wiederholten Bericht erhalten. Aus `complete = 12` und `handoff.complete = 6` folgt keine Freigabe. Die Grenzen der lesenden Pilotübergabe bleiben unverändert.
 
+## E8 · Betriebsprobe `orion-runbook/1`
+
+1. Genau ein UTF-8-Dokument bis 256 KiB gemäß [Schema](../contracts/e8/pilot-runbook.schema.json) verwenden. Der kanonische SHA-256-Wert des [Plans](../contracts/e8/runbook-plan.json) muss mit der im Prüfer festgelegten Fassung und `planSha256` übereinstimmen. Das Dokument kann weder Fristen noch Rollen vorgeben. Die Bindung umfasst die Störung und den vollständigen Auftragskontext.
+2. Die Folge `BASELINE → UPDATE_FAILED → STOP → ESCALATE → ROLLBACK → VERIFY` enthält genau sechs Ereignisse, jeweils mit der vorgesehenen Rolle, Empfängerangabe und Werkzeugversion. Die Zeitwerte `t0 … t5` sind strikt aufsteigende nichtnegative sichere Ganzzahlen in Sekunden. Zeitpunkte werden niemals sortiert.
+3. Das eingebettete Archiv muss die Prüfung `orion-archive/1` vollständig bestehen und bytegenau zur vorgegebenen Lieferung passen. Ein fachlich gesperrter Bogen bleibt `BLOCKED`. Eine andere gültige Lieferung scheitert an `RECEIPT`.
+4. Vom Ausfall `t1` bis Stopp und Eskalation gelten `t2 − t1 ≤ 60` und `t3 − t1 ≤ 180`. Bis zur Nachprüfung gilt `t5 − t1 ≤ 1800`. Der Sicherungsstand erfüllt `t1 − t0 ≤ 300`. Zusätzlich müssen `(t0,t1,t4,t5)` den vier Zeitpunkten in `DR-01` entsprechen. Die Ziel- und Istwerte für RTO und RPO müssen mit der nachgespielten Übergabe übereinstimmen.
+5. Nur `BASELINE` und `VERIFY` tragen Belege. Beide binden Phase, Zeit, Störung, Auftragskennung und -version, Werkzeugversion, Archivprüfwert sowie die Werte für Auftrag und Qualifizierungspaket. Für den Ausgang gelten die überprüften Dateibytes, für die Rückkehr die dazu passenden wiederhergestellten Werte. Ein kopierter Beleg scheitert auch bei gleichen Nutzdaten.
+6. Nur der Erfolg enthält `completed` und `restoredVersion`. Ein Stopp meldet den Grund und bei einem betroffenen Ereignis dessen einsbasierte Position. Jeder fachliche Befund ist eine Übung. `operatingApproval`, `license` und `independentSignature` sind immer `null`.
+
 ## UX.01 · Navigation und Projektbezug
 
 - Am normalen Einstieg erscheint der Arbeitsplatz. `?view=editor` und Projektfragmente `#project=…` starten in der Fachansicht. Die eigenständigen Routen für Übungen und Filme behalten Vorrang.

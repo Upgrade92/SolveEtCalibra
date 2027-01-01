@@ -84,6 +84,7 @@ export const english = {
   Qualifizierungsvorlagen: 'Qualification kit',
   Pilotübergabe: 'Pilot handoff',
   Pilotarchiv: 'Pilot archive',
+  'Störung und Rücknahme': 'Incident and rollback',
   'Ein Auftrag, zwei Fahrzeugstände': 'One order, two vehicle configurations',
   'ALM-Ereignisse prüfen': 'Check ALM events',
   'API-Vertrag': 'API contract',

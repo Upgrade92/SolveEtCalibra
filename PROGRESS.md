@@ -1,6 +1,6 @@
 # SolveEtCalibra
 
-**PHASE_4_HARDENING** · Nächster technischer Schritt `P4.34 tests/pilot-runbook.test.ts` · Störung und Rücknahme am synthetischen Beispiel durchspielen
+**PHASE_4_HARDENING** · Nächster technischer Schritt `P4.35 tests/pilot-exit.test.ts` · Pilotende und Datenrückgabe am synthetischen Beispiel prüfen
 
 **Variante C** · Der [Arbeitsplatz](docs/WORKSPACE.md) und die kompakte Fachansicht teilen sich das aktive Projekt. Die Suche verbindet Editor, Aufträge, Nachweise und Projektkatalog. Der [Tastaturweg](docs/ACCESSIBILITY.md) ist für den Kernablauf geprüft. Native Screenreader und Browserzoom bleiben als Abnahme offen. [Die geführte Änderung](docs/GUIDED_TRACE.md) verbindet `CR-291` mit dem geprüften Pilotarchiv. Das [Lernzentrum](docs/LEARNING_CENTRE.md) bietet sechs Folgen mit englischer Oberfläche sowie Kapitel und Untertitel in DE und EN. Die [Feldprüfung UX.06](docs/FIRST_USE.md) bleibt vorerst zurückgestellt (0 von 5 Sitzungen). Arbeitsauftrag und Moderation sind getrennt verfügbar. Es liegen keine Feldbeobachtungen vor. Der [Produktplan](docs/PRODUCT_ROADMAP.md) ordnet UX.01 bis UX.06, die A2L-Pakete und den Gegenimport im Zielwerkzeug vor der E8-Betriebsprobe P4.34 ein. Unabhängige fachliche Bewertung und betriebliche Abnahme bleiben offen.
 
@@ -231,5 +231,7 @@
 - **E7.1c · [Rücklesungen bündeln](docs/READBACK_CORPUS.md)** · Die [Prüfansicht](https://upgrade92.github.io/SolveEtCalibra/?contract=e7&corpus=1&lang=de) und `check:readback-corpus` prüfen für eine konkrete Werkzeugversion alle vereinbarten Originale erneut. Beim synthetischen `RC-31` bestätigen beide Verfahren 31 von 31 Zellen und den Stopp bei einem verschobenen Betriebspunkt mit 30 von 31 Treffern. Feldabnahme offen. [Prüfbericht](docs/VALIDATION.md).
 
 - **UX.07 · [Lernzentrum und Navigation](docs/LEARNING_CENTRE.md)** · 01.01.2027 · Sechs Folgen und vier Kurzvideos mit 119 zweisprachigen Kapiteln in einem Player. Alle zehn Aufnahmen erneuert und einzeln geprüft. Übungen und Prüfungen bleiben im selben Tab. Der [Rückweg](e2e/in-app-navigation.spec.ts) erhält Eingaben und Projektkontext. Die Beobachtung UX.06 bleibt zurückgestellt. Nächster technischer Schritt bleibt P4.34.
+
+- **P4.34 · E8 · [Störung und Rücknahme](docs/PILOT_RUNBOOK.md)** · 01.01.2027 · Für `INC-291` den Startfehler, die Zuständigkeiten und vier Zeitgrenzen mit den Belegen aus `CR-291` verbunden. Sieben Gegenproben, einstellbare Eskalationszeit, zweisprachiger Wiederholungstest in einer frischen Offline-Sitzung, CLI und separater Referenzleser. Kein Betriebszugriff und keine Freigabe. Die Feldprüfung und der reale Gegenimport bleiben offen. [Prüfbericht](docs/VALIDATION.md).
 
 - **[Kommerzielle Linie](docs/PRODUCT_ROADMAP.md#vom-ersten-datensatz-zum-bezahlten-piloten) · Planung** · Kompatibilitätsbericht für drei freigegebene Quellen, unabhängiger Gegenimport, reale Nachweise mit prüfender Stelle und Betreiberübergabe, bezahlter Pilot und Wiederholung beim zweiten Kunden. E7.1 und diese Praxisnachweise bleiben offen. UX.06 ist bei 0 von 5 Feldsitzungen zurückgestellt.

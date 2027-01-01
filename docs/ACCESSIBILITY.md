@@ -135,3 +135,9 @@ Die [Anleitung zur Erstnutzung](FIRST_USE.md) verlinkt den neutralen Auftrag und
 | Protokoll herunterladen und in einem leeren Tab einlesen | Erfolg oder Ablehnung ist als Text erkennbar. Beim erfolgreichen Laden liegt der Fokus auf der Überschrift der wiederaufgenommenen Reihe. |
 
 Vor dem Einsatz mit den vorgesehenen Screenreadern und echtem Browserzoom prüfen. Die automatisierten Kontrollen der Fokusposition und der Seitenstruktur ersetzen diese Gegenprobe nicht.
+
+## P4.34 · Betriebsprobe mit Tastatur
+
+Mit **Strg + K** oder **⌘ + K** nach `INC-291` suchen und den Treffer mit Eingabe öffnen. Die Überschrift erhält den Fokus. **Eskalation verspätet** wählen. Am Regler die linke Pfeiltaste für 180 Sekunden drücken, dann die rechte für 181. Der Status nennt die Sperre und den Schritt auch ohne Farbe. Bei schmalem Bildschirm ersetzt die Auswahl **Übungsfälle** die Schaltflächen. Über **Referenzarchiv öffnen** und Browser-Zurück die Zeitwahl kontrollieren.
+
+[Automatische Prüfung](../e2e/pilot-runbook.spec.ts) mit Tastatur, Fokus, DE/EN, Ereignisliste, schmaler Ansicht und Offline-Übergabe. Die Ausgabe des Reglers und der Statusmeldungen mit nativen Screenreadern bleibt zu prüfen.

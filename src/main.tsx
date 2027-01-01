@@ -11,6 +11,7 @@ const FirstUse = lazy(() => import('./first-use/FirstUse'))
 const LearningCentre = lazy(() => import('./learning/LearningCentre'))
 const App = lazy(() => import('./App'))
 const HandoffGuide = lazy(() => import('./HandoffGuide'))
+const RunbookGuide = lazy(() => import('./RunbookGuide'))
 const ArchiveGuide = lazy(() => import('./ArchiveGuide'))
 const KitGuide = lazy(() => import('./KitGuide'))
 const PilotGuide = lazy(() => import('./PilotGuide'))
@@ -36,7 +37,9 @@ function screen(params: URLSearchParams) {
   ) : params.has('guide') ? (
     <GuidedTrace />
   ) : params.get('contract') === 'e8' ? (
-    params.get('archive') === '1' ? (
+    params.get('runbook') === '1' ? (
+      <RunbookGuide />
+    ) : params.get('archive') === '1' ? (
       <ArchiveGuide />
     ) : (
       <HandoffGuide />
@@ -103,7 +106,8 @@ function DraftPage({ active, children }: { active: boolean; children: ReactNode 
 function pages(params: URLSearchParams) {
   const page = screen(params)
   const kit = page.type === KitGuide,
-    handoff = page.type === HandoffGuide
+    handoff = page.type === HandoffGuide,
+    runbook = page.type === RunbookGuide
   return (
     <Suspense fallback={pending}>
       <DraftPage active={kit}>
@@ -112,7 +116,10 @@ function pages(params: URLSearchParams) {
       <DraftPage active={handoff}>
         <HandoffGuide />
       </DraftPage>
-      {!kit && !handoff && (
+      <DraftPage active={runbook}>
+        <RunbookGuide />
+      </DraftPage>
+      {!kit && !handoff && !runbook && (
         <Destination key={params.has('guide') ? 'guide' : params.toString()}>{page}</Destination>
       )}
     </Suspense>

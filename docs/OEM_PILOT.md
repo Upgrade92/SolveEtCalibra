@@ -122,3 +122,9 @@ Offene Punkte, ungeklärte Rechte und Zielüberschreitungen stoppen die Übergab
 Team A wählt im [Bogen](PILOT_HANDOFF.md) `DR-02` und sichert Bericht, Archiv und Prüfwert. Team B erhält die [Rückgabe](PILOT_ARCHIVE.md) und den Vergleichswert über getrennte Wege. Es prüft die Datei in einer frischen Sitzung ohne Zugriff auf das Projekt von Team A und legt den rekonstruierten Befund vor. Beide Teams vergleichen erst danach die Berichte. Erwartet werden dieselben Eingabebytes und dieselbe Entscheidung bei 1.800 Sekunden RTO und 300 Sekunden RPO.
 
 Als Gegenprobe ersetzt Team A das Archiv durch den vollständigen Lauf `DR-01` zum selben Auftrag. Der ursprüngliche Prüfwert muss die Verwechslung aufdecken. Eine zweite Gegenprobe mit ungeklärter Abweichung und **passendem** Prüfwert muss die Sperre trotz vollständiger Akte erhalten. Für die spätere Betreiberabnahme bleiben Originale, Empfangsbestätigung, unabhängige fachliche Prüfung und Nachweis des Zugriffsendes erforderlich.
+
+## Störung und Rücknahme vor dem Betreibertermin prüfen
+
+Für diese [Vorprobe](PILOT_RUNBOOK.md) mit der festgelegten Lieferung `DR-01` beginnen. Team A übergibt das Protokoll ohne den erwarteten Befund. Team B wiederholt die Prüfung offline und benennt die erste verletzte Bedingung, die verantwortliche Rolle, die Rückkehrversion und die beiden Zeitziele. Erst danach die Berichte und Eingabeprüfsummen vergleichen. Im Grenzfall 180/181 Sekunden muss sich das Ergebnis ändern, obwohl die Wiederanlaufzeit gleich bleibt.
+
+Für einen realen Termin vereinbaren Betreiber und Fachbereich vorab Verantwortliche, Messpunkte, Grenzwerte und Belege. Die Nachweise für den tatsächlichen Ausfall, die Identitäten und die Rücksicherung aus einer externen Kopie bleiben außerhalb des öffentlichen Repositorys.

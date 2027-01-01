@@ -1,0 +1,62 @@
+{
+  "profile": "orion-runbook/1",
+  "incidentId": "INC-291",
+  "context": {
+    "tenantId": "DEMO-EU",
+    "projectId": "OrionCold",
+    "orderId": "CR-291",
+    "orderVersion": 3,
+    "source": "Serie_01",
+    "target": "Winter_02",
+    "build": "BLD-291",
+    "toolVersion": "0.1.0",
+    "mode": "read-only"
+  },
+  "drillId": "DR-01",
+  "archiveSha256": "bd48fa3d599be76425fd9cb3d36ba2575e71beffe9a6a1ce45409c69f7d8e86a",
+  "candidateVersion": "0.1.1-rc.1",
+  "limits": {
+    "stopSeconds": 60,
+    "escalateSeconds": 180,
+    "rtoSeconds": 1800,
+    "rpoSeconds": 300
+  },
+  "steps": [
+    {
+      "kind": "BASELINE",
+      "owner": "OPS",
+      "target": null,
+      "version": "0.1.0"
+    },
+    {
+      "kind": "UPDATE_FAILED",
+      "owner": "OPS",
+      "target": null,
+      "version": "0.1.1-rc.1"
+    },
+    {
+      "kind": "STOP",
+      "owner": "CAL",
+      "target": null,
+      "version": "0.1.1-rc.1"
+    },
+    {
+      "kind": "ESCALATE",
+      "owner": "PILOT-LEAD",
+      "target": "OPS",
+      "version": "0.1.1-rc.1"
+    },
+    {
+      "kind": "ROLLBACK",
+      "owner": "OPS",
+      "target": null,
+      "version": "0.1.0"
+    },
+    {
+      "kind": "VERIFY",
+      "owner": "QA",
+      "target": null,
+      "version": "0.1.0"
+    }
+  ]
+}
