@@ -38,7 +38,9 @@ export function useI18n() {
 // The locale lives above all routes. It is never a workspace key or worker input.
 export function LanguageProvider({ children }: { children: ReactNode }) {
   // The host can add a release or environment label to the HTML title.
-  const [originalTitle] = useState(() => document.title)
+  const [originalTitle] = useState(() =>
+    document.title.replace(/Kalibrierdaten für Steuergeräte prüfen$/, 'Kalibrierdaten'),
+  )
   const [language, choose] = useState(() =>
     initialLanguage(location.search, () => localStorage.getItem(preference)),
   )

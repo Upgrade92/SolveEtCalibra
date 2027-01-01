@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "record:portfolio": "node scripts/record-portfolio.mjs",
     "test": "vitest run tests",
     "check:contract": "vitest run tests/enterprise-contract.test.ts tests/enterprise-conformance.test.ts tests/enterprise-recovery.test.ts tests/alm-events.test.ts tests/exchange-roundtrip.test.ts tests/tool-readback.test.ts tests/image-readback.test.ts tests/evidence-plan.test.ts tests/evidence-package.test.ts tests/independent-review.test.ts tests/qualification-evidence.test.ts tests/change-trace.test.ts tests/pilot-cases.test.ts tests/qualification-kit.test.ts tests/pilot-handoff.test.ts tests/pilot-archive.test.ts",
     "check:kit": "node scripts/check-kit.mjs",

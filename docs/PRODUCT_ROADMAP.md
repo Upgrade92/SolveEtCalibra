@@ -1,8 +1,14 @@
-# Produktplan · Von der Vorführung zum belastbaren Pilotbetrieb
+# Produktplan · Arbeitsprobe und technische Entwicklung
 
 [OEM-Pilot und Abnahmebogen](OEM_PILOT.md) · [18 Ausgangsbefunde und OEM-Vergleich](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
 
-## Stand am 31.12.2026
+## Öffentliche Arbeitsprobe · 01.01.2027
+
+**SEO.01 · [Deutsch](https://upgrade92.github.io/SolveEtCalibra/portfolio/) und [Englisch](https://upgrade92.github.io/SolveEtCalibra/portfolio/en/).** Der erste Einstieg zeigt, wie aus einer Anforderung an einen KI-Agenten ein überprüfbarer Softwaretest entsteht. Am Beispiel von 300 Nm lässt sich eine Abweichung ohne Installation nachstellen. Die direkte Verbindung zu Quellcode, zweitem Leser, Testlauf und Lebenslauf macht den technischen Beitrag nachvollziehbar. Die [Veröffentlichungsprüfung](PORTFOLIO.md) umfasst HTML ohne JavaScript, Suchmetadaten, Vorschaugrafiken, Sprachen und Offline-Wechsel.
+
+Für diese Arbeitsprobe zählen ein verständlicher Fehlerfall, eine reproduzierbare Gegenprobe und überprüfbare Nachweise. Eine kommerzielle Beauftragung oder ein Feldversuch ist dafür keine Voraussetzung. Die folgenden Pilotziele sind eine mögliche spätere Entwicklung. Die fachlichen Abnahmen bleiben offen. Eine Anmeldung bei der Google Search Console erfolgt nur auf gesonderten Wunsch.
+
+## Technischer Stand am 31.12.2026
 
 E1 und E2 sind als lokale Vorführung und Projektverwaltung umgesetzt. [Direkt zum Winterversuch](https://upgrade92.github.io/SolveEtCalibra/?demo=winter) · [Prüfergebnisse und Grenzen](VALIDATION.md). G01–06 sind für das geprüfte lokale Profil abgedeckt. Bei G17 sind die Trennung und das Rückspielen geprüft. Lastabnahme und Betreiberübung stehen aus. Der lokale Regelpfad für G07–08 ist mit einem synthetischen Modell umgesetzt. Für E4.5 sind die [vier Kurzvideos und ihre interaktive Schrittfolge](demos/README.md) vorgezogen. Das [lokale Austauschprofil 1](EXCHANGE_PROFILE.md) ist für den synthetischen Korpus umgesetzt. Der [lokale E5-Ablauf](VARIANT_SERIES.md) umfasst die 200er-Serie und revisionsgebundene Prüfberichte für G11–13. Ein fachlich freigegebenes E3-Modell, der E4-Gegenimport im Zielwerkzeug, reale Prüfstandsdaten, die Abnahme durch Fachanwender, der private E6-Dienst, die Zielsystemabnahme und das Pilotpaket sind offen.
 
@@ -62,7 +68,7 @@ Die lokale Werkstatt einschließlich der Austauschfunktionen ist auf Deutsch und
 
 **E7.1b · [Vollabbild mit unabhängiger Rücklesung abgleichen](IMAGE_READBACK.md) synthetisch geprüft.** `IR-42` bindet Originalbytes, Zielstand, Werkzeugversion, Prüfumfang und Betriebspunkte vorab. Der getrennte BIN-Leser bestätigt alle 14 Zellen. Dieselben 300 Nm an einer falschen Adresse oder Stützstelle, fehlende Zellen, ein anderer Softwarestand und ein zurückgegebener Werkstattbericht stoppen den Vergleich. Für eigene Dateien enthält der Befund nur Status, Feldnamen und Zähler. [E7.1a](TOOL_READBACK.md) bleibt unverändert.
 
-**Nächster Schritt · E7.1c · Rücklesungen je Werkzeugversion zusammenführen.** In `tests/readback-corpus.test.ts` vor dem Lauf einen Korpus aus mindestens drei unterschiedlichen Quellen je Zielversion festlegen. Vollständigkeit und Zähler gegen die vorab vereinbarten Einzelprüfungen abgleichen. Eine umbenannte Kopie darf keine weitere Quelle ergeben. Fehlende Pflichtläufe, gemischte Werkzeugstände, widersprüchliche Zähler oder ein einziger fehlgeschlagener Vergleich verhindern einen positiven Gesamtbefund. Die synthetische Vorprobe hält die Feldabnahme offen.
+**Nächster technischer Schritt · E7.1c · Rücklesungen je Werkzeugversion zusammenführen.** In `tests/readback-corpus.test.ts` vor dem Lauf einen Korpus aus mindestens drei unterschiedlichen Quellen je Zielversion festlegen. Vollständigkeit und Zähler gegen die vorab vereinbarten Einzelprüfungen abgleichen. Eine umbenannte Kopie darf keine weitere Quelle ergeben. Fehlende Pflichtläufe, gemischte Werkzeugstände, widersprüchliche Zähler oder ein einziger fehlgeschlagener Vergleich verhindern einen positiven Gesamtbefund. Die synthetische Vorprobe hält die Feldabnahme offen.
 
 **Offene Praxisnachweise.** Freigegebenen A2L-Korpus, benannte Version von INCA oder CANape und unabhängige Rücklesemöglichkeit für E7.1 organisieren. Ausfälle nach Häufigkeit und Auswirkung priorisieren. Die Feldprüfung UX.06 und der Gegenimport E7.1 bleiben vor der Betriebsprobe P4.34 offen. Reale Daten bleiben beim Betreiber. Die bisherigen E6- bis E8-Betriebsbedingungen gelten weiter.
 

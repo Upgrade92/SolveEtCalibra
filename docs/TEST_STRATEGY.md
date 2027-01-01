@@ -234,6 +234,10 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Zweiter Leser](../scripts/check-evidence-plan.py) | Aus den öffentlichen Originalen beide Deltas, sichtbare CDFX-Werte der Änderungen, Standbindungen und drei Fahrzeugwege separat berechnen. Die reale Rücklesung im Einsatzumfeld bleibt offen. |
 | [Historische Kontrolle](CHANGE_TRACE.md) | `CR-291` liefert vor und nach Widerruf dieselbe historische Entscheidung. Nur B und C müssen erneut geprüft werden. |
 
+## SEO.01 · Öffentliche Arbeitsprobe
+
+Die [Modultests](../tests/portfolio.test.ts) verlangen genau drei kanonische URLs, wechselseitige Sprachverweise, ein festes Ziel für den CV, die Herkunftsangaben und zwei reproduzierbare IR-42-Befunde. Ohne Bestätigungswert muss der Google-Tag fehlen. Die [Browsertests](../e2e/portfolio.spec.ts) prüfen beide Seiten ohne JavaScript, Tastaturbedienung, 320 Pixel Breite, beide Vorschauen und die Weitergabe des gewählten Beispiels an die Werkstatt. Der [Update-Test](../e2e/update.spec.ts) schützt ältere Tabs und Entwürfe. Eine Suchmaschinenplatzierung lässt sich aus diesen Prüfungen nicht ableiten.
+
 ## E7.1b · Prüfplan, Vollabbild und Rücklesung
 
 [Modultests](../tests/image-readback.test.ts) ändern nach jeder gezielten Abweichung die synthetischen Prüfsummen passend mit. So prüfen sie die Feldsemantik auch bei gültiger äußerer Bindung. Gleiche Fehler in Plan und Rücklesung müssen gegen das Bild auffallen. Ein geändertes Fremdbyte bei weiterhin gültigem HEX-Satz und unverändertem Zellbericht muss an der Bildbindung scheitern. Blockreihenfolge und kurzer Schlussblock sind getrennt zu prüfen.

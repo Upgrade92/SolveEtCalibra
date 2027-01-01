@@ -2,6 +2,12 @@
 
 **DE** | [EN](README.en.md)
 
+**[Zur Arbeitsprobe · Zweimal 300 Nm. Ein Fehler.](https://upgrade92.github.io/SolveEtCalibra/portfolio/)**
+
+[Christoph Zach](https://upgrade92.github.io/CV/) · [Upgrade92](https://github.com/Upgrade92) · KI-gestützte Softwareentwicklung und Testautomatisierung
+
+Warum fällt ein korrekter Zahlenwert bei der Prüfung durch? Ändere in der Arbeitsprobe die Drehzahl und öffne denselben Fall in der Werkstatt. Die Seite zeigt, wie ich KI-Agenten mit überprüfbaren Anforderungen steuere. [TypeScript-Gegenproben](tests/image-readback.test.ts), [separater Python-Leser](scripts/check-image-readback.py) und [Playwright-Abläufe](e2e/image-readback.spec.ts) machen die Ergebnisse nachvollziehbar.
+
 [Arbeitsplatz öffnen](https://upgrade92.github.io/SolveEtCalibra/?lang=de) · [Lernzentrum](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=de) · [Direkt zum Editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=de) · [Prüfbericht](docs/VALIDATION.md) · [Builds und Prüfergebnisse](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml)
 
 Lokale Kalibrierwerkstatt für xCU-Daten. Die statische Browseranwendung trennt A2L-Struktur und Rohwerte, verwaltet Delta-Varianten und hält Änderungen bis zum Fahrzeugstand in einem SHA-256-Journal fest.

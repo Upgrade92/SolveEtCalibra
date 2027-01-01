@@ -1,6 +1,21 @@
 # Prüfbericht · Entwicklungsversion 0.1.0
 
-Prüfbeginn 21.12.2026 · Letzte Prüfung 31.12.2026 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
+
+## SEO.01 · Öffentliche Arbeitsprobe und Suchmetadaten
+
+[Projektseiten und spätere Google-Einrichtung](PORTFOLIO.md) · [Modultests](../tests/portfolio.test.ts) · [Browsertests](../e2e/portfolio.spec.ts) · [Erzeugung der Linkvorschauen](../scripts/record-portfolio.mjs)
+
+| Prüfung | Lokaler Befund am 01.01.2027 |
+| --- | --- |
+| `npm test -- --maxWorkers=1` | 1.228 von 1.228 Tests in 60 Dateien bestanden. Die fünf neuen Fälle prüfen unter anderem Autor, CV, kanonische URLs und Sprachverweise. Für 1500 und 2000 rpm bestätigt der Prüfkern die gezeigten 14 bzw. 13 Treffer. |
+| `npm run record:portfolio` und `npm run build` | Zwei aus der öffentlichen Beispielansicht erzeugte PNG-Dateien mit je 1200 × 630 Pixeln visuell geprüft. Drei HTML-Dokumente mit Beschreibungen, JSON-LD und Linkvorschauen. Die XML-Sitemap enthält genau die drei öffentlichen Dokumente. Typprüfung, Offline-Build und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet weiterhin eine JavaScript-Datei über 500 kB. |
+| Bestätigung der Inhaberschaft | Der Veröffentlichungsbuild enthält keinen Google-Bestätigungswert. Ein separater Testbuild mit einem künstlichen Prüfwert erzeugte den optionalen Tag ausschließlich auf der Startseite. |
+| `npm run e2e -- --workers=2` im neuen Git-Archiv | 204 von 204 Browserabläufen bestanden. Vier neue Fälle prüfen unter anderem HTML ohne JavaScript, lokale Ressourcen, Auswahl per Tastatur, 320 Pixel Breite, automatische Barrierefreiheitsprüfung, Weiterleitung zum passenden Fall und getrennte Offline-Aufrufe von HTML, XML und PNG. |
+| Gegenproben und Korrekturen | Der Update-Test deckte einen Fehler beim Nachladen von Dateien aus dem vorigen Offline-Cache auf. Nach der Korrektur blieben die alte Datei und der offene Entwurf erreichbar. Der Sprachtest wählt die exakte Sprachkennung. Beim elften schnellen Download in einem Tab lief der bisherige E7.1b-Test in ein Zeitlimit. Beide Sätze laufen nun in getrennten Sitzungen mit unverändertem Dateivergleich. Alle fünf E7.1b-Fälle bestanden dreimal hintereinander. |
+| Weitere Prüfungen | Sechs Lernfolgen, vier Kurzvideos, Prettier, lokale Verweise, SQLite-DDL, INV-01 bis INV-08 und Checkpoint geprüft. |
+
+Die Seite zeigt die belegten Zähler des verlinkten Referenzlaufs E7.1b. Die Einrichtung der Search Console ist vorbereitet. Eine tatsächliche Bestätigung, Indexierung oder Platzierung ist damit nicht belegt.
 
 ## E7.1b · Vollabbild mit getrennter Rücklesung abgleichen
 

@@ -389,6 +389,7 @@ export const english = {
   Wiederherstellung: 'Recovery',
 
   // SourceLinks
+  'Über das Projekt': 'About this project',
   Quellcode: 'Source code',
   Drittanbieter: 'Third-party notices',
 

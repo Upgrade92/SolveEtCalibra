@@ -58,8 +58,12 @@ self.addEventListener('fetch', event => {
   if(path.endsWith('.webm')) return
   event.respondWith((async () => {
     const store=await caches.open(cache)
-    const navigation=req.mode==='navigate' && !path.endsWith('.txt') && !path.endsWith('/contracts/e6/openapi.json')
-    const hit=await store.match(navigation?'./index.html':req,{ignoreVary:true})
+    // Keep application query routes on the workbench, but serve static pages,
+    // XML, images and verification files at their own URLs under the Pages prefix.
+    const relative=path.slice(new URL(self.registration.scope).pathname.length)
+    const target=relative.endsWith('/')||!relative ? relative+'index.html' : relative
+    const navigation=req.mode==='navigate'
+    const hit=await store.match(navigation?'./'+target:req,{ignoreVary:true})
     if(hit) return hit
     // Older bundles can still request their own versioned assets. Never serve old HTML.
     if(!navigation && req.url.startsWith(self.registration.scope+'assets/')){

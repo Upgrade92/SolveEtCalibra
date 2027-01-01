@@ -1,8 +1,15 @@
 import { useI18n } from './i18n'
 export function SourceLinks() {
-  const { tr } = useI18n()
+  const { tr, language } = useI18n()
   return (
     <footer className="source-links">
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={language === 'de' ? './portfolio/' : './portfolio/en/'}
+      >
+        {tr('Über das Projekt')}
+      </a>
       <a target="_blank" rel="noopener noreferrer" href={import.meta.env.VITE_SOURCE_URL}>
         {tr('Quellcode')}
       </a>

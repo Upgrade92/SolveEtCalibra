@@ -36,15 +36,17 @@ async function accessible(page: Page) {
   expect(check).toEqual({ overflow: 0, issues: [] })
 }
 
-test('E7.1b · public originals, independent CLI and read-only findings agree for good and shifted points', async ({
-  page,
-}, info) => {
-  await page.goto(route + 'de')
-  await expect(page).toHaveTitle('SolveEtCalibra · Vollabbild abgleichen')
-  for (const [label, prefix, matched, status] of [
-    ['Referenzlauf', '', 14, 0],
-    ['Falscher Betriebspunkt', 'shift.', 13, 2],
-  ] as const) {
+// Each set has seven originals plus a finding. Keep the two downloads
+// independent so that a single tab never requests 16 files in one burst.
+for (const [label, prefix, matched, status] of [
+  ['Referenzlauf', '', 14, 0],
+  ['Falscher Betriebspunkt', 'shift.', 13, 2],
+] as const) {
+  test(`E7.1b · ${label} · public originals, CLI and read-only findings agree`, async ({
+    page,
+  }, info) => {
+    await page.goto(route + 'de')
+    await expect(page).toHaveTitle('SolveEtCalibra · Vollabbild abgleichen')
     await button(page, label).click()
     await expect(page.getByRole('status')).toContainText(matched + ' / 14')
     await expect(page.getByText('Feldabnahme offen', { exact: true })).toBeVisible()
@@ -72,9 +74,9 @@ test('E7.1b · public originals, independent CLI and read-only findings agree fo
     expect(report.name).toBe('SolveEtCalibra-E7.1b.json')
     expect(JSON.parse(report.data.toString())).toEqual(JSON.parse(cli.stdout))
     expect(report.data.toString()).not.toMatch(/Torque|IR-42|ORION|300|1500|2000|0x00|[a-f0-9]{64}/)
-  }
-  await accessible(page)
-})
+    await accessible(page)
+  })
+}
 
 test('E7.1b · all five counterexamples stop and switching languages preserves the current focus case', async ({
   page,

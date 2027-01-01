@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import { episodes } from './src/learning/episodes.ts'
 import { fingerprint } from './scripts/learning-proof.ts'
+import { projectPages } from './scripts/portfolio.ts'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwind()],
+  plugins: [projectPages(), react(), tailwind()],
   define: {
     __LEARNING_PROOFS__: JSON.stringify(
       Object.fromEntries(episodes.map((e) => [e.id, fingerprint(e)])),
@@ -16,5 +17,8 @@ export default defineConfig({
     ),
   },
   worker: { format: 'es' },
-  build: { assetsInlineLimit: 0 },
+  build: {
+    assetsInlineLimit: 0,
+    rolldownOptions: { input: ['index.html', 'portfolio/index.html', 'portfolio/en/index.html'] },
+  },
 })

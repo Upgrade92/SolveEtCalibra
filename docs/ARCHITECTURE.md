@@ -398,6 +398,12 @@ Die [Ansicht](../src/EvidencePlanGuide.tsx) unter `?contract=e7&plan=1` und die 
 
 Nach dem Abgleich von Kontext, Pflichtbestand und Inhaltsprüfsummen indiziert der Prüfer die tatsächlichen Verweise in beide Richtungen. Er liest beide Parameterabbilder unter einem A2L-Layout, wiederholt E7.1a, prüft Bericht und Fahrzeuge und vergleicht jeden Rückweg mit dem Vorwärtsweg. Nur eine vollständige Kette ergibt einen sichtbaren Pfad. Der [Dateivertrag](EVIDENCE_PLAN.md) trennt den lokalen Detailbefund vom exportierten Bericht mit Prüfsummen, Zählern und festen Fehlercodes.
 
+## SEO.01 · Öffentliche Projektseiten
+
+Der [Vite-Build](../vite.config.ts) erzeugt aus [öffentlichen Angaben](../scripts/portfolio.ts) die Metadaten der Werkstatt und zwei eigenständige HTML-Seiten unter `portfolio/` und `portfolio/en/`. Sie verwenden ausschließlich lokale Ressourcen, benötigen weder JavaScript noch Projektspeicher und verlinken auf die jeweils ausgewählte öffentliche Gegenprobe. Die Abweichungen sind als statische Zustände dargestellt und [gegen den Prüfkern getestet](../tests/portfolio.test.ts). Die optionalen Metadaten zur Bestätigung der Inhaberschaft gelangen nur in die Startseite der Werkstatt.
+
+Der [Service Worker](../scripts/offline.mjs) löst Navigationen unter seinem eigenen Pfad auf. Verzeichnisse verwenden ihre jeweilige `index.html`. Query-Parameter bleiben der Anwendung erhalten. Die statischen Seiten, die Sitemap und die Vorschaugrafiken werden nach dem ersten vollständigen Laden der Werkstatt offline verfügbar. Externe Links zu CV, Quellcode und Workflow benötigen eine Verbindung.
+
 ## E7.1b · Vollabbild und getrennte Rücklesung
 
 [ImageReadbackGuide](../src/ImageReadbackGuide.tsx) öffnet einen [eigenen Worker](../src/image-readback.worker.ts) ohne Projektzugang. Beim Wechsel der Dateiauswahl wird er beendet. Nur die aktive Auswahl kann einen Befund veröffentlichen. Die Oberfläche zeigt Eingabewerte ausschließlich bei den öffentlichen Beispielen. Das lokale Ergebnis enthält feste Status- und Feldnamen sowie Zähler.
