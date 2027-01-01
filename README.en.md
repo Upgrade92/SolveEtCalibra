@@ -2,12 +2,6 @@
 
 [DE](README.md) | **EN**
 
-**[Explore the case study · 300 Nm twice. One error.](https://upgrade92.github.io/SolveEtCalibra/portfolio/en/)**
-
-[Christoph Zach](https://upgrade92.github.io/CV/) · [Upgrade92](https://github.com/Upgrade92) · AI-assisted software engineering and test automation
-
-Why would the correct number fail a check? Change the engine speed in the case study and open the same case in the workbench. See how I direct AI agents using testable requirements, with [TypeScript test cases](tests/image-readback.test.ts), a [separate Python reader](scripts/check-image-readback.py) and [Playwright tests](e2e/image-readback.spec.ts).
-
 [Open workspace](https://upgrade92.github.io/SolveEtCalibra/?lang=en) · [Go straight to the editor](https://upgrade92.github.io/SolveEtCalibra/?view=editor&lang=en) · [Start the isolated Winter Trial](https://upgrade92.github.io/SolveEtCalibra/?demo=winter&lang=en) · [Open the learning centre](https://upgrade92.github.io/SolveEtCalibra/?learn=01&lang=en)
 
 SolveEtCalibra is a local, browser-based calibration workbench. Explore A2L parameters, compare variants, resolve changes and follow a revision through review and release to a vehicle configuration.

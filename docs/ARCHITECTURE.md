@@ -398,11 +398,11 @@ Die [Ansicht](../src/EvidencePlanGuide.tsx) unter `?contract=e7&plan=1` und die 
 
 Nach dem Abgleich von Kontext, Pflichtbestand und Inhaltsprüfsummen indiziert der Prüfer die tatsächlichen Verweise in beide Richtungen. Er liest beide Parameterabbilder unter einem A2L-Layout, wiederholt E7.1a, prüft Bericht und Fahrzeuge und vergleicht jeden Rückweg mit dem Vorwärtsweg. Nur eine vollständige Kette ergibt einen sichtbaren Pfad. Der [Dateivertrag](EVIDENCE_PLAN.md) trennt den lokalen Detailbefund vom exportierten Bericht mit Prüfsummen, Zählern und festen Fehlercodes.
 
-## SEO.01 · Öffentliche Projektseiten
+## SEO.01 · Metadaten der Werkstatt
 
-Der [Vite-Build](../vite.config.ts) erzeugt aus [öffentlichen Angaben](../scripts/portfolio.ts) die Metadaten der Werkstatt und zwei eigenständige HTML-Seiten unter `portfolio/` und `portfolio/en/`. Sie verwenden ausschließlich lokale Ressourcen, benötigen weder JavaScript noch Projektspeicher und verlinken auf die jeweils ausgewählte öffentliche Gegenprobe. Die Abweichungen sind als statische Zustände dargestellt und [gegen den Prüfkern getestet](../tests/portfolio.test.ts). Die optionalen Metadaten zur Bestätigung der Inhaberschaft gelangen nur in die Startseite der Werkstatt.
+Der [Vite-Build](../vite.config.ts) verwendet nur die [Startseite](../index.html) als HTML-Einstieg. Das [SEO-Modul](../scripts/seo.ts) erzeugt die statischen Metadaten und die XML-Sitemap aus derselben kanonischen Adresse. Diese Daten stammen ausschließlich aus der Build-Konfiguration. Der öffentliche Bestätigungswert für die Google Search Console ist optional.
 
-Der [Service Worker](../scripts/offline.mjs) löst Navigationen unter seinem eigenen Pfad auf. Verzeichnisse verwenden ihre jeweilige `index.html`. Query-Parameter bleiben der Anwendung erhalten. Die statischen Seiten, die Sitemap und die Vorschaugrafiken werden nach dem ersten vollständigen Laden der Werkstatt offline verfügbar. Externe Links zu CV, Quellcode und Workflow benötigen eine Verbindung.
+Der [Service Worker](../scripts/offline.mjs) löst Navigationen unter seinem eigenen Pfad auf. Die Abfrageparameter der Werkstatt bleiben erhalten. Die Sitemap und die [Vorschau](../public/share/solve-et-calibra.png) sind nach der ersten vollständigen Installation offline verfügbar. Nur versionierte Ressourcen unter `assets/` können aus älteren Caches nachgeladen werden. Die lokale Vorschau liefert für entfernte Dokumente wie GitHub Pages HTTP 404.
 
 ## E7.1b · Vollabbild und getrennte Rücklesung
 

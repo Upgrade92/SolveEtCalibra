@@ -1,12 +1,10 @@
-# Produktplan · Arbeitsprobe und technische Entwicklung
+# Produktplan · SolveEtCalibra
 
 [OEM-Pilot und Abnahmebogen](OEM_PILOT.md) · [18 Ausgangsbefunde und OEM-Vergleich](ENTERPRISE_GAP_ANALYSIS.md) · [Prüfprotokoll](VALIDATION.md) · [Entwicklungsstand](../PROGRESS.md)
 
-## Öffentliche Arbeitsprobe · 01.01.2027
+## Auffindbarkeit der Anwendung · 01.01.2027
 
-**SEO.01 · [Deutsch](https://upgrade92.github.io/SolveEtCalibra/portfolio/) und [Englisch](https://upgrade92.github.io/SolveEtCalibra/portfolio/en/).** Der erste Einstieg zeigt, wie aus einer Anforderung an einen KI-Agenten ein überprüfbarer Softwaretest entsteht. Am Beispiel von 300 Nm lässt sich eine Abweichung ohne Installation nachstellen. Die direkte Verbindung zu Quellcode, zweitem Leser, Testlauf und Lebenslauf macht den technischen Beitrag nachvollziehbar. Die [Veröffentlichungsprüfung](PORTFOLIO.md) umfasst HTML ohne JavaScript, Suchmetadaten, Vorschaugrafiken, Sprachen und Offline-Wechsel.
-
-Für diese Arbeitsprobe zählen ein verständlicher Fehlerfall, eine reproduzierbare Gegenprobe und überprüfbare Nachweise. Eine kommerzielle Beauftragung oder ein Feldversuch ist dafür keine Voraussetzung. Die folgenden Pilotziele sind eine mögliche spätere Entwicklung. Die fachlichen Abnahmen bleiben offen. Eine Anmeldung bei der Google Search Console erfolgt nur auf gesonderten Wunsch.
+**SEO.01 · [Suchmetadaten und Sitemap](SEO.md).** Die Werkstatt bleibt der direkte Einstieg für beide Sprachen. Die Sitemap führt ausschließlich die kanonische Startadresse. Titel, Beschreibung, strukturierte Daten und Vorschaugrafik sind ohne JavaScript verfügbar. Die Google Search Console ist vorbereitet. Eine Anmeldung und Einreichung erfolgen nur auf gesonderten Wunsch. Die fachlichen Pilotabnahmen bleiben offen.
 
 ## Technischer Stand am 31.12.2026
 

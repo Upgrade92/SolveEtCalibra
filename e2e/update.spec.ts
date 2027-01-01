@@ -5,6 +5,7 @@ import { once } from 'node:events'
 import { execFileSync } from 'node:child_process'
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -44,7 +45,7 @@ test('a complete update reaches new tabs without discarding an open draft or old
     const path = req.url === '/app/' ? '/app/index.html' : req.url!
     const body = active.get(path)
     if (!body) {
-      res.writeHead(404).end()
+      res.writeHead(404, { 'content-type': 'text/plain' }).end('Missing document')
       return
     }
     res.writeHead(200, {
@@ -61,6 +62,11 @@ test('a complete update reaches new tabs without discarding an open draft or old
     const html = join(dist, 'index.html')
     writeFileSync(html, readFileSync(html, 'utf8').replace('<title>', '<title>Vorversion · '))
     writeFileSync(join(dist, 'assets', 'previous.txt'), 'previous')
+    // A previous release also cached two HTML pages. Neither may reappear after activation.
+    for (const directory of ['portfolio', 'portfolio/en']) {
+      mkdirSync(join(dist, directory), { recursive: true })
+      writeFileSync(join(dist, directory, 'index.html'), '<h1>Retired page</h1>')
+    }
     execFileSync(process.execPath, [resolve('scripts/offline.mjs')], { cwd: dir })
     active = files(dist)
     server.listen(0, '127.0.0.1')
@@ -82,6 +88,11 @@ test('a complete update reaches new tabs without discarding an open draft or old
     })
     await expect(page.getByText(/Neue Version verfügbar/)).toBeVisible()
     await expect(draft).toHaveValue('Entwurf im ersten Tab')
+    const probe = await context.newPage()
+    for (const path of ['portfolio/', 'portfolio/en/']) {
+      expect((await probe.goto(url + path))?.status()).toBe(404)
+    }
+    await probe.close()
     await context.setOffline(true)
     const fresh = await context.newPage()
     await fresh.goto(url)

@@ -2,20 +2,20 @@
 
 Prüfbeginn 21.12.2026 · Letzte Prüfung 01.01.2027 · Lokale Prüfung im Linux-Arbeitsbereich mit Node 24.24.0, npm 11.21.3 und Chromium 158.0.8127.0. Die Prüfungen verwenden ausschließlich synthetische Eingaben. Die lokalen Ergebnisse gelten für den hier dokumentierten Quellstand. Die einzelnen Remote-Läufe sind in [GitHub Actions](https://github.com/Upgrade92/SolveEtCalibra/actions/workflows/ci.yml) unabhängig nachvollziehbar.
 
-## SEO.01 · Öffentliche Arbeitsprobe und Suchmetadaten
+## SEO.01 · Suchmetadaten und Sitemap der Werkstatt
 
-[Projektseiten und spätere Google-Einrichtung](PORTFOLIO.md) · [Modultests](../tests/portfolio.test.ts) · [Browsertests](../e2e/portfolio.spec.ts) · [Erzeugung der Linkvorschauen](../scripts/record-portfolio.mjs)
+[Auslieferung und optionale Google-Einrichtung](SEO.md) · [Modultests](../tests/seo.test.ts) · [Browsertests](../e2e/seo.spec.ts) · [Versionswechsel](../e2e/update.spec.ts)
 
 | Prüfung | Lokaler Befund am 01.01.2027 |
 | --- | --- |
-| `npm test -- --maxWorkers=1` | 1.228 von 1.228 Tests in 60 Dateien bestanden. Die fünf neuen Fälle prüfen unter anderem Autor, CV, kanonische URLs und Sprachverweise. Für 1500 und 2000 rpm bestätigt der Prüfkern die gezeigten 14 bzw. 13 Treffer. |
-| `npm run record:portfolio` und `npm run build` | Zwei aus der öffentlichen Beispielansicht erzeugte PNG-Dateien mit je 1200 × 630 Pixeln visuell geprüft. Drei HTML-Dokumente mit Beschreibungen, JSON-LD und Linkvorschauen. Die XML-Sitemap enthält genau die drei öffentlichen Dokumente. Typprüfung, Offline-Build und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet weiterhin eine JavaScript-Datei über 500 kB. |
-| Bestätigung der Inhaberschaft | Der Veröffentlichungsbuild enthält keinen Google-Bestätigungswert. Ein separater Testbuild mit einem künstlichen Prüfwert erzeugte den optionalen Tag ausschließlich auf der Startseite. |
-| `npm run e2e -- --workers=2` im neuen Git-Archiv | 204 von 204 Browserabläufen bestanden. Vier neue Fälle prüfen unter anderem HTML ohne JavaScript, lokale Ressourcen, Auswahl per Tastatur, 320 Pixel Breite, automatische Barrierefreiheitsprüfung, Weiterleitung zum passenden Fall und getrennte Offline-Aufrufe von HTML, XML und PNG. |
-| Gegenproben und Korrekturen | Der Update-Test deckte einen Fehler beim Nachladen von Dateien aus dem vorigen Offline-Cache auf. Nach der Korrektur blieben die alte Datei und der offene Entwurf erreichbar. Der Sprachtest wählt die exakte Sprachkennung. Beim elften schnellen Download in einem Tab lief der bisherige E7.1b-Test in ein Zeitlimit. Beide Sätze laufen nun in getrennten Sitzungen mit unverändertem Dateivergleich. Alle fünf E7.1b-Fälle bestanden dreimal hintereinander. |
-| Weitere Prüfungen | Sechs Lernfolgen, vier Kurzvideos, Prettier, lokale Verweise, SQLite-DDL, INV-01 bis INV-08 und Checkpoint geprüft. |
+| `npm test -- --maxWorkers=2` | 1.228 von 1.228 Tests in 60 Dateien bestanden. Die fünf SEO-Fälle prüfen Sitemap, kanonische Adresse, Vorschau, strukturierte Angaben und den optionalen Bestätigungswert. |
+| `npm run build` | Typprüfung, Offline-Build und CycloneDX mit 136 Komponenten erfolgreich. Vite meldet weiterhin eine JavaScript-Datei über 500 kB. |
+| Auslieferungsdateien | Nur `index.html` als HTML-Dokument. Die einzige Adresse in der Sitemap stimmt mit Canonical, Open Graph und JSON-LD überein. Das PNG zeigt die Werkstatt mit den synthetischen Daten von Orion GT bei 1200 × 630 Pixeln. Kein Verweis auf die entfernten Seiten im Build. |
+| Google-Bestätigung | Ein isolierter Build mit einem künstlichen Prüfwert erzeugte den optionalen Tag. Im regulären lokalen Build fehlt er. Es erfolgte keine Anmeldung oder Einreichung. |
+| `npm run e2e -- --workers=2` im Git-Archiv | 204 von 204 Browserabläufen bestanden. Geprüft wurden unter anderem der HTML-Inhalt ohne JavaScript, die drei Footer-Links in DE und EN, HTTP 404 für entfernte Dokumente und Bilder sowie der Offline-Zugriff auf Werkstatt, XML und PNG. |
+| Wechsel vom vorherigen Build | Beide Sprachseiten kamen zuvor mit HTTP 200 aus dem Offline-Cache. Nach dem Wechsel lieferten beide Verzeichnisse und beide expliziten HTML-Dateien HTTP 404. Ein offener Entwurf blieb erhalten. Die aktualisierte Sitemap enthielt offline genau eine Adresse. |
 
-Die Seite zeigt die belegten Zähler des verlinkten Referenzlaufs E7.1b. Die Einrichtung der Search Console ist vorbereitet. Eine tatsächliche Bestätigung, Indexierung oder Platzierung ist damit nicht belegt.
+Eine Indexierung durch Suchmaschinen bleibt offen.
 
 ## E7.1b · Vollabbild mit getrennter Rücklesung abgleichen
 

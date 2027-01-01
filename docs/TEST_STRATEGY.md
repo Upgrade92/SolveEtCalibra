@@ -234,9 +234,9 @@ Der [synthetische Wiederanlauf](ENTERPRISE_RECOVERY.md) prüft sichtbare Ergebni
 | [Zweiter Leser](../scripts/check-evidence-plan.py) | Aus den öffentlichen Originalen beide Deltas, sichtbare CDFX-Werte der Änderungen, Standbindungen und drei Fahrzeugwege separat berechnen. Die reale Rücklesung im Einsatzumfeld bleibt offen. |
 | [Historische Kontrolle](CHANGE_TRACE.md) | `CR-291` liefert vor und nach Widerruf dieselbe historische Entscheidung. Nur B und C müssen erneut geprüft werden. |
 
-## SEO.01 · Öffentliche Arbeitsprobe
+## SEO.01 · Auffindbarkeit der Werkstatt
 
-Die [Modultests](../tests/portfolio.test.ts) verlangen genau drei kanonische URLs, wechselseitige Sprachverweise, ein festes Ziel für den CV, die Herkunftsangaben und zwei reproduzierbare IR-42-Befunde. Ohne Bestätigungswert muss der Google-Tag fehlen. Die [Browsertests](../e2e/portfolio.spec.ts) prüfen beide Seiten ohne JavaScript, Tastaturbedienung, 320 Pixel Breite, beide Vorschauen und die Weitergabe des gewählten Beispiels an die Werkstatt. Der [Update-Test](../e2e/update.spec.ts) schützt ältere Tabs und Entwürfe. Eine Suchmaschinenplatzierung lässt sich aus diesen Prüfungen nicht ableiten.
+Die [Modultests](../tests/seo.test.ts) verlangen genau eine kanonische Adresse, konsistente Metadaten, die strukturierte Beschreibung der DE/EN-Anwendung und einen optionalen, geprüften Bestätigungswert. Die [Browsertests](../e2e/seo.spec.ts) prüfen HTML ohne JavaScript, die Linkvorschau, die Sitemap, beide Sprachen und den Offline-Zugriff. Entfernte Seiten müssen HTTP 404 liefern. Der [Update-Test](../e2e/update.spec.ts) simuliert eine Version, die diese Seiten bereits im Cache hatte. Alte Dokumente dürfen nach der Aktualisierung nicht wieder erscheinen. Entwürfe und benötigte Ressourcen aus älteren Tabs bleiben erhalten.
 
 ## E7.1b · Prüfplan, Vollabbild und Rücklesung
 

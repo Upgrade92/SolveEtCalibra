@@ -127,7 +127,7 @@
     "E7.1b docs/IMAGE_READBACK.md — Freigegebene Vollabbilder und vorab getrennt verwahrte Pläne im Betreiberumfeld mit einer tatsächlichen Rücklesung durch eine unabhängige Stelle in einer benannten INCA- oder CANape-Version abgleichen. IR-42 ist synthetisch.",
     "E7.2c docs/INDEPENDENT_REVIEW.md — Zwei Verfahren und ein fester Sollbefund stimmen im synthetischen Profil überein. Im Betreiberumfeld fachliche Unabhängigkeit, vorherige Sollfestlegung, Ausführung und freigegebene Originale belegen. Beide Widerrufe, Zellwerte, Adressen, Achsen und Freigaben vor Ort prüfen.",
     "docs/PRODUCT_ROADMAP.md — Unabhängige fachliche Gegenprüfung, bezahlter Pilot und Wiederholung beim zweiten Kunden offen.",
-    "SEO.01 docs/PORTFOLIO.md — Google Search Console vorbereitet. Anmeldung, Inhaberschaft und Einreichung nur auf gesonderten Wunsch. Indexierung und Suchposition sind offen."
+    "SEO.01 docs/SEO.md — Google Search Console vorbereitet. Anmeldung, Inhaberschaft und Einreichung nur auf gesonderten Wunsch. Indexierung und Suchposition sind offen."
   ],
   "active_invariants_verified": {
     "INV-01": true,
@@ -139,5 +139,5 @@
     "INV-07": true,
     "INV-08": true
   },
-  "last_commit_message": "feat: publish Christoph Zach’s bilingual AI engineering case study and Pages metadata (SEO.01)"
+  "last_commit_message": "fix: remove both portfolio pages and keep SEO and sitemap on the app only (SEO.01)"
 }

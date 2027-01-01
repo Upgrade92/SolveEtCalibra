@@ -151,9 +151,7 @@ export default function ImageReadbackGuide() {
   const { language, tr, linkTo } = useI18n(),
     t = imageCopy[language],
     common = readbackCopy[language]
-  const [input, choose] = useState<Selection>(() => ({
-    scenario: new URLSearchParams(location.search).get('sample') === 'point' ? 'point' : 'clean',
-  }))
+  const [input, choose] = useState<Selection>({ scenario: 'clean' })
   const [output, publish] = useState<Output>()
   const current = output?.input === input ? output : undefined
   const { scenario, pin, set } = input

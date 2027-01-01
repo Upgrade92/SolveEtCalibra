@@ -21,11 +21,7 @@ test('workshop · one grouped menu and short footer across views, with the curre
     await expect(page.locator('h1')).toHaveText(name)
     await expect(nav.getByRole('button', { expanded: true })).toHaveText(new RegExp('^' + group))
     await expect(nav.locator('[aria-current=page]')).toHaveText(leaf)
-    await expect(page.locator('footer.source-links a')).toHaveCount(4)
-    await expect(page.getByRole('link', { name: 'About this project' })).toHaveAttribute(
-      'href',
-      './portfolio/en/',
-    )
+    await expect(page.locator('footer.source-links a')).toHaveCount(3)
     await expect(page.locator('footer a[href*="contract"]')).toHaveCount(0)
   }
   await button(page, 'Pilot & evidence').click()
@@ -33,7 +29,7 @@ test('workshop · one grouped menu and short footer across views, with the curre
   await expect(nav.locator('[aria-current=page]')).toHaveText('Tasks')
   await button(page, 'Workspace').click()
   await expect(page.locator('h1')).toHaveText('Workspace')
-  await expect(page.locator('footer.source-links a')).toHaveCount(4)
+  await expect(page.locator('footer.source-links a')).toHaveCount(3)
 })
 
 test('workshop · blocked actions explain role, missing reason and review lock without committing', async ({
